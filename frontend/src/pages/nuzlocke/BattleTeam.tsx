@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../components/ui'
 import { spriteUrl } from '../../lib/api'
-import { dexHref, titleCase, useApiGet } from '../../lib/dex'
+import { dexHref, itemName, titleCase, useApiGet } from '../../lib/dex'
 import { TypeBadge } from '../dex/TypeBadge'
 import type { BattleInfo, BattleMon, BossPokemon, MoveBattleInfo } from './nuzlocke'
 
@@ -60,7 +60,7 @@ function BattleMonCard({ p, names, game, mon, moves, compact }: { p: BossPokemon
           </div>
           {(p.item || p.teraType) && (
             <div className="mt-1 flex flex-wrap gap-1">
-              {p.item && <Badge icon="backpack">{titleCase(p.item)}</Badge>}
+              {p.item && <Badge icon="backpack">{itemName(p.item)}</Badge>}
               {p.teraType && <Badge tone="violet">{`${t('nuzlocke.boss.tera')}: ${titleCase(p.teraType)}`}</Badge>}
             </div>
           )}

@@ -139,14 +139,14 @@ export default function AreaCard({
       )}
       {!readOnly && (
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" size="sm" icon="add" disabled={closed} onClick={() => setCatching({ species: null, level: 5 })}>
+          <Button className="touch-hit" variant="secondary" size="sm" icon="add" disabled={closed} onClick={() => setCatching({ species: null, level: 5 })}>
             {t('nuzlocke.area.other')}
           </Button>
-          <Button variant="ghost" size="sm" icon="block" disabled={closed} onClick={() => setConfirmNone(true)}>
+          <Button className="touch-hit" variant="ghost" size="sm" icon="block" disabled={closed} onClick={() => setConfirmNone(true)}>
             {t('nuzlocke.area.noEncounter')}
           </Button>
           {onNext && (
-            <Button variant="ghost" size="sm" icon="skip_next" onClick={onNext}>
+            <Button className="touch-hit" variant="ghost" size="sm" icon="skip_next" onClick={onNext}>
               {used || view.areaEncounters.length === 0 ? t('nuzlocke.steps.continue') : t('nuzlocke.steps.skip')}
             </Button>
           )}
@@ -190,10 +190,10 @@ export default function AreaCard({
                 {!readOnly && m.species > 0 && (
                   <span className="flex items-center gap-1">
                     <span className="text-[12px] text-muted">{t('nuzlocke.area.caughtAfterAll')}:</span>
-                    <Button size="sm" variant="secondary" disabled={view.party.length >= 6} onClick={() => void recover(m, 'party')}>
+                    <Button className="touch-hit" size="sm" variant="secondary" disabled={view.party.length >= 6} onClick={() => void recover(m, 'party')}>
                       {t('nuzlocke.area.toParty')}
                     </Button>
-                    <Button size="sm" variant="secondary" onClick={() => void recover(m, 'box')}>
+                    <Button className="touch-hit" size="sm" variant="secondary" onClick={() => void recover(m, 'box')}>
                       {t('nuzlocke.area.toBox')}
                     </Button>
                   </span>
@@ -331,7 +331,7 @@ function EncounterRow({
       ) : (
         !readOnly &&
         !closed && (
-          <Button size="sm" icon="radio_button_checked" onClick={onCatch}>
+          <Button className="touch-hit" size="sm" icon="radio_button_checked" onClick={onCatch}>
             {t('nuzlocke.area.caught')}
           </Button>
         )

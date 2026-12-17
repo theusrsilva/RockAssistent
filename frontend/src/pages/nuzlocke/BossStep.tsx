@@ -123,11 +123,11 @@ function OptionalFight({ view, boss, names, readOnly, onDefeat, onUndo }: { view
         )}
         {!readOnly &&
           (defeated ? (
-            <Button size="sm" variant="ghost" icon="undo" onClick={() => onUndo(boss.id)}>
+            <Button className="touch-hit" size="sm" variant="ghost" icon="undo" onClick={() => onUndo(boss.id)}>
               {t('nuzlocke.boss.undo')}
             </Button>
           ) : (
-            <Button size="sm" variant="secondary" icon="emoji_events" onClick={() => onDefeat(boss.id)}>
+            <Button className="touch-hit" size="sm" variant="secondary" icon="emoji_events" onClick={() => onDefeat(boss.id)}>
               {t('nuzlocke.boss.defeat')}
             </Button>
           ))}
