@@ -2270,6 +2270,18 @@
       "defense": "Pokémon",
       "help": "Linha = tipo do golpe; coluna = tipo do Pokémon que recebe. ×2 é super efetivo, ×½ pouco efetivo e ×0 não faz efeito. Vazio é dano normal (×1).",
       "error": "Não deu para carregar a tabela de tipos."
+    },
+    "pins": {
+      "pin": "Fixar",
+      "pinned": "Fixado",
+      "pinHint": "Fixar para voltar rápido a esta página",
+      "unpinHint": "Tirar dos fixados",
+      "full": "Já tem 12 fixados: tire um para fixar outro",
+      "title": "Fixados",
+      "remove": "Tirar {{name}} dos fixados",
+      "move": "Arraste para mudar de lugar",
+      "open": "Abrir os fixados ({{count}})",
+      "error": "Não deu para salvar os fixados. Tente de novo."
     }
   },
   "guides": {

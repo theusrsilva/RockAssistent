@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { api, setCsrfToken, unauthorizedEvent } from './api'
 import type { Me } from './types'
+import { resetPins } from './pins'
 
 interface AuthState {
   me: Me | null
@@ -35,6 +36,7 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
       await api.post('/api/auth/logout')
     } finally {
       setCsrfToken(null)
+      resetPins()
       await reload()
     }
   }, [reload])

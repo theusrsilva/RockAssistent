@@ -16,6 +16,7 @@ import { StatsTab } from './tabs/StatsTab'
 import { EggTab } from './tabs/EggTab'
 import { SavesTab } from './tabs/SavesTab'
 import { BackLink } from './tabs/parts'
+import { PinButton, pinName } from './PinButton'
 
 const tabs = ['general', 'locations', 'moves', 'stats', 'egg', 'saves'] as const
 type Tab = (typeof tabs)[number]
@@ -95,18 +96,21 @@ export default function SpeciesPage() {
             alt=""
             className="h-24 w-24 [image-rendering:pixelated]"
           />
-          <button
-            type="button"
-            aria-pressed={shiny}
-            title={t('dex.sprite.shinyToggle')}
-            onClick={() => setShiny((s) => !s)}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              shiny ? 'bg-accent text-white' : 'bg-surface2 text-muted hover:text-ink'
-            }`}
-          >
-            <Icon name="auto_awesome" className="text-[14px]" filled={shiny} />
-            {t('dex.sprite.shiny')}
-          </button>
+          <div className="flex flex-wrap justify-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={shiny}
+              title={t('dex.sprite.shinyToggle')}
+              onClick={() => setShiny((s) => !s)}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                shiny ? 'bg-accent text-white' : 'bg-surface2 text-muted hover:text-ink'
+              }`}
+            >
+              <Icon name="auto_awesome" className="text-[14px]" filled={shiny} />
+              {t('dex.sprite.shiny')}
+            </button>
+            {detail && form && <PinButton speciesId={id} formId={form.isDefault ? null : form.id} game={game} name={pinName(detail.name, form)} />}
+          </div>
           {/* Só a espécie e as formas que a lista mostra entram na coleção (Mega, Gigantamax etc. não). */}
           {detail && form && (form.isDefault || form.listed) && (
             <div className="flex flex-col items-center gap-1">

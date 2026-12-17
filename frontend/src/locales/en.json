@@ -2270,6 +2270,18 @@
       "defense": "Pokémon",
       "help": "Row = move type; column = type of the Pokémon taking the hit. ×2 is super effective, ×½ not very effective and ×0 has no effect. Empty means normal damage (×1).",
       "error": "Couldn't load the type chart."
+    },
+    "pins": {
+      "pin": "Pin",
+      "pinned": "Pinned",
+      "pinHint": "Pin to come back to this page quickly",
+      "unpinHint": "Unpin",
+      "full": "You already have 12 pinned: unpin one to pin another",
+      "title": "Pinned",
+      "remove": "Unpin {{name}}",
+      "move": "Drag to move",
+      "open": "Open pinned ({{count}})",
+      "error": "Could not save the pinned list. Try again."
     }
   },
   "guides": {

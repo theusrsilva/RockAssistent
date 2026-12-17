@@ -718,6 +718,27 @@ public sealed class DexApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Fixados_guardam_ate_12_e_recusam_o_invalido()
+    {
+        Assert.Equal(0, (await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins")).GetArrayLength());
+        object Pin(int species, int? form = null, string game = "usum", string name = "Grimer") => new { species, formId = form, game, name };
+
+        var ok = await _client.PutAsJsonAsync("/api/dex/pins", new[] { Pin(88, 10112), Pin(6, null, "frlg", "Charizard") });
+        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        var saved = await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins");
+        Assert.Equal(2, saved.GetArrayLength());
+        Assert.Equal((88, 10112, "usum"), (saved[0].GetProperty("species").GetInt32(), saved[0].GetProperty("formId").GetInt32(),
+            saved[0].GetProperty("game").GetString()));
+
+        // Mais de 12, repetido, jogo ou espécie desconhecidos, sem nome: nada muda.
+        var thirteen = Enumerable.Range(1, 13).Select(i => Pin(i)).ToArray();
+        foreach (var bad in new[] { thirteen, [Pin(88), Pin(88)], [Pin(88, null, "nada")], [Pin(0)], [Pin(88, null, "usum", " ")] })
+            Assert.Equal(HttpStatusCode.BadRequest, (await _client.PutAsJsonAsync("/api/dex/pins", bad)).StatusCode);
+        Assert.Equal(2, (await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins")).GetArrayLength());
+        Assert.Equal(HttpStatusCode.OK, (await _client.PutAsJsonAsync("/api/dex/pins", Enumerable.Range(1, 12).Select(i => Pin(i)).ToArray())).StatusCode);
+    }
+
+    [Fact]
     public async Task Colecao_marca_por_visao_e_le_o_cofre_na_hora()
     {
         Assert.SkipUnless(DexDatabase.ResourceExists, "Falta o dex.sqlite embutido.");

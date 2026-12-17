@@ -1,6 +1,8 @@
+using TradeRock.App.Server;
 using TradeRock.Core.Dex;
 using TradeRock.Core.GameData;
 using TradeRock.Core.Games;
+using TradeRock.Core.Storage;
 
 namespace TradeRock.App.Api;
 
@@ -36,6 +38,22 @@ public static class DexEndpoints
             return await store.SetAsync(scope, new DexOwned(body.SpeciesId, body.FormId, body.Shiny), body.Owned, ct)
                 ? Results.NoContent()
                 : Results.NotFound(new { error = "not_listed" });
+        });
+
+        // Pokémon fixados (barra no canto do PC, bolinha no celular): por conta, na ordem em que foram fixados, até 12.
+        group.MapGet("/pins", async (SettingsStore settings, CancellationToken ct) =>
+            Results.Ok(await settings.GetAsync(UserSettings.Key(PinsKey), new List<DexPin>(), ct)));
+
+        group.MapPut("/pins", async (List<DexPin>? body, SettingsStore settings, CancellationToken ct) =>
+        {
+            if (body is null || body.Count > MaxPins)
+                return Results.BadRequest(new { error = "too_many_pins" });
+            var pins = body.Select(p => p with { Name = p.Name?.Trim() ?? "" }).ToList();
+            if (pins.Any(p => p.Species is < 1 or > MaxPinSpecies || p.FormId is <= 0 || p.Name is not { Length: > 0 and <= 60 } || !KnownGame(p.Game ?? ""))
+                || pins.DistinctBy(p => (p.Species, p.FormId)).Count() != pins.Count)
+                return Results.BadRequest(new { error = "invalid_pin" });
+            await settings.SetAsync(UserSettings.Key(PinsKey), pins, ct);
+            return Results.Ok(pins);
         });
 
         // Importa marcações de uma vez (arquivo exportado de uma lista de living dex): soma às da visão.
@@ -113,6 +131,19 @@ public static class DexEndpoints
             return Results.Ok(await dex.GetTypeChartAsync(gen, ct));
         });
     }
+
+    private const string PinsKey = "dex-pins";
+
+    /// <summary>Quantos Pokémon cabem nos fixados (decisão do autor).</summary>
+    public const int MaxPins = 12;
+
+    private const int MaxPinSpecies = 1025;
+
+    /// <summary>
+    /// Um Pokémon fixado: espécie, forma da ficha (<see cref="SpeciesDetail.Forms"/>; nula na padrão), o jogo em que foi
+    /// fixado e o nome que aparece (o da ficha, com a forma).
+    /// </summary>
+    public sealed record DexPin(int Species, int? FormId, string? Game, string? Name);
 
     private sealed record CollectionMarkDto(string? Scope, int SpeciesId, int FormId, bool Shiny, bool Owned);
 
