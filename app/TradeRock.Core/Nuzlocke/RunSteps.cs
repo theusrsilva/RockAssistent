@@ -15,7 +15,7 @@ namespace TradeRock.Core.Nuzlocke;
 public sealed record RunStep(string Id, string Kind, string RefId, string Name, string? Location, int? LevelCap, bool Done);
 
 /// <summary>
-/// A run etapa a etapa (D41). As áreas seguem o <c>order</c>; cada luta que dá o cap entra logo antes da área em cujo
+/// A run etapa a etapa (D42). As áreas seguem o <c>order</c>; cada luta que dá o cap entra logo antes da área em cujo
 /// <c>bosses_before</c> ela está (a primeira área depois da luta), e as que não estão em nenhum vão para o fim, pelo
 /// <c>order</c>. Áreas sem encontro e sem treinador não viram etapa. As lutas opcionais não são etapa: ficam na etapa de
 /// área anterior a elas.

@@ -55,7 +55,7 @@ public sealed record ShinyStep(string Label, int Min, int? Max, double Odds, int
 /// <see cref="Party"/> e <see cref="LevelCap"/> continuam como o time padrão (o que aparece sem inicial escolhido).
 /// Nulo ou ausente no JSON = um time só. Use <see cref="ForStarter"/> para o time de uma run.</para>
 /// <para><see cref="Optional"/>: luta que não dá o level cap (revanche, pós-jogo, luta extra). As outras seguem a divisão
-/// de lutas grandes do nuzlocketracker.org (D41).</para>
+/// de lutas grandes do nuzlocketracker.org (D42).</para>
 /// </remarks>
 public sealed record BossBattle(
     string Id,

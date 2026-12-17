@@ -1,4 +1,4 @@
-# Conferência com o nuzlocketracker.org (17/12/2026, D41)
+# Conferência com o nuzlocketracker.org (17/12/2026, D42)
 
 Dados baixados de `nuzlocketracker.org/api/route/<versão>.json` e `/api/league/<versão>.fire.json` (só para conferir; o
 app nunca acessa o site). Cobertura: Gen 2 a 9, menos Red/Blue, Yellow, Let's Go, Arceus e Z-A.
