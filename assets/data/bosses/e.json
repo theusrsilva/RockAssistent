@@ -1509,6 +1509,7 @@
         }
       ],
       "level_cap": 40,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível; batalha dupla com o Steven contra Maxie e Tabitha",
       "versions": null
@@ -2363,6 +2364,7 @@
         }
       ],
       "level_cap": 37,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2434,6 +2436,7 @@
         }
       ],
       "level_cap": 37,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2505,6 +2508,7 @@
         }
       ],
       "level_cap": 40,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2576,6 +2580,7 @@
         }
       ],
       "level_cap": 40,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2647,6 +2652,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2732,6 +2738,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2817,6 +2824,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2902,6 +2910,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -2987,6 +2996,7 @@
         }
       ],
       "level_cap": 42,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3058,6 +3068,7 @@
         }
       ],
       "level_cap": 42,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3143,6 +3154,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3228,6 +3240,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3313,6 +3326,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3412,6 +3426,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3511,6 +3526,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3596,6 +3612,7 @@
         }
       ],
       "level_cap": 56,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3681,6 +3698,7 @@
         }
       ],
       "level_cap": 47,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3766,6 +3784,7 @@
         }
       ],
       "level_cap": 47,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3851,6 +3870,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -3950,6 +3970,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4035,6 +4056,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4134,6 +4156,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4233,6 +4256,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4332,6 +4356,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4431,6 +4456,7 @@
         }
       ],
       "level_cap": 52,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4530,6 +4556,7 @@
         }
       ],
       "level_cap": 52,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4629,6 +4656,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4728,6 +4756,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4827,6 +4856,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -4926,6 +4956,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -5025,6 +5056,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -5124,6 +5156,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche pelo Match Call, depois da Liga; batalha dupla",
       "versions": null
@@ -5209,6 +5242,7 @@
         }
       ],
       "level_cap": 48,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche, depois da Liga",
       "versions": null
@@ -5294,6 +5328,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche, depois da Liga",
       "versions": null
@@ -5379,6 +5414,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche, depois da Liga",
       "versions": null
@@ -5464,6 +5500,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche, depois da Liga",
       "versions": null
@@ -5521,6 +5558,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Ability Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5578,6 +5616,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Ability Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5635,6 +5674,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Tactics Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5692,6 +5732,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Tactics Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5749,6 +5790,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Spirits Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5806,6 +5848,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Spirits Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5863,6 +5906,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Guts Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5920,6 +5964,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Guts Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -5977,6 +6022,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Luck Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -6034,6 +6080,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Luck Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -6091,6 +6138,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de prata (Brave Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null
@@ -6148,6 +6196,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "Frontier Brain, símbolo de ouro (Brave Symbol); nível 50 na categoria Lv. 50, no Open Level acompanha o seu Pokémon mais forte (mínimo 60)",
       "versions": null

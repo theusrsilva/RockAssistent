@@ -65,6 +65,18 @@ public static class DexEndpoints
             return Results.Ok(detail);
         });
 
+        // Cartões de chefe: tipos e status de "espécie-forma" e tipo/poder dos golpes (identificadores), no jogo.
+        group.MapGet("/battle-info", async (string? game, string? mons, string? moves, DexService dex, CancellationToken ct) =>
+        {
+            if (game is null || !KnownGame(game))
+                return UnknownGame();
+            var pokemon = (mons ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(m => m.Split('-')).Where(p => p.Length == 2 && int.TryParse(p[0], out _) && int.TryParse(p[1], out _))
+                .Select(p => (int.Parse(p[0]), int.Parse(p[1]))).Take(60).ToList();
+            var moveIds = (moves ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(240).ToList();
+            return Results.Ok(await dex.BattleInfoAsync(game, pokemon, moveIds, ct));
+        });
+
         group.MapGet("/species/{id:int}/availability", async (int id, DexService dex, GameDataStore data, CancellationToken ct) =>
             Results.Ok(await dex.AvailabilityAsync(id, data.Encounters, ct)));
 

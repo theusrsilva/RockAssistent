@@ -2806,6 +2806,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -2863,6 +2864,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -2948,6 +2950,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de levar o Ruby e o Sapphire à Network Machine (One Island)",
       "versions": null
@@ -3033,6 +3036,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de levar o Ruby e o Sapphire à Network Machine (One Island)",
       "versions": null
@@ -3118,6 +3122,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de levar o Ruby e o Sapphire à Network Machine (One Island)",
       "versions": null
@@ -3203,6 +3208,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de levar o Ruby e o Sapphire à Network Machine (One Island)",
       "versions": null
@@ -3302,6 +3308,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de levar o Ruby e o Sapphire à Network Machine (One Island)",
       "versions": null,

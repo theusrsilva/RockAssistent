@@ -2135,6 +2135,7 @@
         }
       ],
       "level_cap": 48,
+      "optional": true,
       "verified": true,
       "notes": "1ª revanche, depois da Liga",
       "versions": null
@@ -2220,6 +2221,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche, depois da Liga",
       "versions": null
@@ -2305,6 +2307,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "3ª revanche, depois da Liga",
       "versions": null
@@ -2390,6 +2393,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "4ª revanche, depois da Liga",
       "versions": null

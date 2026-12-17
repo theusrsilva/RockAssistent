@@ -319,7 +319,7 @@ public sealed class NuzlockeEvent
     public Guid RunId { get; set; }
     public DateTimeOffset At { get; set; }
 
-    /// <summary><c>run_started</c>, <c>area_changed</c>, <c>encounter</c>, <c>mon_updated</c>, <c>boss_defeated</c> ou <c>run_finished</c>.</summary>
+    /// <summary><c>run_started</c>, <c>area_changed</c>, <c>encounter</c>, <c>mon_updated</c>, <c>boss_defeated</c>, <c>boss_undone</c>, <c>step_changed</c> ou <c>run_finished</c>.</summary>
     public required string Kind { get; set; }
 
     public required string Json { get; set; }

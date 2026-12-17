@@ -7,21 +7,18 @@ import { useApiGet } from '../../lib/dex'
 import { useSpeciesOptions } from '../../lib/hunts'
 import { BackLink } from '../dex/tabs/parts'
 import AreaCard from './AreaCard'
-import BossCard from './BossCard'
 import { runGameLabel, statusTone } from '../../components/RunCard'
 import TeamCard from './TeamCard'
-import TrainersCard from './TrainersCard'
-import { areaStates, formSprite, formatRules, isFinished, nuzlockeErrorMessage, runStats, sortAreas, useRun, type GameArea, type RunView } from './nuzlocke'
-import { CardTitle, monName, type Mutate } from './parts'
-import RegionMap from './RegionMap'
+import BossStep, { OptionalFights } from './BossStep'
+import StepBar from './StepBar'
+import { formSprite, formatRules, isFinished, nuzlockeErrorMessage, runStats, useRun, type GameArea, type RunView } from './nuzlocke'
+import { monName, type Mutate } from './parts'
 import { StarterPicker, starterName, useStarters } from './StarterPicker'
-import type { RegionMapData } from './regionMapModel'
-import { gameVersionByKey } from '../../lib/gameVersions'
 
 type Tab = 'run' | 'graveyard' | 'stats'
 type Confirm = 'champion' | 'wipe' | 'delete'
 
-/** Tela da run: chefe, área e equipe lado a lado (empilhados no celular); abas de cemitério e estatísticas. */
+/** Tela da run: a faixa de etapas, a etapa aberta (área ou luta) e a equipe ao lado; abas de cemitério e estatísticas. */
 export default function RunPage() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
@@ -53,10 +50,7 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
   const speciesOptions = useSpeciesOptions()
   const names = useMemo(() => new Map((speciesOptions ?? []).map((s) => [s.value, s.text])), [speciesOptions])
   const areasData = useApiGet<GameArea[]>(`/api/data/${run.gameKey}/areas`)
-  const areas = useMemo(() => sortAreas(areasData.data ?? []), [areasData.data])
-  const mapData = useApiGet<RegionMapData>(`/api/data/maps/${gameVersionByKey(run.gameKey)?.region ?? 'kanto'}`)
-  const states = useMemo(() => areaStates(view), [view])
-  const areaName = useMemo(() => new Map(areas.map((a) => [a.id, a.name])), [areas])
+  const areaName = useMemo(() => new Map((areasData.data ?? []).map((a) => [a.id, a.name])), [areasData.data])
   const starters = useStarters(run.gameKey)
   const starter = starters.find((s) => s.id === run.starter)
 
@@ -70,12 +64,14 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
     }
   }
 
-  /** Clique no mapa: troca a área atual (run terminada: sem clique). */
-  const selectArea = readOnly
-    ? undefined
-    : (areaId: string) => {
-        if (areaId !== view.currentArea?.id) void act(() => api.put<RunView>(`/api/nuzlocke/${run.id}/area`, { areaId }))
-      }
+  const goTo = (stepId: string) => {
+    if (stepId !== view.currentStep) void act(() => api.put<RunView>(`/api/nuzlocke/${run.id}/step`, { stepId }))
+  }
+  const stepIndex = view.steps.findIndex((s) => s.id === view.currentStep)
+  const nextStep = stepIndex >= 0 ? (view.steps[stepIndex + 1] ?? null) : null
+  const onNext = readOnly || !nextStep ? null : () => goTo(nextStep.id)
+  const defeat = (bossId: string) => void act(() => api.post<RunView>(`/api/nuzlocke/${run.id}/boss/${bossId}/defeated`))
+  const undo = (bossId: string) => void act(() => api.delete<RunView>(`/api/nuzlocke/${run.id}/boss/${bossId}/defeated`))
 
   async function confirmAction(kind: Confirm) {
     setConfirm(null)
@@ -174,19 +170,20 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
 
       {tab === 'run' && (
         <>
-          {mapData.data && mapData.data.places.length > 0 && (
-            <Card className="flex flex-col gap-2 p-3! sm:p-4!">
-              <CardTitle icon="map">{t('nuzlocke.map.title')}</CardTitle>
-              <RegionMap map={mapData.data} game={run.gameKey} areas={areas} states={states} current={view.currentArea?.id ?? null} onSelect={selectArea} />
-            </Card>
-          )}
+          <StepBar steps={view.steps} current={view.currentStep} readOnly={readOnly} onSelect={goTo} />
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-            <div className="flex flex-col gap-4">
-              <BossCard view={view} names={names} readOnly={readOnly} onDefeat={(bossId) => void act(() => api.post<RunView>(`/api/nuzlocke/${run.id}/boss/${bossId}/defeated`))} />
-            </div>
-            <div className="flex flex-col gap-4">
-              <AreaCard view={view} areas={areas} names={names} speciesOptions={speciesOptions ?? []} readOnly={readOnly} mutate={mutate} />
-              <TrainersCard view={view} names={names} />
+            <div className="flex flex-col gap-4 lg:col-span-2">
+              {view.stepBoss ? (
+                <BossStep view={view} boss={view.stepBoss} names={names} readOnly={readOnly} onDefeat={() => defeat(view.stepBoss!.id)} onUndo={() => undo(view.stepBoss!.id)} onSkip={onNext} />
+              ) : view.currentArea ? (
+                <AreaCard view={view} names={names} speciesOptions={speciesOptions ?? []} readOnly={readOnly} mutate={mutate} onNext={onNext}>
+                  <OptionalFights view={view} bosses={view.optionalBosses} names={names} readOnly={readOnly} onDefeat={defeat} onUndo={undo} />
+                </AreaCard>
+              ) : (
+                <Card>
+                  <p className="text-sm text-muted">{t('nuzlocke.area.noAreas')}</p>
+                </Card>
+              )}
             </div>
             <div className="flex flex-col gap-4">
               <TeamCard view={view} names={names} speciesOptions={speciesOptions ?? []} readOnly={readOnly} mutate={mutate} />

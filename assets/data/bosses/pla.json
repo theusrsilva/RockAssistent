@@ -133,6 +133,7 @@
         }
       ],
       "level_cap": 12,
+      "optional": true,
       "verified": true,
       "notes": "missão 5; golpes não listados nas fontes",
       "versions": null
@@ -975,6 +976,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "missão 14; dá caminho ao Mesprit; golpes não listados nas fontes",
       "versions": null
@@ -999,6 +1001,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "missão 15; dá caminho ao Azelf; golpes não listados nas fontes",
       "versions": null
@@ -1023,6 +1026,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "missão 16; dá caminho ao Uxie; golpes não listados nas fontes",
       "versions": null
@@ -1248,6 +1252,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (missão 20, com o Volo); dá a Stone Plate; golpes não listados nas fontes",
       "versions": null
@@ -1332,6 +1337,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (missão 25); dá a Fist Plate",
       "versions": null
@@ -1429,6 +1435,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: a revelação do Volo",
       "versions": null
@@ -1472,6 +1479,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "logo depois, sem curar: o Volo manda o Giratina (forma Alterada e depois Origem)",
       "versions": null
@@ -1526,6 +1534,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 89); dá o Adamant Crystal",
       "versions": null
@@ -1580,6 +1589,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 90); dá o Lustrous Globe",
       "versions": null
@@ -1609,6 +1619,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (missão 27): acalme com balms",
       "versions": null
@@ -1661,6 +1672,7 @@
         }
       ],
       "level_cap": 56,
+      "optional": true,
       "verified": true,
       "notes": "batalha do Ingo",
       "versions": null
@@ -1713,6 +1725,7 @@
         }
       ],
       "level_cap": 56,
+      "optional": true,
       "verified": true,
       "notes": "batalha do Ingo",
       "versions": null
@@ -1783,6 +1796,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "batalha do Ingo",
       "versions": null
@@ -1880,6 +1894,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -1933,6 +1948,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, batalha do Ingo; os três Pokémon dela de uma vez",
       "versions": null
@@ -1990,6 +2006,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, batalha do Ingo; os três Pokémon dela de uma vez",
       "versions": null
@@ -2071,6 +2088,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "rival: Akari se você joga com o menino; com a menina, o rival é o Rei (mesmo time); pós-jogo (pedido 102, Daybreak)",
       "versions": null,
@@ -2316,6 +2334,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 103); não capturável; golpes não listados nas fontes",
       "versions": null
@@ -2373,6 +2392,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 104): só Alphas; golpes iguais aos da revanche no Training Grounds (lá os três têm nível 63)",
       "versions": null
@@ -2427,6 +2447,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 106): só o Dialga Origem no seu time; os três Pokémon dele de uma vez",
       "versions": null
@@ -2481,6 +2502,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (pedido 107): só o Palkia Origem no seu time; os três Pokémon dela de uma vez",
       "versions": null
@@ -2580,6 +2602,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (\"but tougher\")",
       "versions": null
@@ -2665,6 +2688,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "rival: Akari se você joga com o menino; com a menina, o rival é o Rei (mesmo time); pós-jogo: batalha comum depois do Daybreak",
       "versions": null,
@@ -2950,6 +2974,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória; Galaxy Team: Zisu, Beni e Kamado",
       "versions": null
@@ -3004,6 +3029,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3059,6 +3085,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3099,6 +3126,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória; Diamond Clan (depois do pedido 106): Arezu, Melli e Adaman",
       "versions": null
@@ -3139,6 +3167,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3193,6 +3222,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3233,6 +3263,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória; Pearl Clan (depois do pedido 107): Lian, Gaeric e Irida",
       "versions": null
@@ -3273,6 +3304,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3327,6 +3359,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "Path of Tenacity (1ª rodada): os três treinadores seguidos, sem cura; os times sobem a cada vitória",
       "versions": null
@@ -3356,6 +3389,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: pós-jogo, depois de completar a Pokédex e do Arceus",
       "versions": null
@@ -3385,6 +3419,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: pós-jogo, depois de completar a Pokédex e do Arceus",
       "versions": null
@@ -3414,6 +3449,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: pós-jogo, depois de completar a Pokédex e do Arceus",
       "versions": null
@@ -3443,6 +3479,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: pós-jogo, depois de completar a Pokédex e do Arceus",
       "versions": null
@@ -3472,6 +3509,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "revanche: pós-jogo, depois de completar a Pokédex e do Arceus",
       "versions": null

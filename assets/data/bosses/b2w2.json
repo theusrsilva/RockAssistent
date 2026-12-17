@@ -405,6 +405,7 @@
         }
       ],
       "level_cap": 26,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível; dupla: Ingo e Emmet juntos, com o Nate (ou a Rosa) do seu lado",
       "versions": null
@@ -495,6 +496,7 @@
         }
       ],
       "level_cap": 27,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível",
       "versions": null
@@ -1332,6 +1334,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "três lutas seguidas contra a Shadow Triad",
       "versions": null
@@ -1389,6 +1392,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "três lutas seguidas contra a Shadow Triad",
       "versions": null
@@ -1446,6 +1450,7 @@
         }
       ],
       "level_cap": 51,
+      "optional": true,
       "verified": true,
       "notes": "três lutas seguidas contra a Shadow Triad",
       "versions": null
@@ -2214,6 +2219,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível; no B2W2 o N não é mais do Team Plasma (kind other); no Black/White ele era vilão",
       "versions": [
@@ -2240,6 +2246,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível; no B2W2 o N não é mais do Team Plasma (kind other); no Black/White ele era vilão",
       "versions": [
@@ -2299,6 +2306,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação: uma luta simples, uma tripla e uma rotativa",
       "versions": null
@@ -2356,6 +2364,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação: uma luta simples, uma tripla e uma rotativa; luta tripla",
       "versions": null
@@ -2413,6 +2422,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação: uma luta simples, uma tripla e uma rotativa; luta rotativa",
       "versions": null
@@ -2470,6 +2480,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia: dupla com um dos três do seu lado contra os outros dois",
       "versions": null
@@ -2527,6 +2538,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia: dupla com um dos três do seu lado contra os outros dois",
       "versions": null
@@ -2584,6 +2596,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia: dupla com um dos três do seu lado contra os outros dois",
       "versions": null
@@ -2683,6 +2696,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -2782,6 +2796,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, só com o Memory Link de um save do Black/White; aqui as abas valem o inicial escolhido no Black/White, não o do Black 2/White 2 O time depende do inicial escolhido no Black/White (Memory Link), não do B2W2.",
       "versions": null,
@@ -2882,6 +2897,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, só com o Memory Link de um save do Black/White; aqui as abas valem o inicial escolhido no Black/White, não o do Black 2/White 2 O time depende do inicial escolhido no Black/White (Memory Link), não do B2W2.",
       "versions": null,
@@ -2982,6 +2998,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null,
@@ -3356,6 +3373,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, depois da luta em Undella; dá para lutar de novo uma vez por dia",
       "versions": null,
@@ -3730,6 +3748,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; depois, uma vez por dia no convés do navio; o Rotom é a forma Wash",
       "versions": null
@@ -3829,6 +3848,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação; time da primavera; no B2W2 o N não é mais do Team Plasma (kind other)",
       "versions": null
@@ -3928,6 +3948,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação; time da verão; no B2W2 o N não é mais do Team Plasma (kind other)",
       "versions": null
@@ -4027,6 +4048,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação; time da outono; no B2W2 o N não é mais do Team Plasma (kind other)",
       "versions": null
@@ -4126,6 +4148,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por estação; time da inverno; no B2W2 o N não é mais do Team Plasma (kind other)",
       "versions": null
@@ -4225,6 +4248,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: só na primavera e no verão; depois, uma vez por dia",
       "versions": null
@@ -4324,6 +4348,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia",
       "versions": null
@@ -4423,6 +4448,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia",
       "versions": null
@@ -4522,6 +4548,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo; Modo Desafio (Challenge Mode): Cofagrigus 77, Gengar 77, Froslass 77, Drifblim 77, Golurk 77, Chandelure 79",
       "versions": null
@@ -4621,6 +4648,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo; Modo Desafio (Challenge Mode): Honchkrow 77, Scrafty 77, Krookodile 77, Houndoom 77, Tyranitar 77, Bisharp 79",
       "versions": null
@@ -4720,6 +4748,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo; Modo Desafio (Challenge Mode): Musharna 77, Alakazam 77, Gallade 77, Reuniclus 77, Gothitelle 77, Metagross 79",
       "versions": null
@@ -4819,6 +4848,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo; Modo Desafio (Challenge Mode): Throh 77, Sawk 77, Machamp 77, Lucario 77, Mienshao 77, Conkeldurr 79",
       "versions": null
@@ -4918,6 +4948,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo; Modo Desafio (Challenge Mode): Hydreigon 81, Salamence 81, Archeops 81, Aggron 81, Lapras 81, Haxorus 83",
       "versions": null

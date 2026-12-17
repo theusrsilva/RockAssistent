@@ -3,7 +3,8 @@
     "https://www.serebii.net/pokearth/hoenn/ (páginas por área, parte Gen VI = Omega Ruby/Alpha Sapphire; baixadas em 12/11/2026)",
     "Métodos: walk (grama), tall_grass (grama alta), cave (chão de caverna), dive (alga no fundo do mar, com Dive), surf, fish (conditions old_rod/good_rod/super_rod), rock_smash, horde (a Serebii não dá chance), dexnav (exclusivos do DexNav depois da National Dex, sem chance), sky_flock (bandos no céu ao planar com Latios/Latias). Chance: o número da Serebii; no surf a Serebii só diz Common/Uncommon/Rare (viram common/uncommon/rare; Very Rare = rare). Andares e salas da mesma área foram juntados: menor e maior nível e a maior chance entre eles. Mirage Spots ficam com o PokeAPI (que os tem por ilha).",
     "Rock Smash da route-111, rusturf-tunnel, lilycove-city e seafloor-cavern: a Serebii não lista; vieram das tabelas do PKHeX (tipo Rock_Smash, sem chance).",
-    "verified = o PKHeX (Encounters6AO) tem a espécie no mesmo local e versão com faixa de nível que cruza a nossa. No ORAS o PKHeX mistura grama, surf, pesca e DexNav num tipo só, então confirma espécie, local e nível, não o método."
+    "verified = o PKHeX (Encounters6AO) tem a espécie no mesmo local e versão com faixa de nível que cruza a nossa. No ORAS o PKHeX mistura grama, surf, pesca e DexNav num tipo só, então confirma espécie, local e nível, não o método.",
+    "Linhas com \"supplement\": true (17/12/2026): espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX (slots e encontros fixos do local, na versão) confirmam, mas que faltavam aqui e no PokeAPI. Níveis e método do PKHeX; chance desconhecida. Elas completam a área sem tirar as linhas do PokeAPI."
   ],
   "items": [
     {
@@ -13439,6 +13440,443 @@
       "max_level": 40,
       "chance": "5%",
       "conditions": "super_rod",
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dewford-town",
+      "species": 72,
+      "form": 0,
+      "method": "walk",
+      "min_level": 5,
+      "max_level": 25,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "dewford-town",
+      "species": 129,
+      "form": 0,
+      "method": "walk",
+      "min_level": 10,
+      "max_level": 25,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "dewford-town",
+      "species": 278,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "dewford-town",
+      "species": 279,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 30,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "dewford-town",
+      "species": 320,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "mossdeep-city",
+      "species": 352,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 45,
+      "max_level": 45,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 27,
+      "form": 0,
+      "method": "horde",
+      "min_level": 11,
+      "max_level": 11,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 27,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 328,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 331,
+      "form": 0,
+      "method": "walk",
+      "min_level": 21,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 343,
+      "form": 0,
+      "method": "walk",
+      "min_level": 21,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 443,
+      "form": 0,
+      "method": "walk",
+      "min_level": 23,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 551,
+      "form": 0,
+      "method": "walk",
+      "min_level": 23,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-111",
+      "species": 557,
+      "form": 0,
+      "method": "walk",
+      "min_level": 23,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-120",
+      "species": 118,
+      "form": 0,
+      "method": "walk",
+      "min_level": 5,
+      "max_level": 25,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "route-134",
+      "species": 278,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 138,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 140,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 142,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 345,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 347,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 408,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 410,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 564,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 566,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 696,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "omega-ruby",
+        "alpha-sapphire"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "rustboro-city",
+      "species": 698,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
       "versions": [
         "omega-ruby",
         "alpha-sapphire"

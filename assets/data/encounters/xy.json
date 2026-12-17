@@ -4,7 +4,8 @@
     "Métodos: walk (grama, grama alta, neve; conditions shallow_water = água rasa do pântano das Rotas 14 e 19), cave (chão de caverna ou prédio), flowers (conditions yellow_flowers/red_flowers/purple_flowers), surf, fish (old_rod/good_rod/super_rod), rock_smash, horde (o Serebii não dá a chance das hordas), shaking_grass (moita que balança, Rotas 6 e 18), ambush (conditions: tree = árvores de berry da Berry Fields, que o Serebii lista na página da Rota 7; trash_can = lixeiras do Lost Hotel e da Pokémon Village; ceiling = cai do teto; sky = sombra no céu; ground = poeira que persegue na Rota 13). O trecho 3D da Glittering Cave (que o Serebii chama de Shaking Areas) entra como cave.",
     "Slots repetidos da mesma espécie foram somados (as cores de Flabébé e Floette viram uma linha só, form 0, porque o app não tem ficha por cor). Cavernas com vários andares: faixa de nível de todos os andares e a maior chance entre eles. Formas: Basculin de listra azul = 1; Pumpkaboo pequeno/grande/super = 1/2/3.",
     "O Serebii não dá nível (nem chance) nas emboscadas e moitas que balançam nem na horda de Floatzel da Victory Road: esses níveis vêm das tabelas do PKHeX (Encounters6XY); os das lixeiras, que o PKHeX guarda como encontros fixos, vêm do PokeAPI (trash-can-ambush).",
-    "verified = o PKHeX (Encounters6XY) tem a espécie no mesmo local e versão com faixa de nível que cruza a nossa (hordas conferidas contra as hordas)."
+    "verified = o PKHeX (Encounters6XY) tem a espécie no mesmo local e versão com faixa de nível que cruza a nossa (hordas conferidas contra as hordas).",
+    "Linhas acrescentadas em 17/12/2026: espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX confirmam (níveis e método do PKHeX, chance desconhecida)."
   ],
   "items": [
     {
@@ -10038,6 +10039,182 @@
       "chance": "30%",
       "conditions": "super_rod",
       "versions": [
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 138,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 140,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 142,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 345,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 347,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 408,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 410,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 564,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 566,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 696,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
+        "y"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "ambrette-town",
+      "species": 698,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "x",
         "y"
       ],
       "alpha": false,

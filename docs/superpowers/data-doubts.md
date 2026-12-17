@@ -43,6 +43,23 @@ script com as tabelas do PKHeX. As linhas abaixo ficaram com o valor do Serebii 
 | usum | haina-desert, route-16 | SOS de clima nível 28–31 e surf/SOS da Rota 16 (Tentacruel, Finneon, Lumineon) não cruzam com o PKHeX. |
 | sm, usum | emboscadas | `grass`, `bush`, `sand` e `ground` são leitura nossa de "Rustling Spots" e "Shaking Plants Spots". |
 
+## Conferência com o nuzlocketracker.org (D41, 17/12/2026)
+
+Lista completa em [sources/nuzlocketracker-conferencia.md](sources/nuzlocketracker-conferencia.md). Ficaram os nossos
+valores (Serebii, Pokéwiki, decomp) onde o site diverge; as espécies que o site lista e o PKHeX confirma entraram nos
+encontros (`supplement` quando a área continua vindo do PokeAPI).
+
+| jogo | item | dúvida |
+| --- | --- | --- |
+| gs | Eusine (Cianwood) | O site põe a luta no Gold/Silver (máx. 27); nós só temos no Crystal (máx. 25). |
+| e | Grunts do Magma no Mt. Chimney | O site marca como luta grande opcional; não temos. |
+| b2w2 | Driftveil Tournament (Hugh e Cheren, nível 25) | O site tem as duas rodadas do PWT da história; não temos. |
+| oras | Aarune (Fortree) | O site tem (Flygon 23); não temos. |
+| usum | Ryuki (Malie, nível 29) | O site tem a luta do Kantonian Gym; nós só temos o Ryuki da Title Defense. |
+| usum | Capitães no pós-Necrozma | O site põe Nanu (máx. 52) no Ultra Sun e Mallow/Sophocles em versões diferentes das nossas (`mallow-2` e `sophocles-2` só no Ultra Sun, `nanu-2` só no Ultra Moon, máx. 53). |
+| rs, hgss, b2w2, sm, swsh, sv | nível máximo (±1 ou 2) | Wally Mauville 16 (site 17), Drake 55 (54), Silver Underground 32 (34), Petrel 32 (33), Colress 23 (25), Olivia 27 (26), Avery 63 (62), Poppy 59 (58). |
+| todos | espécies do site sem confirmação | O site lista espécies que o PKHeX não tem na área (rádio do HGSS, Wild Area por bioma, pesca de áreas vizinhas). Não entraram. |
+
 ## Convenções (não são dúvidas de fato)
 
 Escolhas nossas de estrutura e método. Não se pesquisam; o autor pode querer mudar.
@@ -103,6 +120,10 @@ Escolhas nossas de estrutura e método. Não se pesquisam; o autor pode querer m
 | todos | trainers/*.json (mapa → área) | Prédios, andares, ginásios e salas contam na área que os contém (ex.: ginásio → cidade, MossdeepCity_SpaceCenter → mossdeep-space-center no e e mossdeep-city no rs, que não tem essa área). Gen 4: MAPSEC do cabeçalho do mapa (dp, hgss) ou o nome da pasta (pt); Restaurant (Hotel Grand Lake) → valor-lakefront, Cafe → route-210-south, Trainers' School → jubilife-city, Wise Trio's Room (c) → ecruteak-city. | decompilações |
 | rb, y | trainers/rb.json, y.json | A Gen 1 não dá nome aos treinadores: `name` = classe (o id fica `<classe>-<área>`). Jr. Trainer ♂/♀ e Swimmer ♂/♀ ficam com a classe sem o símbolo (em todos os jogos). | pokered / pokeyellow |
 | gs, c | trainers/gs.json, c.json (itens) | `BERRY` da Gen 2 virou `oran-berry` e `PINK_BOW` virou `silk-scarf` (o PokeAPI não tem os itens da Gen 2; mesmo efeito). | pokegold / pokecrystal |
+| xy, oras, sm, usum, lgpe, swsh, bdsp, sv | trainers/*.json (fonte) | Fonte única: as páginas de local da Serebii (Pokéarth), seção de treinadores de cada jogo; não há decompilação dos jogos de 3DS e Switch. `verified: true` porque a Serebii decide quando é a única fonte (como no bw); nenhum time foi conferido com uma segunda fonte. Ficaram fora: revanches, VS Seeker, pós-jogo, Master Trainers (lgpe), parceiros de batalha, lutas que dependem do inicial (rivais) e quem já está em bosses/ (mesmo nome com espécie em comum). Notas "Ruby"/"Sapphire", "Sword Only" etc. viram versions. Gerado em 17/12/2026 (D41). | serebii.net/pokearth |
+| xy, oras, sm, usum, lgpe, swsh, bdsp, sv | trainers/*.json (página → área) | Página da Serebii → área pelo nome; à mão: Flare Cafe → lumiose-city, Team Flare HQ → team-flare-secret-hq (xy); Aqua/Magma Hideout → team-hideout (oras); Aether House → route-15 e Shady House → po-town (sm); Route 206 → cycling-road, Routes 219–221 → route-219-221, 226–227 → route-226-227, Galactic Warehouse e Veilstone Galactic Building → galactic-hq (bdsp); Naranja/Uva Academy → naranja-uva-academy (sv); Wyndon Stadium → wyndon (swsh). Fora: Rainbow Rocket Castle e Ultra Forest (usum), Tower of Darkness/Waters (swsh). Ilhas Sevii, Routes 26/27 e tabelas de jogos antigos na mesma página da Serebii não entram no lgpe/oras/bdsp. | serebii.net/pokearth |
+| xy, oras, sm, usum, lgpe, swsh, bdsp, sv | trainers/*.json (formas) | A forma vem do sufixo da imagem da Serebii (-a Alola, -g Galar, -h Hisui, -p Paldea, -e East Sea, -gi Gigantamax = forma 0...), convertida para o número do PKHeX à mão (Meowth e Darmanitan de Galar = 2, Tauros de Paldea 1/2/3, Rotom, Oricorio, Lycanroc, Silvally, Furfrou, Flabébé, Alcremie). | serebii.net |
+| pla, za | trainers (sem arquivo) | Sem treinadores comuns: no Arceus as lutas são de história (ficam em bosses/) e as da Path of Tenacity; no Z-A os adversários das Battle Zones são sorteados pelo rank do Z-A Royale, sem time fixo por área. | serebii.net/pokearth/hisui, serebii.net/legendsz-a/z-aroyale.shtml |
 
 ## Notas
 

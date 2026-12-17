@@ -2607,21 +2607,17 @@
       }
     },
     "boss": {
-      "title": "Próximo chefe",
       "cap": "Level cap",
       "defeat": "Venci!",
-      "allDefeated": "Todos os chefes vencidos. Agora é só terminar a run!",
-      "defeatedList": "Vencidos ({{count}})",
       "ability": "Habilidade",
       "item": "Item",
       "tera": "Tera",
       "notVerified": "não conferido",
-      "level": "Nv. {{level}}"
+      "level": "Nv. {{level}}",
+      "undo": "Desfazer vitória",
+      "defeated": "Vencido"
     },
     "area": {
-      "title": "Área atual",
-      "change": "Mudar de área",
-      "search": "Procure a área",
       "noAreas": "Ainda não temos as áreas deste jogo.",
       "encounters": "Encontros",
       "noEncounters": "Sem encontros conhecidos nesta área. Use \"Registrar outro\" para anotar o que apareceu.",
@@ -2659,11 +2655,7 @@
       "caughtAfterAll": "Capturei afinal",
       "toParty": "Equipe",
       "toBox": "Caixa",
-      "caughtHere": "Capturado",
-      "prev": "Área anterior: {{name}}",
-      "next": "Próxima área: {{name}}",
-      "prevNone": "Esta é a primeira área",
-      "nextNone": "Esta é a última área"
+      "caughtHere": "Capturado"
     },
     "team": {
       "title": "Equipe",
@@ -2699,11 +2691,6 @@
         "movesHelp": "Escolha até 4 entre os golpes que ele já aprendeu por nível.",
         "save": "Salvar"
       }
-    },
-    "trainers": {
-      "title": "Treinadores da área",
-      "unavailable": "Treinadores comuns não estão disponíveis neste jogo. Os chefes aparecem no cartão do próximo chefe.",
-      "empty": "Nenhum treinador nesta área."
     },
     "graveyard": {
       "empty": "Ninguém morreu ainda. Que continue assim!",
@@ -2742,24 +2729,8 @@
       "party_full": "A equipe já tem 6. Mande para a caixa.",
       "run_not_found": "Não achamos esta run.",
       "mon_not_found": "Não achamos este Pokémon na run.",
-      "run_finished": "Esta run já terminou e não muda mais."
-    },
-    "map": {
-      "title": "Mapa",
-      "current": "Área atual",
-      "states": {
-        "none": "Não visitada",
-        "visited": "Visitada",
-        "caught": "Capturou",
-        "missed": "Perdeu o encontro",
-        "dead": "Morreu"
-      },
-      "legend": {
-        "city": "Cidade",
-        "place": "Lugar",
-        "route": "Rota",
-        "water": "Rota de água"
-      }
+      "run_finished": "Esta run já terminou e não muda mais.",
+      "unknown_step": "Essa etapa não existe nesta run."
     },
     "evolve": {
       "to": "Evoluir para {{name}}",
@@ -2795,6 +2766,44 @@
         "tradeFor": "por {{name}}",
         "place": "em {{place}}"
       }
+    },
+    "battle": {
+      "level": "Nv.",
+      "stats": {
+        "hp": "PS",
+        "attack": "Atq",
+        "defense": "Def",
+        "specialAttack": "AtE",
+        "specialDefense": "DfE",
+        "speed": "Vel"
+      }
+    },
+    "steps": {
+      "prev": "Etapa anterior: {{name}}",
+      "next": "Próxima etapa: {{name}}",
+      "first": "Esta é a primeira etapa",
+      "last": "Esta é a última etapa",
+      "cap": "cap {{cap}}",
+      "progress": "{{done}} de {{total}} etapas",
+      "all": "Todas as etapas",
+      "search": "Procure a área ou a luta",
+      "none": "Nenhuma etapa com esse filtro.",
+      "filter": {
+        "all": "Todas",
+        "pending": "Faltam",
+        "bosses": "Lutas"
+      },
+      "areaStep": "Área",
+      "bossStep": "Luta que dá o level cap",
+      "skip": "Pular por agora",
+      "continue": "Próxima etapa",
+      "whichAppeared": "Qual Pokémon apareceu?",
+      "pickSpecies": "Escolha o Pokémon da área",
+      "caughtHere": "Desta área",
+      "available": "O que aparece aqui ({{count}})",
+      "trainers": "Treinadores da área ({{count}})",
+      "optional": "Lutas opcionais ({{count}})",
+      "optionalHelp": "Estas lutas não mudam o level cap: revanches, lutas extras e pós-jogo."
     }
   },
   "hunt": {

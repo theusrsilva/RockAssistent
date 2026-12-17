@@ -2607,21 +2607,17 @@
       }
     },
     "boss": {
-      "title": "Next boss",
       "cap": "Level cap",
       "defeat": "I won!",
-      "allDefeated": "Every boss defeated. Now just finish the run!",
-      "defeatedList": "Defeated ({{count}})",
       "ability": "Ability",
       "item": "Item",
       "tera": "Tera",
       "notVerified": "not verified",
-      "level": "Lv. {{level}}"
+      "level": "Lv. {{level}}",
+      "undo": "Undo win",
+      "defeated": "Defeated"
     },
     "area": {
-      "title": "Current area",
-      "change": "Change area",
-      "search": "Search the area",
       "noAreas": "We don't have the areas of this game yet.",
       "encounters": "Encounters",
       "noEncounters": "No known encounters in this area. Use \"Record another\" to write down what showed up.",
@@ -2659,11 +2655,7 @@
       "caughtAfterAll": "Caught it after all",
       "toParty": "Team",
       "toBox": "Box",
-      "caughtHere": "Caught",
-      "prev": "Previous area: {{name}}",
-      "next": "Next area: {{name}}",
-      "prevNone": "This is the first area",
-      "nextNone": "This is the last area"
+      "caughtHere": "Caught"
     },
     "team": {
       "title": "Team",
@@ -2699,11 +2691,6 @@
         "movesHelp": "Pick up to 4 among the moves it already learned by level.",
         "save": "Save"
       }
-    },
-    "trainers": {
-      "title": "Trainers in the area",
-      "unavailable": "Regular trainers aren't available for this game. The bosses show up in the next boss card.",
-      "empty": "No trainers in this area."
     },
     "graveyard": {
       "empty": "No one has died yet. Keep it that way!",
@@ -2742,24 +2729,8 @@
       "party_full": "The team already has 6. Send it to the box.",
       "run_not_found": "We couldn't find this run.",
       "mon_not_found": "We couldn't find this Pokémon in the run.",
-      "run_finished": "This run is over and won't change anymore."
-    },
-    "map": {
-      "title": "Map",
-      "current": "Current area",
-      "states": {
-        "none": "Not visited",
-        "visited": "Visited",
-        "caught": "Caught",
-        "missed": "Missed the encounter",
-        "dead": "Died"
-      },
-      "legend": {
-        "city": "City",
-        "place": "Place",
-        "route": "Route",
-        "water": "Water route"
-      }
+      "run_finished": "This run is over and won't change anymore.",
+      "unknown_step": "That step doesn't exist in this run."
     },
     "evolve": {
       "to": "Evolve into {{name}}",
@@ -2795,6 +2766,44 @@
         "tradeFor": "for {{name}}",
         "place": "at {{place}}"
       }
+    },
+    "battle": {
+      "level": "Lv.",
+      "stats": {
+        "hp": "HP",
+        "attack": "Atk",
+        "defense": "Def",
+        "specialAttack": "SpA",
+        "specialDefense": "SpD",
+        "speed": "Spe"
+      }
+    },
+    "steps": {
+      "prev": "Previous step: {{name}}",
+      "next": "Next step: {{name}}",
+      "first": "This is the first step",
+      "last": "This is the last step",
+      "cap": "cap {{cap}}",
+      "progress": "{{done}} of {{total}} steps",
+      "all": "All steps",
+      "search": "Search the area or fight",
+      "none": "No step matches this filter.",
+      "filter": {
+        "all": "All",
+        "pending": "Left",
+        "bosses": "Fights"
+      },
+      "areaStep": "Area",
+      "bossStep": "Fight that sets the level cap",
+      "skip": "Skip for now",
+      "continue": "Next step",
+      "whichAppeared": "Which Pokémon showed up?",
+      "pickSpecies": "Pick the Pokémon from the area",
+      "caughtHere": "From this area",
+      "available": "What shows up here ({{count}})",
+      "trainers": "Trainers in the area ({{count}})",
+      "optional": "Optional fights ({{count}})",
+      "optionalHelp": "These fights don't change the level cap: rematches, extra fights and post-game."
     }
   },
   "hunt": {

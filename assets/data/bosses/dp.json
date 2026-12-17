@@ -1755,6 +1755,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Mars e Jupiter juntos, com o Barry do seu lado",
       "versions": null
@@ -2866,6 +2867,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo, nos fins de semana, depois de devolver a Magma Stone em Stark Mountain; há um segundo time mais forte (níveis 68 a 74) que não entrou",
       "versions": null,

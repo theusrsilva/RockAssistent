@@ -41,6 +41,8 @@ public static class NuzlockeEvents
     public const string Encounter = "encounter";
     public const string MonUpdated = "mon_updated";
     public const string BossDefeated = "boss_defeated";
+    public const string BossUndone = "boss_undone";
+    public const string StepChanged = "step_changed";
     public const string RunFinished = "run_finished";
 }
 
@@ -104,7 +106,7 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         var mons = await db.NuzlockeMons.AsNoTracking().Where(m => ids.Contains(m.RunId))
             .Select(m => new { m.RunId, m.Status }).ToListAsync(ct);
         var events = await db.NuzlockeEvents.AsNoTracking()
-            .Where(e => ids.Contains(e.RunId) && e.Kind == NuzlockeEvents.BossDefeated).ToListAsync(ct);
+            .Where(e => ids.Contains(e.RunId) && (e.Kind == NuzlockeEvents.BossDefeated || e.Kind == NuzlockeEvents.BossUndone)).ToListAsync(ct);
         return runs.Select(r => new RunSummary(r.Id, r.Name, r.GameKey, r.Version, r.Status, r.StartedAt, r.EndedAt, r.CurrentAreaId,
             mons.Count(m => m.RunId == r.Id && m.Status == NuzlockeStatus.Party),
             mons.Count(m => m.RunId == r.Id && m.Status == NuzlockeStatus.Dead),
@@ -322,6 +324,51 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
     }
 
     /// <summary>
+    /// Abre uma etapa (<see cref="RunSteps"/>): para seguir em frente ou voltar e corrigir. Etapa de área também troca a área
+    /// atual. Etapa que não existe na run → <c>unknown_step</c>.
+    /// </summary>
+    public async Task<RunView> SetStepAsync(Guid id, string stepId, CancellationToken ct)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var run = await FindActive(db, id, ct);
+        var slots = await RunSteps.BuildAsync(run, data, dex, ct);
+        if (!slots.Any(s => RunSteps.IdOf(s) == stepId))
+            throw new NuzlockeException("unknown_step");
+        var events = await db.NuzlockeEvents.AsNoTracking().Where(e => e.RunId == run.Id).ToListAsync(ct);
+        if (RunSteps.Current(slots, events, run.CurrentAreaId) != stepId)
+        {
+            MoveTo(db, run, slots, stepId);
+            await db.SaveChangesAsync(ct);
+        }
+        return await ViewAsync(db, run, ct);
+    }
+
+    /// <summary>Grava a etapa nova (e a área, se for etapa de área).</summary>
+    private void MoveTo(TradeRockDb db, NuzlockeRun run, IReadOnlyList<RunSteps.Slot> slots, string stepId)
+    {
+        AddEvent(db, run, NuzlockeEvents.StepChanged, new { stepId });
+        if (slots.First(s => RunSteps.IdOf(s) == stepId).Area is { } area && area.Id != run.CurrentAreaId)
+        {
+            run.CurrentAreaId = area.Id;
+            AddEvent(db, run, NuzlockeEvents.AreaChanged, new { areaId = area.Id });
+        }
+    }
+
+    /// <summary>
+    /// Depois de decidir a etapa aberta (encontro da área ou vitória), abre a seguinte. Só quando a etapa decidida é a
+    /// atual: corrigir uma etapa antiga não mexe na posição.
+    /// </summary>
+    private async Task AdvanceFromAsync(TradeRockDb db, NuzlockeRun run, string stepId, CancellationToken ct)
+    {
+        var slots = await RunSteps.BuildAsync(run, data, dex, ct);
+        var events = await db.NuzlockeEvents.AsNoTracking().Where(e => e.RunId == run.Id).ToListAsync(ct);
+        if (RunSteps.Current(slots, events, run.CurrentAreaId) != stepId || RunSteps.After(slots, stepId) is not { } next)
+            return;
+        MoveTo(db, run, slots, next);
+        await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
     /// Registra um encontro na área. Com <c>party</c>/<c>box</c>: área já usada → <c>area_already_used</c>
     /// (<see cref="NuzlockeRules.FirstEncounterOnly"/>); espécie (ou linha, com <see cref="NuzlockeRules.DupesClause"/>) já
     /// capturada → <c>dupe</c> (<see cref="NuzlockeRules.SpeciesClause"/>), e aí dá para registrar como <c>missed</c>; shiny
@@ -372,6 +419,8 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
             monId = mon.Id, areaId = area.Id, species = mon.Species, form = mon.Form, status, shiny = body.Shiny,
         });
         await db.SaveChangesAsync(ct);
+        if (UsesArea(mon, area))
+            await AdvanceFromAsync(db, run, RunSteps.AreaStepId(area.Id), ct);
         return await ViewAsync(db, run, ct);
     }
 
@@ -432,21 +481,38 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         return await ViewAsync(db, run, ct);
     }
 
-    /// <summary>Marca o chefe como vencido (de novo não muda nada).</summary>
+    /// <summary>Marca o chefe como vencido (de novo não muda nada) e, se a luta era a etapa aberta, abre a seguinte.</summary>
     public async Task<RunView> DefeatBossAsync(Guid id, string bossId, CancellationToken ct)
     {
         await using var db = await dbFactory.CreateDbContextAsync(ct);
         var run = await FindActive(db, id, ct);
         if (!data.Bosses(run.GameKey).Any(b => b.Id == bossId && RunProgress.InVersion(b.Versions, run.Version)))
             throw new NuzlockeException("unknown_boss");
-        var already = await db.NuzlockeEvents.Where(e => e.RunId == run.Id && e.Kind == NuzlockeEvents.BossDefeated).ToListAsync(ct);
-        if (!RunProgress.DefeatedBosses(already).Contains(bossId))
+        if (!(await DefeatedAsync(db, run, ct)).Contains(bossId))
         {
             AddEvent(db, run, NuzlockeEvents.BossDefeated, new { bossId });
+            await db.SaveChangesAsync(ct);
+            await AdvanceFromAsync(db, run, RunSteps.BossStepId(bossId), ct);
+        }
+        return await ViewAsync(db, run, ct);
+    }
+
+    /// <summary>Desfaz a vitória (para corrigir uma marcação errada); chefe não vencido não muda nada.</summary>
+    public async Task<RunView> UndoBossAsync(Guid id, string bossId, CancellationToken ct)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var run = await FindActive(db, id, ct);
+        if ((await DefeatedAsync(db, run, ct)).Contains(bossId))
+        {
+            AddEvent(db, run, NuzlockeEvents.BossUndone, new { bossId });
             await db.SaveChangesAsync(ct);
         }
         return await ViewAsync(db, run, ct);
     }
+
+    private static async Task<IReadOnlyList<string>> DefeatedAsync(TradeRockDb db, NuzlockeRun run, CancellationToken ct) =>
+        RunProgress.DefeatedBosses(await db.NuzlockeEvents
+            .Where(e => e.RunId == run.Id && (e.Kind == NuzlockeEvents.BossDefeated || e.Kind == NuzlockeEvents.BossUndone)).ToListAsync(ct));
 
     /// <summary>Termina a run como <c>champion</c> ou <c>wipe</c>.</summary>
     public async Task<RunView> FinishAsync(Guid id, string status, CancellationToken ct)

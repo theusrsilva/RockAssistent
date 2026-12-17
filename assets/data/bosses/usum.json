@@ -1365,6 +1365,7 @@
         }
       ],
       "level_cap": 20,
+      "optional": true,
       "verified": true,
       "notes": "todos contra todos: Masked Royal (Rockruff), Hau (o inicial dele) e Gladion (Type: Null); o detonado dá nível 19",
       "versions": null,
@@ -2784,6 +2785,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "não capturável; nível 50 (gamerguides, supercheats e detonado); golpes da supercheats",
       "versions": [
@@ -2815,6 +2817,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "não capturável; nível 50 (gamerguides, supercheats e detonado); golpes da supercheats",
       "versions": [
@@ -3628,6 +3631,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "captura; golpes padrão do nível",
       "versions": null
@@ -4420,6 +4424,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -4476,6 +4481,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -4519,6 +4525,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; aliados sem fim",
       "versions": [
@@ -4564,6 +4571,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; aliados sem fim",
       "versions": [
@@ -4622,6 +4630,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, de dia",
       "versions": [
@@ -4681,6 +4690,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: depois das irmãs; dá Deep Sea Tooth/Scale",
       "versions": null
@@ -4735,6 +4745,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, à noite",
       "versions": [
@@ -4766,6 +4777,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4795,6 +4807,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4824,6 +4837,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4853,6 +4867,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4882,6 +4897,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4911,6 +4927,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4940,6 +4957,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4969,6 +4987,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: missão do Eevium Z (Kagetora)",
       "versions": null
@@ -4998,6 +5017,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: depois dos 8 treinadores das evoluções do Eevee; dá o Eevium Z",
       "versions": null
@@ -5022,6 +5042,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: captura; golpes padrão do nível",
       "versions": null
@@ -5046,6 +5067,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: captura; golpes padrão do nível",
       "versions": null
@@ -5070,6 +5092,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: captura; golpes padrão do nível",
       "versions": null
@@ -5094,6 +5117,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: captura; golpes padrão do nível",
       "versions": null
@@ -6102,6 +6126,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; dá o Dubious Disc",
       "versions": null
@@ -6187,6 +6212,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; dá a Key Stone e a Alakazite; Alakazam megaevolui",
       "versions": null
@@ -6286,6 +6312,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "dupla, uma vez por dia (Oval Charm): Morimoto com Gengar, Machamp e Dragonite; Iwao com Kecleon, Ambipom e Blissey",
       "versions": null
@@ -6346,6 +6373,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: só depois de vencer os treinadores mais fortes de Alola (perto do Centro Pokémon do Mount Lanakila); 5 × 65 (supercheats, Serebii e detonado); itens que prolongam clima e telas; golpes não listados nas fontes; dá a Life Orb",
       "versions": null
@@ -6445,6 +6473,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; dá o Zygarde 10% e o Zygarde Cube; Alakazam megaevolui",
       "versions": null
@@ -6544,6 +6573,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: na chegada à Battle Tree você escolhe lutar com o Red ou com o Blue",
       "versions": null
@@ -6643,6 +6673,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: na chegada à Battle Tree você escolhe lutar com o Red ou com o Blue",
       "versions": null
@@ -6728,6 +6759,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -6813,6 +6845,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -6898,6 +6931,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -6983,6 +7017,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -7081,6 +7116,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null,
@@ -7452,6 +7488,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado); só um mês depois do Necrozma",
       "versions": null,
@@ -7811,6 +7848,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado); só no dia 1 de cada mês",
       "versions": null
@@ -7896,6 +7934,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -7981,6 +8020,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -8066,6 +8106,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -8151,6 +8192,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -8236,6 +8278,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -8321,6 +8364,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -8420,6 +8464,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null,

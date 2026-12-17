@@ -212,6 +212,92 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
     }
 
     [Fact]
+    public async Task Etapas_seguem_as_areas_com_cada_chefe_antes_da_area_seguinte()
+    {
+        var view = await NewFrlg();
+        var ids = view.Steps.Select(s => s.Id).ToList();
+        // Pallet Town (surf e pesca), o rival do laboratório (bosses_before da Rota 1) e a Rota 1.
+        Assert.Equal(["area:pallet-town", "boss:rival-1", "area:route-1"], ids.Take(3));
+        Assert.Equal("area:pallet-town", view.CurrentStep);
+        Assert.Null(view.StepBoss);
+        Assert.Equal(5, view.Steps[1].LevelCap);
+        Assert.Null(view.Steps[0].LevelCap);
+        Assert.True(ids.IndexOf("boss:brock") < ids.IndexOf("area:route-3"));
+        // Toda luta que dá o cap vira etapa, uma vez só; as opcionais (revanches) não.
+        var main = _data.Bosses("frlg").Where(b => !b.Optional && RunProgress.InVersion(b.Versions, "firered")).Select(b => $"boss:{b.Id}");
+        Assert.Equal(main.Order(), ids.Where(i => i.StartsWith("boss:")).Order());
+        Assert.DoesNotContain("boss:blue-champion-rematch", ids);
+    }
+
+    [Fact]
+    public async Task Decidir_a_etapa_aberta_passa_para_a_seguinte_e_corrigir_uma_antiga_nao()
+    {
+        var run = await NewFrlg();
+        var id = run.Run.Id;
+        var view = await _store.SetStepAsync(id, "boss:rival-1", Ct);
+        Assert.Equal("rival-1", view.StepBoss!.Id);
+        view = await _store.DefeatBossAsync(id, "rival-1", Ct);
+        Assert.Equal("area:route-1", view.CurrentStep);
+        Assert.Equal("route-1", view.CurrentArea!.Id);
+        Assert.True(view.Steps.Single(s => s.Id == "boss:rival-1").Done);
+
+        view = await _store.EncounterAsync(id, new NewEncounter("route-1", 16, 0, "Pidge", 3, NuzlockeStatus.Party), Ct);
+        Assert.True(view.Steps.Single(s => s.Id == "area:route-1").Done);
+        var after = view.Steps[view.Steps.ToList().FindIndex(s => s.Id == "area:route-1") + 1].Id;
+        Assert.Equal(after, view.CurrentStep);
+
+        // Voltar a uma etapa antiga para corrigir: a etapa abre, e desfazer a vitória não muda a posição.
+        view = await _store.SetStepAsync(id, "boss:rival-1", Ct);
+        Assert.Equal("boss:rival-1", view.CurrentStep);
+        view = await _store.UndoBossAsync(id, "rival-1", Ct);
+        Assert.DoesNotContain("rival-1", view.DefeatedBosses);
+        Assert.Equal("rival-1", view.NextBoss!.Id);
+        Assert.Equal("boss:rival-1", view.CurrentStep);
+        Assert.False(view.Steps[1].Done);
+        // Vencer de novo (a etapa aberta) volta a avançar.
+        view = await _store.DefeatBossAsync(id, "rival-1", Ct);
+        Assert.Equal("area:route-1", view.CurrentStep);
+        Assert.Equal("unknown_step", await Fails(() => _store.SetStepAsync(id, "area:cabo-poco", Ct)));
+        Assert.Equal("unknown_step", await Fails(() => _store.SetStepAsync(id, "boss:blue-champion-rematch", Ct)));
+    }
+
+    [Fact]
+    public async Task Encontro_pulado_por_clausula_nao_decide_a_area()
+    {
+        var run = await NewFrlg();
+        var id = run.Run.Id;
+        await _store.SetStepAsync(id, "area:route-1", Ct);
+        var view = await _store.EncounterAsync(id, new NewEncounter("route-1", 16, 0, null, 3, NuzlockeStatus.Missed), Ct);
+        Assert.Equal("area:route-1", view.CurrentStep);
+        Assert.False(view.Steps.Single(s => s.Id == "area:route-1").Done);
+        view = await _store.EncounterAsync(id, new NewEncounter("route-1", 0, 0, null, 0, NuzlockeStatus.Failed), Ct);
+        Assert.NotEqual("area:route-1", view.CurrentStep);
+    }
+
+    [Fact]
+    public async Task Luta_opcional_nao_da_o_cap_e_aparece_na_area()
+    {
+        // USUM: os Tapus e os Eevee Users são opcionais; o cap segue as lutas grandes.
+        var bosses = _data.Bosses("usum");
+        Assert.True(bosses.Single(b => b.Id == "tapu-koko").Optional);
+        Assert.False(bosses.Single(b => b.Id == "hala-1").Optional);
+        var defeated = bosses.Where(b => !b.Optional && b.Order < bosses.Single(x => x.Id == "tapu-koko").Order).Select(b => b.Id).ToList();
+        var next = RunProgress.NextBoss(bosses, defeated, "ultra-moon")!;
+        Assert.False(next.Optional);
+
+        var view = await _store.CreateAsync(new NewRun("Alola", "usum", "ultra-moon", null), Ct);
+        // O Tapu Koko fica na etapa de área anterior à área em cujo bosses_before ele está.
+        var areas = _data.Areas("usum").OrderBy(a => a.Order).ToList();
+        var listing = areas.First(a => a.BossesBefore.Contains("tapu-koko"));
+        var stepAreas = view.Steps.Where(s => s.Kind == RunSteps.AreaKind).Select(s => areas.Single(a => a.Id == s.RefId)).ToList();
+        var areaId = stepAreas.Last(a => a.Order < listing.Order).Id;
+        view = await _store.SetStepAsync(view.Run.Id, $"area:{areaId}", Ct);
+        Assert.Contains(view.OptionalBosses, b => b.Id == "tapu-koko");
+        Assert.All(view.OptionalBosses, b => Assert.True(b.Optional));
+        Assert.DoesNotContain(view.Steps, s => view.OptionalBosses.Any(b => s.Id == $"boss:{b.Id}"));
+    }
+
+    [Fact]
     public async Task Area_mostra_encontros_do_pokeapi_e_treinadores()
     {
         var run = await NewFrlg();
@@ -334,20 +420,27 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
     }
 
     [Fact]
-    public async Task Run_no_sv_sem_treinadores_comuns_nao_falha()
+    public async Task Run_no_za_sem_treinadores_comuns_nao_falha()
     {
-        var view = await _store.CreateAsync(new NewRun("Paldea", "sv", "scarlet", null), Ct);
+        // O Z-A não tem treinadores fixos por área (as Battle Zones sorteiam pelo rank): só as lutas da história.
+        var view = await _store.CreateAsync(new NewRun("Lumiose", "za", null, null), Ct);
         Assert.False(view.TrainersAvailable);
         Assert.Empty(view.AreaTrainers);
         Assert.NotNull(view.CurrentArea);
         Assert.NotNull(view.NextBoss);
-        // Os encontros vêm dos nossos dados (o PokeAPI não tem o SV).
-        var area = _data.Encounters("sv").First().Area;
-        view = await _store.SetAreaAsync(view.Run.Id, area, Ct);
-        Assert.NotEmpty(view.AreaEncounters);
-        Assert.Empty(view.AreaTrainers);
-        foreach (var a in _data.Areas("sv"))
+        foreach (var a in _data.Areas("za"))
             Assert.Empty((await _store.SetAreaAsync(view.Run.Id, a.Id, Ct)).AreaTrainers);
+    }
+
+    [Fact]
+    public async Task Run_no_sv_mostra_os_treinadores_da_area()
+    {
+        var view = await _store.CreateAsync(new NewRun("Paldea", "sv", "scarlet", null), Ct);
+        Assert.True(view.TrainersAvailable);
+        view = await _store.SetAreaAsync(view.Run.Id, "south-province-area-one", Ct);
+        Assert.NotEmpty(view.AreaEncounters);
+        Assert.NotEmpty(view.AreaTrainers);
+        Assert.All(view.AreaTrainers, t => Assert.Equal("south-province-area-one", t.Area));
     }
 
     [Fact]

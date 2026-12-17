@@ -58,7 +58,9 @@ public sealed record SpeciesEncounterOption(
 /// A tela da run. <see cref="CurrentArea"/>: a área atual (a primeira do jogo se a run ainda não mudou; null só se o
 /// jogo não tem áreas). <see cref="LevelCap"/>: o do próximo chefe. <see cref="OverCap"/>: quem da equipe passou dele.
 /// <see cref="Lost"/>: encontros perdidos (<c>missed</c> e <c>failed</c>). <see cref="VisitedAreas"/> e
-/// <see cref="DefeatedBosses"/> servem ao mapa e ao cartão do chefe.
+/// <see cref="DefeatedBosses"/> servem ao cartão do chefe. <see cref="Steps"/>: a run etapa a etapa (<see cref="RunSteps"/>);
+/// <see cref="CurrentStep"/>: o id da etapa aberta; <see cref="StepBoss"/>: a luta dela, quando é luta (time do inicial);
+/// <see cref="OptionalBosses"/>: lutas que não dão o cap, mostradas na etapa da área atual.
 /// </summary>
 public sealed record RunView(
     RunInfo Run,
@@ -74,7 +76,11 @@ public sealed record RunView(
     IReadOnlyList<MonInfo> OverCap,
     IReadOnlyList<MonInfo> Lost,
     IReadOnlyList<string> DefeatedBosses,
-    IReadOnlyList<string> VisitedAreas);
+    IReadOnlyList<string> VisitedAreas,
+    IReadOnlyList<RunStep> Steps,
+    string? CurrentStep,
+    BossBattle? StepBoss,
+    IReadOnlyList<BossBattle> OptionalBosses);
 
 /// <summary>Linha da lista de runs.</summary>
 public sealed record RunSummary(
@@ -126,6 +132,12 @@ public static class RunProgress
             Visit(m.AreaId);
         Visit(area?.Id);
 
+        var slots = await RunSteps.BuildAsync(run, data, dex, ct);
+        var current = RunSteps.Current(slots, events, run.CurrentAreaId);
+        var steps = RunSteps.Steps(slots, current, defeated, mons);
+        var slot = slots.FirstOrDefault(s => RunSteps.IdOf(s) == current);
+        var optional = slots.FirstOrDefault(s => s.Area is not null && s.Area.Id == area?.Id)?.OptionalBosses ?? [];
+
         return new RunView(
             RunInfo(run),
             area,
@@ -140,7 +152,11 @@ public static class RunProgress
             OverCap(party, cap),
             all.Where(m => m.Status is NuzlockeStatus.Missed or NuzlockeStatus.Failed).ToList(),
             defeated,
-            visited);
+            visited,
+            steps,
+            current,
+            slot?.Boss,
+            optional);
     }
 
     /// <summary>A área com o id dado, senão a primeira do jogo (menor <c>Order</c>).</summary>
@@ -148,13 +164,13 @@ public static class RunProgress
         areas.FirstOrDefault(a => a.Id == areaId) ?? areas.MinBy(a => a.Order);
 
     /// <summary>
-    /// O chefe de menor <c>Order</c> ainda não vencido. Com versão escolhida, só os chefes dela (os sem
+    /// O chefe de menor <c>Order</c> ainda não vencido entre os que dão o cap (sem <see cref="BossBattle.Optional"/>). Com versão escolhida, só os chefes dela (os sem
     /// <c>Versions</c> valem para todas); sem versão, todos. Com inicial, o time (e o cap) da variante dele, quando
     /// a batalha tem uma (<see cref="BossBattle.ForStarter"/>); sem, o time padrão.
     /// </summary>
     public static BossBattle? NextBoss(IReadOnlyList<BossBattle> bosses, IReadOnlyCollection<string> defeated, string? version,
         string? starter = null) =>
-        bosses.Where(b => !defeated.Contains(b.Id) && InVersion(b.Versions, version)).MinBy(b => b.Order)?.ForStarter(starter);
+        bosses.Where(b => !b.Optional && !defeated.Contains(b.Id) && InVersion(b.Versions, version)).MinBy(b => b.Order)?.ForStarter(starter);
 
     /// <summary>Quem da equipe está acima do cap (sem cap, ninguém).</summary>
     public static IReadOnlyList<MonInfo> OverCap(IReadOnlyList<MonInfo> party, int? cap) =>
@@ -169,9 +185,22 @@ public static class RunProgress
     public static MonInfo Info(NuzlockeMon m) => new(m.Id, m.AreaId, m.Species, m.Form, m.Nickname, m.Level, m.Status,
         m.DeathCause, m.CaughtAt, m.DiedAt, JsonSerializer.Deserialize<List<string>>(m.MovesJson, Json) ?? [], m.Shiny, m.IsStarter);
 
-    public static IReadOnlyList<string> DefeatedBosses(IReadOnlyList<NuzlockeEvent> events) =>
-        events.OrderBy(e => e.At).Where(e => e.Kind == NuzlockeEvents.BossDefeated).Select(e => Read(e, "bossId"))
-            .OfType<string>().Distinct().ToList();
+    /// <summary>Chefes vencidos, na ordem da vitória: as vitórias menos as desfeitas depois (<c>boss_undone</c>).</summary>
+    public static IReadOnlyList<string> DefeatedBosses(IReadOnlyList<NuzlockeEvent> events)
+    {
+        var defeated = new List<string>();
+        foreach (var e in events.OrderBy(e => e.At))
+        {
+            if (e.Kind is not (NuzlockeEvents.BossDefeated or NuzlockeEvents.BossUndone) || Read(e, "bossId") is not { } id)
+                continue;
+            defeated.Remove(id);
+            if (e.Kind == NuzlockeEvents.BossDefeated)
+                defeated.Add(id);
+        }
+        return defeated;
+    }
+
+    internal static string? ReadString(NuzlockeEvent e, string property) => Read(e, property);
 
     /// <summary>Vale na versão? (sem versão escolhida ou sem lista = vale.)</summary>
     public static bool InVersion(IReadOnlyList<string>? versions, string? version) =>
@@ -188,7 +217,7 @@ public static class RunProgress
     /// <c>PokeApiLocationId</c> da área, juntados pela regra de <see cref="EncounterSources"/>, nas versões do jogo (ou só
     /// na escolhida).
     /// </summary>
-    private static async Task<IReadOnlyList<SpeciesEncounterOption>> AreaEncountersAsync(string gameKey, string? version, GameArea area,
+    internal static async Task<IReadOnlyList<SpeciesEncounterOption>> AreaEncountersAsync(string gameKey, string? version, GameArea area,
         GameDataStore data, DexService dex, CancellationToken ct)
     {
         var rows = new List<(int Species, int Form, string Method, int Min, int Max, IReadOnlyList<string> Versions)>();

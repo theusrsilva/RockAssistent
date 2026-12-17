@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeRules, areaStates, areaUsed, bossTeam, chosenVariant, defaultMoves, conditionParts, evolveHow, evolveOptions, formatRule, neighborAreas, formatRules, overCap, runStats, sortAreas, type BossBattle, type MonInfo, type NuzlockeRules, type RunView } from './nuzlocke'
+import { activeRules, areaUsed, bossTeam, chosenVariant, defaultMoves, conditionParts, evolveHow, evolveOptions, formatRule, formatRules, overCap, runStats, sortAreas, type BossBattle, type MonInfo, type NuzlockeRules, type RunView } from './nuzlocke'
 
 const mon = (over: Partial<MonInfo>): MonInfo => ({
   id: over.id ?? 'm',
@@ -36,6 +36,10 @@ const view = (over: Partial<RunView>): RunView => ({
   areaEncounters: [],
   areaTrainers: [],
   trainersAvailable: true,
+  steps: [],
+  currentStep: null,
+  stepBoss: null,
+  optionalBosses: [],
   party: [],
   box: [],
   graveyard: [],
@@ -82,30 +86,6 @@ describe('regras', () => {
   })
 })
 
-describe('areaStates (mapa)', () => {
-  it('deriva o estado de cada área', () => {
-    const v = view({
-      visitedAreas: ['pallet-town', 'route-1', 'route-2', 'route-22', 'viridian-forest'],
-      party: [mon({ id: 'a', areaId: 'route-1' })],
-      box: [mon({ id: 'b', areaId: 'route-22', status: 'box' })],
-      graveyard: [mon({ id: 'c', areaId: 'viridian-forest', status: 'dead' })],
-      lost: [mon({ id: 'd', areaId: 'route-2', status: 'failed' }), mon({ id: 'e', areaId: 'route-3', status: 'missed' })],
-    })
-    expect(areaStates(v)).toEqual({
-      'pallet-town': 'visited',
-      'route-1': 'caught',
-      'route-22': 'caught',
-      'viridian-forest': 'dead',
-      'route-2': 'missed',
-      'route-3': 'missed',
-    })
-  })
-  it('capturado vence o pulado (dupe) na mesma área', () => {
-    const v = view({ party: [mon({ id: 'a' })], lost: [mon({ id: 'b', status: 'missed' })] })
-    expect(areaStates(v)['route-1']).toBe('caught')
-  })
-})
-
 describe('áreas', () => {
   it('área usada ignora o missed', () => {
     expect(areaUsed(view({ lost: [mon({ status: 'missed' })] }), route1)).toBe(false)
@@ -141,17 +121,6 @@ describe('estatísticas', () => {
       visitedAreas: ['pallet-town', 'route-1'],
     })
     expect(runStats(v)).toEqual({ caught: 3, deaths: 1, bosses: 2, areas: 2, shinies: 2, lost: 1 })
-  })
-})
-
-describe('areaStates (precedência)', () => {
-  it('morto vence capturado na mesma área; visitada sem registro fica visitada', () => {
-    const v = view({
-      visitedAreas: ['route-1', 'route-2'],
-      party: [mon({ id: 'a', areaId: 'route-1' })],
-      graveyard: [mon({ id: 'b', areaId: 'route-1', status: 'dead' })],
-    })
-    expect(areaStates(v)).toEqual({ 'route-1': 'dead', 'route-2': 'visited' })
   })
 })
 
@@ -219,22 +188,6 @@ describe('evolveOptions', () => {
     expect(evolveHow('trade holding Metal Coat')).toEqual({ kind: 'trade', detail: 'holding Metal Coat' })
     expect(evolveHow('level up friendship 220')).toEqual({ kind: 'friendship' })
     expect(evolveHow('level up at night friendship 160')).toEqual({ kind: 'other', text: 'level up at night friendship 160' })
-  })
-})
-
-describe('neighborAreas', () => {
-  const area = (id: string, order: number) => ({ id, name: id, kind: 'route', order, mapNode: null, pokeApiLocationId: null, bossesBefore: [] })
-  const areas = [area('pallet-town', 1), area('route-1', 2), area('viridian-city', 3)]
-
-  it('acha a anterior e a próxima', () => {
-    expect(neighborAreas(areas, 'route-1')).toEqual({ prev: areas[0], next: areas[2] })
-  })
-
-  it('pontas e área desconhecida', () => {
-    expect(neighborAreas(areas, 'pallet-town')).toEqual({ prev: null, next: areas[1] })
-    expect(neighborAreas(areas, 'viridian-city')).toEqual({ prev: areas[1], next: null })
-    expect(neighborAreas(areas, 'x')).toEqual({ prev: null, next: null })
-    expect(neighborAreas(areas, null)).toEqual({ prev: null, next: null })
   })
 })
 

@@ -1,0 +1,8248 @@
+{
+  "source": [
+    "https://www.serebii.net/pokearth/ (uma página por local, seção dos treinadores do sm)",
+    "Fonte única: a Serebii. Só treinadores comuns, sem revanches, pós-jogo, parceiros de batalha e lutas que dependem do inicial (chefes e rivais ficam em bosses/). Notas de versão da Serebii viram versions. Golpes vazios = golpes padrão do nível. Gerado por conferência em 17/12/2026 (D41)."
+  ],
+  "items": [
+    {
+      "id": "youngster-jimmy-route-1",
+      "area": "route-1",
+      "class": "Youngster",
+      "name": "Jimmy",
+      "party": [
+        {
+          "species": 19,
+          "form": 1,
+          "level": 3,
+          "moves": [
+            "tackle",
+            "tail-whip"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-audrey-route-1",
+      "area": "route-1",
+      "class": "Lass",
+      "name": "Audrey",
+      "party": [
+        {
+          "species": 10,
+          "form": 0,
+          "level": 3,
+          "moves": [
+            "tackle",
+            "string-shot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-oliver-route-1",
+      "area": "route-1",
+      "class": "Preschooler",
+      "name": "Oliver",
+      "party": [
+        {
+          "species": 734,
+          "form": 0,
+          "level": 4,
+          "moves": [
+            "tackle",
+            "leer"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-kevin-route-1",
+      "area": "route-1",
+      "class": "Youngster",
+      "name": "Kevin",
+      "party": [
+        {
+          "species": 736,
+          "form": 0,
+          "level": 6,
+          "moves": [
+            "vice-grip",
+            "string-shot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-madison-route-1",
+      "area": "route-1",
+      "class": "Lass",
+      "name": "Madison",
+      "party": [
+        {
+          "species": 278,
+          "form": 0,
+          "level": 6,
+          "moves": [
+            "growl",
+            "water-gun",
+            "supersonic"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youth-athlete-hiromi-route-1",
+      "area": "route-1",
+      "class": "Youth Athlete",
+      "name": "Hiromi",
+      "party": [
+        {
+          "species": 731,
+          "form": 0,
+          "level": 8,
+          "moves": [
+            "peck",
+            "growl",
+            "echoed-voice"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-mia-route-1",
+      "area": "route-1",
+      "class": "Preschooler",
+      "name": "Mia",
+      "party": [
+        {
+          "species": 438,
+          "form": 0,
+          "level": 7,
+          "moves": [
+            "fake-tears",
+            "copycat",
+            "flail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-joey-route-1",
+      "area": "route-1",
+      "class": "Youngster",
+      "name": "Joey",
+      "party": [
+        {
+          "species": 11,
+          "form": 0,
+          "level": 7,
+          "moves": [
+            "tackle",
+            "harden"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-joseph-route-1",
+      "area": "route-1",
+      "class": "Rising Star",
+      "name": "Joseph",
+      "party": [
+        {
+          "species": 88,
+          "form": 1,
+          "level": 8,
+          "moves": [
+            "pound",
+            "poison-gas",
+            "harden",
+            "bite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "teacher-emily-route-1",
+      "area": "route-1",
+      "class": "Teacher",
+      "name": "Emily",
+      "party": [
+        {
+          "species": 81,
+          "form": 0,
+          "level": 8,
+          "moves": [
+            "tackle",
+            "thunder-shock"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 52,
+          "form": 1,
+          "level": 9,
+          "moves": [
+            "scratch",
+            "bite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-duane-route-1",
+      "area": "route-1",
+      "class": "Black Belt",
+      "name": "Duane",
+      "party": [
+        {
+          "species": 57,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "close-combat",
+            "screech",
+            "stomping-tantrum",
+            "outrage"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 448,
+          "form": 0,
+          "level": 56,
+          "moves": [
+            "work-up",
+            "calm-mind",
+            "heal-pulse",
+            "close-combat"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "principal-asuka-route-1",
+      "area": "route-1",
+      "class": "Principal",
+      "name": "Asuka",
+      "party": [
+        {
+          "species": 210,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "play-rough",
+            "crunch",
+            "charm",
+            "payback"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 508,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "ice-fang",
+            "thunder-fang",
+            "fire-fang",
+            "retaliate"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 59,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "reversal",
+            "extreme-speed",
+            "outrage",
+            "flare-blitz"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "vaporeon-user-polly-route-1",
+      "area": "route-1",
+      "class": "Vaporeon User",
+      "name": "Polly",
+      "party": [
+        {
+          "species": 134,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "haze",
+            "muddy-water",
+            "last-resort",
+            "hydro-pump"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "beauty-krystal-route-2",
+      "area": "route-2",
+      "class": "Beauty",
+      "name": "Krystal",
+      "party": [
+        {
+          "species": 92,
+          "form": 0,
+          "level": 9,
+          "moves": [
+            "hypnosis",
+            "lick",
+            "spite",
+            "mean-look"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-kaleb-route-2",
+      "area": "route-2",
+      "class": "Preschooler",
+      "name": "Kaleb",
+      "party": [
+        {
+          "species": 21,
+          "form": 0,
+          "level": 8,
+          "moves": [
+            "peck",
+            "growl",
+            "leer",
+            "pursuit"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-ashley-route-2",
+      "area": "route-2",
+      "class": "Backpacker",
+      "name": "Ashley",
+      "party": [
+        {
+          "species": 546,
+          "form": 0,
+          "level": 10,
+          "moves": [
+            "fairy-wind",
+            "growth",
+            "leech-seed",
+            "stun-spore"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-malia-route-2",
+      "area": "route-2",
+      "class": "Preschooler",
+      "name": "Malia",
+      "party": [
+        {
+          "species": 742,
+          "form": 0,
+          "level": 9,
+          "moves": [
+            "absorb",
+            "fairy-wind",
+            "stun-spore"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-jay-route-2",
+      "area": "route-2",
+      "class": "Pokémon Breeder",
+      "name": "Jay",
+      "party": [
+        {
+          "species": 12,
+          "form": 0,
+          "level": 10,
+          "moves": [
+            "gust",
+            "confusion"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-isabella-route-2",
+      "area": "route-2",
+      "class": "Lass",
+      "name": "Isabella",
+      "party": [
+        {
+          "species": 200,
+          "form": 0,
+          "level": 9,
+          "moves": [
+            "growl",
+            "psywave",
+            "spite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-tatiana-route-3",
+      "area": "route-3",
+      "class": "Rising Star",
+      "name": "Tatiana",
+      "party": [
+        {
+          "species": 548,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "mega-drain"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-joshua-route-3",
+      "area": "route-3",
+      "class": "Rising Star",
+      "name": "Joshua",
+      "party": [
+        {
+          "species": 58,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "ember"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-ian-route-3",
+      "area": "route-3",
+      "class": "Rising Star",
+      "name": "Ian",
+      "party": [
+        {
+          "species": 54,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "water-gun"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-makana-route-3",
+      "area": "route-3",
+      "class": "Ace Trainer",
+      "name": "Makana",
+      "party": [
+        {
+          "species": 744,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "stealth-rock",
+            "bite"
+          ],
+          "ability": null,
+          "item": "red-card",
+          "tera_type": null
+        },
+        {
+          "species": 79,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "yawn",
+            "confusion",
+            "water-gun"
+          ],
+          "ability": null,
+          "item": "red-card",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "bellhop-jody-route-4",
+      "area": "route-4",
+      "class": "Bellhop",
+      "name": "Jody",
+      "party": [
+        {
+          "species": 425,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "minimize",
+            "astonish",
+            "gust",
+            "focus-energy"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "collector-bryan-route-4",
+      "area": "route-4",
+      "class": "Collector",
+      "name": "Bryan",
+      "party": [
+        {
+          "species": 446,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "tackle",
+            "defense-curl",
+            "amnesia",
+            "lick"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 371,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "ember",
+            "leer",
+            "bite",
+            "dragon-breath"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-scotty-route-4",
+      "area": "route-4",
+      "class": "Sightseer",
+      "name": "Scotty",
+      "party": [
+        {
+          "species": 19,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "quick-attack",
+            "focus-energy",
+            "bite",
+            "pursuit"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "cook-ernie-route-4",
+      "area": "route-4",
+      "class": "Cook",
+      "name": "Ernie",
+      "party": [
+        {
+          "species": 742,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "fairy-wind",
+            "stun-spore",
+            "struggle-bug",
+            "silver-wind"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-isa-route-5",
+      "area": "route-5",
+      "class": "Preschooler",
+      "name": "Isa",
+      "party": [
+        {
+          "species": 440,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "charm",
+            "copycat",
+            "refresh",
+            "sweet-kiss"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-nico-route-5",
+      "area": "route-5",
+      "class": "Preschooler",
+      "name": "Nico",
+      "party": [
+        {
+          "species": 174,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "defense-curl",
+            "pound",
+            "sweet-kiss",
+            "copycat"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-yuka-route-5",
+      "area": "route-5",
+      "class": "Pokémon Breeder",
+      "name": "Yuka",
+      "party": [
+        {
+          "species": 755,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "astonish",
+            "flash",
+            "moonlight",
+            "mega-drain"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 165,
+          "form": 0,
+          "level": 16,
+          "moves": [
+            "light-screen",
+            "reflect",
+            "safeguard",
+            "mach-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-justin-route-5",
+      "area": "route-5",
+      "class": "Rising Star",
+      "name": "Justin",
+      "party": [
+        {
+          "species": 627,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "leer",
+            "fury-attack",
+            "wing-attack",
+            "hone-claws"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-lauren-route-5",
+      "area": "route-5",
+      "class": "Rising Star",
+      "name": "Lauren",
+      "party": [
+        {
+          "species": 629,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "leer",
+            "fury-attack",
+            "pluck",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-cory-route-5",
+      "area": "route-5",
+      "class": "Pokémon Breeder",
+      "name": "Cory",
+      "party": [
+        {
+          "species": 46,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "scratch",
+            "stun-spore",
+            "poison-powder",
+            "absorb"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 167,
+          "form": 0,
+          "level": 16,
+          "moves": [
+            "absorb",
+            "infestation",
+            "scary-face",
+            "night-shade"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-alexis-route-5",
+      "area": "route-5",
+      "class": "Ace Trainer",
+      "name": "Alexis",
+      "party": [
+        {
+          "species": 704,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "dragon-breath",
+            "bide"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 700,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "draining-kiss",
+            "swift"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-gabriel-route-5",
+      "area": "route-5",
+      "class": "Hiker",
+      "name": "Gabriel",
+      "party": [
+        {
+          "species": 749,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "rototiller",
+            "bulldoze",
+            "double-kick",
+            "stomp"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-caleb-route-5",
+      "area": "route-5",
+      "class": "Youngster",
+      "name": "Caleb",
+      "party": [
+        {
+          "species": 737,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "bite",
+            "bug-bite",
+            "spark",
+            "acrobatics"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "trial-guide-bronson-route-5",
+      "area": "route-5",
+      "class": "Trial Guide",
+      "name": "Bronson",
+      "party": [
+        {
+          "species": 79,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "confusion",
+            "water-gun"
+          ],
+          "ability": null,
+          "item": "psychium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-anthony-route-6",
+      "area": "route-6",
+      "class": "Youngster",
+      "name": "Anthony",
+      "party": [
+        {
+          "species": 240,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "ember",
+            "smokescreen",
+            "feint-attack",
+            "fire-spin"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 734,
+          "form": 0,
+          "level": 16,
+          "moves": [
+            "pursuit",
+            "sand-attack",
+            "odor-sleuth",
+            "bide"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-william-route-6",
+      "area": "route-6",
+      "class": "Pokémon Breeder",
+      "name": "William",
+      "party": [
+        {
+          "species": 185,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "flail",
+            "low-kick",
+            "rock-throw",
+            "mimic"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-6",
+      "area": "route-6",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 96,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "disable",
+            "confusion",
+            "headbutt",
+            "poison-gas"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "beauty-brittney-route-6",
+      "area": "route-6",
+      "class": "Beauty",
+      "name": "Brittney",
+      "party": [
+        {
+          "species": 104,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "bone-club",
+            "headbutt",
+            "leer",
+            "focus-energy"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "dancer-maika-route-6",
+      "area": "route-6",
+      "class": "Dancer",
+      "name": "Maika",
+      "party": [
+        {
+          "species": 741,
+          "form": 2,
+          "level": 17,
+          "moves": [
+            "peck",
+            "helping-hand",
+            "air-cutter",
+            "baton-pass"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-dakota-route-7",
+      "area": "route-7",
+      "class": "Swimmer",
+      "name": "Dakota",
+      "party": [
+        {
+          "species": 283,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "quick-attack",
+            "sweet-scent",
+            "water-sport",
+            "bubble-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 751,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "infestation",
+            "spider-web",
+            "bug-bite",
+            "bubble-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-tiare-route-7",
+      "area": "route-7",
+      "class": "Swimmer",
+      "name": "Tiare",
+      "party": [
+        {
+          "species": 594,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "aqua-ring",
+            "aqua-jet",
+            "double-slap",
+            "heal-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-casey-route-7",
+      "area": "route-7",
+      "class": "Swimmer",
+      "name": "Casey",
+      "party": [
+        {
+          "species": 747,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "peck",
+            "bite",
+            "toxic-spikes",
+            "wide-guard"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-vanessa-route-7",
+      "area": "route-7",
+      "class": "Swimmer",
+      "name": "Vanessa",
+      "party": [
+        {
+          "species": 90,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "withdraw",
+            "supersonic",
+            "icicle-spear",
+            "protect"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 222,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "recover",
+            "bubble-beam",
+            "refresh",
+            "ancient-power"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-kiana-route-8",
+      "area": "route-8",
+      "class": "Backpacker",
+      "name": "Kiana",
+      "party": [
+        {
+          "species": 133,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "quick-attack",
+            "bite",
+            "swift",
+            "refresh"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-mikey-route-8",
+      "area": "route-8",
+      "class": "Rising Star",
+      "name": "Mikey",
+      "party": [
+        {
+          "species": 761,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "play-nice",
+            "rapid-spin",
+            "razor-leaf",
+            "sweet-scent"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 732,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "rock-smash",
+            "supersonic",
+            "pluck",
+            "roost"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-nicki-route-8",
+      "area": "route-8",
+      "class": "Rising Star",
+      "name": "Nicki",
+      "party": [
+        {
+          "species": 241,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "stomp",
+            "milk-drink",
+            "bide",
+            "rollout"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "scientist-tyrone-route-8",
+      "area": "route-8",
+      "class": "Scientist",
+      "name": "Tyrone",
+      "party": [
+        {
+          "species": 566,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "double-team",
+            "scary-face",
+            "pluck",
+            "ancient-power"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 410,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "taunt",
+            "metal-sound",
+            "take-down",
+            "iron-defense"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "golfer-maile-route-8",
+      "area": "route-8",
+      "class": "Golfer",
+      "name": "Maile",
+      "party": [
+        {
+          "species": 52,
+          "form": 1,
+          "level": 20,
+          "moves": [
+            "bite",
+            "fake-out",
+            "fury-swipes",
+            "screech"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "golfer-alan-route-8",
+      "area": "route-8",
+      "class": "Golfer",
+      "name": "Alan",
+      "party": [
+        {
+          "species": 744,
+          "form": 0,
+          "level": 20,
+          "moves": [
+            "bite",
+            "howl",
+            "rock-throw",
+            "odor-sleuth"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-guy-route-8",
+      "area": "route-8",
+      "class": "Black Belt",
+      "name": "Guy",
+      "party": [
+        {
+          "species": 66,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "karate-chop",
+            "leer"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-samuel-route-8",
+      "area": "route-8",
+      "class": "Preschooler",
+      "name": "Samuel",
+      "party": [
+        {
+          "species": 66,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "karate-chop",
+            "foresight"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-eileen-route-8",
+      "area": "route-8",
+      "class": "Ace Trainer",
+      "name": "Eileen",
+      "party": [
+        {
+          "species": 278,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "air-cutter",
+            "water-pulse",
+            "quick-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 22,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "aerial-ace",
+            "pursuit",
+            "fury-attack"
+          ],
+          "ability": null,
+          "item": "flyinium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "police-officer-haruki-route-9",
+      "area": "route-9",
+      "class": "Police Officer",
+      "name": "Haruki",
+      "party": [
+        {
+          "species": 58,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "flame-wheel",
+            "reversal",
+            "fire-fang",
+            "take-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-mike-route-9",
+      "area": "route-9",
+      "class": "Fisherman",
+      "name": "Mike",
+      "party": [
+        {
+          "species": 170,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "water-gun",
+            "confuse-ray",
+            "bubble-beam",
+            "spark"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "firefighter-alex-route-10",
+      "area": "route-10",
+      "class": "Firefighter",
+      "name": "Alex",
+      "party": [
+        {
+          "species": 61,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "double-slap",
+            "rain-dance",
+            "body-slam",
+            "bubble-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "beauty-andrea-route-10",
+      "area": "route-10",
+      "class": "Beauty",
+      "name": "Andrea",
+      "party": [
+        {
+          "species": 762,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "razor-leaf",
+            "sweet-scent",
+            "magical-leaf",
+            "teeter-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "police-officer-mitchell-route-10",
+      "area": "route-10",
+      "class": "Police Officer",
+      "name": "Mitchell",
+      "party": [
+        {
+          "species": 58,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "reversal",
+            "fire-fang",
+            "take-down",
+            "flame-burst"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-10",
+      "area": "route-10",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 42,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "confuse-ray",
+            "air-cutter",
+            "swift",
+            "poison-fang"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-10-2",
+      "area": "route-10",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 20,
+          "form": 1,
+          "level": 27,
+          "moves": [
+            "pursuit",
+            "hyper-fang",
+            "assurance",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youth-athlete-alyssa-route-11",
+      "area": "route-11",
+      "class": "Youth Athlete",
+      "name": "Alyssa",
+      "party": [
+        {
+          "species": 507,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "helping-hand",
+            "take-down",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youth-athlete-sho-route-11",
+      "area": "route-11",
+      "class": "Youth Athlete",
+      "name": "Sho",
+      "party": [
+        {
+          "species": 662,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "ember",
+            "peck",
+            "quick-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-hayden-route-11",
+      "area": "route-11",
+      "class": "Preschooler",
+      "name": "Hayden",
+      "party": [
+        {
+          "species": 759,
+          "form": 0,
+          "level": 26,
+          "moves": [
+            "baby-doll-eyes",
+            "brutal-swing",
+            "flail",
+            "payback"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-clayton-route-11",
+      "area": "route-11",
+      "class": "Black Belt",
+      "name": "Clayton",
+      "party": [
+        {
+          "species": 297,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "whirlwind",
+            "knock-off",
+            "vital-throw",
+            "belly-drum"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-guy-lane-route-12",
+      "area": "route-12",
+      "class": "Punk Guy",
+      "name": "Lane",
+      "party": [
+        {
+          "species": 552,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "mud-slap",
+            "embargo",
+            "swagger",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-girl-yoko-route-12",
+      "area": "route-12",
+      "class": "Punk Girl",
+      "name": "Yoko",
+      "party": [
+        {
+          "species": 674,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "comet-punch",
+            "slash",
+            "circle-throw",
+            "vital-throw"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-leilani-route-12",
+      "area": "route-12",
+      "class": "Rising Star",
+      "name": "Leilani",
+      "party": [
+        {
+          "species": 564,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "ancient-power",
+            "crunch",
+            "wide-guard",
+            "brine"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-matthew-route-12",
+      "area": "route-12",
+      "class": "Rising Star",
+      "name": "Matthew",
+      "party": [
+        {
+          "species": 408,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "take-down",
+            "scary-face",
+            "assurance",
+            "chip-away"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "scientist-jayson-route-12",
+      "area": "route-12",
+      "class": "Scientist",
+      "name": "Jayson",
+      "party": [
+        {
+          "species": 137,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "psybeam",
+            "agility",
+            "recover",
+            "magnet-rise"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 82,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "spark",
+            "mirror-shot",
+            "metal-sound",
+            "electro-ball"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "collector-andrew-route-12",
+      "area": "route-12",
+      "class": "Collector",
+      "name": "Andrew",
+      "party": [
+        {
+          "species": 166,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "silver-wind",
+            "light-screen",
+            "reflect",
+            "mach-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 127,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "x-scissor",
+            "brick-break",
+            "swords-dance"
+          ],
+          "ability": null,
+          "item": "buginium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-keoni-route-14",
+      "area": "route-14",
+      "class": "Swimmer",
+      "name": "Keoni",
+      "party": [
+        {
+          "species": 771,
+          "form": 0,
+          "level": 31,
+          "moves": [
+            "counter",
+            "purify",
+            "curse",
+            "gastro-acid"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-hisato-route-14",
+      "area": "route-14",
+      "class": "Fisherman",
+      "name": "Hisato",
+      "party": [
+        {
+          "species": 349,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "splash",
+            "tackle",
+            "flail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 130,
+          "form": 0,
+          "level": 31,
+          "moves": [
+            "leer",
+            "twister",
+            "ice-fang",
+            "aqua-tail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "collector-kawika-route-14",
+      "area": "route-14",
+      "class": "Collector",
+      "name": "Kawika",
+      "party": [
+        {
+          "species": 777,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "spark",
+            "nuzzle",
+            "magnet-rise",
+            "discharge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 444,
+          "form": 0,
+          "level": 31,
+          "moves": [
+            "sandstorm",
+            "take-down",
+            "sand-tomb",
+            "slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-yuki-route-15",
+      "area": "route-15",
+      "class": "Ace Trainer",
+      "name": "Yuki",
+      "party": [
+        {
+          "species": 27,
+          "form": 1,
+          "level": 32,
+          "moves": [
+            "fury-swipes",
+            "iron-defense",
+            "slash",
+            "iron-head"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 105,
+          "form": 1,
+          "level": 33,
+          "moves": [
+            "bonemerang",
+            "will-o-wisp",
+            "shadow-bone",
+            "thrash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-15",
+      "area": "route-15",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 96,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "meditate",
+            "psybeam",
+            "headbutt",
+            "psych-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-jared-route-15",
+      "area": "route-15",
+      "class": "Swimmer",
+      "name": "Jared",
+      "party": [
+        {
+          "species": 73,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "acid-spray",
+            "bubble-beam",
+            "barrier",
+            "poison-jab"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-karla-route-15",
+      "area": "route-15",
+      "class": "Ace Trainer",
+      "name": "Karla",
+      "party": [
+        {
+          "species": 37,
+          "form": 1,
+          "level": 34,
+          "moves": [
+            "hex",
+            "aurora-beam",
+            "extrasensory",
+            "safeguard"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 93,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "confuse-ray",
+            "sucker-punch",
+            "payback",
+            "shadow-ball"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 40,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "sing",
+            "defense-curl",
+            "disable",
+            "double-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-yumi-route-15",
+      "area": "route-15",
+      "class": "Swimmer",
+      "name": "Yumi",
+      "party": [
+        {
+          "species": 80,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "disable",
+            "headbutt",
+            "water-pulse",
+            "zen-headbutt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-jake-route-15",
+      "area": "route-15",
+      "class": "Swimmer",
+      "name": "Jake",
+      "party": [
+        {
+          "species": 55,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "screech",
+            "zen-headbutt",
+            "aqua-tail",
+            "soak"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-alexandria-route-15",
+      "area": "route-15",
+      "class": "Swimmer",
+      "name": "Alexandria",
+      "party": [
+        {
+          "species": 370,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "attract",
+            "heart-stamp",
+            "flail",
+            "sweet-kiss"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 222,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "lucky-chant",
+            "brine",
+            "iron-defense",
+            "rock-blast"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 594,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "protect",
+            "water-pulse",
+            "wake-up-slap",
+            "soak"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "trial-guide-katrina-route-15",
+      "area": "route-15",
+      "class": "Trial Guide",
+      "name": "Katrina",
+      "party": [
+        {
+          "species": 707,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "mirror-shot",
+            "draining-kiss",
+            "spikes"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 227,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "steel-wing",
+            "feint",
+            "fury-attack"
+          ],
+          "ability": null,
+          "item": "steelium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "scientist-reid-route-16",
+      "area": "route-16",
+      "class": "Scientist",
+      "name": "Reid",
+      "party": [
+        {
+          "species": 737,
+          "form": 0,
+          "level": 32,
+          "moves": [
+            "spark",
+            "acrobatics",
+            "crunch",
+            "x-scissor"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 89,
+          "form": 1,
+          "level": 33,
+          "moves": [
+            "minimize",
+            "fling",
+            "knock-off",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 42,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "air-cutter",
+            "swift",
+            "poison-fang",
+            "mean-look"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17-2",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 747,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "toxic",
+            "venoshock",
+            "spike-cannon",
+            "recover"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 753,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "ingrain",
+            "leaf-blade",
+            "synthesis",
+            "slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17-3",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 757,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "double-slap",
+            "flame-burst",
+            "toxic",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17-4",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 19,
+          "form": 1,
+          "level": 33,
+          "moves": [
+            "crunch",
+            "sucker-punch",
+            "super-fang",
+            "double-edge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 20,
+          "form": 1,
+          "level": 34,
+          "moves": [
+            "assurance",
+            "crunch",
+            "sucker-punch",
+            "super-fang"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17-5",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 93,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "confuse-ray",
+            "sucker-punch",
+            "payback",
+            "shadow-ball"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-route-17-6",
+      "area": "route-17",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 96,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "meditate",
+            "psybeam",
+            "headbutt",
+            "psych-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-hunter-route-15",
+      "area": "route-15",
+      "class": "Preschooler",
+      "name": "Hunter",
+      "party": [
+        {
+          "species": 239,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "thunder-wave",
+            "electro-ball",
+            "light-screen",
+            "thunder-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 51,
+          "form": 1,
+          "level": 37,
+          "moves": [
+            "sucker-punch",
+            "mud-bomb",
+            "earth-power",
+            "dig"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 705,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "dragon-breath",
+            "rain-dance",
+            "flail",
+            "body-slam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-2",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 507,
+          "form": 0,
+          "level": 36,
+          "moves": [
+            "work-up",
+            "crunch",
+            "roar",
+            "retaliate"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 457,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "water-pulse",
+            "captivate",
+            "safeguard",
+            "aqua-ring"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-3",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 372,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "focus-energy",
+            "crunch",
+            "dragon-claw",
+            "zen-headbutt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 732,
+          "form": 0,
+          "level": 36,
+          "moves": [
+            "roost",
+            "fury-attack",
+            "screech",
+            "drill-peck"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-4",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 57,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "cross-chop",
+            "assurance",
+            "punishment",
+            "thrash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-5",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 47,
+          "form": 0,
+          "level": 36,
+          "moves": [
+            "absorb",
+            "fury-cutter",
+            "spore",
+            "slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 426,
+          "form": 0,
+          "level": 36,
+          "moves": [
+            "stockpile",
+            "hex",
+            "swallow",
+            "spit-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 329,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "earth-power",
+            "bug-buzz",
+            "earthquake",
+            "sandstorm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-6",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 279,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "fling",
+            "stockpile",
+            "swallow",
+            "spit-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-7",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 750,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "bide",
+            "high-horsepower",
+            "iron-defense",
+            "heavy-slam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-8",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 125,
+          "form": 0,
+          "level": 38,
+          "moves": [
+            "electro-ball",
+            "light-screen",
+            "thunder-punch",
+            "discharge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-9",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 126,
+          "form": 0,
+          "level": 38,
+          "moves": [
+            "flame-burst",
+            "confuse-ray",
+            "fire-punch",
+            "lava-plume"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-10",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 166,
+          "form": 0,
+          "level": 38,
+          "moves": [
+            "light-screen",
+            "reflect",
+            "bug-buzz",
+            "air-slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-11",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 89,
+          "form": 1,
+          "level": 37,
+          "moves": [
+            "fling",
+            "knock-off",
+            "crunch",
+            "screech"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-12",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 82,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "mirror-shot",
+            "metal-sound",
+            "electro-ball",
+            "flash-cannon"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-13",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 233,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "recover",
+            "magnet-rise",
+            "signal-beam",
+            "recycle"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-14",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 583,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "taunt",
+            "mirror-shot",
+            "acid-armor",
+            "ice-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "aether-foundation-employee-aether-paradise-15",
+      "area": "aether-paradise",
+      "class": "Aether Foundation",
+      "name": "Employee",
+      "party": [
+        {
+          "species": 67,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "vital-throw",
+            "wake-up-slap",
+            "dual-chop",
+            "submission"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-aether-paradise",
+      "area": "aether-paradise",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 42,
+          "form": 0,
+          "level": 37,
+          "moves": [
+            "swift",
+            "poison-fang",
+            "mean-look",
+            "leech-life"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-aether-paradise-2",
+      "area": "aether-paradise",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 20,
+          "form": 1,
+          "level": 37,
+          "moves": [
+            "assurance",
+            "crunch",
+            "sucker-punch",
+            "super-fang"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-vernon-akala-outskirts",
+      "area": "akala-outskirts",
+      "class": "Fisherman",
+      "name": "Vernon",
+      "party": [
+        {
+          "species": 120,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "psywave",
+            "swift",
+            "bubble-beam",
+            "camouflage"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 130,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "bite",
+            "thrash",
+            "leer"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-kenji-akala-outskirts",
+      "area": "akala-outskirts",
+      "class": "Black Belt",
+      "name": "Kenji",
+      "party": [
+        {
+          "species": 297,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "force-palm",
+            "whirlwind",
+            "knock-off",
+            "vital-throw"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "collector-raymond-ancient-poni-path",
+      "area": "ancient-poni-path",
+      "class": "Collector",
+      "name": "Raymond",
+      "party": [
+        {
+          "species": 776,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "flamethrower",
+            "body-slam",
+            "shell-smash",
+            "dragon-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 780,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "dragon-breath",
+            "safeguard",
+            "extrasensory",
+            "dragon-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-ancient-poni-path",
+      "area": "ancient-poni-path",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 753,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "synthesis",
+            "slash",
+            "sweet-scent",
+            "solar-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-ancient-poni-path-2",
+      "area": "ancient-poni-path",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 757,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "toxic",
+            "nasty-plot",
+            "venoshock",
+            "flamethrower"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 747,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "spike-cannon",
+            "recover",
+            "poison-jab",
+            "venom-drench"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 93,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "payback",
+            "shadow-ball",
+            "dream-eater",
+            "dark-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 42,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "mean-look",
+            "leech-life",
+            "haze",
+            "venoshock"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 20,
+          "form": 1,
+          "level": 44,
+          "moves": [
+            "sucker-punch",
+            "super-fang",
+            "double-edge",
+            "endeavor"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-trainer-red-battle-tree",
+      "area": "battle-tree",
+      "class": "Pokémon Trainer",
+      "name": "Red",
+      "party": [
+        {
+          "species": 25,
+          "form": 0,
+          "level": 70,
+          "moves": [
+            "volt-tackle",
+            "quick-attack",
+            "light-screen",
+            "nuzzle"
+          ],
+          "ability": null,
+          "item": "light-ball",
+          "tera_type": null
+        },
+        {
+          "species": 131,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "surf",
+            "blizzard",
+            "ice-shard",
+            "psychic"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 143,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "body-slam",
+            "heavy-slam",
+            "crunch",
+            "high-horsepower"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 3,
+          "form": 0,
+          "level": 66,
+          "moves": [
+            "leaf-storm",
+            "leech-seed",
+            "sludge-bomb",
+            "bulldoze"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 6,
+          "form": 0,
+          "level": 66,
+          "moves": [
+            "fire-blast",
+            "air-slash",
+            "focus-blast",
+            "will-o-wisp"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 9,
+          "form": 0,
+          "level": 66,
+          "moves": [
+            "hydro-pump",
+            "flash-cannon",
+            "dark-pulse",
+            "ice-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-trainer-blue-battle-tree",
+      "area": "battle-tree",
+      "class": "Pokémon Trainer",
+      "name": "Blue",
+      "party": [
+        {
+          "species": 65,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "psychic",
+            "future-sight",
+            "shadow-ball",
+            "reflect"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 68,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "cross-chop",
+            "bulk-up",
+            "knock-off",
+            "poison-jab"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 142,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "rock-slide",
+            "crunch",
+            "iron-head",
+            "sky-drop"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 103,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "leaf-storm",
+            "psychic",
+            "sludge-bomb",
+            "hypnosis"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 59,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "extreme-speed",
+            "flare-blitz",
+            "thunder-fang",
+            "bulldoze"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 130,
+          "form": 0,
+          "level": 65,
+          "moves": [
+            "aqua-tail",
+            "crunch",
+            "ice-fang",
+            "dragon-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-berry-fields",
+      "area": "berry-fields",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 96,
+          "form": 0,
+          "level": 10,
+          "moves": [
+            "pound"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-shane-blush-mountain",
+      "area": "blush-mountain",
+      "class": "Office Worker",
+      "name": "Shane",
+      "party": [
+        {
+          "species": 54,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "disable",
+            "screech",
+            "zen-headbutt",
+            "aqua-tail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 22,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "aerial-ace",
+            "mirror-move",
+            "assurance",
+            "agility"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "espeon-user-ishaan-blush-mountain",
+      "area": "blush-mountain",
+      "class": "Espeon User",
+      "name": "Ishaan",
+      "party": [
+        {
+          "species": 196,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "morning-sun",
+            "psychic",
+            "last-resort",
+            "power-swap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-ernest-brooklet-hill",
+      "area": "brooklet-hill",
+      "class": "Fisherman",
+      "name": "Ernest",
+      "party": [
+        {
+          "species": 339,
+          "form": 0,
+          "level": 16,
+          "moves": [
+            "water-sport",
+            "water-gun",
+            "mud-bomb",
+            "amnesia"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 118,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "supersonic",
+            "horn-attack",
+            "flail",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-mikiko-brooklet-hill",
+      "area": "brooklet-hill",
+      "class": "Backpacker",
+      "name": "Mikiko",
+      "party": [
+        {
+          "species": 661,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "quick-attack",
+            "peck",
+            "agility",
+            "flail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-herbert-brooklet-hill",
+      "area": "brooklet-hill",
+      "class": "Fisherman",
+      "name": "Herbert",
+      "party": [
+        {
+          "species": 60,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "water-gun",
+            "hypnosis",
+            "bubble",
+            "double-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-carl-brooklet-hill",
+      "area": "brooklet-hill",
+      "class": "Fisherman",
+      "name": "Carl",
+      "party": [
+        {
+          "species": 129,
+          "form": 0,
+          "level": 16,
+          "moves": [
+            "splash",
+            "tackle"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 129,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "splash",
+            "tackle"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "fisherman-hal-brooklet-hill",
+      "area": "brooklet-hill",
+      "class": "Fisherman",
+      "name": "Hal",
+      "party": [
+        {
+          "species": 72,
+          "form": 0,
+          "level": 17,
+          "moves": [
+            "constrict",
+            "acid",
+            "toxic-spikes",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "worker-frank-diglett-tunnel",
+      "area": "diglett-tunnel",
+      "class": "Worker",
+      "name": "Frank",
+      "party": [
+        {
+          "species": 50,
+          "form": 1,
+          "level": 22,
+          "moves": [
+            "mud-slap",
+            "magnitude",
+            "bulldoze",
+            "sucker-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "worker-vaclav-diglett-tunnel",
+      "area": "diglett-tunnel",
+      "class": "Worker",
+      "name": "Vaclav",
+      "party": [
+        {
+          "species": 66,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "low-sweep",
+            "seismic-toss",
+            "revenge",
+            "knock-off"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-diglett-tunnel",
+      "area": "diglett-tunnel",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 757,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "sweet-scent",
+            "dragon-rage",
+            "smog",
+            "double-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-diglett-tunnel-2",
+      "area": "diglett-tunnel",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 753,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "leafage",
+            "razor-leaf",
+            "growth",
+            "ingrain"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "worker-jeff-diglett-tunnel",
+      "area": "diglett-tunnel",
+      "class": "Worker",
+      "name": "Jeff",
+      "party": [
+        {
+          "species": 524,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "headbutt",
+            "rock-blast",
+            "mud-slap",
+            "iron-defense"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 749,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "bulldoze",
+            "double-kick",
+            "stomp",
+            "bide"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-greg-diglett-tunnel",
+      "area": "diglett-tunnel",
+      "class": "Black Belt",
+      "name": "Greg",
+      "party": [
+        {
+          "species": 297,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "force-palm",
+            "knock-off"
+          ],
+          "ability": null,
+          "item": "fightinium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-logan-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Logan",
+      "party": [
+        {
+          "species": 746,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "brine",
+            "aqua-ring",
+            "tearful-look",
+            "take-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-alicia-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Alicia",
+      "party": [
+        {
+          "species": 54,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "water-pulse",
+            "disable",
+            "screech",
+            "zen-headbutt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-lawrence-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Lawrence",
+      "party": [
+        {
+          "species": 278,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "mist",
+            "water-pulse",
+            "quick-attack",
+            "air-cutter"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 339,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "water-pulse",
+            "magnitude",
+            "rest",
+            "snore"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-laura-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Laura",
+      "party": [
+        {
+          "species": 456,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "attract",
+            "rain-dance",
+            "gust",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 90,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "icicle-spear",
+            "protect",
+            "leer",
+            "clamp"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-roddy-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Roddy",
+      "party": [
+        {
+          "species": 130,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "bite",
+            "thrash",
+            "leer",
+            "twister"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-chelsea-hano-beach",
+      "area": "hano-beach",
+      "class": "Swimmer",
+      "name": "Chelsea",
+      "party": [
+        {
+          "species": 771,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "safeguard",
+            "counter",
+            "purify",
+            "curse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "leafeon-user-linnea-hano-beach",
+      "area": "hano-beach",
+      "class": "Leafeon User",
+      "name": "Linnea",
+      "party": [
+        {
+          "species": 470,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "synthesis",
+            "sunny-day",
+            "last-resort",
+            "leaf-blade"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "golfer-tara-hano-grand-resort",
+      "area": "hano-grand-resort",
+      "class": "Golfer",
+      "name": "Tara",
+      "party": [
+        {
+          "species": 741,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "feather-dance",
+            "double-slap",
+            "air-cutter"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "golfer-tina-hano-grand-resort",
+      "area": "hano-grand-resort",
+      "class": "Golfer",
+      "name": "Tina",
+      "party": [
+        {
+          "species": 741,
+          "form": 0,
+          "level": 25,
+          "moves": [
+            "feather-dance",
+            "double-slap",
+            "air-cutter"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-roger-hano-grand-resort",
+      "area": "hano-grand-resort",
+      "class": "Veteran",
+      "name": "Roger",
+      "party": [
+        {
+          "species": 732,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "echoed-voice",
+            "supersonic",
+            "screech",
+            "growl"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "gentleman-stanley-hauoli-cemetery",
+      "area": "hauoli-cemetery",
+      "class": "Gentleman",
+      "name": "Stanley",
+      "party": [
+        {
+          "species": 296,
+          "form": 0,
+          "level": 9,
+          "moves": [
+            "tackle",
+            "focus-energy",
+            "sand-attack",
+            "arm-thrust"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-ikue-hauoli-cemetery",
+      "area": "hauoli-cemetery",
+      "class": "Pokémon Breeder",
+      "name": "Ikue",
+      "party": [
+        {
+          "species": 25,
+          "form": 0,
+          "level": 9,
+          "moves": [
+            "tail-whip",
+            "thunder-shock",
+            "growl",
+            "play-nice"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-jeremy-hauoli-cemetery",
+      "area": "hauoli-cemetery",
+      "class": "Office Worker",
+      "name": "Jeremy",
+      "party": [
+        {
+          "species": 50,
+          "form": 1,
+          "level": 9,
+          "moves": [
+            "sand-attack",
+            "metal-claw",
+            "growl",
+            "astonish"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "umbreon-user-braiden-hauoli-cemetery",
+      "area": "hauoli-cemetery",
+      "class": "Umbreon User",
+      "name": "Braiden",
+      "party": [
+        {
+          "species": 197,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "moonlight",
+            "mean-look",
+            "last-resort",
+            "guard-swap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-amy-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Sightseer",
+      "name": "Amy",
+      "party": [
+        {
+          "species": 50,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "metal-claw",
+            "growl",
+            "astonish",
+            "mud-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-amy-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Sightseer",
+      "name": "Amy",
+      "party": [
+        {
+          "species": 51,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "dig",
+            "slash",
+            "earthquake",
+            "fissure"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-george-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Sightseer",
+      "name": "George",
+      "party": [
+        {
+          "species": 88,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "poison-gas",
+            "harden",
+            "bite",
+            "disable"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-george-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Sightseer",
+      "name": "George",
+      "party": [
+        {
+          "species": 89,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "screech",
+            "gunk-shot",
+            "acid-armor",
+            "belch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "gentleman-ronald-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Gentleman",
+      "name": "Ronald",
+      "party": [
+        {
+          "species": 731,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "growl",
+            "echoed-voice",
+            "rock-smash",
+            "supersonic"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "gentleman-ronald-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Gentleman",
+      "name": "Ronald",
+      "party": [
+        {
+          "species": 733,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "drill-peck",
+            "bullet-seed",
+            "feather-dance",
+            "hyper-voice"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "cook-carver-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Cook",
+      "name": "Carver",
+      "party": [
+        {
+          "species": 54,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "tail-whip",
+            "water-gun",
+            "confusion",
+            "fury-swipes"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "cook-carver-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Cook",
+      "name": "Carver",
+      "party": [
+        {
+          "species": 55,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "psych-up",
+            "amnesia",
+            "hydro-pump",
+            "wonder-room"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "madame-kathleen-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Madame",
+      "name": "Kathleen",
+      "party": [
+        {
+          "species": 225,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "present",
+            "drill-peck"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "madame-kathleen-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Madame",
+      "name": "Kathleen",
+      "party": [
+        {
+          "species": 225,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "present",
+            "drill-peck"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-walter-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Black Belt",
+      "name": "Walter",
+      "party": [
+        {
+          "species": 296,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "sand-attack",
+            "arm-thrust",
+            "fake-out",
+            "force-palm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-walter-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Black Belt",
+      "name": "Walter",
+      "party": [
+        {
+          "species": 297,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "endure",
+            "close-combat",
+            "reversal",
+            "heavy-slam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-savannah-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Pokémon Breeder",
+      "name": "Savannah",
+      "party": [
+        {
+          "species": 25,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "growl",
+            "play-nice",
+            "quick-attack",
+            "electro-ball"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-savannah-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Pokémon Breeder",
+      "name": "Savannah",
+      "party": [
+        {
+          "species": 26,
+          "form": 1,
+          "level": 55,
+          "moves": [
+            "thunder-shock",
+            "tail-whip",
+            "quick-attack",
+            "thunderbolt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-cody-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Office Worker",
+      "name": "Cody",
+      "party": [
+        {
+          "species": 81,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "thunder-shock",
+            "magnet-bomb",
+            "thunder-wave",
+            "light-screen"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-cody-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Office Worker",
+      "name": "Cody",
+      "party": [
+        {
+          "species": 462,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "screech",
+            "discharge",
+            "lock-on",
+            "magnet-rise"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-kristen-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Office Worker",
+      "name": "Kristen",
+      "party": [
+        {
+          "species": 703,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "harden",
+            "rock-throw",
+            "sharpen",
+            "smack-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-kristen-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Office Worker",
+      "name": "Kristen",
+      "party": [
+        {
+          "species": 703,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "skill-swap",
+            "power-gem",
+            "stone-edge",
+            "moonblast"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-hannah-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Preschooler",
+      "name": "Hannah",
+      "party": [
+        {
+          "species": 425,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "minimize",
+            "astonish",
+            "gust",
+            "focus-energy"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-hannah-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Preschooler",
+      "name": "Hannah",
+      "party": [
+        {
+          "species": 426,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "spit-up",
+            "shadow-ball",
+            "amnesia",
+            "baton-pass"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-kainoa-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Rising Star",
+      "name": "Kainoa",
+      "party": [
+        {
+          "species": 371,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "ember",
+            "leer",
+            "bite",
+            "dragon-breath"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-kainoa-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Rising Star",
+      "name": "Kainoa",
+      "party": [
+        {
+          "species": 373,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "dragon-claw",
+            "zen-headbutt",
+            "scary-face",
+            "flamethrower"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "beauty-carolyn-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Beauty",
+      "name": "Carolyn",
+      "party": [
+        {
+          "species": 742,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "fairy-wind",
+            "stun-spore",
+            "struggle-bug",
+            "silver-wind"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "beauty-carolyn-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Beauty",
+      "name": "Carolyn",
+      "party": [
+        {
+          "species": 743,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "bug-buzz",
+            "dazzling-gleam",
+            "aromatherapy",
+            "quiver-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-salla-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Lass",
+      "name": "Salla",
+      "party": [
+        {
+          "species": 548,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "growth",
+            "leech-seed",
+            "sleep-powder",
+            "mega-drain"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-salla-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Lass",
+      "name": "Salla",
+      "party": [
+        {
+          "species": 549,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "teeter-dance",
+            "quiver-dance",
+            "petal-dance",
+            "petal-blizzard"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-kai-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Youngster",
+      "name": "Kai",
+      "party": [
+        {
+          "species": 737,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "string-shot",
+            "mud-slap",
+            "bite",
+            "bug-bite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-kai-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Youngster",
+      "name": "Kai",
+      "party": [
+        {
+          "species": 738,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "bug-buzz",
+            "dig",
+            "zap-cannon",
+            "agility"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-tori-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Ace Trainer",
+      "name": "Tori",
+      "party": [
+        {
+          "species": 58,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "ember",
+            "leer",
+            "odor-sleuth",
+            "helping-hand"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-tori-hauoli-city-2",
+      "area": "hauoli-city",
+      "class": "Ace Trainer",
+      "name": "Tori",
+      "party": [
+        {
+          "species": 59,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "roar",
+            "odor-sleuth",
+            "fire-fang",
+            "extreme-speed"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-hauoli-city",
+      "area": "hauoli-city",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 41,
+          "form": 0,
+          "level": 8,
+          "moves": [
+            "absorb",
+            "supersonic",
+            "astonish"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "flareon-user-chad-heahea-city",
+      "area": "heahea-city",
+      "class": "Flareon User",
+      "name": "Chad",
+      "party": [
+        {
+          "species": 136,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "smog",
+            "lava-plume",
+            "last-resort",
+            "flare-blitz"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "glaceon-user-rea-iki-town",
+      "area": "iki-town",
+      "class": "Glaceon User",
+      "name": "Rea",
+      "party": [
+        {
+          "species": 471,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "mirror-coat",
+            "hail",
+            "last-resort",
+            "blizzard"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-harper-konikoni-city",
+      "area": "konikoni-city",
+      "class": "Preschooler",
+      "name": "Harper",
+      "party": [
+        {
+          "species": 370,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "draining-kiss",
+            "water-pulse",
+            "charm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-sarah-konikoni-city",
+      "area": "konikoni-city",
+      "class": "Preschooler",
+      "name": "Sarah",
+      "party": [
+        {
+          "species": 222,
+          "form": 0,
+          "level": 24,
+          "moves": [
+            "ancient-power",
+            "bubble-beam",
+            "recover"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "jolteon-user-jane-malie-city",
+      "area": "malie-city",
+      "class": "Jolteon User",
+      "name": "Jane",
+      "party": [
+        {
+          "species": 135,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "thunder-wave",
+            "discharge",
+            "last-resort",
+            "thunder"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "janitor-melvin-malie-city",
+      "area": "malie-city",
+      "class": "Janitor",
+      "name": "Melvin",
+      "party": [
+        {
+          "species": 568,
+          "form": 0,
+          "level": 26,
+          "moves": [
+            "sludge",
+            "stockpile",
+            "swallow",
+            "take-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 568,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "sludge",
+            "stockpile",
+            "swallow",
+            "take-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "janitor-shawn-malie-city",
+      "area": "malie-city",
+      "class": "Janitor",
+      "name": "Shawn",
+      "party": [
+        {
+          "species": 89,
+          "form": 1,
+          "level": 27,
+          "moves": [
+            "acid-spray",
+            "poison-fang",
+            "minimize",
+            "fling"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-chase-malie-city",
+      "area": "malie-city",
+      "class": "Ace Trainer",
+      "name": "Chase",
+      "party": [
+        {
+          "species": 88,
+          "form": 1,
+          "level": 29,
+          "moves": [
+            "poison-fang",
+            "minimize",
+            "fling",
+            "knock-off"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-mitch-malie-garden",
+      "area": "malie-garden",
+      "class": "Sightseer",
+      "name": "Mitch",
+      "party": [
+        {
+          "species": 53,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "fury-swipes",
+            "screech",
+            "feint-attack",
+            "taunt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 105,
+          "form": 0,
+          "level": 26,
+          "moves": [
+            "leer",
+            "focus-energy",
+            "bonemerang",
+            "rage"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-ailey-malie-garden",
+      "area": "malie-garden",
+      "class": "Preschooler",
+      "name": "Ailey",
+      "party": [
+        {
+          "species": 173,
+          "form": 0,
+          "level": 26,
+          "moves": [
+            "sing",
+            "sweet-kiss",
+            "copycat",
+            "magical-leaf"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-akali-malie-garden",
+      "area": "malie-garden",
+      "class": "Sightseer",
+      "name": "Akali",
+      "party": [
+        {
+          "species": 20,
+          "form": 0,
+          "level": 26,
+          "moves": [
+            "pursuit",
+            "hyper-fang",
+            "assurance",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 26,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "thunder-shock",
+            "tail-whip",
+            "quick-attack",
+            "thunderbolt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-elijah-malie-garden",
+      "area": "malie-garden",
+      "class": "Rising Star",
+      "name": "Elijah",
+      "party": [
+        {
+          "species": 10,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "tackle",
+            "string-shot",
+            "bug-bite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 13,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "poison-sting",
+            "string-shot",
+            "bug-bite"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-rika-malie-garden",
+      "area": "malie-garden",
+      "class": "Lass",
+      "name": "Rika",
+      "party": [
+        {
+          "species": 16,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "quick-attack",
+            "whirlwind",
+            "twister",
+            "feather-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 29,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "poison-sting",
+            "fury-swipes",
+            "bite",
+            "helping-hand"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "youngster-tyler-malie-garden",
+      "area": "malie-garden",
+      "class": "Youngster",
+      "name": "Tyler",
+      "party": [
+        {
+          "species": 19,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "hyper-fang",
+            "assurance",
+            "crunch",
+            "sucker-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 23,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "acid",
+            "stockpile",
+            "swallow",
+            "spit-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 41,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "confuse-ray",
+            "air-cutter",
+            "swift",
+            "poison-fang"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-emmy-malie-garden",
+      "area": "malie-garden",
+      "class": "Lass",
+      "name": "Emmy",
+      "party": [
+        {
+          "species": 16,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "quick-attack",
+            "whirlwind",
+            "twister",
+            "feather-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 29,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "poison-sting",
+            "fury-swipes",
+            "bite",
+            "helping-hand"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "rising-star-sean-malie-garden",
+      "area": "malie-garden",
+      "class": "Rising Star",
+      "name": "Sean",
+      "party": [
+        {
+          "species": 56,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "swagger",
+            "cross-chop",
+            "assurance",
+            "punishment"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-don-malie-garden",
+      "area": "malie-garden",
+      "class": "Veteran",
+      "name": "Don",
+      "party": [
+        {
+          "species": 23,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "stockpile",
+            "swallow",
+            "spit-up",
+            "acid-spray"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 41,
+          "form": 0,
+          "level": 31,
+          "moves": [
+            "swift",
+            "poison-fang",
+            "mean-look",
+            "leech-life"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-kelsie-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Kelsie",
+      "party": [
+        {
+          "species": 456,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "water-gun",
+            "attract",
+            "rain-dance",
+            "gust"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-shelby-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Shelby",
+      "party": [
+        {
+          "species": 222,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "recover",
+            "bubble-beam",
+            "refresh",
+            "ancient-power"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-yasu-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Yasu",
+      "party": [
+        {
+          "species": 72,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "constrict",
+            "acid",
+            "toxic-spikes",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-kalani-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Kalani",
+      "party": [
+        {
+          "species": 746,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "helping-hand",
+            "feint-attack",
+            "brine",
+            "aqua-ring"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 339,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "water-gun",
+            "mud-bomb",
+            "amnesia",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-jade-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Jade",
+      "party": [
+        {
+          "species": 118,
+          "form": 0,
+          "level": 13,
+          "moves": [
+            "water-sport",
+            "supersonic",
+            "horn-attack",
+            "flail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-portia-melemele-sea",
+      "area": "melemele-sea",
+      "class": "Swimmer",
+      "name": "Portia",
+      "party": [
+        {
+          "species": 370,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "agility",
+            "draining-kiss",
+            "lucky-chant",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 370,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "agility",
+            "draining-kiss",
+            "lucky-chant",
+            "water-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "gentleman-smith-memorial-hill",
+      "area": "memorial-hill",
+      "class": "Gentleman",
+      "name": "Smith",
+      "party": [
+        {
+          "species": 197,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "baby-doll-eyes",
+            "quick-attack",
+            "confuse-ray",
+            "feint-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "preschooler-liam-memorial-hill",
+      "area": "memorial-hill",
+      "class": "Preschooler",
+      "name": "Liam",
+      "party": [
+        {
+          "species": 39,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "disarming-voice",
+            "disable",
+            "double-slap",
+            "rollout"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 166,
+          "form": 0,
+          "level": 22,
+          "moves": [
+            "reflect",
+            "safeguard",
+            "mach-punch",
+            "silver-wind"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "madame-sayuri-memorial-hill",
+      "area": "memorial-hill",
+      "class": "Madame",
+      "name": "Sayuri",
+      "party": [
+        {
+          "species": 764,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "growth",
+            "wrap",
+            "sweet-kiss",
+            "natural-gift"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-girl-melissa-memorial-hill",
+      "area": "memorial-hill",
+      "class": "Punk Girl",
+      "name": "Melissa",
+      "party": [
+        {
+          "species": 168,
+          "form": 0,
+          "level": 23,
+          "moves": [
+            "scary-face",
+            "night-shade",
+            "shadow-sneak",
+            "fury-swipes"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-memorial-hill",
+      "area": "memorial-hill",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 20,
+          "form": 1,
+          "level": 23,
+          "moves": [
+            "bite",
+            "pursuit",
+            "hyper-fang",
+            "assurance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-jessica-mount-hokulani",
+      "area": "mount-hokulani",
+      "class": "Office Worker",
+      "name": "Jessica",
+      "party": [
+        {
+          "species": 35,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "bestow",
+            "wake-up-slap",
+            "minimize",
+            "stored-power"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-thomas-mount-hokulani",
+      "area": "mount-hokulani",
+      "class": "Hiker",
+      "name": "Thomas",
+      "party": [
+        {
+          "species": 525,
+          "form": 0,
+          "level": 27,
+          "moves": [
+            "rock-blast",
+            "mud-slap",
+            "iron-defense",
+            "smack-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 74,
+          "form": 1,
+          "level": 28,
+          "moves": [
+            "smack-down",
+            "thunder-punch",
+            "self-destruct",
+            "stealth-rock"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "collector-todd-mount-hokulani",
+      "area": "mount-hokulani",
+      "class": "Collector",
+      "name": "Todd",
+      "party": [
+        {
+          "species": 766,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "beat-up",
+            "scary-face",
+            "take-down",
+            "bestow"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 765,
+          "form": 0,
+          "level": 28,
+          "moves": [
+            "stored-power",
+            "psych-up",
+            "feint-attack",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-akira-mount-hokulani",
+      "area": "mount-hokulani",
+      "class": "Veteran",
+      "name": "Akira",
+      "party": [
+        {
+          "species": 359,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "night-slash",
+            "slash",
+            "quick-attack"
+          ],
+          "ability": null,
+          "item": "darkinium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "madame-elizabeth-paniola-ranch",
+      "area": "paniola-ranch",
+      "class": "Madame",
+      "name": "Elizabeth",
+      "party": [
+        {
+          "species": 703,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "harden",
+            "rock-throw",
+            "sharpen",
+            "smack-down"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-glenn-paniola-ranch",
+      "area": "paniola-ranch",
+      "class": "Pokémon Breeder",
+      "name": "Glenn",
+      "party": [
+        {
+          "species": 749,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "mud-sport",
+            "rototiller",
+            "bulldoze",
+            "double-kick"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "gentleman-gerald-paniola-ranch",
+      "area": "paniola-ranch",
+      "class": "Gentleman",
+      "name": "Gerald",
+      "party": [
+        {
+          "species": 302,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "night-shade",
+            "astonish",
+            "fury-swipes",
+            "detect"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-amanda-paniola-ranch",
+      "area": "paniola-ranch",
+      "class": "Pokémon Breeder",
+      "name": "Amanda",
+      "party": [
+        {
+          "species": 506,
+          "form": 0,
+          "level": 14,
+          "moves": [
+            "odor-sleuth",
+            "bite",
+            "baby-doll-eyes",
+            "helping-hand"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 58,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "ember",
+            "leer",
+            "odor-sleuth",
+            "helping-hand"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "pokemon-breeder-wesley-paniola-ranch",
+      "area": "paniola-ranch",
+      "class": "Pokémon Breeder",
+      "name": "Wesley",
+      "party": [
+        {
+          "species": 128,
+          "form": 0,
+          "level": 15,
+          "moves": [
+            "rage",
+            "horn-attack",
+            "scary-face",
+            "pursuit"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 167,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "fury-swipes",
+            "sucker-punch",
+            "spider-web",
+            "agility"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-2",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 88,
+          "form": 1,
+          "level": 34,
+          "moves": [
+            "minimize",
+            "fling",
+            "knock-off",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-3",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 20,
+          "form": 1,
+          "level": 35,
+          "moves": [
+            "assurance",
+            "crunch",
+            "sucker-punch",
+            "super-fang"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-4",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 42,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "swift",
+            "poison-fang",
+            "mean-look",
+            "leech-life"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-5",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 753,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "ingrain",
+            "leaf-blade",
+            "synthesis",
+            "slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 757,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "double-slap",
+            "flame-burst",
+            "toxic",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-6",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 767,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "struggle-bug",
+            "sand-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-jamie-poni-breaker-coast",
+      "area": "poni-breaker-coast",
+      "class": "Sightseer",
+      "name": "Jamie",
+      "party": [
+        {
+          "species": 27,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "dig",
+            "gyro-ball",
+            "swords-dance",
+            "sandstorm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 74,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "earthquake",
+            "explosion",
+            "double-edge",
+            "stone-edge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 37,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "safeguard",
+            "flamethrower",
+            "imprison",
+            "fire-blast"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 75,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "self-destruct",
+            "stealth-rock",
+            "rock-blast",
+            "earthquake"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-kylie-poni-breaker-coast",
+      "area": "poni-breaker-coast",
+      "class": "Swimmer",
+      "name": "Kylie",
+      "party": [
+        {
+          "species": 457,
+          "form": 0,
+          "level": 45,
+          "moves": [
+            "surf"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-ashlyn-poni-breaker-coast",
+      "area": "poni-breaker-coast",
+      "class": "Swimmer",
+      "name": "Ashlyn",
+      "party": [
+        {
+          "species": 171,
+          "form": 0,
+          "level": 45,
+          "moves": [
+            "waterfall"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-noriko-poni-coast",
+      "area": "poni-coast",
+      "class": "Sightseer",
+      "name": "Noriko",
+      "party": [
+        {
+          "species": 38,
+          "form": 0,
+          "level": 58,
+          "moves": [
+            "flamethrower",
+            "quick-attack",
+            "confuse-ray",
+            "safeguard"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 103,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "psyshock",
+            "egg-bomb",
+            "wood-hammer",
+            "leaf-storm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-devin-poni-coast",
+      "area": "poni-coast",
+      "class": "Sightseer",
+      "name": "Devin",
+      "party": [
+        {
+          "species": 28,
+          "form": 0,
+          "level": 58,
+          "moves": [
+            "gyro-ball",
+            "swords-dance",
+            "sandstorm",
+            "earthquake"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 76,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "earthquake",
+            "explosion",
+            "double-edge",
+            "stone-edge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "scientist-kyle-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Scientist",
+      "name": "Kyle",
+      "party": [
+        {
+          "species": 132,
+          "form": 0,
+          "level": 58,
+          "moves": [
+            "transform"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 474,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "discharge",
+            "lock-on",
+            "tri-attack",
+            "magic-coat"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-sheri-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Veteran",
+      "name": "Sheri",
+      "party": [
+        {
+          "species": 461,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "night-slash",
+            "snatch",
+            "punishment",
+            "dark-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 709,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "destiny-bond",
+            "phantom-force",
+            "wood-hammer",
+            "horn-leech"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 467,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "lava-plume",
+            "sunny-day",
+            "flamethrower",
+            "fire-blast"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 784,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "iron-defense",
+            "dragon-claw",
+            "noble-roar",
+            "dragon-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-yuho-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Backpacker",
+      "name": "Yuho",
+      "party": [
+        {
+          "species": 778,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "shadow-claw",
+            "hone-claws",
+            "play-rough",
+            "pain-split"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-guy-troy-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Punk Guy",
+      "name": "Troy",
+      "party": [
+        {
+          "species": 430,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "swagger",
+            "nasty-plot",
+            "foul-play",
+            "night-slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-girl-marie-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Punk Girl",
+      "name": "Marie",
+      "party": [
+        {
+          "species": 745,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "scary-face",
+            "crunch",
+            "rock-climb",
+            "stone-edge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-tracy-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Black Belt",
+      "name": "Tracy",
+      "party": [
+        {
+          "species": 675,
+          "form": 0,
+          "level": 60,
+          "moves": [
+            "entrainment",
+            "parting-shot",
+            "sky-uppercut",
+            "low-sweep"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 68,
+          "form": 0,
+          "level": 60,
+          "moves": [
+            "bulk-up",
+            "cross-chop",
+            "scary-face",
+            "dynamic-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-tsunekazu-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Veteran",
+      "name": "Tsunekazu",
+      "party": [
+        {
+          "species": 746,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "hydro-pump",
+            "ice-beam",
+            "return"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 466,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "thunder-punch",
+            "fire-punch",
+            "quick-attack",
+            "brick-break"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 776,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "fire-blast",
+            "dragon-pulse",
+            "focus-blast",
+            "flash-cannon"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-nobuko-poni-gauntlet",
+      "area": "poni-gauntlet",
+      "class": "Veteran",
+      "name": "Nobuko",
+      "party": [
+        {
+          "species": 764,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "floral-healing",
+            "light-screen",
+            "flower-shield",
+            "draining-kiss"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 594,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "helping-hand",
+            "aqua-jet",
+            "heal-pulse",
+            "soak"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 549,
+          "form": 0,
+          "level": 61,
+          "moves": [
+            "sunny-day",
+            "helping-hand",
+            "after-you",
+            "leaf-storm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-roy-poni-grove",
+      "area": "poni-grove",
+      "class": "Black Belt",
+      "name": "Roy",
+      "party": [
+        {
+          "species": 740,
+          "form": 0,
+          "level": 56,
+          "moves": [
+            "ice-hammer",
+            "iron-defense",
+            "dynamic-punch",
+            "close-combat"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-jackson-poni-grove",
+      "area": "poni-grove",
+      "class": "Ace Trainer",
+      "name": "Jackson",
+      "party": [
+        {
+          "species": 779,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "aqua-tail",
+            "screech",
+            "psychic-fangs",
+            "synchronoise"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 105,
+          "form": 1,
+          "level": 56,
+          "moves": [
+            "fling",
+            "stomping-tantrum",
+            "endeavor",
+            "flare-blitz"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 628,
+          "form": 0,
+          "level": 56,
+          "moves": [
+            "tailwind",
+            "air-slash",
+            "crush-claw",
+            "sky-drop"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-leon-poni-plains",
+      "area": "poni-plains",
+      "class": "Veteran",
+      "name": "Leon",
+      "party": [
+        {
+          "species": 227,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "metal-sound",
+            "air-slash",
+            "autotomize",
+            "night-slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 130,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "dragon-dance",
+            "hurricane",
+            "rain-dance",
+            "hyper-beam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 738,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "bug-buzz",
+            "dig",
+            "zap-cannon",
+            "agility"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-ryan-poni-plains",
+      "area": "poni-plains",
+      "class": "Hiker",
+      "name": "Ryan",
+      "party": [
+        {
+          "species": 745,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "scary-face",
+            "crunch",
+            "rock-climb",
+            "stone-edge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 526,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "stealth-rock",
+            "sandstorm",
+            "stone-edge",
+            "explosion"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-angela-poni-plains",
+      "area": "poni-plains",
+      "class": "Ace Trainer",
+      "name": "Angela",
+      "party": [
+        {
+          "species": 91,
+          "form": 0,
+          "level": 58,
+          "moves": [
+            "aurora-beam",
+            "spike-cannon",
+            "spikes",
+            "icicle-crash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 754,
+          "form": 0,
+          "level": 59,
+          "moves": [
+            "slash",
+            "sweet-scent",
+            "solar-blade",
+            "sunny-day"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-cole-poni-plains",
+      "area": "poni-plains",
+      "class": "Ace Trainer",
+      "name": "Cole",
+      "party": [
+        {
+          "species": 780,
+          "form": 0,
+          "level": 56,
+          "moves": [
+            "dragon-pulse",
+            "hyper-voice",
+            "extrasensory",
+            "light-screen"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 706,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "dragon-pulse",
+            "muddy-water",
+            "feint"
+          ],
+          "ability": null,
+          "item": "dragonium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-kekoa-poni-wilds",
+      "area": "poni-wilds",
+      "class": "Ace Trainer",
+      "name": "Kekoa",
+      "party": [
+        {
+          "species": 227,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "agility",
+            "steel-wing",
+            "slash",
+            "metal-sound"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 319,
+          "form": 0,
+          "level": 45,
+          "moves": [
+            "scary-face",
+            "poison-fang",
+            "crunch",
+            "agility"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "dancer-cara-poni-wilds",
+      "area": "poni-wilds",
+      "class": "Dancer",
+      "name": "Cara",
+      "party": [
+        {
+          "species": 741,
+          "form": 2,
+          "level": 43,
+          "moves": [
+            "captivate",
+            "air-slash",
+            "revelation-dance",
+            "mirror-move"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-lindsey-poni-wilds",
+      "area": "poni-wilds",
+      "class": "Ace Trainer",
+      "name": "Lindsey",
+      "party": [
+        {
+          "species": 569,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "toxic",
+            "gunk-shot",
+            "protect",
+            "body-slam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 748,
+          "form": 0,
+          "level": 45,
+          "moves": [
+            "poison-jab",
+            "liquidation",
+            "pin-missile"
+          ],
+          "ability": null,
+          "item": "poisonium-z--held",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "cook-fil-poni-wilds",
+      "area": "poni-wilds",
+      "class": "Cook",
+      "name": "Fil",
+      "party": [
+        {
+          "species": 47,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "fury-cutter",
+            "spore",
+            "slash",
+            "growth"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 743,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "sweet-scent",
+            "bug-buzz",
+            "dazzling-gleam",
+            "aromatherapy"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "dancer-julia-poni-wilds",
+      "area": "poni-wilds",
+      "class": "Dancer",
+      "name": "Julia",
+      "party": [
+        {
+          "species": 741,
+          "form": 0,
+          "level": 43,
+          "moves": [
+            "air-slash",
+            "revelation-dance",
+            "teeter-dance"
+          ],
+          "ability": null,
+          "item": "focus-sash",
+          "tera_type": null
+        },
+        {
+          "species": 741,
+          "form": 1,
+          "level": 43,
+          "moves": [
+            "air-slash",
+            "revelation-dance",
+            "teeter-dance"
+          ],
+          "ability": null,
+          "item": "focus-sash",
+          "tera_type": null
+        },
+        {
+          "species": 741,
+          "form": 2,
+          "level": 43,
+          "moves": [
+            "air-slash",
+            "revelation-dance",
+            "teeter-dance"
+          ],
+          "ability": null,
+          "item": "focus-sash",
+          "tera_type": null
+        },
+        {
+          "species": 741,
+          "form": 3,
+          "level": 43,
+          "moves": [
+            "air-slash",
+            "revelation-dance",
+            "teeter-dance"
+          ],
+          "ability": null,
+          "item": "focus-sash",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-maria-resolution-cave",
+      "area": "resolution-cave",
+      "class": "Backpacker",
+      "name": "Maria",
+      "party": [
+        {
+          "species": 587,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "encore",
+            "volt-switch",
+            "agility",
+            "discharge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-travis-resolution-cave",
+      "area": "resolution-cave",
+      "class": "Hiker",
+      "name": "Travis",
+      "party": [
+        {
+          "species": 51,
+          "form": 1,
+          "level": 56,
+          "moves": [
+            "dig",
+            "iron-head",
+            "earthquake",
+            "fissure"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 750,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "heavy-slam",
+            "counter",
+            "earthquake",
+            "mega-kick"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "eevee-user-kagetora-royal-avenue",
+      "area": "royal-avenue",
+      "class": "Eevee User",
+      "name": "Kagetora",
+      "party": [
+        {
+          "species": 133,
+          "form": 0,
+          "level": 57,
+          "moves": [
+            "baton-pass",
+            "double-edge",
+            "last-resort",
+            "trump-card"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-marcus-seafolk-village",
+      "area": "seafolk-village",
+      "class": "Sightseer",
+      "name": "Marcus",
+      "party": [
+        {
+          "species": 102,
+          "form": 0,
+          "level": 55,
+          "moves": [
+            "natural-gift",
+            "solar-beam",
+            "extrasensory",
+            "bestow"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sylveon-user-kira-seafolk-village",
+      "area": "seafolk-village",
+      "class": "Sylveon User",
+      "name": "Kira",
+      "party": [
+        {
+          "species": 700,
+          "form": 0,
+          "level": 54,
+          "moves": [
+            "light-screen",
+            "moonblast",
+            "last-resort",
+            "psych-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-sara-secluded-shore",
+      "area": "secluded-shore",
+      "class": "Swimmer",
+      "name": "Sara",
+      "party": [
+        {
+          "species": 594,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "heal-pulse",
+            "protect",
+            "water-pulse",
+            "wake-up-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "swimmer-robert-secluded-shore",
+      "area": "secluded-shore",
+      "class": "Swimmer",
+      "name": "Robert",
+      "party": [
+        {
+          "species": 340,
+          "form": 0,
+          "level": 29,
+          "moves": [
+            "magnitude",
+            "rest",
+            "snore",
+            "aqua-tail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 769,
+          "form": 0,
+          "level": 30,
+          "moves": [
+            "sand-tomb",
+            "mega-drain",
+            "bulldoze",
+            "hypnosis"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-7",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 747,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "toxic",
+            "venoshock",
+            "spike-cannon",
+            "recover"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-8",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 41,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "swift",
+            "poison-fang",
+            "mean-look",
+            "leech-life"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 92,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "sucker-punch",
+            "payback",
+            "shadow-ball",
+            "dream-eater"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 757,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "double-slap",
+            "flame-burst",
+            "toxic",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-9",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 93,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "confuse-ray",
+            "sucker-punch",
+            "payback",
+            "shadow-ball"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-10",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 767,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "struggle-bug",
+            "sand-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 96,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "meditate",
+            "psybeam",
+            "headbutt",
+            "psych-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-11",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 19,
+          "form": 1,
+          "level": 35,
+          "moves": [
+            "sucker-punch",
+            "super-fang",
+            "double-edge",
+            "endeavor"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "team-skull-grunt-po-town-12",
+      "area": "po-town",
+      "class": "Team Skull",
+      "name": "Grunt",
+      "party": [
+        {
+          "species": 753,
+          "form": 0,
+          "level": 35,
+          "moves": [
+            "ingrain",
+            "leaf-blade",
+            "synthesis",
+            "slash"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "dancer-mireille-ulaula-meadow",
+      "area": "ulaula-meadow",
+      "class": "Dancer",
+      "name": "Mireille",
+      "party": [
+        {
+          "species": 741,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "double-slap",
+            "teeter-dance",
+            "roost",
+            "captivate"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "lass-rylee-ulaula-meadow",
+      "area": "ulaula-meadow",
+      "class": "Lass",
+      "name": "Rylee",
+      "party": [
+        {
+          "species": 215,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "metal-claw",
+            "hone-claws",
+            "beat-up",
+            "screech"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 775,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "yawn",
+            "slam",
+            "flail",
+            "sucker-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "office-worker-michelle-ulaula-meadow",
+      "area": "ulaula-meadow",
+      "class": "Office Worker",
+      "name": "Michelle",
+      "party": [
+        {
+          "species": 324,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "curse",
+            "lava-plume",
+            "body-slam",
+            "protect"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 119,
+          "form": 0,
+          "level": 33,
+          "moves": [
+            "aqua-ring",
+            "fury-attack",
+            "agility",
+            "waterfall"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 470,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "magical-leaf",
+            "giga-drain",
+            "swords-dance",
+            "synthesis"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "golfer-dean-ulaula-meadow",
+      "area": "ulaula-meadow",
+      "class": "Golfer",
+      "name": "Dean",
+      "party": [
+        {
+          "species": 297,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "knock-off",
+            "fake-out",
+            "arm-thrust"
+          ],
+          "ability": null,
+          "item": "flame-orb",
+          "tera_type": null
+        },
+        {
+          "species": 65,
+          "form": 0,
+          "level": 34,
+          "moves": [
+            "recover",
+            "psybeam",
+            "trick"
+          ],
+          "ability": null,
+          "item": "flame-orb",
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-harry-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Veteran",
+      "name": "Harry",
+      "party": [
+        {
+          "species": 324,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "heat-wave",
+            "body-slam"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 59,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "fire-fang",
+            "extreme-speed",
+            "retaliate"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "backpacker-perdy-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Backpacker",
+      "name": "Perdy",
+      "party": [
+        {
+          "species": 547,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "mega-drain",
+            "cotton-spore",
+            "gust",
+            "tailwind"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-kent-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Ace Trainer",
+      "name": "Kent",
+      "party": [
+        {
+          "species": 28,
+          "form": 1,
+          "level": 46,
+          "moves": [
+            "icicle-spear",
+            "metal-claw",
+            "slash",
+            "hail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-aimee-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Ace Trainer",
+      "name": "Aimee",
+      "party": [
+        {
+          "species": 38,
+          "form": 1,
+          "level": 46,
+          "moves": [
+            "dazzling-gleam",
+            "ice-beam",
+            "ice-shard",
+            "hail"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-girl-anna-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Punk Girl",
+      "name": "Anna",
+      "party": [
+        {
+          "species": 53,
+          "form": 1,
+          "level": 44,
+          "moves": [
+            "taunt",
+            "power-gem",
+            "slash",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 430,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "haze",
+            "wing-attack",
+            "swagger",
+            "nasty-plot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "punk-guy-adam-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Punk Guy",
+      "name": "Adam",
+      "party": [
+        {
+          "species": 675,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "circle-throw",
+            "vital-throw",
+            "body-slam",
+            "crunch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-earl-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Black Belt",
+      "name": "Earl",
+      "party": [
+        {
+          "species": 62,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "hypnosis",
+            "double-slap",
+            "dynamic-punch",
+            "mind-reader"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-hiroshi-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Ace Trainer",
+      "name": "Hiroshi",
+      "party": [
+        {
+          "species": 359,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "detect",
+            "psycho-cut",
+            "me-first",
+            "sucker-punch"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 131,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "ice-beam",
+            "brine",
+            "safeguard",
+            "hydro-pump"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-heather-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Veteran",
+      "name": "Heather",
+      "party": [
+        {
+          "species": 508,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "crunch",
+            "roar",
+            "retaliate",
+            "reversal"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 707,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "imprison",
+            "recycle",
+            "play-rough",
+            "magic-room"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 763,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "aromatic-mist",
+            "captivate",
+            "aromatherapy",
+            "leaf-storm"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-eric-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Veteran",
+      "name": "Eric",
+      "party": [
+        {
+          "species": 210,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "headbutt",
+            "roar",
+            "rage",
+            "play-rough"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 91,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "protect",
+            "aurora-beam",
+            "spike-cannon",
+            "spikes"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 76,
+          "form": 1,
+          "level": 47,
+          "moves": [
+            "stealth-rock",
+            "rock-blast",
+            "discharge",
+            "explosion"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 94,
+          "form": 0,
+          "level": 47,
+          "moves": [
+            "payback",
+            "shadow-ball",
+            "dream-eater",
+            "dark-pulse"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-zachary-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Hiker",
+      "name": "Zachary",
+      "party": [
+        {
+          "species": 567,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "acrobatics",
+            "dragon-breath",
+            "crunch",
+            "endeavor"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 409,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "assurance",
+            "chip-away",
+            "ancient-power",
+            "zen-headbutt"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "veteran-lynn-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Veteran",
+      "name": "Lynn",
+      "party": [
+        {
+          "species": 121,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "psychic",
+            "power-gem",
+            "brine"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 756,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "moonblast",
+            "spore",
+            "giga-drain",
+            "ingrain"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 663,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "flame-charge",
+            "acrobatics",
+            "quick-attack"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-junko-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Ace Trainer",
+      "name": "Junko",
+      "party": [
+        {
+          "species": 549,
+          "form": 0,
+          "level": 45,
+          "moves": [
+            "mega-drain",
+            "synthesis",
+            "teeter-dance",
+            "quiver-dance"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 461,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "screech",
+            "night-slash",
+            "snatch",
+            "punishment"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "scientist-ikaika-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Scientist",
+      "name": "Ikaika",
+      "party": [
+        {
+          "species": 89,
+          "form": 1,
+          "level": 43,
+          "moves": [
+            "knock-off",
+            "crunch",
+            "screech",
+            "gunk-shot"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 462,
+          "form": 0,
+          "level": 44,
+          "moves": [
+            "electro-ball",
+            "flash-cannon",
+            "screech",
+            "discharge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "black-belt-terry-vast-poni-canyon",
+      "area": "vast-poni-canyon",
+      "class": "Black Belt",
+      "name": "Terry",
+      "party": [
+        {
+          "species": 68,
+          "form": 0,
+          "level": 46,
+          "moves": [
+            "wake-up-slap",
+            "dual-chop",
+            "submission",
+            "bulk-up"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "sightseer-mariah-wela-volcano-park",
+      "area": "wela-volcano-park",
+      "class": "Sightseer",
+      "name": "Mariah",
+      "party": [
+        {
+          "species": 52,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "bite",
+            "fake-out",
+            "fury-swipes",
+            "screech"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "ace-trainer-jim-wela-volcano-park",
+      "area": "wela-volcano-park",
+      "class": "Ace Trainer",
+      "name": "Jim",
+      "party": [
+        {
+          "species": 64,
+          "form": 0,
+          "level": 21,
+          "moves": [
+            "psybeam",
+            "disable"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-calhoun-wela-volcano-park",
+      "area": "wela-volcano-park",
+      "class": "Hiker",
+      "name": "Calhoun",
+      "party": [
+        {
+          "species": 524,
+          "form": 0,
+          "level": 18,
+          "moves": [
+            "sand-attack",
+            "headbutt",
+            "rock-blast",
+            "mud-slap"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        },
+        {
+          "species": 66,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "foresight",
+            "low-sweep",
+            "seismic-toss",
+            "revenge"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    },
+    {
+      "id": "hiker-david-wela-volcano-park",
+      "area": "wela-volcano-park",
+      "class": "Hiker",
+      "name": "David",
+      "party": [
+        {
+          "species": 126,
+          "form": 0,
+          "level": 19,
+          "moves": [
+            "smokescreen",
+            "feint-attack",
+            "fire-spin",
+            "clear-smog"
+          ],
+          "ability": null,
+          "item": null,
+          "tera_type": null
+        }
+      ],
+      "verified": true,
+      "versions": null
+    }
+  ]
+}

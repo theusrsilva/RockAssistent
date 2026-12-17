@@ -15,7 +15,8 @@
     "https://www.serebii.net/scarletviolet/leagueclubtrades.shtml (trocas dos Special Coaches)",
     "https://www.serebii.net/pokearth/paldea/glaseadomountain.shtml (Spiritomb fixo lv 49)",
     "https://pokemondb.net/location/paldea-north-province-area-one (Eiscue)",
-    "https://serebii.net/scarletviolet/terariumstarters.shtml (iniciais do Terarium; Chespin é do Canyon Biome)"
+    "https://serebii.net/scarletviolet/terariumstarters.shtml (iniciais do Terarium; Chespin é do Canyon Biome)",
+    "Linhas acrescentadas em 17/12/2026: espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX confirmam (níveis e método do PKHeX, chance desconhecida)."
   ],
   "items": [
     {
@@ -52265,6 +52266,2094 @@
       "min_level": 85,
       "max_level": 85,
       "chance": "fixed",
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 246,
+      "form": 0,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 38,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 247,
+      "form": 0,
+      "method": "walk",
+      "min_level": 42,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 371,
+      "form": 0,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 38,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 372,
+      "form": 0,
+      "method": "walk",
+      "min_level": 42,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 426,
+      "form": 0,
+      "method": "walk",
+      "min_level": 37,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 429,
+      "form": 0,
+      "method": "walk",
+      "min_level": 40,
+      "max_level": 41,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "alfornada-cavern",
+      "species": 633,
+      "form": 0,
+      "method": "walk",
+      "min_level": 37,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 54,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 54,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 54,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 113,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 113,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 30,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 129,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 25,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 129,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 39,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 129,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 183,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 183,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 22,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 297,
+      "form": 0,
+      "method": "walk",
+      "min_level": 27,
+      "max_level": 28,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 415,
+      "form": 0,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 24,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 418,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 418,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 419,
+      "form": 0,
+      "method": "walk",
+      "min_level": 28,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 440,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 550,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 550,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 550,
+      "form": 1,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 550,
+      "form": 1,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 0,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 1,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 1,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 2,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 2,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 3,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 3,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 4,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 669,
+      "form": 4,
+      "method": "walk",
+      "min_level": 17,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 670,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 24,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 670,
+      "form": 1,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 24,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 670,
+      "form": 2,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 24,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 670,
+      "form": 3,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 24,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 670,
+      "form": 4,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 30,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 833,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 833,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 834,
+      "form": 0,
+      "method": "walk",
+      "min_level": 22,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 846,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 846,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 847,
+      "form": 0,
+      "method": "walk",
+      "min_level": 26,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 928,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 938,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 19,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 938,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 23,
+      "chance": null,
+      "conditions": "weather: sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 948,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 30,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 971,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "asado-desert",
+      "species": 973,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 200,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 40,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "scarlet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 246,
+      "form": 0,
+      "method": "walk",
+      "min_level": 24,
+      "max_level": 38,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 371,
+      "form": 0,
+      "method": "walk",
+      "min_level": 24,
+      "max_level": 38,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "scarlet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 425,
+      "form": 0,
+      "method": "walk",
+      "min_level": 24,
+      "max_level": 41,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 426,
+      "form": 0,
+      "method": "walk",
+      "min_level": 28,
+      "max_level": 41,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "dalizapa-passage",
+      "species": 633,
+      "form": 0,
+      "method": "walk",
+      "min_level": 36,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 113,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 32,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 113,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 51,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 187,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 50,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 189,
+      "form": 0,
+      "method": "walk",
+      "min_level": 49,
+      "max_level": 50,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 242,
+      "form": 0,
+      "method": "walk",
+      "min_level": 49,
+      "max_level": 51,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 440,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 32,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 36,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 739,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 27,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 871,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 27,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 928,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 32,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 928,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 31,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 932,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 51,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 933,
+      "form": 0,
+      "method": "walk",
+      "min_level": 49,
+      "max_level": 51,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 960,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 19,
+      "max_level": 32,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 960,
+      "form": 0,
+      "method": "walk",
+      "min_level": 15,
+      "max_level": 27,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "east-paldean-sea",
+      "species": 961,
+      "form": 0,
+      "method": "walk",
+      "min_level": 26,
+      "max_level": 27,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 418,
+      "form": 0,
+      "method": "walk",
+      "min_level": 38,
+      "max_level": 56,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 418,
+      "form": 0,
+      "method": "walk",
+      "min_level": 27,
+      "max_level": 56,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 456,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 50,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 456,
+      "form": 0,
+      "method": "walk",
+      "min_level": 41,
+      "max_level": 48,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 44,
+      "max_level": 50,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 38,
+      "max_level": 56,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 56,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 691,
+      "form": 0,
+      "method": "walk",
+      "min_level": 48,
+      "max_level": 56,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 691,
+      "form": 0,
+      "method": "walk",
+      "min_level": 48,
+      "max_level": 56,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 846,
+      "form": 0,
+      "method": "walk",
+      "min_level": 27,
+      "max_level": 45,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 846,
+      "form": 0,
+      "method": "walk",
+      "min_level": 38,
+      "max_level": 45,
+      "chance": null,
+      "conditions": "weather: raining, thunderstorm, snow",
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 940,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 44,
+      "max_level": 50,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "north-paldean-sea",
+      "species": 940,
+      "form": 0,
+      "method": "walk",
+      "min_level": 27,
+      "max_level": 29,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "poco-path",
+      "species": 129,
+      "form": 0,
+      "method": "walk",
+      "min_level": 2,
+      "max_level": 19,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "poco-path",
+      "species": 278,
+      "form": 0,
+      "method": "walk",
+      "min_level": 2,
+      "max_level": 16,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "poco-path",
+      "species": 418,
+      "form": 0,
+      "method": "walk",
+      "min_level": 2,
+      "max_level": 18,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "poco-path",
+      "species": 846,
+      "form": 0,
+      "method": "walk",
+      "min_level": 2,
+      "max_level": 18,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 113,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 191,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 10,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 296,
+      "form": 0,
+      "method": "walk",
+      "min_level": 10,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 415,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 11,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 425,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 425,
+      "form": 0,
+      "method": "walk",
+      "min_level": 14,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 669,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 669,
+      "form": 1,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 669,
+      "form": 2,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 669,
+      "form": 3,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 669,
+      "form": 4,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 672,
+      "form": 0,
+      "method": "walk",
+      "min_level": 14,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 734,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 921,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 926,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 12,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 928,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 931,
+      "form": 0,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 931,
+      "form": 1,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 931,
+      "form": 2,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 931,
+      "form": 3,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 932,
+      "form": 0,
+      "method": "walk",
+      "min_level": 10,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 935,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 11,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pokemon-league",
+      "species": 935,
+      "form": 0,
+      "method": "walk",
+      "min_level": 13,
+      "max_level": 14,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 54,
+      "form": 0,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 183,
+      "form": 0,
+      "method": "walk",
+      "min_level": 21,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 550,
+      "form": 0,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 550,
+      "form": 1,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 602,
+      "form": 0,
+      "method": "walk",
+      "min_level": 25,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 16,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 38,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 779,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 27,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 833,
+      "form": 0,
+      "method": "walk",
+      "min_level": 16,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 834,
+      "form": 0,
+      "method": "walk",
+      "min_level": 22,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 938,
+      "form": 0,
+      "method": "walk",
+      "min_level": 21,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "south-paldean-sea",
+      "species": 941,
+      "form": 0,
+      "method": "walk",
+      "min_level": 38,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "scarlet",
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "west-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "outbreak",
+      "min_level": 20,
+      "max_level": 42,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "west-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 51,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "west-paldean-sea",
+      "species": 690,
+      "form": 0,
+      "method": "walk",
+      "min_level": 34,
+      "max_level": 42,
+      "chance": null,
+      "conditions": "weather: thunderstorm, sand",
+      "versions": [
+        "violet"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "west-paldean-sea",
+      "species": 691,
+      "form": 0,
+      "method": "walk",
+      "min_level": 49,
+      "max_level": 51,
+      "chance": null,
       "conditions": null,
       "versions": [
         "scarlet",

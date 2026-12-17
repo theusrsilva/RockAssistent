@@ -1,0 +1,23 @@
+{
+  "source": [
+    "Linhas acrescentadas em 17/12/2026: espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX confirmam (níveis e método do PKHeX, chance desconhecida)."
+  ],
+  "items": [
+    {
+      "area": "silph-co",
+      "species": 131,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 25,
+      "max_level": 25,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "firered",
+        "leafgreen"
+      ],
+      "alpha": false,
+      "verified": true
+    }
+  ]
+}

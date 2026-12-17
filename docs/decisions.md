@@ -1564,3 +1564,31 @@ fechou.
 **Limites.** Nada disto foi visto numa janela de verdade: só as contas de tamanho e posição e a API sem janela têm
 teste. O tamanho usa o DPI da tela só no Windows (suposição de que o Photino conta em pixels físicos lá). O "sempre na
 frente" no Linux (WebKitGTK) e no Mac nunca foi testado.
+
+## D41. Nuzlocke por etapas, conferido com o nuzlocketracker.org
+
+**Pedido do autor (17/12/2026).** Deixar o Nuzlocke parecido com o [nuzlocketracker.org](https://nuzlocketracker.org/)
+em todos os jogos: rotas, treinadores e seus times, onde capturar e o que aparece; tirar o nosso mapa; uma decisão por
+vez ("estou na Rota 1, capturo ou perco; depois vem o rival com o level cap"), com uma lista para voltar e corrigir.
+Treinadores comuns de todos os jogos. Pode baixar os dados do site para conferir os nossos.
+
+**Decisão.**
+
+- **Etapa a etapa.** A run é uma sequência de áreas e de lutas que dão o cap, na ordem do jogo (`RunSteps`): a luta
+  entra antes da área que a lista em `bosses_before`. A etapa aberta fica num evento `step_changed`; decidir a etapa
+  aberta passa para a seguinte. A faixa de etapas tem setas e a lista de todas, para voltar e corrigir. Vitória pode ser
+  desfeita (`boss_undone`).
+- **Level cap = próxima luta que dá o cap.** Lutas que não dão (revanches, pós-jogo, lutas extras, aliados) levam
+  `optional: true` e aparecem fechadas na área. A divisão segue a do site nos jogos que ele tem (comparação por nome e
+  nível); nos que ele não tem (rb, y, lgpe, pla, za), por regra (pós-campeão, alfas, recompensas).
+- **Visual:** escolha do Pokémon com sprite e cartões do adversário no estilo do site (tipo, nível, habilidade, golpes
+  com tipo e poder, status base, `GET /api/dex/battle-info`); a equipe e a caixa com nível ficam ao lado. O mapa saiu da
+  tela.
+- **Dados do site só para conferir.** O app não acessa o site: os dados foram baixados uma vez, comparados, e o que
+  entrou nos nossos JSON passou por outra fonte (PKHeX para encontros: linhas `supplement`, que completam o PokeAPI sem
+  trocá-lo; nomes e níveis dos chefes para o cap). Diferenças em `data-doubts.md`.
+- **Treinadores comuns da Gen 6 em diante pela Serebii** (páginas de local), sem revanches, pós-jogo, parceiros e
+  rivais. Arceus e Z-A não têm treinadores fixos por área e ficam sem.
+
+**Limites.** Os times dos treinadores novos têm uma fonte só (a Serebii). A tela foi vista num navegador (Chromium,
+computador e celular), mas não numa janela do Photino.
