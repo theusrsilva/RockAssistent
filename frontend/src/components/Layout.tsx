@@ -9,6 +9,7 @@ import { useScrollRestoration } from '../lib/scrollRestoration'
 import type { TradeSession } from '../lib/types'
 import { useTheme } from '../theme'
 import { GlobalDrop } from './GlobalDrop'
+import { PinnedPokemon } from './PinnedPokemon'
 import { Button, Icon, Logo, Modal, useIsMobile } from './ui'
 
 declare global {
@@ -279,6 +280,7 @@ export function Layout({ children }: { children: ReactNode }) {
       )}
 
       <GlobalDrop />
+      {!bare && <PinnedPokemon mobile={mobile} />}
 
       {closeRequested && (
         <Modal

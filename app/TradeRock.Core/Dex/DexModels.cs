@@ -25,6 +25,13 @@ public sealed record SpeciesSummary(int Id, string Name, int Generation, string[
     int? FormId = null, string? Region = null, string? FormDetail = null);
 
 /// <summary>Ficha de uma espécie vista num jogo (grupo de versões).</summary>
+/// <param name="FormId">
+/// Forma pedida (id em <see cref="Forms"/>), quando é uma das da ficha: os tipos, status, habilidades, golpes, altura,
+/// peso, fraquezas e a cadeia de evolução são os dela. Nulo na forma padrão.
+/// </param>
+/// <param name="EncounterForm">
+/// Posição da forma (0 = a padrão) para filtrar os nossos encontros, nas espécies com forma regional; nulo nas outras.
+/// </param>
 public sealed record SpeciesDetail(
     int Id,
     string Name,
@@ -50,7 +57,9 @@ public sealed record SpeciesDetail(
     IReadOnlyList<SpeciesForm> Forms,
     IReadOnlyDictionary<string, int> DexNumbers,
     bool ExistsInGame,
-    IReadOnlyList<RelatedSource>? RelatedSources = null);
+    IReadOnlyList<RelatedSource>? RelatedSources = null,
+    int? FormId = null,
+    [property: System.Text.Json.Serialization.JsonIgnore] int? EncounterForm = null);
 
 /// <summary>
 /// Um parente da espécie que dá para pegar direto no jogo, quando ela mesma não tem encontro: a pré-evolução para
@@ -64,9 +73,10 @@ public sealed record SpeciesAbility(int Id, string Name, bool IsHidden, string? 
 
 /// <summary>
 /// Uma etapa da cadeia de evolução. <see cref="Conditions"/> tem uma frase curta (em inglês, como os nomes de golpes
-/// e itens) por jeito de evoluir, como "level 25" ou "trade holding Metal Coat".
+/// e itens) por jeito de evoluir, como "level 25" ou "trade holding Metal Coat". <see cref="FormId"/>: o pokemon do
+/// PokeAPI da forma da etapa na linha da forma vista (Muk de Alola na linha do Grimer de Alola); nulo na padrão.
 /// </summary>
-public sealed record EvolutionStep(int SpeciesId, string Name, int? FromSpeciesId, IReadOnlyList<string> Conditions);
+public sealed record EvolutionStep(int SpeciesId, string Name, int? FromSpeciesId, IReadOnlyList<string> Conditions, int? FormId = null);
 
 public sealed record FlavorText(string Version, string Language, string Text);
 

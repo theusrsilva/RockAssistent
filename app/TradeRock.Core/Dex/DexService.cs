@@ -326,7 +326,15 @@ public sealed class DexService(DexDatabase db)
         return Task.FromResult(result);
     }
 
-    public Task<SpeciesDetail?> GetAsync(int speciesId, string gameKey, string lang, CancellationToken ct)
+    public Task<SpeciesDetail?> GetAsync(int speciesId, string gameKey, string lang, CancellationToken ct) =>
+        GetAsync(speciesId, gameKey, lang, null, ct);
+
+    /// <summary>
+    /// Ficha da espécie no jogo. Com <paramref name="formId"/> (id de uma forma da ficha), os tipos, status, habilidades,
+    /// golpes, altura, peso, fraquezas, locais (nas espécies com forma regional) e a cadeia de evolução são os da forma.
+    /// As cosméticas e a fêmea usam os dados da padrão, com os tipos delas (Arceus).
+    /// </summary>
+    public Task<SpeciesDetail?> GetAsync(int speciesId, string gameKey, string lang, int? formId, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         var data = Data;
@@ -370,14 +378,25 @@ public sealed class DexService(DexDatabase db)
 
         var forms = Forms(c, data, row, game);
         var main = forms.FirstOrDefault(f => f.IsDefault) ?? forms.First();
-        var (height, weight) = HeightWeight(c, main.Id);
+        var chosen = formId is { } wanted ? forms.FirstOrDefault(f => f.Id == wanted && !f.IsDefault) : null;
+        var shown = chosen ?? main;
+        // O pokemon de verdade da forma (as cosméticas e a fêmea não têm um: são a padrão).
+        var pokemon = chosen is { Id: < CosmeticFormBase } ? chosen : main;
+        var (height, weight) = HeightWeight(c, pokemon.Id);
+        // Locais por forma só nas espécies com forma regional: o Grimer normal não aparece no USUM, o de Alola sim.
+        var regional = data.RegionalForms.TryGetValue(speciesId, out var listedForms) && listedForms.Any(f => f.Kind == FormKind.Regional);
+        int? encounterForm = regional ? FormIndex(c, speciesId, pokemon.Id) : null;
+        var moves = exists ? Moves(c, data, pokemon.Id, game) : SpeciesMoves.Empty;
+        // A Mega e a Gigantamax não têm golpes próprios no PokeAPI: os da padrão.
+        if (exists && pokemon != main && moves.LevelUp.Count + moves.Machine.Count + moves.Tutor.Count + moves.Egg.Count == 0)
+            moves = Moves(c, data, main.Id, game);
 
         var detail = new SpeciesDetail(
             speciesId,
             names.GetValueOrDefault(language) ?? row.Name,
             names,
             language == "pt-BR" ? genusPt ?? genusEn : genusEn,
-            main.Types,
+            shown.Types,
             height,
             weight,
             genderRate,
@@ -387,16 +406,18 @@ public sealed class DexService(DexDatabase db)
             growth,
             color,
             eggGroups,
-            exists ? Abilities(c, main.Id, game.Generation) : [],
-            Chain(c, data, speciesId),
-            DamageTaken(data, main.Types, game.Generation),
+            exists ? Abilities(c, pokemon.Id, game.Generation) : [],
+            Chain(c, data, speciesId, chosen is { Id: < CosmeticFormBase } ? chosen.Id : null),
+            DamageTaken(data, shown.Types, game.Generation),
             exists ? Flavor(c, speciesId, game, language) : [],
-            exists ? Encounters(c, speciesId, game) : [],
-            exists ? Moves(c, data, main.Id, game) : SpeciesMoves.Empty,
-            main.Stats,
+            exists ? Encounters(c, speciesId, game, regional ? pokemon.Id : null) : [],
+            moves,
+            shown.Stats,
             forms,
             DexNumbers(c, speciesId),
-            exists);
+            exists,
+            FormId: chosen?.Id,
+            EncounterForm: encounterForm);
         return Task.FromResult<SpeciesDetail?>(detail);
     }
 
@@ -881,13 +902,56 @@ public sealed class DexService(DexDatabase db)
         return result;
     }
 
-    private static List<EvolutionStep> Chain(SqliteConnection c, Catalog data, int speciesId)
+    /// <summary>Posição do pokemon na ordem de <see cref="PokemonForms"/> (0 = a padrão).</summary>
+    private static int? FormIndex(SqliteConnection c, int speciesId, int pokemonId)
+    {
+        using var cmd = Command(c, "SELECT id FROM pokemon WHERE species_id = $s ORDER BY is_default DESC, form_order IS NULL, form_order, id",
+            ("$s", speciesId));
+        using var r = cmd.ExecuteReader();
+        for (var i = 0; r.Read(); i++)
+            if (r.GetInt32(0) == pokemonId)
+                return i;
+        return null;
+    }
+
+    /// <summary>
+    /// Evoluções que só uma forma faz (o PokeAPI liga à espécie): espécie de destino → pokemon de origem. O Meowth de
+    /// Galar vira Perrserker e não Persian; o normal, o contrário.
+    /// </summary>
+    private static readonly Dictionary<string, string> FormOnlyEvolutions = new(StringComparer.Ordinal)
+    {
+        ["perrserker"] = "meowth-galar",
+        ["sirfetchd"] = "farfetchd-galar",
+        ["mr-rime"] = "mr-mime-galar",
+        ["cursola"] = "corsola-galar",
+        ["obstagoon"] = "linoone-galar",
+        ["runerigus"] = "yamask-galar",
+        ["overqwil"] = "qwilfish-hisui",
+        ["sneasler"] = "sneasel-hisui",
+        ["clodsire"] = "wooper-paldea",
+        ["basculegion"] = "basculin-white-striped",
+    };
+
+    /// <summary>Formas que só vêm de uma forma: pokemon de destino → pokemon de origem (Lycanroc Dusk do Rockruff Own Tempo).</summary>
+    private static readonly Dictionary<string, string> FormOnlyForms = new(StringComparer.Ordinal)
+    {
+        ["lycanroc-dusk"] = "rockruff-own-tempo",
+    };
+
+    /// <summary>
+    /// Cadeia de evolução vista de uma forma (<paramref name="formId"/>, nulo = a padrão). Cada etapa leva a forma da
+    /// mesma linha: a regional da mesma região (Grimer de Alola → Muk de Alola) ou a de mesmo sufixo; as
+    /// pré-evoluções sem essa forma ficam na padrão (Pikachu → Raichu de Alola). As evoluções que a forma não faz
+    /// saem (Meowth de Galar não vira Persian; o Pikachu de boné não evolui).
+    /// </summary>
+    private static List<EvolutionStep> Chain(SqliteConnection c, Catalog data, int speciesId, int? formId)
     {
         var chainId = data.Species[speciesId].ChainId;
         var members = data.Species.Values.Where(s => chainId is not null && s.ChainId == chainId).ToList();
         if (members.Count == 0)
             return [];
         var ids = members.Select(m => m.Id).ToHashSet();
+        var idList = string.Join(",", ids);
         var ordered = new List<SpeciesRow>();
         var queue = new Queue<SpeciesRow>(members.Where(m => m.EvolvesFrom is null || !ids.Contains(m.EvolvesFrom.Value)));
         while (queue.Count > 0)
@@ -903,7 +967,7 @@ public sealed class DexService(DexDatabase db)
             SELECT evolved_species_id, evolution_trigger, trigger_item_id, minimum_level, gender_id, location_id, held_item_id,
                    time_of_day, known_move_id, known_move_type_id, minimum_happiness, minimum_beauty, minimum_affection,
                    relative_physical_stats, party_species_id, party_type_id, trade_species_id, needs_overworld_rain, turn_upside_down
-            FROM evolution WHERE evolved_species_id IN ({string.Join(",", ids)})
+            FROM evolution WHERE evolved_species_id IN ({idList})
             """))
         using (var r = cmd.ExecuteReader())
             while (r.Read())
@@ -914,8 +978,116 @@ public sealed class DexService(DexDatabase db)
                     list.Add(text);
             }
 
-        return ordered.Select(s => new EvolutionStep(s.Id, s.Name, s.EvolvesFrom is { } f && ids.Contains(f) ? f : null,
-            conditions.GetValueOrDefault(s.Id) ?? [])).ToList();
+        // Identificadores das espécies e dos pokemon não padrão da cadeia, na ordem das formas.
+        var speciesIdent = new Dictionary<int, string>();
+        using (var cmd = Command(c, $"SELECT id, identifier FROM species WHERE id IN ({idList})"))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read())
+                speciesIdent[r.GetInt32(0)] = r.GetString(1);
+        var pokemon = new Dictionary<int, List<(int Id, string Identifier)>>();
+        var identById = new Dictionary<int, string>();
+        using (var cmd = Command(c, $"""
+            SELECT id, species_id, identifier FROM pokemon WHERE species_id IN ({idList}) AND is_default = 0
+            ORDER BY species_id, form_order IS NULL, form_order, id
+            """))
+        using (var r = cmd.ExecuteReader())
+            while (r.Read())
+            {
+                pokemon.GetOrAdd(r.GetInt32(1)).Add((r.GetInt32(0), r.GetString(2)));
+                identById[r.GetInt32(0)] = r.GetString(2);
+            }
+
+        // Região da forma regional (alola, galar...), ou nula.
+        string? Region(int species, int id) => data.RegionalForms.TryGetValue(species, out var list)
+            ? list.FirstOrDefault(f => f.PokemonId == id && f.Kind == FormKind.Regional)?.Region
+            : null;
+        // A "linha" de uma forma: a região, se for regional; senão, o sufixo do identificador ("own-tempo").
+        string? Line(int species, int? id)
+        {
+            if (id is not { } pid || !identById.TryGetValue(pid, out var ident))
+                return null;
+            if (Region(species, pid) is { } region)
+                return "region:" + region;
+            var prefix = speciesIdent.GetValueOrDefault(species, "") + "-";
+            return ident.StartsWith(prefix, StringComparison.Ordinal) ? ident[prefix.Length..] : ident;
+        }
+        // A forma da espécie na linha (a primeira regional da região: Darmanitan de Galar Standard), ou nula.
+        int? Match(int species, string? line)
+        {
+            if (line is null || !pokemon.TryGetValue(species, out var list))
+                return null;
+            if (line.StartsWith("region:", StringComparison.Ordinal))
+            {
+                var region = line["region:".Length..];
+                return list.Where(p => Region(species, p.Id) == region).Select(p => (int?)p.Id).FirstOrDefault();
+            }
+            var wanted = speciesIdent.GetValueOrDefault(species, "") + "-" + line;
+            return list.Where(p => p.Identifier == wanted).Select(p => (int?)p.Id).FirstOrDefault();
+        }
+        int? ByIdentifier(int species, string identifier) => pokemon.TryGetValue(species, out var list)
+            ? list.Where(p => p.Identifier == identifier).Select(p => (int?)p.Id).FirstOrDefault()
+            : null;
+        string? Ident(int? id) => id is { } pid ? identById.GetValueOrDefault(pid) : null;
+
+        // A linha vista: a da forma; na padrão de uma evolução que só uma forma faz, a da origem (Perrserker → Meowth de Galar).
+        var line = Line(speciesId, formId);
+        if (formId is null && speciesIdent.TryGetValue(speciesId, out var currentIdent) && FormOnlyEvolutions.TryGetValue(currentIdent, out var source))
+            line = members.FirstOrDefault(m => m.Id == data.Species[speciesId].EvolvesFrom) is { } parent
+                ? Line(parent.Id, ByIdentifier(parent.Id, source)) : null;
+        if (Ident(formId) is { } chosenIdent && FormOnlyForms.TryGetValue(chosenIdent, out var formSource)
+            && data.Species[speciesId].EvolvesFrom is { } from)
+            line = Line(from, ByIdentifier(from, formSource));
+
+        // Pré-evoluções da espécie vista: sempre ficam, na forma da linha se tiverem.
+        var pick = new Dictionary<int, int?> { [speciesId] = formId };
+        var ancestors = new HashSet<int>();
+        for (var a = data.Species[speciesId].EvolvesFrom; a is { } aid && ids.Contains(aid) && ancestors.Add(aid); a = data.Species[aid].EvolvesFrom)
+            pick[aid] = Match(aid, line);
+
+        // Da raiz para baixo: uma evolução fica se a forma de quem evolui a faz.
+        var included = new HashSet<int>();
+        foreach (var s in ordered)
+        {
+            if (s.Id == speciesId || ancestors.Contains(s.Id))
+            {
+                included.Add(s.Id);
+                continue;
+            }
+            if (s.EvolvesFrom is not { } parentId || !ids.Contains(parentId))
+            {
+                // Raiz fora da linha da espécie vista (não acontece numa cadeia com uma raiz): padrão.
+                pick[s.Id] = null;
+                included.Add(s.Id);
+                continue;
+            }
+            if (!included.Contains(parentId))
+                continue;
+            var parentPick = pick.GetValueOrDefault(parentId);
+            var parentIdent = Ident(parentPick);
+            var ident = speciesIdent.GetValueOrDefault(s.Id, "");
+            if (FormOnlyEvolutions.TryGetValue(ident, out var needed))
+            {
+                if (parentIdent != needed)
+                    continue;
+                pick[s.Id] = null;
+            }
+            else if (pokemon.GetValueOrDefault(s.Id)?.FirstOrDefault(p => FormOnlyForms.GetValueOrDefault(p.Identifier) is { } src && src == parentIdent)
+                     is { Id: > 0 } only)
+                pick[s.Id] = only.Id;
+            else if (parentPick is not null)
+            {
+                // A forma de quem evolui só faz a evolução que tem a mesma forma (Pikachu de boné e Eevee parceiro não evoluem).
+                if (Match(s.Id, Line(parentId, parentPick)) is not { } same)
+                    continue;
+                pick[s.Id] = same;
+            }
+            else
+                pick[s.Id] = null;
+            included.Add(s.Id);
+        }
+
+        return ordered.Where(s => included.Contains(s.Id)).Select(s => new EvolutionStep(s.Id, s.Name,
+            s.EvolvesFrom is { } f && ids.Contains(f) ? f : null, conditions.GetValueOrDefault(s.Id) ?? [], pick.GetValueOrDefault(s.Id))).ToList();
     }
 
     /// <summary>Frase curta, em inglês, para uma linha de <c>evolution</c>.</summary>
@@ -1033,7 +1205,7 @@ public sealed class DexService(DexDatabase db)
         "trim(replace(" + EncounterSources.DefaultConditions.Aggregate("coalesce(e.condition_values, '')",
             (sql, c) => $"replace({sql}, '{c}', '')") + ", ',,', ','), ',')";
 
-    private static List<EncounterInfo> Encounters(SqliteConnection c, int speciesId, GameInfo game)
+    private static List<EncounterInfo> Encounters(SqliteConnection c, int speciesId, GameInfo game, int? pokemonId)
     {
         var result = new List<EncounterInfo>();
         using var cmd = Command(c, $"""
@@ -1044,10 +1216,10 @@ public sealed class DexService(DexDatabase db)
             JOIN versions v ON v.id = e.version_id
             JOIN location_areas a ON a.id = e.location_area_id
             JOIN locations l ON l.id = a.location_id
-            WHERE p.species_id = $s AND e.version_id IN ({game.VersionIdList})
+            WHERE p.species_id = $s AND ($p IS NULL OR p.id = $p) AND e.version_id IN ({game.VersionIdList})
             GROUP BY e.version_id, e.location_area_id, e.method, conditions
             ORDER BY e.version_id, l.id, a.id, e.method
-            """, ("$s", speciesId));
+            """, ("$s", speciesId), ("$p", pokemonId));
         using var r = cmd.ExecuteReader();
         while (r.Read())
             result.Add(new EncounterInfo(r.GetString(0), r.GetString(1), Str(r, 2), Str(r, 3) ?? "unknown", Int(r, 4) ?? 0,

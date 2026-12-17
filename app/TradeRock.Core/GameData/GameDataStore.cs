@@ -102,10 +102,10 @@ public sealed class GameDataStore
     /// lugar; a chance só entra quando é porcentagem ("10%"); as condições são as nossas, separadas por vírgula, mais
     /// <c>alpha</c> nos alfas.
     /// </summary>
-    public IReadOnlyList<EncounterInfo> SpeciesEncounters(string gameKey, int species)
+    public IReadOnlyList<EncounterInfo> SpeciesEncounters(string gameKey, int species, int? form = null)
     {
         var names = Areas(gameKey).ToDictionary(a => a.Id, a => a.Name);
-        return Encounters(gameKey).Where(e => e.Species == species)
+        return Encounters(gameKey).Where(e => e.Species == species && (form is null || e.Form == form))
             .SelectMany(e => e.Versions.Select(v => new EncounterInfo(v, names.GetValueOrDefault(e.Area) ?? e.Area, null, e.Method,
                 e.MinLevel, e.MaxLevel, EncounterSources.Percent(e.Chance),
                 [.. (e.Conditions?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? []),
@@ -117,9 +117,11 @@ public sealed class GameDataStore
     /// "Onde achar" da espécie com as duas fontes juntas (<see cref="EncounterSources"/>): os do PokeAPI que continuam
     /// valendo e os nossos, na ordem das versões do jogo.
     /// </summary>
-    public IReadOnlyList<EncounterInfo> MergedSpeciesEncounters(string gameKey, int species, IReadOnlyList<EncounterInfo> pokeApi)
+    /// <param name="form">Só os nossos dessa forma (posição, 0 = a padrão); nulo para todos.</param>
+    public IReadOnlyList<EncounterInfo> MergedSpeciesEncounters(string gameKey, int species, IReadOnlyList<EncounterInfo> pokeApi,
+        int? form = null)
     {
-        var own = SpeciesEncounters(gameKey, species);
+        var own = SpeciesEncounters(gameKey, species, form);
         if (own.Count == 0 && Encounters(gameKey).Count == 0)
             return pokeApi;
         var keep = EncounterSources.PokeApiFilter(gameKey, this);

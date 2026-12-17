@@ -31,6 +31,8 @@ export interface EvolutionStep {
   name: string
   fromSpeciesId: number | null
   conditions: string[]
+  /** Forma da etapa na linha da forma vista (Muk de Alola na linha do Grimer de Alola); null na padrão. */
+  formId?: number | null
 }
 
 export interface FlavorText {
@@ -133,6 +135,8 @@ export interface SpeciesDetail {
   forms: SpeciesForm[]
   dexNumbers: Record<string, number>
   existsInGame: boolean
+  /** Forma pedida (id em forms) quando é uma da ficha: tipos, status, habilidades, golpes, locais e evolução são dela. */
+  formId?: number | null
 }
 
 export interface MoveLearner {
@@ -248,6 +252,18 @@ export const isDexGame = (key: string | null | undefined): key is string => !!ke
  * Endereço de uma página da Pokédex ("/pokedex/25", "/pokedex/golpe/33") aberta no jogo <game>: acrescenta
  * "?game=". Outros endereços, jogo desconhecido ou um "?game=" já escrito ficam como estão.
  */
+/**
+ * Página de uma espécie na Pokédex, no jogo <game> e já na forma: <formId> (id da forma no PokeAPI, como na lista) ou
+ * <formIndex> (posição nos nossos dados: encontros, chefes, Nuzlocke; 0 = a padrão).
+ */
+export function speciesHref(species: number, game?: string | null, form: { formId?: number | null; formIndex?: number | null } = {}): string {
+  const query = new URLSearchParams()
+  if (form.formId && form.formId !== species) query.set('forma', String(form.formId))
+  else if (form.formIndex && form.formIndex > 0) query.set('formaN', String(form.formIndex))
+  const q = query.toString()
+  return dexHref(`/pokedex/${species}${q ? `?${q}` : ''}`, game)
+}
+
 export function dexHref(href: string, game?: string | null): string {
   if (!isDexGame(game) || !href.startsWith('/pokedex/')) return href
   const hashAt = href.indexOf('#')
@@ -314,8 +330,20 @@ export function useApiGet<T>(path: string | null): Loaded<T> {
   return state
 }
 
-export const useSpecies = (id: number, game: string, lang: DexLang) =>
-  useApiGet<SpeciesDetail>(`/api/dex/species/${id}?game=${encodeURIComponent(game)}&lang=${encodeURIComponent(lang)}`)
+/**
+ * Ficha da espécie no jogo, na forma <form.formId> (id) ou <form.formIndex> (posição). Ao trocar só a forma, a ficha
+ * anterior continua até a nova chegar (sem piscar a página).
+ */
+export function useSpecies(id: number, game: string, lang: DexLang, form: { formId?: number | null; formIndex?: number | null } = {}) {
+  const query = new URLSearchParams({ game, lang })
+  if (form.formId) query.set('form', String(form.formId))
+  else if (form.formIndex) query.set('formIndex', String(form.formIndex))
+  const state = useApiGet<SpeciesDetail>(`/api/dex/species/${id}?${query}`)
+  const [last, setLast] = useState<SpeciesDetail | null>(null)
+  if (state.data && state.data !== last) setLast(state.data)
+  const keep = state.loading && !state.data && last?.id === id ? last : null
+  return keep ? { ...state, data: keep } : state
+}
 
 export const useMove = (id: number, game: string) =>
   useApiGet<MoveDetail>(id > 0 ? `/api/dex/moves/${id}?game=${encodeURIComponent(game)}` : null)

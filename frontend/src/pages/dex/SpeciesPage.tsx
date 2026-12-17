@@ -16,6 +16,7 @@ import { StatsTab } from './tabs/StatsTab'
 import { EggTab } from './tabs/EggTab'
 import { SavesTab } from './tabs/SavesTab'
 import { BackLink } from './tabs/parts'
+import { PinButton, pinName } from './PinButton'
 
 const tabs = ['general', 'locations', 'moves', 'stats', 'egg', 'saves'] as const
 type Tab = (typeof tabs)[number]
@@ -29,12 +30,24 @@ export default function SpeciesPage() {
   const [game, chooseGame] = useDexGame()
   const lang = dexLang(i18n.language)
   const valid = Number.isInteger(id) && id > 0
-  const species = useSpecies(valid ? id : 0, game, lang)
+  // Forma escolhida, no endereço: ?forma=<id do pokemon no PokeAPI> (a lista, a evolução, as abas de forma) ou
+  // ?formaN=<posição nos nossos dados> (guias, Nuzlocke). A ficha inteira vem na forma: tipos, status, habilidades,
+  // golpes, locais e evolução. Um id de outra espécie não está em detail.forms e cai na forma padrão.
+  const formParam = Number(params.get('forma')) || null
+  const formIndex = formParam ? null : Number(params.get('formaN')) || null
+  const species = useSpecies(valid ? id : 0, game, lang, { formId: formParam, formIndex })
   const availability = useAvailability(valid ? id : 0)
-  // Forma escolhida (id do pokemon no PokeAPI), a mesma no cabeçalho e na aba Status. Um id de outra espécie
-  // (depois de navegar) não está em detail.forms e cai na forma padrão.
-  // A lista da Pokédex abre uma forma regional com ?forma=<id>.
-  const [formId, setFormId] = useState<number | null>(() => Number(params.get('forma')) || null)
+  const setFormId = (next: number) =>
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p)
+        n.delete('formaN')
+        if (species.data?.forms.find((f) => f.id === next)?.isDefault) n.delete('forma')
+        else n.set('forma', String(next))
+        return n
+      },
+      { replace: true },
+    )
   const [shiny, setShiny] = useState(false)
   // Coleção: a visão em que a lista estava (?colecao=<jogo>; sem ela, a geral).
   const scope = isDexGame(params.get('colecao')) ? (params.get('colecao') as string) : ''
@@ -68,6 +81,7 @@ export default function SpeciesPage() {
   const gameAvailability = availability.data?.find((a) => a.gameKey === game)
   const kind = gameAvailability?.kind
   const defaultForm = detail?.forms.find((f) => f.isDefault) ?? detail?.forms[0]
+  const formId = formParam ?? (formIndex ? detail?.formId : null)
   const form = detail?.forms.find((f) => f.id === formId) ?? defaultForm
   const types = form?.types ?? detail?.types
 
@@ -82,18 +96,21 @@ export default function SpeciesPage() {
             alt=""
             className="h-24 w-24 [image-rendering:pixelated]"
           />
-          <button
-            type="button"
-            aria-pressed={shiny}
-            title={t('dex.sprite.shinyToggle')}
-            onClick={() => setShiny((s) => !s)}
-            className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              shiny ? 'bg-accent text-white' : 'bg-surface2 text-muted hover:text-ink'
-            }`}
-          >
-            <Icon name="auto_awesome" className="text-[14px]" filled={shiny} />
-            {t('dex.sprite.shiny')}
-          </button>
+          <div className="flex flex-wrap justify-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={shiny}
+              title={t('dex.sprite.shinyToggle')}
+              onClick={() => setShiny((s) => !s)}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                shiny ? 'bg-accent text-white' : 'bg-surface2 text-muted hover:text-ink'
+              }`}
+            >
+              <Icon name="auto_awesome" className="text-[14px]" filled={shiny} />
+              {t('dex.sprite.shiny')}
+            </button>
+            {detail && form && <PinButton speciesId={id} formId={form.isDefault ? null : form.id} game={game} name={pinName(detail.name, form)} />}
+          </div>
           {/* Só a espécie e as formas que a lista mostra entram na coleção (Mega, Gigantamax etc. não). */}
           {detail && form && (form.isDefault || form.listed) && (
             <div className="flex flex-col items-center gap-1">

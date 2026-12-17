@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../../components/ui'
 import { spriteUrl } from '../../../lib/api'
-import { dexHref, titleCase, useApiGet } from '../../../lib/dex'
+import { speciesHref, titleCase, useApiGet } from '../../../lib/dex'
 import { summarizeEncounters, type AreaEncounterRow } from '../../../lib/encounters'
 import { BlockState, BlockTable, cell, versionLabel, type BlockProps } from './common'
 
@@ -27,8 +27,8 @@ export default function EncounterTable({ args: [game, area] }: BlockProps) {
             {rows.map((r, i) => (
               <tr key={i}>
                 <td className={cell}>
-                  <Link to={dexHref(`/pokedex/${r.species}`, game)} className="flex items-center gap-1.5 font-semibold hover:text-accent">
-                    <img src={spriteUrl(r.species)} alt="" className="pixelated h-9 w-9 shrink-0" loading="lazy" />
+                  <Link to={speciesHref(r.species, game, { formIndex: r.form })} className="flex items-center gap-1.5 font-semibold hover:text-accent">
+                    <img src={spriteUrl(r.species, { formIndex: r.form })} alt="" className="pixelated h-9 w-9 shrink-0" loading="lazy" />
                     <span className="whitespace-nowrap">{r.speciesName}</span>
                   </Link>
                   {(r.alpha || !r.verified) && (
@@ -59,8 +59,8 @@ export default function EncounterTable({ args: [game, area] }: BlockProps) {
             </div>
             <div className="mt-1 flex flex-wrap gap-0.5">
               {species.map((s) => (
-                <Link key={`${s.species}-${s.form}`} to={dexHref(`/pokedex/${s.species}`, game)} title={s.name} aria-label={s.name} className="rounded hover:bg-surface2">
-                  <img src={spriteUrl(s.species)} alt="" className="pixelated h-10 w-10" loading="lazy" />
+                <Link key={`${s.species}-${s.form}`} to={speciesHref(s.species, game, { formIndex: s.form })} title={s.name} aria-label={s.name} className="rounded hover:bg-surface2">
+                  <img src={spriteUrl(s.species, { formIndex: s.form })} alt="" className="pixelated h-10 w-10" loading="lazy" />
                 </Link>
               ))}
             </div>

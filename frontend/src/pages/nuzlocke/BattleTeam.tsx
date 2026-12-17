@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../components/ui'
 import { spriteUrl } from '../../lib/api'
-import { dexHref, itemName, titleCase, useApiGet } from '../../lib/dex'
+import { speciesHref, itemName, titleCase, useApiGet } from '../../lib/dex'
 import { TypeBadge } from '../dex/TypeBadge'
 import type { BattleInfo, BattleMon, BossPokemon, MoveBattleInfo } from './nuzlocke'
 
@@ -65,8 +65,8 @@ function BattleMonCard({ p, names, game, mon, moves, compact }: { p: BossPokemon
             </div>
           )}
         </div>
-        <Link to={dexHref(`/pokedex/${p.species}`, game)} className="flex shrink-0 flex-col items-center">
-          <img src={spriteUrl(p.species)} alt="" className="pixelated h-16 w-16" loading="lazy" />
+        <Link to={speciesHref(p.species, game, { formIndex: p.form })} className="flex shrink-0 flex-col items-center">
+          <img src={spriteUrl(p.species, { formIndex: p.form })} alt="" className="pixelated h-16 w-16" loading="lazy" />
           {mon && <span className="-mt-1 rounded-full bg-surface px-2 text-[11px] font-bold tabular-nums">{mon.stats.total}</span>}
         </Link>
       </div>

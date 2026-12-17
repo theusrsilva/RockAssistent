@@ -388,6 +388,63 @@ public sealed class DexServiceTests(DexFixture fx) : IClassFixture<DexFixture>
         Assert.False(fire.Listed);
     }
 
+    private async Task<List<(int Species, int? Form)>> ChainAsync(int species, string game, int? form = null) =>
+        [.. (await Dex.GetAsync(species, game, "en", form, Ct))!.EvolutionChain.Select(s => (s.SpeciesId, s.FormId))];
+
+    [Fact]
+    public async Task Ficha_da_forma_regional_traz_os_dados_dela()
+    {
+        var normal = (await Dex.GetAsync(88, "usum", "en", Ct))!;
+        var alola = (await Dex.GetAsync(88, "usum", "en", 10112, Ct))!;
+        Assert.Null(normal.FormId);
+        Assert.Equal(10112, alola.FormId);
+        Assert.Equal(["poison"], normal.Types);
+        Assert.Equal(["poison", "dark"], alola.Types);
+        Assert.Contains(alola.Abilities, a => a.Name == "Gluttony");
+        Assert.DoesNotContain(normal.Abilities, a => a.Name == "Gluttony");
+        Assert.Equal(0.0, alola.DamageTaken["psychic"]); // Dark: imune a Psychic
+        Assert.NotEqual(normal.Moves.LevelUp.Select(m => m.Name), alola.Moves.LevelUp.Select(m => m.Name));
+        // No USUM só o de Alola aparece na natureza.
+        Assert.Empty(normal.Encounters);
+        Assert.NotEmpty(alola.Encounters);
+        // Forma de outra espécie ou desconhecida: a padrão.
+        Assert.Null((await Dex.GetAsync(88, "usum", "en", 10113, Ct))!.FormId);
+    }
+
+    [Fact]
+    public async Task Mega_sem_golpes_proprios_usa_os_da_padrao()
+    {
+        var mega = (await Dex.GetAsync(6, "oras", "en", 10034, Ct))!;
+        Assert.Equal(["fire", "dragon"], mega.Types);
+        Assert.NotEmpty(mega.Moves.LevelUp);
+        Assert.Equal([(4, null), (5, null), (6, 10034)], await ChainAsync(6, "oras", 10034));
+    }
+
+    [Fact]
+    public async Task Cadeia_de_evolucao_segue_a_forma()
+    {
+        Assert.Equal([(88, null), (89, null)], await ChainAsync(88, "usum"));
+        Assert.Equal([(88, 10112), (89, 10113)], await ChainAsync(88, "usum", 10112));
+        Assert.Equal([(88, 10112), (89, 10113)], await ChainAsync(89, "usum", 10113));
+        // Raichu de Alola vem do Pikachu normal; o Pikachu de boné não evolui.
+        Assert.Equal([(172, null), (25, null), (26, 10100)], await ChainAsync(26, "usum", 10100));
+        Assert.Equal([(172, null), (25, 10099)], await ChainAsync(25, "usum", 10099));
+        // Meowth: o normal vira Persian; o de Alola, Persian de Alola; o de Galar, Perrserker.
+        Assert.Equal([(52, null), (53, null)], await ChainAsync(52, "swsh"));
+        Assert.Equal([(52, 10107), (53, 10108)], await ChainAsync(52, "swsh", 10107));
+        Assert.Equal([(52, 10161), (863, null)], await ChainAsync(52, "swsh", 10161));
+        Assert.Equal([(52, 10161), (863, null)], await ChainAsync(863, "swsh"));
+        // Wooper de Paldea → Clodsire; o normal → Quagsire.
+        Assert.Equal([(194, null), (195, null)], await ChainAsync(194, "sv"));
+        Assert.Equal([(194, 10253), (980, null)], await ChainAsync(194, "sv", 10253));
+        // Darumaka de Galar → Darmanitan de Galar (a primeira forma regional dele).
+        Assert.Equal([(554, 10176), (555, 10177)], await ChainAsync(554, "swsh", 10176));
+        // Lycanroc Dusk só vem do Rockruff Own Tempo.
+        Assert.Equal([(744, 10151), (745, 10152)], await ChainAsync(744, "usum", 10151));
+        Assert.Equal([(744, 10151), (745, 10152)], await ChainAsync(745, "usum", 10152));
+        Assert.Equal([(744, null), (745, null)], await ChainAsync(744, "usum"));
+    }
+
     [Fact]
     public void Formas_cosmeticas_e_femeas_guardadas_caem_na_linha_delas()
     {
@@ -661,6 +718,27 @@ public sealed class DexApiTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Fixados_guardam_ate_12_e_recusam_o_invalido()
+    {
+        Assert.Equal(0, (await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins")).GetArrayLength());
+        object Pin(int species, int? form = null, string game = "usum", string name = "Grimer") => new { species, formId = form, game, name };
+
+        var ok = await _client.PutAsJsonAsync("/api/dex/pins", new[] { Pin(88, 10112), Pin(6, null, "frlg", "Charizard") });
+        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        var saved = await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins");
+        Assert.Equal(2, saved.GetArrayLength());
+        Assert.Equal((88, 10112, "usum"), (saved[0].GetProperty("species").GetInt32(), saved[0].GetProperty("formId").GetInt32(),
+            saved[0].GetProperty("game").GetString()));
+
+        // Mais de 12, repetido, jogo ou espécie desconhecidos, sem nome: nada muda.
+        var thirteen = Enumerable.Range(1, 13).Select(i => Pin(i)).ToArray();
+        foreach (var bad in new[] { thirteen, [Pin(88), Pin(88)], [Pin(88, null, "nada")], [Pin(0)], [Pin(88, null, "usum", " ")] })
+            Assert.Equal(HttpStatusCode.BadRequest, (await _client.PutAsJsonAsync("/api/dex/pins", bad)).StatusCode);
+        Assert.Equal(2, (await _client.GetFromJsonAsync<JsonElement>("/api/dex/pins")).GetArrayLength());
+        Assert.Equal(HttpStatusCode.OK, (await _client.PutAsJsonAsync("/api/dex/pins", Enumerable.Range(1, 12).Select(i => Pin(i)).ToArray())).StatusCode);
+    }
+
+    [Fact]
     public async Task Colecao_marca_por_visao_e_le_o_cofre_na_hora()
     {
         Assert.SkipUnless(DexDatabase.ResourceExists, "Falta o dex.sqlite embutido.");
@@ -778,6 +856,14 @@ public sealed class DexApiTests : IAsyncLifetime
         Assert.NotEqual(await SpriteAsync("201"), await SpriteAsync($"201?form={DexService.CosmeticFormBase + 10001}"));
         Assert.NotEqual(await SpriteAsync("3"), await SpriteAsync($"3?form={DexService.FemaleFormBase + 3}"));
         Assert.NotEqual(await SpriteAsync($"3?form={DexService.FemaleFormBase + 3}"), await SpriteAsync($"3?form={DexService.FemaleFormBase + 3}&shiny=1"));
+        // A forma pela posição dos nossos dados (Grimer de Alola = 1): o sprite e a ficha dela.
+        Assert.Equal(await SpriteAsync("88?form=10112"), await SpriteAsync("88?formIndex=1"));
+        Assert.NotEqual(await SpriteAsync("88"), await SpriteAsync("88?formIndex=1"));
+        var alolanGrimer = await _client.GetFromJsonAsync<JsonElement>("/api/dex/species/88?game=usum&lang=en&formIndex=1");
+        Assert.Equal(10112, alolanGrimer.GetProperty("formId").GetInt32());
+        Assert.Equal(10113, alolanGrimer.GetProperty("evolutionChain")[1].GetProperty("formId").GetInt32());
+        Assert.True(alolanGrimer.GetProperty("encounters").GetArrayLength() > 0);
+        Assert.False(alolanGrimer.TryGetProperty("encounterForm", out _));
         var manyForms = await _client.GetFromJsonAsync<JsonElement>("/api/dex/species?text=unown&manyForms=true");
         Assert.Equal(28, manyForms.GetArrayLength());
         Assert.Equal(2, (await _client.GetFromJsonAsync<JsonElement>("/api/dex/species?text=venusaur&genderForms=true")).GetArrayLength());

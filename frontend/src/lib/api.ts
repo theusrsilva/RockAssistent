@@ -79,10 +79,12 @@ export const api = {
 /** Sprite de treinador embutido (D43): o id de assets/data/trainer-sprites.json, como "nt/gs-falkner" ou "sd/youngster-gen2". */
 export const trainerSpriteUrl = (id: string) => `/api/sprites/trainers/${id}`
 
-export function spriteUrl(species: number, opts: { shiny?: boolean; form?: number } = {}) {
+export function spriteUrl(species: number, opts: { shiny?: boolean; form?: number | null; formIndex?: number | null } = {}) {
   const q = new URLSearchParams()
   if (opts.shiny) q.set('shiny', '1')
   if (opts.form && opts.form !== species) q.set('form', String(opts.form))
+  // A forma pela posição dos nossos dados (encontros, chefes): o servidor acha o id dela.
+  else if (opts.formIndex && opts.formIndex > 0) q.set('formIndex', String(opts.formIndex))
   const query = q.toString()
   return `/api/sprites/${species}${query ? `?${query}` : ''}`
 }
