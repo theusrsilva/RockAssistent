@@ -104,5 +104,19 @@ public static class AppEndpoints
             context.Response.Headers.CacheControl = "private, max-age=31536000, immutable";
             return Results.Stream(stream, "image/png");
         });
+
+        // Sprites de treinador embutidos de assets/sprites/trainers (D43): "nt" do nuzlocketracker.org, "sd" do Pokémon
+        // Showdown. O id é o mesmo de assets/data/trainer-sprites.json ("nt/gs-falkner").
+        api.MapGet("/sprites/trainers/{source}/{name}", (string source, string name, HttpContext context) =>
+        {
+            if (source is not ("nt" or "sd") || name.Length is 0 or > 64
+                || !name.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '-'))
+                return Results.NotFound();
+            var stream = assembly.GetManifestResourceStream($"sprites/trainers/{source}/{name}.png");
+            if (stream is null)
+                return Results.NotFound();
+            context.Response.Headers.CacheControl = "private, max-age=31536000, immutable";
+            return Results.Stream(stream, "image/png");
+        });
     }
 }

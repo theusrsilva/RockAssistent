@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import TrainerSprite from '../../../components/TrainerSprite'
 import { Badge, Segmented } from '../../../components/ui'
 import { spriteUrl } from '../../../lib/api'
 import { dexHref, useApiGet } from '../../../lib/dex'
@@ -89,12 +90,17 @@ function BossRow({
   return (
     <tr>
       <td className={`${cell} min-w-36`}>
-        <div className="font-bold">{b.name}</div>
-        {b.title && <div className="text-muted">{b.title}</div>}
-        <div className="mt-0.5 flex flex-wrap gap-1">
-          {b.badge && <Badge tone="amber">{b.badge}</Badge>}
-          {versionBadge && b.versions && <Badge>{b.versions.map((v) => versionLabel(game, v)).join(' / ')}</Badge>}
-          {!team.verified && <Badge>{t('guides.block.notVerified')}</Badge>}
+        <div className="flex items-start gap-1.5">
+          <TrainerSprite sprite={b.sprite} species={b.party[0]?.species} size={40} />
+          <div className="min-w-0">
+            <div className="font-bold">{b.name}</div>
+            {b.title && <div className="text-muted">{b.title}</div>}
+            <div className="mt-0.5 flex flex-wrap gap-1">
+              {b.badge && <Badge tone="amber">{b.badge}</Badge>}
+              {versionBadge && b.versions && <Badge>{b.versions.map((v) => versionLabel(game, v)).join(' / ')}</Badge>}
+              {!team.verified && <Badge>{t('guides.block.notVerified')}</Badge>}
+            </div>
+          </div>
         </div>
       </td>
       <td className={`${cell} text-muted`}>{b.location}</td>

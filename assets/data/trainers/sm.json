@@ -9,6 +9,7 @@
       "area": "route-1",
       "class": "Youngster",
       "name": "Jimmy",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 19,
@@ -31,6 +32,7 @@
       "area": "route-1",
       "class": "Lass",
       "name": "Audrey",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 10,
@@ -53,6 +55,7 @@
       "area": "route-1",
       "class": "Preschooler",
       "name": "Oliver",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 734,
@@ -75,6 +78,7 @@
       "area": "route-1",
       "class": "Youngster",
       "name": "Kevin",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 736,
@@ -97,6 +101,7 @@
       "area": "route-1",
       "class": "Lass",
       "name": "Madison",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 278,
@@ -120,6 +125,7 @@
       "area": "route-1",
       "class": "Youth Athlete",
       "name": "Hiromi",
+      "sprite": "sd/youngathlete",
       "party": [
         {
           "species": 731,
@@ -143,6 +149,7 @@
       "area": "route-1",
       "class": "Preschooler",
       "name": "Mia",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 438,
@@ -166,6 +173,7 @@
       "area": "route-1",
       "class": "Youngster",
       "name": "Joey",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 11,
@@ -188,6 +196,7 @@
       "area": "route-1",
       "class": "Rising Star",
       "name": "Joseph",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 88,
@@ -212,6 +221,7 @@
       "area": "route-1",
       "class": "Teacher",
       "name": "Emily",
+      "sprite": "sd/teacher-gen7",
       "party": [
         {
           "species": 81,
@@ -246,6 +256,7 @@
       "area": "route-1",
       "class": "Black Belt",
       "name": "Duane",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 57,
@@ -284,6 +295,7 @@
       "area": "route-1",
       "class": "Principal",
       "name": "Asuka",
+      "sprite": "sd/teacher-gen7",
       "party": [
         {
           "species": 210,
@@ -336,6 +348,7 @@
       "area": "route-1",
       "class": "Vaporeon User",
       "name": "Polly",
+      "sprite": "sd/acetrainerf-gen7",
       "party": [
         {
           "species": 134,
@@ -360,6 +373,7 @@
       "area": "route-2",
       "class": "Beauty",
       "name": "Krystal",
+      "sprite": "sd/beauty-gen7",
       "party": [
         {
           "species": 92,
@@ -384,6 +398,7 @@
       "area": "route-2",
       "class": "Preschooler",
       "name": "Kaleb",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 21,
@@ -408,6 +423,7 @@
       "area": "route-2",
       "class": "Backpacker",
       "name": "Ashley",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 546,
@@ -432,6 +448,7 @@
       "area": "route-2",
       "class": "Preschooler",
       "name": "Malia",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 742,
@@ -455,6 +472,7 @@
       "area": "route-2",
       "class": "Pokémon Breeder",
       "name": "Jay",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 12,
@@ -477,6 +495,7 @@
       "area": "route-2",
       "class": "Lass",
       "name": "Isabella",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 200,
@@ -500,6 +519,7 @@
       "area": "route-3",
       "class": "Rising Star",
       "name": "Tatiana",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 548,
@@ -521,6 +541,7 @@
       "area": "route-3",
       "class": "Rising Star",
       "name": "Joshua",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 58,
@@ -542,6 +563,7 @@
       "area": "route-3",
       "class": "Rising Star",
       "name": "Ian",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 54,
@@ -563,6 +585,7 @@
       "area": "route-3",
       "class": "Ace Trainer",
       "name": "Makana",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 744,
@@ -598,6 +621,7 @@
       "area": "route-4",
       "class": "Bellhop",
       "name": "Jody",
+      "sprite": "sd/bellhop",
       "party": [
         {
           "species": 425,
@@ -622,6 +646,7 @@
       "area": "route-4",
       "class": "Collector",
       "name": "Bryan",
+      "sprite": "sd/collector-gen7",
       "party": [
         {
           "species": 446,
@@ -660,6 +685,7 @@
       "area": "route-4",
       "class": "Sightseer",
       "name": "Scotty",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 19,
@@ -684,6 +710,7 @@
       "area": "route-4",
       "class": "Cook",
       "name": "Ernie",
+      "sprite": "sd/cook-gen7",
       "party": [
         {
           "species": 742,
@@ -708,6 +735,7 @@
       "area": "route-5",
       "class": "Preschooler",
       "name": "Isa",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 440,
@@ -732,6 +760,7 @@
       "area": "route-5",
       "class": "Preschooler",
       "name": "Nico",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 174,
@@ -756,6 +785,7 @@
       "area": "route-5",
       "class": "Pokémon Breeder",
       "name": "Yuka",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 755,
@@ -794,6 +824,7 @@
       "area": "route-5",
       "class": "Rising Star",
       "name": "Justin",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 627,
@@ -818,6 +849,7 @@
       "area": "route-5",
       "class": "Rising Star",
       "name": "Lauren",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 629,
@@ -842,6 +874,7 @@
       "area": "route-5",
       "class": "Pokémon Breeder",
       "name": "Cory",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 46,
@@ -880,6 +913,7 @@
       "area": "route-5",
       "class": "Ace Trainer",
       "name": "Alexis",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 704,
@@ -914,6 +948,7 @@
       "area": "route-5",
       "class": "Hiker",
       "name": "Gabriel",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 749,
@@ -938,6 +973,7 @@
       "area": "route-5",
       "class": "Youngster",
       "name": "Caleb",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 737,
@@ -962,6 +998,7 @@
       "area": "route-5",
       "class": "Trial Guide",
       "name": "Bronson",
+      "sprite": "sd/trialguide",
       "party": [
         {
           "species": 79,
@@ -984,6 +1021,7 @@
       "area": "route-6",
       "class": "Youngster",
       "name": "Anthony",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 240,
@@ -1022,6 +1060,7 @@
       "area": "route-6",
       "class": "Pokémon Breeder",
       "name": "William",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 185,
@@ -1046,6 +1085,7 @@
       "area": "route-6",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 96,
@@ -1070,6 +1110,7 @@
       "area": "route-6",
       "class": "Beauty",
       "name": "Brittney",
+      "sprite": "sd/beauty-gen7",
       "party": [
         {
           "species": 104,
@@ -1094,6 +1135,7 @@
       "area": "route-6",
       "class": "Dancer",
       "name": "Maika",
+      "sprite": "sd/dancer-gen7",
       "party": [
         {
           "species": 741,
@@ -1118,6 +1160,7 @@
       "area": "route-7",
       "class": "Swimmer",
       "name": "Dakota",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 283,
@@ -1156,6 +1199,7 @@
       "area": "route-7",
       "class": "Swimmer",
       "name": "Tiare",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 594,
@@ -1180,6 +1224,7 @@
       "area": "route-7",
       "class": "Swimmer",
       "name": "Casey",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 747,
@@ -1204,6 +1249,7 @@
       "area": "route-7",
       "class": "Swimmer",
       "name": "Vanessa",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 90,
@@ -1242,6 +1288,7 @@
       "area": "route-8",
       "class": "Backpacker",
       "name": "Kiana",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 133,
@@ -1266,6 +1313,7 @@
       "area": "route-8",
       "class": "Rising Star",
       "name": "Mikey",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 761,
@@ -1304,6 +1352,7 @@
       "area": "route-8",
       "class": "Rising Star",
       "name": "Nicki",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 241,
@@ -1328,6 +1377,7 @@
       "area": "route-8",
       "class": "Scientist",
       "name": "Tyrone",
+      "sprite": "sd/scientist-gen7",
       "party": [
         {
           "species": 566,
@@ -1366,6 +1416,7 @@
       "area": "route-8",
       "class": "Golfer",
       "name": "Maile",
+      "sprite": "sd/golfer",
       "party": [
         {
           "species": 52,
@@ -1390,6 +1441,7 @@
       "area": "route-8",
       "class": "Golfer",
       "name": "Alan",
+      "sprite": "sd/golfer",
       "party": [
         {
           "species": 744,
@@ -1414,6 +1466,7 @@
       "area": "route-8",
       "class": "Black Belt",
       "name": "Guy",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 66,
@@ -1436,6 +1489,7 @@
       "area": "route-8",
       "class": "Preschooler",
       "name": "Samuel",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 66,
@@ -1458,6 +1512,7 @@
       "area": "route-8",
       "class": "Ace Trainer",
       "name": "Eileen",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 278,
@@ -1494,6 +1549,7 @@
       "area": "route-9",
       "class": "Police Officer",
       "name": "Haruki",
+      "sprite": "sd/policeman-gen7",
       "party": [
         {
           "species": 58,
@@ -1518,6 +1574,7 @@
       "area": "route-9",
       "class": "Fisherman",
       "name": "Mike",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 170,
@@ -1542,6 +1599,7 @@
       "area": "route-10",
       "class": "Firefighter",
       "name": "Alex",
+      "sprite": "sd/firefighter",
       "party": [
         {
           "species": 61,
@@ -1566,6 +1624,7 @@
       "area": "route-10",
       "class": "Beauty",
       "name": "Andrea",
+      "sprite": "sd/beauty-gen7",
       "party": [
         {
           "species": 762,
@@ -1590,6 +1649,7 @@
       "area": "route-10",
       "class": "Police Officer",
       "name": "Mitchell",
+      "sprite": "sd/policeman-gen7",
       "party": [
         {
           "species": 58,
@@ -1614,6 +1674,7 @@
       "area": "route-10",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 42,
@@ -1638,6 +1699,7 @@
       "area": "route-10",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 20,
@@ -1662,6 +1724,7 @@
       "area": "route-11",
       "class": "Youth Athlete",
       "name": "Alyssa",
+      "sprite": "sd/youngathlete",
       "party": [
         {
           "species": 507,
@@ -1685,6 +1748,7 @@
       "area": "route-11",
       "class": "Youth Athlete",
       "name": "Sho",
+      "sprite": "sd/youngathlete",
       "party": [
         {
           "species": 662,
@@ -1708,6 +1772,7 @@
       "area": "route-11",
       "class": "Preschooler",
       "name": "Hayden",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 759,
@@ -1732,6 +1797,7 @@
       "area": "route-11",
       "class": "Black Belt",
       "name": "Clayton",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 297,
@@ -1756,6 +1822,7 @@
       "area": "route-12",
       "class": "Punk Guy",
       "name": "Lane",
+      "sprite": "sd/punkguy-gen7",
       "party": [
         {
           "species": 552,
@@ -1780,6 +1847,7 @@
       "area": "route-12",
       "class": "Punk Girl",
       "name": "Yoko",
+      "sprite": "sd/punkgirl-gen7",
       "party": [
         {
           "species": 674,
@@ -1804,6 +1872,7 @@
       "area": "route-12",
       "class": "Rising Star",
       "name": "Leilani",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 564,
@@ -1828,6 +1897,7 @@
       "area": "route-12",
       "class": "Rising Star",
       "name": "Matthew",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 408,
@@ -1852,6 +1922,7 @@
       "area": "route-12",
       "class": "Scientist",
       "name": "Jayson",
+      "sprite": "sd/scientist-gen7",
       "party": [
         {
           "species": 137,
@@ -1890,6 +1961,7 @@
       "area": "route-12",
       "class": "Collector",
       "name": "Andrew",
+      "sprite": "sd/collector-gen7",
       "party": [
         {
           "species": 166,
@@ -1927,6 +1999,7 @@
       "area": "route-14",
       "class": "Swimmer",
       "name": "Keoni",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 771,
@@ -1951,6 +2024,7 @@
       "area": "route-14",
       "class": "Fisherman",
       "name": "Hisato",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 349,
@@ -1988,6 +2062,7 @@
       "area": "route-14",
       "class": "Collector",
       "name": "Kawika",
+      "sprite": "sd/collector-gen7",
       "party": [
         {
           "species": 777,
@@ -2026,6 +2101,7 @@
       "area": "route-15",
       "class": "Ace Trainer",
       "name": "Yuki",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 27,
@@ -2064,6 +2140,7 @@
       "area": "route-15",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 96,
@@ -2088,6 +2165,7 @@
       "area": "route-15",
       "class": "Swimmer",
       "name": "Jared",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 73,
@@ -2112,6 +2190,7 @@
       "area": "route-15",
       "class": "Ace Trainer",
       "name": "Karla",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 37,
@@ -2164,6 +2243,7 @@
       "area": "route-15",
       "class": "Swimmer",
       "name": "Yumi",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 80,
@@ -2188,6 +2268,7 @@
       "area": "route-15",
       "class": "Swimmer",
       "name": "Jake",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 55,
@@ -2212,6 +2293,7 @@
       "area": "route-15",
       "class": "Swimmer",
       "name": "Alexandria",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 370,
@@ -2264,6 +2346,7 @@
       "area": "route-15",
       "class": "Trial Guide",
       "name": "Katrina",
+      "sprite": "sd/trialguide",
       "party": [
         {
           "species": 707,
@@ -2300,6 +2383,7 @@
       "area": "route-16",
       "class": "Scientist",
       "name": "Reid",
+      "sprite": "sd/scientist-gen7",
       "party": [
         {
           "species": 737,
@@ -2338,6 +2422,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 42,
@@ -2362,6 +2447,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 747,
@@ -2400,6 +2486,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 757,
@@ -2424,6 +2511,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 19,
@@ -2462,6 +2550,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 93,
@@ -2486,6 +2575,7 @@
       "area": "route-17",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 96,
@@ -2510,6 +2600,7 @@
       "area": "route-15",
       "class": "Preschooler",
       "name": "Hunter",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 239,
@@ -2534,6 +2625,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 51,
@@ -2572,6 +2664,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 507,
@@ -2610,6 +2703,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 372,
@@ -2648,6 +2742,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 57,
@@ -2672,6 +2767,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 47,
@@ -2724,6 +2820,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 279,
@@ -2748,6 +2845,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 750,
@@ -2772,6 +2870,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 125,
@@ -2796,6 +2895,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 126,
@@ -2820,6 +2920,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 166,
@@ -2844,6 +2945,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 89,
@@ -2868,6 +2970,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 82,
@@ -2892,6 +2995,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 233,
@@ -2916,6 +3020,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 583,
@@ -2940,6 +3045,7 @@
       "area": "aether-paradise",
       "class": "Aether Foundation",
       "name": "Employee",
+      "sprite": "sd/aetheremployee",
       "party": [
         {
           "species": 67,
@@ -2964,6 +3070,7 @@
       "area": "aether-paradise",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 42,
@@ -2988,6 +3095,7 @@
       "area": "aether-paradise",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 20,
@@ -3012,6 +3120,7 @@
       "area": "akala-outskirts",
       "class": "Fisherman",
       "name": "Vernon",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 120,
@@ -3049,6 +3158,7 @@
       "area": "akala-outskirts",
       "class": "Black Belt",
       "name": "Kenji",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 297,
@@ -3073,6 +3183,7 @@
       "area": "ancient-poni-path",
       "class": "Collector",
       "name": "Raymond",
+      "sprite": "sd/collector-gen7",
       "party": [
         {
           "species": 776,
@@ -3111,6 +3222,7 @@
       "area": "ancient-poni-path",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 753,
@@ -3135,6 +3247,7 @@
       "area": "ancient-poni-path",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 757,
@@ -3215,6 +3328,7 @@
       "area": "battle-tree",
       "class": "Pokémon Trainer",
       "name": "Red",
+      "sprite": "sd/red",
       "party": [
         {
           "species": 25,
@@ -3309,6 +3423,7 @@
       "area": "battle-tree",
       "class": "Pokémon Trainer",
       "name": "Blue",
+      "sprite": "sd/blue",
       "party": [
         {
           "species": 65,
@@ -3403,6 +3518,7 @@
       "area": "berry-fields",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 96,
@@ -3424,6 +3540,7 @@
       "area": "blush-mountain",
       "class": "Office Worker",
       "name": "Shane",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 54,
@@ -3462,6 +3579,7 @@
       "area": "blush-mountain",
       "class": "Espeon User",
       "name": "Ishaan",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 196,
@@ -3486,6 +3604,7 @@
       "area": "brooklet-hill",
       "class": "Fisherman",
       "name": "Ernest",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 339,
@@ -3524,6 +3643,7 @@
       "area": "brooklet-hill",
       "class": "Backpacker",
       "name": "Mikiko",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 661,
@@ -3548,6 +3668,7 @@
       "area": "brooklet-hill",
       "class": "Fisherman",
       "name": "Herbert",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 60,
@@ -3572,6 +3693,7 @@
       "area": "brooklet-hill",
       "class": "Fisherman",
       "name": "Carl",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 129,
@@ -3606,6 +3728,7 @@
       "area": "brooklet-hill",
       "class": "Fisherman",
       "name": "Hal",
+      "sprite": "sd/fisherman-gen7",
       "party": [
         {
           "species": 72,
@@ -3630,6 +3753,7 @@
       "area": "diglett-tunnel",
       "class": "Worker",
       "name": "Frank",
+      "sprite": "sd/worker-gen7",
       "party": [
         {
           "species": 50,
@@ -3654,6 +3778,7 @@
       "area": "diglett-tunnel",
       "class": "Worker",
       "name": "Vaclav",
+      "sprite": "sd/worker-gen7",
       "party": [
         {
           "species": 66,
@@ -3678,6 +3803,7 @@
       "area": "diglett-tunnel",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 757,
@@ -3702,6 +3828,7 @@
       "area": "diglett-tunnel",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 753,
@@ -3726,6 +3853,7 @@
       "area": "diglett-tunnel",
       "class": "Worker",
       "name": "Jeff",
+      "sprite": "sd/worker-gen7",
       "party": [
         {
           "species": 524,
@@ -3764,6 +3892,7 @@
       "area": "diglett-tunnel",
       "class": "Black Belt",
       "name": "Greg",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 297,
@@ -3786,6 +3915,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Logan",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 746,
@@ -3810,6 +3940,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Alicia",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 54,
@@ -3834,6 +3965,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Lawrence",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 278,
@@ -3872,6 +4004,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Laura",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 456,
@@ -3910,6 +4043,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Roddy",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 130,
@@ -3934,6 +4068,7 @@
       "area": "hano-beach",
       "class": "Swimmer",
       "name": "Chelsea",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 771,
@@ -3958,6 +4093,7 @@
       "area": "hano-beach",
       "class": "Leafeon User",
       "name": "Linnea",
+      "sprite": "sd/acetrainerf-gen7",
       "party": [
         {
           "species": 470,
@@ -3982,6 +4118,7 @@
       "area": "hano-grand-resort",
       "class": "Golfer",
       "name": "Tara",
+      "sprite": "sd/golfer",
       "party": [
         {
           "species": 741,
@@ -4005,6 +4142,7 @@
       "area": "hano-grand-resort",
       "class": "Golfer",
       "name": "Tina",
+      "sprite": "sd/golfer",
       "party": [
         {
           "species": 741,
@@ -4028,6 +4166,7 @@
       "area": "hano-grand-resort",
       "class": "Veteran",
       "name": "Roger",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 732,
@@ -4052,6 +4191,7 @@
       "area": "hauoli-cemetery",
       "class": "Gentleman",
       "name": "Stanley",
+      "sprite": "sd/gentleman-gen7",
       "party": [
         {
           "species": 296,
@@ -4076,6 +4216,7 @@
       "area": "hauoli-cemetery",
       "class": "Pokémon Breeder",
       "name": "Ikue",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 25,
@@ -4100,6 +4241,7 @@
       "area": "hauoli-cemetery",
       "class": "Office Worker",
       "name": "Jeremy",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 50,
@@ -4124,6 +4266,7 @@
       "area": "hauoli-cemetery",
       "class": "Umbreon User",
       "name": "Braiden",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 197,
@@ -4148,6 +4291,7 @@
       "area": "hauoli-city",
       "class": "Sightseer",
       "name": "Amy",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 50,
@@ -4172,6 +4316,7 @@
       "area": "hauoli-city",
       "class": "Sightseer",
       "name": "Amy",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 51,
@@ -4196,6 +4341,7 @@
       "area": "hauoli-city",
       "class": "Sightseer",
       "name": "George",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 88,
@@ -4220,6 +4366,7 @@
       "area": "hauoli-city",
       "class": "Sightseer",
       "name": "George",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 89,
@@ -4244,6 +4391,7 @@
       "area": "hauoli-city",
       "class": "Gentleman",
       "name": "Ronald",
+      "sprite": "sd/gentleman-gen7",
       "party": [
         {
           "species": 731,
@@ -4268,6 +4416,7 @@
       "area": "hauoli-city",
       "class": "Gentleman",
       "name": "Ronald",
+      "sprite": "sd/gentleman-gen7",
       "party": [
         {
           "species": 733,
@@ -4292,6 +4441,7 @@
       "area": "hauoli-city",
       "class": "Cook",
       "name": "Carver",
+      "sprite": "sd/cook-gen7",
       "party": [
         {
           "species": 54,
@@ -4316,6 +4466,7 @@
       "area": "hauoli-city",
       "class": "Cook",
       "name": "Carver",
+      "sprite": "sd/cook-gen7",
       "party": [
         {
           "species": 55,
@@ -4340,6 +4491,7 @@
       "area": "hauoli-city",
       "class": "Madame",
       "name": "Kathleen",
+      "sprite": "sd/madame-gen7",
       "party": [
         {
           "species": 225,
@@ -4362,6 +4514,7 @@
       "area": "hauoli-city",
       "class": "Madame",
       "name": "Kathleen",
+      "sprite": "sd/madame-gen7",
       "party": [
         {
           "species": 225,
@@ -4384,6 +4537,7 @@
       "area": "hauoli-city",
       "class": "Black Belt",
       "name": "Walter",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 296,
@@ -4408,6 +4562,7 @@
       "area": "hauoli-city",
       "class": "Black Belt",
       "name": "Walter",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 297,
@@ -4432,6 +4587,7 @@
       "area": "hauoli-city",
       "class": "Pokémon Breeder",
       "name": "Savannah",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 25,
@@ -4456,6 +4612,7 @@
       "area": "hauoli-city",
       "class": "Pokémon Breeder",
       "name": "Savannah",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 26,
@@ -4480,6 +4637,7 @@
       "area": "hauoli-city",
       "class": "Office Worker",
       "name": "Cody",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 81,
@@ -4504,6 +4662,7 @@
       "area": "hauoli-city",
       "class": "Office Worker",
       "name": "Cody",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 462,
@@ -4528,6 +4687,7 @@
       "area": "hauoli-city",
       "class": "Office Worker",
       "name": "Kristen",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 703,
@@ -4552,6 +4712,7 @@
       "area": "hauoli-city",
       "class": "Office Worker",
       "name": "Kristen",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 703,
@@ -4576,6 +4737,7 @@
       "area": "hauoli-city",
       "class": "Preschooler",
       "name": "Hannah",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 425,
@@ -4600,6 +4762,7 @@
       "area": "hauoli-city",
       "class": "Preschooler",
       "name": "Hannah",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 426,
@@ -4624,6 +4787,7 @@
       "area": "hauoli-city",
       "class": "Rising Star",
       "name": "Kainoa",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 371,
@@ -4648,6 +4812,7 @@
       "area": "hauoli-city",
       "class": "Rising Star",
       "name": "Kainoa",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 373,
@@ -4672,6 +4837,7 @@
       "area": "hauoli-city",
       "class": "Beauty",
       "name": "Carolyn",
+      "sprite": "sd/beauty-gen7",
       "party": [
         {
           "species": 742,
@@ -4696,6 +4862,7 @@
       "area": "hauoli-city",
       "class": "Beauty",
       "name": "Carolyn",
+      "sprite": "sd/beauty-gen7",
       "party": [
         {
           "species": 743,
@@ -4720,6 +4887,7 @@
       "area": "hauoli-city",
       "class": "Lass",
       "name": "Salla",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 548,
@@ -4744,6 +4912,7 @@
       "area": "hauoli-city",
       "class": "Lass",
       "name": "Salla",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 549,
@@ -4768,6 +4937,7 @@
       "area": "hauoli-city",
       "class": "Youngster",
       "name": "Kai",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 737,
@@ -4792,6 +4962,7 @@
       "area": "hauoli-city",
       "class": "Youngster",
       "name": "Kai",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 738,
@@ -4816,6 +4987,7 @@
       "area": "hauoli-city",
       "class": "Ace Trainer",
       "name": "Tori",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 58,
@@ -4840,6 +5012,7 @@
       "area": "hauoli-city",
       "class": "Ace Trainer",
       "name": "Tori",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 59,
@@ -4864,6 +5037,7 @@
       "area": "hauoli-city",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 41,
@@ -4887,6 +5061,7 @@
       "area": "heahea-city",
       "class": "Flareon User",
       "name": "Chad",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 136,
@@ -4911,6 +5086,7 @@
       "area": "iki-town",
       "class": "Glaceon User",
       "name": "Rea",
+      "sprite": "sd/acetrainerf-gen7",
       "party": [
         {
           "species": 471,
@@ -4935,6 +5111,7 @@
       "area": "konikoni-city",
       "class": "Preschooler",
       "name": "Harper",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 370,
@@ -4958,6 +5135,7 @@
       "area": "konikoni-city",
       "class": "Preschooler",
       "name": "Sarah",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 222,
@@ -4981,6 +5159,7 @@
       "area": "malie-city",
       "class": "Jolteon User",
       "name": "Jane",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 135,
@@ -5005,6 +5184,7 @@
       "area": "malie-city",
       "class": "Janitor",
       "name": "Melvin",
+      "sprite": "sd/janitor-gen7",
       "party": [
         {
           "species": 568,
@@ -5043,6 +5223,7 @@
       "area": "malie-city",
       "class": "Janitor",
       "name": "Shawn",
+      "sprite": "sd/janitor-gen7",
       "party": [
         {
           "species": 89,
@@ -5067,6 +5248,7 @@
       "area": "malie-city",
       "class": "Ace Trainer",
       "name": "Chase",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 88,
@@ -5091,6 +5273,7 @@
       "area": "malie-garden",
       "class": "Sightseer",
       "name": "Mitch",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 53,
@@ -5129,6 +5312,7 @@
       "area": "malie-garden",
       "class": "Preschooler",
       "name": "Ailey",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 173,
@@ -5153,6 +5337,7 @@
       "area": "malie-garden",
       "class": "Sightseer",
       "name": "Akali",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 20,
@@ -5191,6 +5376,7 @@
       "area": "malie-garden",
       "class": "Rising Star",
       "name": "Elijah",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 10,
@@ -5227,6 +5413,7 @@
       "area": "malie-garden",
       "class": "Lass",
       "name": "Rika",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 16,
@@ -5265,6 +5452,7 @@
       "area": "malie-garden",
       "class": "Youngster",
       "name": "Tyler",
+      "sprite": "sd/youngster-gen7",
       "party": [
         {
           "species": 19,
@@ -5317,6 +5505,7 @@
       "area": "malie-garden",
       "class": "Lass",
       "name": "Emmy",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 16,
@@ -5355,6 +5544,7 @@
       "area": "malie-garden",
       "class": "Rising Star",
       "name": "Sean",
+      "sprite": "sd/risingstar",
       "party": [
         {
           "species": 56,
@@ -5379,6 +5569,7 @@
       "area": "malie-garden",
       "class": "Veteran",
       "name": "Don",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 23,
@@ -5417,6 +5608,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Kelsie",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 456,
@@ -5441,6 +5633,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Shelby",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 222,
@@ -5465,6 +5658,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Yasu",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 72,
@@ -5489,6 +5683,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Kalani",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 746,
@@ -5527,6 +5722,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Jade",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 118,
@@ -5551,6 +5747,7 @@
       "area": "melemele-sea",
       "class": "Swimmer",
       "name": "Portia",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 370,
@@ -5589,6 +5786,7 @@
       "area": "memorial-hill",
       "class": "Gentleman",
       "name": "Smith",
+      "sprite": "sd/gentleman-gen7",
       "party": [
         {
           "species": 197,
@@ -5613,6 +5811,7 @@
       "area": "memorial-hill",
       "class": "Preschooler",
       "name": "Liam",
+      "sprite": "sd/preschooler-gen7",
       "party": [
         {
           "species": 39,
@@ -5651,6 +5850,7 @@
       "area": "memorial-hill",
       "class": "Madame",
       "name": "Sayuri",
+      "sprite": "sd/madame-gen7",
       "party": [
         {
           "species": 764,
@@ -5675,6 +5875,7 @@
       "area": "memorial-hill",
       "class": "Punk Girl",
       "name": "Melissa",
+      "sprite": "sd/punkgirl-gen7",
       "party": [
         {
           "species": 168,
@@ -5699,6 +5900,7 @@
       "area": "memorial-hill",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 20,
@@ -5723,6 +5925,7 @@
       "area": "mount-hokulani",
       "class": "Office Worker",
       "name": "Jessica",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 35,
@@ -5747,6 +5950,7 @@
       "area": "mount-hokulani",
       "class": "Hiker",
       "name": "Thomas",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 525,
@@ -5785,6 +5989,7 @@
       "area": "mount-hokulani",
       "class": "Collector",
       "name": "Todd",
+      "sprite": "sd/collector-gen7",
       "party": [
         {
           "species": 766,
@@ -5823,6 +6028,7 @@
       "area": "mount-hokulani",
       "class": "Veteran",
       "name": "Akira",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 359,
@@ -5846,6 +6052,7 @@
       "area": "paniola-ranch",
       "class": "Madame",
       "name": "Elizabeth",
+      "sprite": "sd/madame-gen7",
       "party": [
         {
           "species": 703,
@@ -5870,6 +6077,7 @@
       "area": "paniola-ranch",
       "class": "Pokémon Breeder",
       "name": "Glenn",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 749,
@@ -5894,6 +6102,7 @@
       "area": "paniola-ranch",
       "class": "Gentleman",
       "name": "Gerald",
+      "sprite": "sd/gentleman-gen7",
       "party": [
         {
           "species": 302,
@@ -5918,6 +6127,7 @@
       "area": "paniola-ranch",
       "class": "Pokémon Breeder",
       "name": "Amanda",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 506,
@@ -5956,6 +6166,7 @@
       "area": "paniola-ranch",
       "class": "Pokémon Breeder",
       "name": "Wesley",
+      "sprite": "sd/pokemonbreeder-gen7",
       "party": [
         {
           "species": 128,
@@ -5980,6 +6191,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 167,
@@ -6004,6 +6216,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 88,
@@ -6028,6 +6241,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 20,
@@ -6052,6 +6266,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 42,
@@ -6076,6 +6291,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 753,
@@ -6114,6 +6330,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 767,
@@ -6136,6 +6353,7 @@
       "area": "poni-breaker-coast",
       "class": "Sightseer",
       "name": "Jamie",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 27,
@@ -6202,6 +6420,7 @@
       "area": "poni-breaker-coast",
       "class": "Swimmer",
       "name": "Kylie",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 457,
@@ -6223,6 +6442,7 @@
       "area": "poni-breaker-coast",
       "class": "Swimmer",
       "name": "Ashlyn",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 171,
@@ -6244,6 +6464,7 @@
       "area": "poni-coast",
       "class": "Sightseer",
       "name": "Noriko",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 38,
@@ -6282,6 +6503,7 @@
       "area": "poni-coast",
       "class": "Sightseer",
       "name": "Devin",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 28,
@@ -6320,6 +6542,7 @@
       "area": "poni-gauntlet",
       "class": "Scientist",
       "name": "Kyle",
+      "sprite": "sd/scientist-gen7",
       "party": [
         {
           "species": 132,
@@ -6355,6 +6578,7 @@
       "area": "poni-gauntlet",
       "class": "Veteran",
       "name": "Sheri",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 461,
@@ -6421,6 +6645,7 @@
       "area": "poni-gauntlet",
       "class": "Backpacker",
       "name": "Yuho",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 778,
@@ -6445,6 +6670,7 @@
       "area": "poni-gauntlet",
       "class": "Punk Guy",
       "name": "Troy",
+      "sprite": "sd/punkguy-gen7",
       "party": [
         {
           "species": 430,
@@ -6469,6 +6695,7 @@
       "area": "poni-gauntlet",
       "class": "Punk Girl",
       "name": "Marie",
+      "sprite": "sd/punkgirl-gen7",
       "party": [
         {
           "species": 745,
@@ -6493,6 +6720,7 @@
       "area": "poni-gauntlet",
       "class": "Black Belt",
       "name": "Tracy",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 675,
@@ -6531,6 +6759,7 @@
       "area": "poni-gauntlet",
       "class": "Veteran",
       "name": "Tsunekazu",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 746,
@@ -6582,6 +6811,7 @@
       "area": "poni-gauntlet",
       "class": "Veteran",
       "name": "Nobuko",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 764,
@@ -6634,6 +6864,7 @@
       "area": "poni-grove",
       "class": "Black Belt",
       "name": "Roy",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 740,
@@ -6658,6 +6889,7 @@
       "area": "poni-grove",
       "class": "Ace Trainer",
       "name": "Jackson",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 779,
@@ -6710,6 +6942,7 @@
       "area": "poni-plains",
       "class": "Veteran",
       "name": "Leon",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 227,
@@ -6762,6 +6995,7 @@
       "area": "poni-plains",
       "class": "Hiker",
       "name": "Ryan",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 745,
@@ -6800,6 +7034,7 @@
       "area": "poni-plains",
       "class": "Ace Trainer",
       "name": "Angela",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 91,
@@ -6838,6 +7073,7 @@
       "area": "poni-plains",
       "class": "Ace Trainer",
       "name": "Cole",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 780,
@@ -6875,6 +7111,7 @@
       "area": "poni-wilds",
       "class": "Ace Trainer",
       "name": "Kekoa",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 227,
@@ -6913,6 +7150,7 @@
       "area": "poni-wilds",
       "class": "Dancer",
       "name": "Cara",
+      "sprite": "sd/dancer-gen7",
       "party": [
         {
           "species": 741,
@@ -6937,6 +7175,7 @@
       "area": "poni-wilds",
       "class": "Ace Trainer",
       "name": "Lindsey",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 569,
@@ -6974,6 +7213,7 @@
       "area": "poni-wilds",
       "class": "Cook",
       "name": "Fil",
+      "sprite": "sd/cook-gen7",
       "party": [
         {
           "species": 47,
@@ -7012,6 +7252,7 @@
       "area": "poni-wilds",
       "class": "Dancer",
       "name": "Julia",
+      "sprite": "sd/dancer-gen7",
       "party": [
         {
           "species": 741,
@@ -7074,6 +7315,7 @@
       "area": "resolution-cave",
       "class": "Backpacker",
       "name": "Maria",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 587,
@@ -7098,6 +7340,7 @@
       "area": "resolution-cave",
       "class": "Hiker",
       "name": "Travis",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 51,
@@ -7136,6 +7379,7 @@
       "area": "royal-avenue",
       "class": "Eevee User",
       "name": "Kagetora",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 133,
@@ -7160,6 +7404,7 @@
       "area": "seafolk-village",
       "class": "Sightseer",
       "name": "Marcus",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 102,
@@ -7184,6 +7429,7 @@
       "area": "seafolk-village",
       "class": "Sylveon User",
       "name": "Kira",
+      "sprite": "sd/acetrainerf-gen7",
       "party": [
         {
           "species": 700,
@@ -7208,6 +7454,7 @@
       "area": "secluded-shore",
       "class": "Swimmer",
       "name": "Sara",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 594,
@@ -7232,6 +7479,7 @@
       "area": "secluded-shore",
       "class": "Swimmer",
       "name": "Robert",
+      "sprite": "sd/swimmer-gen7",
       "party": [
         {
           "species": 340,
@@ -7270,6 +7518,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 747,
@@ -7294,6 +7543,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 41,
@@ -7346,6 +7596,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 93,
@@ -7370,6 +7621,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 767,
@@ -7406,6 +7658,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 19,
@@ -7430,6 +7683,7 @@
       "area": "po-town",
       "class": "Team Skull",
       "name": "Grunt",
+      "sprite": "sd/skullgrunt",
       "party": [
         {
           "species": 753,
@@ -7454,6 +7708,7 @@
       "area": "ulaula-meadow",
       "class": "Dancer",
       "name": "Mireille",
+      "sprite": "sd/dancer-gen7",
       "party": [
         {
           "species": 741,
@@ -7478,6 +7733,7 @@
       "area": "ulaula-meadow",
       "class": "Lass",
       "name": "Rylee",
+      "sprite": "sd/lass-gen7",
       "party": [
         {
           "species": 215,
@@ -7516,6 +7772,7 @@
       "area": "ulaula-meadow",
       "class": "Office Worker",
       "name": "Michelle",
+      "sprite": "sd/officeworker",
       "party": [
         {
           "species": 324,
@@ -7568,6 +7825,7 @@
       "area": "ulaula-meadow",
       "class": "Golfer",
       "name": "Dean",
+      "sprite": "sd/golfer",
       "party": [
         {
           "species": 297,
@@ -7604,6 +7862,7 @@
       "area": "vast-poni-canyon",
       "class": "Veteran",
       "name": "Harry",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 324,
@@ -7639,6 +7898,7 @@
       "area": "vast-poni-canyon",
       "class": "Backpacker",
       "name": "Perdy",
+      "sprite": "sd/backpacker",
       "party": [
         {
           "species": 547,
@@ -7663,6 +7923,7 @@
       "area": "vast-poni-canyon",
       "class": "Ace Trainer",
       "name": "Kent",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 28,
@@ -7687,6 +7948,7 @@
       "area": "vast-poni-canyon",
       "class": "Ace Trainer",
       "name": "Aimee",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 38,
@@ -7711,6 +7973,7 @@
       "area": "vast-poni-canyon",
       "class": "Punk Girl",
       "name": "Anna",
+      "sprite": "sd/punkgirl-gen7",
       "party": [
         {
           "species": 53,
@@ -7749,6 +8012,7 @@
       "area": "vast-poni-canyon",
       "class": "Punk Guy",
       "name": "Adam",
+      "sprite": "sd/punkguy-gen7",
       "party": [
         {
           "species": 675,
@@ -7773,6 +8037,7 @@
       "area": "vast-poni-canyon",
       "class": "Black Belt",
       "name": "Earl",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 62,
@@ -7797,6 +8062,7 @@
       "area": "vast-poni-canyon",
       "class": "Ace Trainer",
       "name": "Hiroshi",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 359,
@@ -7835,6 +8101,7 @@
       "area": "vast-poni-canyon",
       "class": "Veteran",
       "name": "Heather",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 508,
@@ -7887,6 +8154,7 @@
       "area": "vast-poni-canyon",
       "class": "Veteran",
       "name": "Eric",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 210,
@@ -7953,6 +8221,7 @@
       "area": "vast-poni-canyon",
       "class": "Hiker",
       "name": "Zachary",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 567,
@@ -7991,6 +8260,7 @@
       "area": "vast-poni-canyon",
       "class": "Veteran",
       "name": "Lynn",
+      "sprite": "sd/veteran-gen7",
       "party": [
         {
           "species": 121,
@@ -8041,6 +8311,7 @@
       "area": "vast-poni-canyon",
       "class": "Ace Trainer",
       "name": "Junko",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 549,
@@ -8079,6 +8350,7 @@
       "area": "vast-poni-canyon",
       "class": "Scientist",
       "name": "Ikaika",
+      "sprite": "sd/scientist-gen7",
       "party": [
         {
           "species": 89,
@@ -8117,6 +8389,7 @@
       "area": "vast-poni-canyon",
       "class": "Black Belt",
       "name": "Terry",
+      "sprite": "sd/blackbelt-gen7",
       "party": [
         {
           "species": 68,
@@ -8141,6 +8414,7 @@
       "area": "wela-volcano-park",
       "class": "Sightseer",
       "name": "Mariah",
+      "sprite": "sd/sightseer",
       "party": [
         {
           "species": 52,
@@ -8165,6 +8439,7 @@
       "area": "wela-volcano-park",
       "class": "Ace Trainer",
       "name": "Jim",
+      "sprite": "sd/acetrainer-gen7",
       "party": [
         {
           "species": 64,
@@ -8187,6 +8462,7 @@
       "area": "wela-volcano-park",
       "class": "Hiker",
       "name": "Calhoun",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 524,
@@ -8225,6 +8501,7 @@
       "area": "wela-volcano-park",
       "class": "Hiker",
       "name": "David",
+      "sprite": "sd/hiker-gen7",
       "party": [
         {
           "species": 126,

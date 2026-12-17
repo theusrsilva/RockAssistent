@@ -1636,3 +1636,38 @@ Treinadores comuns de todos os jogos. Pode baixar os dados do site para conferir
 
 **Limites.** Os times dos treinadores novos têm uma fonte só (a Serebii). A tela foi vista num navegador (Chromium,
 computador e celular), mas não numa janela do Photino.
+
+## D43. Sprites dos treinadores no Nuzlocke e nos guias
+
+**Pedido do autor (17/12/2026).** Pôr o sprite dos treinadores que dão o level cap, como no
+[nuzlocketracker.org](https://nuzlocketracker.org/game). Respostas às dúvidas: pode embutir a fan art das Gen 6 em
+diante com os créditos; onde o site não tem, usar o Pokémon Showdown ("quero os sprites de todos"); e os treinadores
+comuns também, um sprite por classe.
+
+**Decisão.**
+
+- **Fontes, nesta ordem.** (1) O sprite que o site usa na luta (campo `img` de `league/<jogo>.fire.json`, casado com os
+  nossos chefes por nome e nível, como na D42): 229 arquivos em `assets/sprites/trainers/nt`. (2) O sprite do
+  [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/) pelo nome, na variante da geração do jogo
+  (`-gen1rb`, `-gen3`, `-gen4dp`, `-lgpe`, `-gen9`...): Red/Blue, Yellow, Let's Go, Arceus, Z-A, revanches e as lutas
+  que o site não tem. (3) Uma lista nossa de exceções (Executives do GSC, Tate & Liza, Shadow Triad, Eevee Users,
+  Ogre Clan...). Os treinadores comuns levam o sprite da classe pelo Showdown (Lass, Youngster, Team Rocket...), com a
+  geração do jogo; nas classes de personagem (Battle Chatelaine, Pokémon Trainer) o do próprio personagem.
+- **Baixados uma vez, embutidos.** O app não acessa nenhum dos dois sites. Cada sprite foi recortado na borda
+  transparente (sem mudar o desenho nem a escala). `assets/data/trainer-sprites.json` lista os 934 com a fonte, o
+  autor e o link (o do site vem do próprio site; o do Showdown das listas `OFFICIAL_AVATARS_<artista>` do
+  `server/chat-commands/avatars.tsx`); sem autor = sprite dos jogos. Créditos no `THIRD-PARTY-NOTICES.md` (tela Sobre).
+- **Dados.** `sprite` (id do manifesto, ex. `nt/gs-falkner`) nos chefes e nos treinadores; o validador recusa id fora do
+  manifesto e um teste confere que todo o manifesto é servido (`GET /api/sprites/trainers/{nt|sd}/{nome}`, fora do
+  limite de requisições como os outros sprites). `GET /api/data/trainer-sprites` devolve o manifesto.
+- **Sem sprite.** Lutas contra Pokémon (Totem, Titan, Nobres, Alfas, Mega Rogue, lendários) ficam com `sprite: null`
+  e a tela mostra o primeiro Pokémon do time. 33 lutas de pessoas não têm sprite em nenhuma das fontes (Morimoto e a
+  Game Freak, Honey, Tristan e os personagens do Z-A como Zach, Yvon, Xavi, Philippe e Griselle) e também mostram o
+  Pokémon; 14 treinadores comuns ficam com o ícone de pessoa (os Winstrate, Harrington e Morimoto).
+- **Onde aparece:** cabeçalho da luta, lista de etapas, lutas opcionais e treinadores da área no Nuzlocke; cartão e
+  tabela de chefes nos guias.
+
+**Limites.** Nenhuma fonte diz o gênero de cada treinador comum: nas classes mistas (Ace Trainer, Swimmer...) vale o
+sprite padrão do Showdown, às vezes do outro gênero. Algumas classes não têm sprite próprio e usam um parecido
+(nobres do Battle Château como Gentleman/Lady, Gym Trainer como Ace Trainer); ver `data-doubts.md`. O README do
+smogon/sprites pede contato antes de usar os sprites feitos pela comunidade; o autor decidiu embutir com crédito.

@@ -6,7 +6,7 @@ do Switch via wireless local (LDN). O nome visível é **RockAssistent**; namesp
 `traderock`, worker e pasta de dados continuam **TradeRock** (D33). Especificação original da troca:
 [docs/spec.md](docs/spec.md) (o projeto se chamava "FRLG Trade Studio"); do RockAssistent:
 [docs/superpowers/specs/2026-11-05-rockassistent-design.md](docs/superpowers/specs/2026-11-05-rockassistent-design.md).
-Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D42).
+Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D43).
 
 ## Regras de trabalho (pedidas pelo autor, valem sempre)
 
@@ -53,7 +53,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D42).
 | Runtime | .NET 10, não .NET 8 (o PKHeX.Core 26.8.26 só suporta net10.0) |
 | Motores externos | Submódulos do upstream, sem fork. Ajustes via wrapper/patches nossos (`engines/patches`) |
 | Placas sem teste | Entram no catálogo com o aviso "não testado" |
-| Sprites | PokeAPI (distribuição só entre amigos por enquanto) |
+| Sprites | PokeAPI (distribuição só entre amigos por enquanto). Treinadores: nuzlocketracker.org e Pokémon Showdown embutidos, com os artistas da fan art nos créditos; comuns pela classe; luta contra Pokémon mostra o Pokémon (D43) |
 | Ilustrações | SVG em vez de fotos |
 | Trocas por sessão | Até 6 |
 | Trocas pelo pokeldn | O recebido é guardado assim que o pokeldn o grava (o Z-A e o Arceus gravam depois do `[done]`: o worker espera o arquivo). Troca feita conta mesmo se o console encerrar, a conexão cair ou o processo sair com erro. A sala espera 240 s. Cancelar manda `stop` pela entrada (saída educada também no Windows). Tela ao vivo com o fluxo do anfitrião (D30) |
@@ -114,6 +114,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D42).
 | 28 | Contador Hunt: seletor "Somar por vez" (1 a 10, PR #32) e mini janela (a janela encolhe e fica sempre na frente com o contador; botão na hunt e ao minimizar; `MiniWindow`, `WindowBridge.SetMiniAsync`, `GET/PUT /api/app/mini-window`) (D40) | feita, **mini janela nunca vista numa janela de verdade** |
 | 29 | Tudo pelo celular no modo servidor: níveis de acesso (qualquer conta, administradores, dono do PC, só na janela), navegador de pastas do PC, fechar o app e desligar o servidor pelo celular, página e sprites fora do limite de requisições, abas das Configurações em pílulas e área de toque maior no celular (`usePcAccess`, `FolderBrowser`, `touch-hit`) (D41) | feita, **vista só no Chromium emulando celular (360 e 390 px), sem celular real** |
 | 30 | Nuzlocke por etapas como o nuzlocketracker.org: faixa de etapas com lista para voltar (`RunSteps`, `PUT /api/nuzlocke/{id}/step`), desfazer vitória, lutas `optional` fora do cap, cartões do adversário (`BattleTeam`, `GET /api/dex/battle-info`), sem o mapa; encontros e caps conferidos com o site e o PKHeX (`supplement`); treinadores comuns de xy, oras, sm, usum, lgpe, swsh, bdsp e sv pela Serebii (D42) | feita, **tela vista só no Chromium** |
+| 31 | Sprites dos treinadores: 934 embutidos (`assets/sprites/trainers`, manifesto `trainer-sprites.json` com fonte e autor), `sprite` nos chefes e treinadores, `GET /api/sprites/trainers/...`; no Nuzlocke (luta, lista de etapas, opcionais, treinadores da área) e nos guias; créditos na tela Sobre (D43) | feita, **tela vista só no Chromium** |
 
 As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `scripts/ci.sh` ao mesmo tempo (em worktrees) brigam pelo cache do pokeldn em `~/.cache/traderock/pokeldn-test`: rode um por vez. O primeiro pré-lançamento foi a tag `v0.00.01`; a última tag é a
 `v02.00.02` (09/11/2026). As branches das entregas foram apagadas depois do merge.
@@ -158,7 +159,7 @@ As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `
 | `worker/` | Worker Python: `traderock_worker/` (server, radio, trade_child, card_child, beacon_child, esp32_flash, events, protocol) e `tests/` (dublês de trio/ldn em `fake_ldn`) |
 | `frontend/` | React + Vite + TS + Tailwind; o build vai para `app/TradeRock.App/wwwroot`. Cores do tema em `src/index.css` (tokens `bg-surface`, `text-muted`, `bg-accent`...); componentes base em `src/components/ui.tsx`; fontes e ícones embutidos (`src/assets/fonts`) |
 | `catalog/hardware-catalog.json` | Catálogo de placas |
-| `assets/` | Sprites 1–1025 do PokeAPI (`sprites/`, com `shiny/` e `forms/`; `scripts/fetch-sprites.sh`), Pokémon de demonstração (`demo/`), firmware do ESP32 (`firmware/pokeldn/`) e dados (`data/`: `dex.sqlite` gerado e git-ignorado; nossos `bosses/`, `trainers/`, `areas/`, `encounters/`, `maps/`, `vgc/` e `shiny-methods.json`) |
+| `assets/` | Sprites 1–1025 do PokeAPI (`sprites/`, com `shiny/` e `forms/`; `scripts/fetch-sprites.sh`), sprites de treinador (`sprites/trainers/nt` e `sd`, D43), Pokémon de demonstração (`demo/`), firmware do ESP32 (`firmware/pokeldn/`) e dados (`data/`: `dex.sqlite` gerado e git-ignorado; nossos `bosses/`, `trainers/`, `areas/`, `encounters/`, `maps/`, `vgc/` e `shiny-methods.json`) |
 | `content/*/guides` | Guias em markdown (`index.json`, `games/<jogo>/`, `mechanics/`, `vgc/`, `mythology/`) com diretivas `:::bosses`, `:::boss`, `:::encounters`, `:::tms`, `:::shiny-methods`, `:::vgc-*` |
 | `docs/superpowers/` | Spec e plano do RockAssistent, `data-doubts.md` e `sources/` (fatos tirados dos detonados do autor, nunca a prosa) |
 | `engines/` | Submódulos (frlg-ldn-trade, pokeldn, PKHeX-Plugins) e `patches/` |

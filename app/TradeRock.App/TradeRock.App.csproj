@@ -53,6 +53,9 @@
     <EmbeddedResource Include="..\..\assets\sprites\cosmetic\shiny\*.png" LogicalName="sprites/cosmetic/shiny/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\assets\sprites\female\*.png" LogicalName="sprites/female/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\assets\sprites\female\shiny\*.png" LogicalName="sprites/female/shiny/%(Filename)%(Extension)" />
+    <!-- Sprites de treinador (D43): nt = nuzlocketracker.org, sd = Pokémon Showdown; créditos em assets/data/trainer-sprites.json. -->
+    <EmbeddedResource Include="..\..\assets\sprites\trainers\nt\*.png" LogicalName="sprites/trainers/nt/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\assets\sprites\trainers\sd\*.png" LogicalName="sprites/trainers/sd/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!--

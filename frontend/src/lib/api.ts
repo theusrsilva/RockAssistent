@@ -76,6 +76,9 @@ export const api = {
  * Sprite embutido. <form> é o id do pokemon no PokeAPI (Mega, regionais...); o id da própria espécie é a forma padrão.
  * O backend cai no sprite da espécie quando falta o arquivo da forma ou o shiny.
  */
+/** Sprite de treinador embutido (D43): o id de assets/data/trainer-sprites.json, como "nt/gs-falkner" ou "sd/youngster-gen2". */
+export const trainerSpriteUrl = (id: string) => `/api/sprites/trainers/${id}`
+
 export function spriteUrl(species: number, opts: { shiny?: boolean; form?: number } = {}) {
   const q = new URLSearchParams()
   if (opts.shiny) q.set('shiny', '1')
