@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import TrainerSprite from '../../components/TrainerSprite'
 import { Button, Card, IconButton, Modal, Segmented, inputClass } from '../../components/ui'
 import type { RunStep } from './nuzlocke'
 
@@ -138,6 +139,7 @@ function StepList({ steps, current, readOnly, onClose, onSelect }: { steps: RunS
                 className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-surface2 disabled:cursor-default ${s.id === current ? 'bg-accent-soft' : ''}`}
               >
                 <StepIcon step={s} current={s.id === current} />
+                {s.kind === 'boss' && <TrainerSprite sprite={s.sprite} species={s.species} size={32} className="-my-1" />}
                 <span className="min-w-0 flex-1">
                   <span className={s.kind === 'boss' ? 'font-bold' : ''}>{s.name}</span>
                   {s.location && <span className="text-[12px] text-muted"> · {s.location}</span>}

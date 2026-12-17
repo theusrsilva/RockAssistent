@@ -56,6 +56,8 @@ public sealed record ShinyStep(string Label, int Min, int? Max, double Odds, int
 /// Nulo ou ausente no JSON = um time só. Use <see cref="ForStarter"/> para o time de uma run.</para>
 /// <para><see cref="Optional"/>: luta que não dá o level cap (revanche, pós-jogo, luta extra). As outras seguem a divisão
 /// de lutas grandes do nuzlocketracker.org (D42).</para>
+/// <para><see cref="Sprite"/>: id do sprite do treinador em <c>trainer-sprites.json</c> (ex.: <c>nt/gs-falkner</c>); nulo nas
+/// lutas contra Pokémon (Totem, Titan, Nobre, Mega Rogue...) e em quem não tem sprite: a tela mostra o primeiro Pokémon (D43).</para>
 /// </remarks>
 public sealed record BossBattle(
     string Id,
@@ -71,7 +73,8 @@ public sealed record BossBattle(
     string? Notes,
     IReadOnlyList<string>? Versions,
     IReadOnlyList<BossVariant>? Variants = null,
-    bool Optional = false)
+    bool Optional = false,
+    string? Sprite = null)
 {
     /// <summary>A variante do inicial dado (identificador do PokeAPI); nula sem inicial ou sem variante dele.</summary>
     public BossVariant? VariantFor(string? starter) =>
@@ -102,7 +105,8 @@ public sealed record BossPokemon(
     string? TeraType);
 
 /// <summary>Treinador comum (não chefe) de uma área.</summary>
-/// <remarks><see cref="Versions"/>: versões do PokeAPI em que o treinador existe (ex.: Team Magma só no Ruby); nulo = todas.</remarks>
+/// <remarks><see cref="Versions"/>: versões do PokeAPI em que o treinador existe (ex.: Team Magma só no Ruby); nulo = todas.
+/// <see cref="Sprite"/>: sprite da classe (ou do personagem) em <c>trainer-sprites.json</c>; nulo = sem sprite (D43).</remarks>
 public sealed record TrainerBattle(
     string Id,
     string Area,
@@ -110,7 +114,15 @@ public sealed record TrainerBattle(
     string Name,
     IReadOnlyList<BossPokemon> Party,
     bool Verified,
-    IReadOnlyList<string>? Versions);
+    IReadOnlyList<string>? Versions,
+    string? Sprite = null);
+
+/// <summary>
+/// Um sprite de treinador embutido em <c>assets/sprites/trainers/&lt;id&gt;.png</c> (D43). <see cref="Id"/> começa pela
+/// fonte: <c>nt/</c> (nuzlocketracker.org) ou <c>sd/</c> (Pokémon Showdown). <see cref="Author"/> e <see cref="Link"/>:
+/// quem desenhou (fan art); nulos = sprite dos jogos.
+/// </summary>
+public sealed record TrainerSprite(string Id, string Source, string? Author, string? Link);
 
 /// <summary>Uma área do jogo, em ordem de progressão.</summary>
 public sealed record GameArea(

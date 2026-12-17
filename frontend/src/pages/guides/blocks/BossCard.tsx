@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import TrainerSprite from '../../../components/TrainerSprite'
 import { Badge, Callout } from '../../../components/ui'
 import { useApiGet } from '../../../lib/dex'
 import type { BossBattle } from '../../nuzlocke/nuzlocke'
@@ -39,6 +40,7 @@ function Boss({ game, boss, names }: { game: string; boss: BossBattle; names: Ma
   return (
     <div className="my-3 flex flex-col gap-2 rounded-lg border border-line bg-surface p-3">
       <div className="flex flex-wrap items-start gap-2">
+        <TrainerSprite sprite={boss.sprite} species={boss.party[0]?.species} size={56} className="-my-1" />
         <div className="min-w-0 flex-1">
           <div className="font-bold">{boss.name}</div>
           <div className="text-[12.5px] text-muted">{[boss.title, boss.location].filter(Boolean).join(' · ')}</div>

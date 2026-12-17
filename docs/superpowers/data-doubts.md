@@ -60,6 +60,22 @@ encontros (`supplement` quando a área continua vindo do PokeAPI).
 | rs, hgss, b2w2, sm, swsh, sv | nível máximo (±1 ou 2) | Wally Mauville 16 (site 17), Drake 55 (54), Silver Underground 32 (34), Petrel 32 (33), Colress 23 (25), Olivia 27 (26), Avery 63 (62), Poppy 59 (58). |
 | todos | espécies do site sem confirmação | O site lista espécies que o PKHeX não tem na área (rádio do HGSS, Wild Area por bioma, pesca de áreas vizinhas). Não entraram. |
 
+## Sprites dos treinadores (D43, 17/12/2026)
+
+Escolhas por aproximação, sem fonte que diga o sprite certo. Lista completa dos sprites em
+`assets/data/trainer-sprites.json`.
+
+| jogo | item | dúvida |
+| --- | --- | --- |
+| todos | treinadores comuns de classe mista | Sem o gênero do treinador nas fontes; vale o sprite padrão da classe (em geral o masculino). |
+| xy | Battle Château (Baron, Duke, Marquis...) | Sem sprite por título: Gentleman ou Lady. Gym Trainer, Gym Challenger, Coach Trainer, Rotation Girl e Eevee Users usam Ace Trainer. |
+| frlg | Admins do Rocket Warehouse | Sprite de Grunt (homem na 1ª luta, mulher na 2ª): o Showdown não tem o Admin do FRLG e a ordem dos gêneros não foi conferida. |
+| xy | Admins da Team Flare (Power Plant, Poké Ball Factory) | Sprite de Grunt da Flare. |
+| bw | Striaton Trio | Um sprite só (Cilan) para a luta que depende do inicial. |
+| usum | Tristan, Kagetora, Eevee Users, Aristo | Ace Trainer ou Veteran do Showdown; Tristan ficou sem. |
+| todos | 33 lutas e 14 treinadores sem sprite | Morimoto e a Game Freak, Honey, Tristan, personagens do Z-A, Winstrates, Harrington: sem sprite no site e no Showdown. |
+| swsh | Marnie e Bede da Champion Cup | O arquivo do site (`swsh-marnie-2`, `swsh-bede-2`) dá 404; ficaram os do Showdown. |
+
 ## Convenções (não são dúvidas de fato)
 
 Escolhas nossas de estrutura e método. Não se pesquisam; o autor pode querer mudar.

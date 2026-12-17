@@ -120,6 +120,8 @@ export interface BossBattle {
   variants?: BossVariant[] | null
   /** Luta que não dá o level cap (revanche, pós-jogo, luta extra): fica fechada na etapa da área. */
   optional?: boolean
+  /** Sprite do treinador (id de trainer-sprites.json); null nas lutas contra Pokémon e em quem não tem sprite (D43). */
+  sprite?: string | null
 }
 
 /** Time de um chefe para quem escolheu o inicial `starter` (identificador do PokeAPI do inicial do jogador). */
@@ -158,6 +160,8 @@ export interface TrainerBattle {
   party: BossPokemon[]
   verified: boolean
   versions: string[] | null
+  /** Sprite da classe (ou do personagem); null quando não há (D43). */
+  sprite?: string | null
 }
 
 export interface SpeciesEncounterOption {
@@ -205,6 +209,9 @@ export interface RunStep {
   location: string | null
   levelCap: number | null
   done: boolean
+  /** Lutas: sprite do treinador e o primeiro Pokémon do time (mostrado quando não há sprite). */
+  sprite?: string | null
+  species?: number | null
 }
 
 /** Tipos e status base de uma espécie e forma no jogo (GET /api/dex/battle-info). */

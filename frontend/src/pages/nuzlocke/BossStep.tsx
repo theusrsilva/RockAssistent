@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import TrainerSprite from '../../components/TrainerSprite'
 import { Badge, Button, Card } from '../../components/ui'
 import { BattleTeam, useBattleInfo } from './BattleTeam'
 import type { BossBattle, RunView } from './nuzlocke'
@@ -31,6 +32,7 @@ export default function BossStep({
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex items-start gap-3">
+        <TrainerSprite sprite={boss.sprite} species={boss.party[0]?.species} size={64} className="-my-1" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-[12px] font-bold tracking-wide text-muted uppercase">
             <span aria-hidden className="icon text-[17px]">
@@ -113,6 +115,7 @@ function OptionalFight({ view, boss, names, readOnly, onDefeat, onUndo }: { view
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-1.5 text-sm">
+        <TrainerSprite sprite={boss.sprite} species={boss.party[0]?.species} size={36} />
         <span className="font-bold">{boss.name}</span>
         {boss.title && <span className="text-muted">· {boss.title}</span>}
         <span className="text-[12px] text-muted">{t('nuzlocke.steps.cap', { cap: boss.levelCap })}</span>

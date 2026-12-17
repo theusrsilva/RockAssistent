@@ -8,7 +8,7 @@ namespace TradeRock.Core.GameData;
 
 /// <summary>
 /// Os dados dos jogos embutidos (<c>assets/data/**/*.json</c>, recurso <c>data/&lt;caminho&gt;</c>): métodos de shiny,
-/// chefes, treinadores, áreas, encontros, mapas e os dados do VGC (times sugeridos e regulamentação). Carrega e valida tudo no construtor; dado inválido é erro de build
+/// chefes, treinadores (com os sprites, <c>trainer-sprites.json</c>), áreas, encontros, mapas e os dados do VGC (times sugeridos e regulamentação). Carrega e valida tudo no construtor; dado inválido é erro de build
 /// (os testes carregam o mesmo conteúdo). Jogo sem arquivo = lista vazia.
 /// </summary>
 public sealed class GameDataStore
@@ -30,6 +30,7 @@ public sealed class GameDataStore
     private readonly Dictionary<string, IReadOnlyList<OwnEncounter>> _encounters = [];
     private readonly Dictionary<Region, MapGraph> _maps = [];
     private IReadOnlyList<VgcTeam> _vgcTeams = [];
+    private IReadOnlyList<TrainerSprite> _trainerSprites = [];
 
     public GameDataStore(DexService dex, ILogger<GameDataStore> logger)
         : this(EmbeddedFiles(), MoveCheck(dex, logger), logger)
@@ -59,6 +60,7 @@ public sealed class GameDataStore
             switch (parsed)
             {
                 case DataFile<ShinyMethod> f: shiny.AddRange(f.Items); break;
+                case DataFile<TrainerSprite> f: _trainerSprites = f.Items; break;
                 case DataFile<BossBattle> f: _bosses[key!] = f.Items; break;
                 case DataFile<TrainerBattle> f: _trainers[key!] = f.Items; break;
                 case DataFile<GameArea> f: _areas[key!] = f.Items; break;
@@ -83,6 +85,9 @@ public sealed class GameDataStore
     public IReadOnlyList<ShinyMethod> ShinyMethods { get; }
 
     public IReadOnlyList<string> GamesWithTrainers { get; }
+
+    /// <summary>Os sprites de treinador embutidos, com a fonte e o autor (para os créditos).</summary>
+    public IReadOnlyList<TrainerSprite> TrainerSprites => _trainerSprites;
 
     public IReadOnlyList<BossBattle> Bosses(string gameKey) => _bosses.GetValueOrDefault(gameKey) ?? [];
 
@@ -163,6 +168,7 @@ public sealed class GameDataStore
         object? result = folder switch
         {
             null when key == "shiny-methods" => Read<DataFile<ShinyMethod>>(json),
+            null when key == "trainer-sprites" => Read<DataFile<TrainerSprite>>(json),
             "bosses" => Read<DataFile<BossBattle>>(json),
             "trainers" => Read<DataFile<TrainerBattle>>(json),
             "areas" => Read<DataFile<GameArea>>(json),

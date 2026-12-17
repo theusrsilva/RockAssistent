@@ -1,0 +1,5612 @@
+{
+  "source": [
+    "https://nuzlocketracker.org (league/<jogo>.fire.json: campo img das lutas; imagens em /assets/img/leaders/<nome>.png). Autor e link vêm do próprio site; sem autor = sprite dos jogos. Baixado uma vez em 17/12/2026 (D43); o app nunca acessa o site.",
+    "https://play.pokemonshowdown.com/sprites/trainers/ (lutas e jogos que o site não cobre e as classes dos treinadores comuns). Artistas pelas listas OFFICIAL_AVATARS_<artista> de server/chat-commands/avatars.tsx do smogon/pokemon-showdown; sem artista = sprite dos jogos. Baixado em 17/12/2026 (D43)."
+  ],
+  "items": [
+    {
+      "id": "nt/blwh-alder",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-bianca",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-brycen",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-burgh",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-caitlin",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-cheren",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-cheren-boss",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-clay",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-colress",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-drayden",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-elesa",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-elesa-2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-ghetsis",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-ghetsis-2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-grimsley",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-hugh",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-iris",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-iris-champion",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-lenora",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-marlon",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-marshal",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-n-2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-roxie",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-shadow",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-shauntal",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-skyla",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-zinzolin",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/blwh-zinzolin-grunt",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-aaron",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-barry",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-bertha",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-byron",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-candice",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-cynthia",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-cyrus",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-fantina",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-flint",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-gardenia",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-jupiter",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-lucian",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-mars",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-mars-jupiter",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-maylene",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-roark",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-saturn",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-volkner",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/dp-wake",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-agatha",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-blaine",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-blue-1",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-blue-2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-blue-3",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-brock",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-bruno",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-erika",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-giovanni",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-koga",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-lance",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-lorelei",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-misty",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-sabrina",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/frlg-surge",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-archer",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-ariana",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-blaine2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-blue",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-brock2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-bruno",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-bugsy",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-chuck",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-clair",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-erika2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-eusine",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-falkner",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-janine",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-jasmine",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-karen",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-kimono",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-koga",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-lance",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-misty2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-morty",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-petrel",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-proton",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-pryce",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-red",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-sabrina2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-silver",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-surge2",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-whitney",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/gs-will",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-archie",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-archie-oras",
+      "source": "nuzlocketracker",
+      "author": "Hyo",
+      "link": "https://www.deviantart.com/hyo-oppa"
+    },
+    {
+      "id": "nt/rs-brawly",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-brawly-oras",
+      "source": "nuzlocketracker",
+      "author": "PKMNTrainerSpriterC",
+      "link": "https://www.deviantart.com/PKMNTrainerSpriterC"
+    },
+    {
+      "id": "nt/rs-courtney",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-courtney-oras",
+      "source": "nuzlocketracker",
+      "author": "Poffin Case",
+      "link": "https://pokengine.org/trainers/Courtney"
+    },
+    {
+      "id": "nt/rs-drake",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-drake-oras",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/rs-flannery",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-flannery-oras",
+      "source": "nuzlocketracker",
+      "author": "PKMNTrainerSpriterC",
+      "link": "https://www.deviantart.com/PKMNTrainerSpriterC"
+    },
+    {
+      "id": "nt/rs-glacia",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-glacia-oras",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/rs-juan",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-matt",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-matt-oras",
+      "source": "nuzlocketracker",
+      "author": "Poffin Case",
+      "link": "https://pokengine.org/trainers/Matt"
+    },
+    {
+      "id": "nt/rs-maxie",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-maxie-oras",
+      "source": "nuzlocketracker",
+      "author": "Hyo",
+      "link": "https://www.deviantart.com/hyo-oppa"
+    },
+    {
+      "id": "nt/rs-maxie-tabitha",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-may",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-may-oras",
+      "source": "nuzlocketracker",
+      "author": "Hyo",
+      "link": "https://www.deviantart.com/hyo-oppa"
+    },
+    {
+      "id": "nt/rs-norman",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-norman-oras",
+      "source": "nuzlocketracker",
+      "author": "PKMNTrainerSpriterC",
+      "link": "https://www.deviantart.com/PKMNTrainerSpriterC"
+    },
+    {
+      "id": "nt/rs-phoebe",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-phoebe-oras",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/rs-roxanne",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-roxanne-oras",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/rs-shelly",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-shelly-oras",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/rs-sidney",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-sidney-oras",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/rs-steven",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-steven-oras",
+      "source": "nuzlocketracker",
+      "author": "Hyo",
+      "link": "https://www.deviantart.com/hyo-oppa"
+    },
+    {
+      "id": "nt/rs-tabitha",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-tabitha-oras",
+      "source": "nuzlocketracker",
+      "author": "Poffin Case",
+      "link": "https://pokengine.org/trainers/Tabitha"
+    },
+    {
+      "id": "nt/rs-tate-liza",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-tate-liza-oras",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/rs-wallace",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-wallace-oras",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/rs-wally",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-wally-oras",
+      "source": "nuzlocketracker",
+      "author": "Hyo",
+      "link": "https://www.deviantart.com/hyo-oppa"
+    },
+    {
+      "id": "nt/rs-wattson",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-wattson-oras",
+      "source": "nuzlocketracker",
+      "author": "PKMNTrainerSpriterC",
+      "link": "https://www.deviantart.com/PKMNTrainerSpriterC"
+    },
+    {
+      "id": "nt/rs-winona",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/rs-winona-oras",
+      "source": "nuzlocketracker",
+      "author": "PKMNTrainerSpriterC",
+      "link": "https://www.deviantart.com/PKMNTrainerSpriterC"
+    },
+    {
+      "id": "nt/sm-acerola",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/sm-dexio",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-faba",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-giovanni",
+      "source": "nuzlocketracker",
+      "author": "Sugar and Spice",
+      "link": "https://chipsncookies.tumblr.com/"
+    },
+    {
+      "id": "nt/sm-gladion",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-guzma",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-hala",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-hapu",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-hau",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-ilima",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/sm-kahili",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-kiawe",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/sm-kommoo",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sm-kukui",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sm-lana",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sm-lusamine",
+      "source": "nuzlocketracker",
+      "author": "Poffin Case",
+      "link": "https://pokengine.org/trainers/Lusamine"
+    },
+    {
+      "id": "nt/sm-lusamine-2",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-mallow",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sm-mina",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sm-molayne",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-nanu",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/sm-necrozma",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sm-olivia",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sm-plumeria",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-sina",
+      "source": "nuzlocketracker",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "nt/sm-sophocles",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-atticus",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sv-brassius",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-clavell",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-eri",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sv-geeta",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-giacomo",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sv-grusha",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-hassel",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-iono",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-katy",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-kofu",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-larry",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-mela",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sv-nemona",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-ortega",
+      "source": "nuzlocketracker",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "nt/sv-penny",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-poppy",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-rika",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-ryme",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/sv-tulip",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/swsh-allister",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-avery",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-bea",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-bede",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-gordie",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-hop",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-kabu",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-klara",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-leon",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-marnie",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-melony",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-milo",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-mustard1",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-mustard2",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-nessa",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-oleana",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-opal",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-peony",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-piers",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/swsh-raihan",
+      "source": "nuzlocketracker",
+      "author": "Drawnamu",
+      "link": "https://www.deviantart.com/drawnamu"
+    },
+    {
+      "id": "nt/swsh-rose",
+      "source": "nuzlocketracker",
+      "author": "Brumirage",
+      "link": "https://www.instagram.com/brumirage"
+    },
+    {
+      "id": "nt/xy-aliana",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-bryony",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-celosia",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-celosia-bryony",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-clemont",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-diantha",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-drasna",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-grant",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-korrina",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-lysandre",
+      "source": "nuzlocketracker",
+      "author": "Sugar and Spice",
+      "link": "https://chipsncookies.tumblr.com/"
+    },
+    {
+      "id": "nt/xy-lysandre-2",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-mable",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-malva",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-olympia",
+      "source": "nuzlocketracker",
+      "author": "tebited15",
+      "link": "https://www.deviantart.com/tebited15"
+    },
+    {
+      "id": "nt/xy-ramos",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-serena",
+      "source": "nuzlocketracker",
+      "author": "TintjeMadelintje101",
+      "link": "https://www.deviantart.com/tintjemadelintje101"
+    },
+    {
+      "id": "nt/xy-shauna",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-siebold",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-sycamore",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-tierno",
+      "source": "nuzlocketracker",
+      "author": "Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-tierno-trevor",
+      "source": "nuzlocketracker",
+      "author": "Muzyun & Gnomowladny",
+      "link": "https://www.deviantart.com/gnomowladny"
+    },
+    {
+      "id": "nt/xy-trevor",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "nt/xy-valerie",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-viola",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-wikstrom",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-wulfric",
+      "source": "nuzlocketracker",
+      "author": "Kyledove",
+      "link": "https://www.deviantart.com/kyle-dove"
+    },
+    {
+      "id": "nt/xy-xerosic",
+      "source": "nuzlocketracker",
+      "author": "Muzyun",
+      "link": "https://www.deviantart.com/muzyun"
+    },
+    {
+      "id": "sd/aaron",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acerola",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/acetrainer",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainer-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/acetrainer-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/acetrainer-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/acetrainercouple",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainercouple-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/acetrainerf-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/acetrainerf-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/adaman",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/aetheremployee",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/agatha-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/agatha-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/agatha-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/agatha-lgpe",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/akari",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/alder",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/amarys",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/anabel-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/anabel-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/aquagrunt",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/archer",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/arezu",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/aromalady",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/aromalady-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/aromalady-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/aromalady-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/artist",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/artist-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/artist-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/artist-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/artist-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/arven-s",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/atticus",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/avery",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/az",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/backers",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/backpacker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/backpacker-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/backpacker-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/backpacker-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/baker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/barry",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/battlegirl",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/battlegirl-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/battlegirl-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/battlegirl-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/battlegirl-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/beauty-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen5bw2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/beauty-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/beauty-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/beauty-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/beauty-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/bede",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/bellepa",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bellhop",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/beni",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/bertha",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bianca",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/biker-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/birdkeeper-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blackbelt",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blackbelt-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blackbelt-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blackbelt-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blackbelt-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blaine-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blaine-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blaine-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blaine-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/blue",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blue-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blue-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blue-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blue-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/blue-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/blue-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/boarder-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brandon-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brassius",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/brawly-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brock-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brock-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brock-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/brock-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/bruno",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bruno-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bruno-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bruno-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bruno-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bryony",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/buck",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugcatcher-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/bugmaniac-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/bugmaniac-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/bugsy-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/burglar-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/burglar-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/burglar-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/burglar-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/burglar-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/byron",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cabbie",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/cabbie-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/cafemaster",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/caitlin",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cameraman",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cameraman-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/camper",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/camper-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/camper-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/camper-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/camper-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/canari",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/candice",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/carmine",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/channeler-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/channeler-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/channeler-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/channeler-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/charm",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/cheren-gen5bw2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cheryl",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/chili",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/chuck-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cilan",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/clair-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/clerk",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/clover",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/clown",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/coin",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/collector",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/collector-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/collector-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/colress",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cook",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/cook-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/cook-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/corbeau",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/courier",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/courtney",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/cowgirl",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/crasherwake",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cress",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/crispin",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/crushgirl-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/crushkin-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cueball-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cueball-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cueball-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cyclist",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cyclist-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cynthia",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/cynthia-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dana",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dancer",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dancer-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dancer-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dawn",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/delinquent",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dendra",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/depotagent",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dexio",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/diantha",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/doctor",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/doctor-gen8",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/doubleteam",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dragontamer",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dragontamer-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/dragontamer-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dragontamer-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/drayton",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/dulse",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/emma-lza",
+      "source": "showdown",
+      "author": "Horo",
+      "link": null
+    },
+    {
+      "id": "sd/emmet",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/engineer-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/engineer-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/engineer-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/eri",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/erika-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/erika-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/erika-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/erika-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/essentia",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/evelyn",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/expert-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/expert-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/faba",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/fairytalegirl",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/falkner-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fantina",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/firebreather-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/firefighter",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/fisherman",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/fisherman-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/fisherman-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/fisherman-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/flannery-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/flaregrunt",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/flint",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/freediver",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/furisodegirl-black",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/gaeric",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/galacticgrunt",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gambler-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gambler-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gamer-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gardener",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gardenia",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/geeta",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gentleman",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/gentleman-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gentleman-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gentleman-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gentleman-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/gentleman-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/giacomo",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/giovanni",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/giovanni-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/giovanni-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/giovanni-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/glacia",
+      "source": "showdown",
+      "author": "Grapo",
+      "link": "https://twitter.com/Grapo_Sprites"
+    },
+    {
+      "id": "sd/gladion",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/golfer",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/green",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/greta-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/grimsley",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/grisham",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/grusha",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/guitarist",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/guitarist-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/guitarist-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/guitarist-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/guitarist-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/guzma",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/gwynn",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/hala",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/hapu",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/harlequin",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hau",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/hexmaniac-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hexmaniac-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/hiker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hiker-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/hiker-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/hiker-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/hiker-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/hooligans",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hoopster",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/hop",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/hugh",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/idol",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ilima",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/ingo",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/interviewers",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/interviewers-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/iono",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/irida",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/iris-gen5bw2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ivor",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/jacinthe",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/jacq",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/janine-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/janitor",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/janitor-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/janitor-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/jasmine-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/jessiejames-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/jogger",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/jrtrainer-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/jrtrainer-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juan-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juggler",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juggler-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juggler-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juggler-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/juggler-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/jupiter",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/kahili",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/kamado",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/karen-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/katy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/kiawe",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/kieran",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/kindler-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/kindler-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/klara",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/kofu",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/koga-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/koga-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/koga-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/koga-lgpe",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/korrina",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/kukui",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/lacey",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lady",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lady-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lady-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lady-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lady-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lady-gen6oras",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lana",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/lance-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lance-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lance-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lance-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lance-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/larry",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lass",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lass-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lass-gen6oras",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lass-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/lass-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/leaguestaff",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/lebanne",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/li",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lian",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/lida",
+      "source": "showdown",
+      "author": "Horo",
+      "link": null
+    },
+    {
+      "id": "sd/lillie",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/lorelei-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lorelei-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lorelei-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lorelei-lgpe",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/ltsurge",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ltsurge-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ltsurge-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ltsurge-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lucian",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lucy-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/lusamine",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/mable",
+      "source": "showdown",
+      "author": "Horo",
+      "link": null
+    },
+    {
+      "id": "sd/madame-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/madame-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/magmagrunt",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/mai",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/maid",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/maid-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/mallow",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/marley",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/marnie",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/marnie-league",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/mars",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/marshal",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/matt",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/may",
+      "source": "showdown",
+      "author": "hyo-oppa",
+      "link": "https://twitter.com/hyo_oppa"
+    },
+    {
+      "id": "sd/maylene",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/medium",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/mela",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/melli",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/milo",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/mina",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/mina-lgpe",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/mira",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/misty-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/misty-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/misty-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/misty-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/model-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/molayne",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/morgan",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/morty-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/musician",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/musician-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/musician-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/mustard",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/n",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/nanu",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/naveen",
+      "source": "showdown",
+      "author": "Horo",
+      "link": null
+    },
+    {
+      "id": "sd/nemona-s",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/ninjaboy",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ninjaboy-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ninjaboy-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/nita",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/norman-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/nurse",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/nurseryaide",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/officer-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/officeworker",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/officeworker-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/officeworkerf-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/ogreclan",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/oldcouple-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/olivia",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/ortega",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/painter-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/parasollady",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/parasollady-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/parasollady-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/parasollady-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/penny",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/phoebe-gen6",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/picnicker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/picnicker-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/picnicker-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/picnicker-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/picnicker-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pilot",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/plasmagrunt",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/plasmagrunt-gen5bw",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/plumeria",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/pokefan",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokefan-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokefan-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokefan-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokefan-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokefan-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokekid",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokekid-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemaniac",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemaniac-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemaniac-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemonbreeder",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonbreeder-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonbreeder-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonbreeder-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemonbreeder-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/pokemonbreeder-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemonranger",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonranger-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonranger-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonranger-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/pokemonranger-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pokemonranger-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/policeman",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/policeman-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/policeman-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/policeman-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/postman",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/preschooler",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/preschooler-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/preschooler-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/pryce-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/psychic-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/psychic-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/psychicf",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/punkgirl",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/punkgirl-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/punkguy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/punkguy-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/railstaff",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/rainbowrocketgrunt",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/rancher",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/red",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/red-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/red-lgpe",
+      "source": "showdown",
+      "author": "Horo",
+      "link": null
+    },
+    {
+      "id": "sd/reporter",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/reporter-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/richboy",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/richboy-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/richboy-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/richboy-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/riley",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/risingstar",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/risingstar-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/roark",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocker-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocker-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocker-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocket-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocket-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocketgrunt",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rocketgrunt-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/rollerskater",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/rood",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/roughneck",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/roughneck-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/roxanne-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ruinmaniac",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ruinmaniac-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ruinmaniac-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/ruinmaniac-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/ryme",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/ryuki",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/sabi",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/sabrina-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sabrina-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sabrina-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sabrina-lgpe",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/sada-ai",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/sage-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sailor-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/schoolboy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/schoolboy-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/schoolgirl",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/schoolkid",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/schoolkid-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/schoolkid-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/schoolkid-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/schoolkid-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/schoolkid-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/schoolkidf",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/scientist-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/scientist-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/scientist-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/scubadiver",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/securitycorps",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/serena",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/shadowtriad",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/shauntal",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/shielbert",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/sidney",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/sightseer",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/silver-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sisandbro",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sisandbro-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/sisandbro-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/skier",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/skier-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/skullgrunt",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/skytrainer",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/smasher",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/soliera",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/sophocles",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/sordward",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/spenser-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/srandjr-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/stargrunt-s",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/steven-gen6",
+      "source": "showdown",
+      "author": "ZacWeavile",
+      "link": null
+    },
+    {
+      "id": "sd/streetthug",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/supernerd",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/supernerd-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/supernerd-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/supernerd-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/supernerd-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/surfer",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/swimmer",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/swimmer-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/swimmer-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/swimmer-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/swimmer-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/swimmer-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/swimmer-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/swimmer-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/swimmerf-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/tabitha-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tamer-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tamer-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tamer-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tarragon",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/tateandliza-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tateandliza-gen6",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/taunie",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/teacher",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/teacher-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/teacher-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/teamaquagruntm-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/teammagmagruntm-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/teammates",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/teamrocketgruntf-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/teamrocketgruntm-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/theroyal",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/tourist",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/trace",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/trialguide",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/triathleterunner-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/tuber",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tuber-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tuber-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/tucker-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/tulip",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/turo-ai",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/twins",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/twins-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/veteran",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/veteran-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/veteran-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/veteran-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/volkner",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/volo",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/waiter",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/waiter-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/waitress",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/waitress-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/waitress-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/wallace-gen6",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/wally",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/wally-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/wattson-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/whitney-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/will-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/winona-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/worker",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/worker-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/worker-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/worker-gen7",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/worker-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/worker-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/yellgrunt",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    },
+    {
+      "id": "sd/youngathlete",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/youngcouple",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngcouple-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngcouple-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngcouple-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngcouple-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/youngster",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen1",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen1rb",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen2",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen3",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen3rs",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen4",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen4dp",
+      "source": "showdown",
+      "author": null,
+      "link": null
+    },
+    {
+      "id": "sd/youngster-gen6",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/youngster-gen6xy",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/youngster-gen7",
+      "source": "showdown",
+      "author": "Beliot419",
+      "link": "https://www.deviantart.com/beliot419"
+    },
+    {
+      "id": "sd/youngster-gen8",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/youngster-gen9",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/yukito-hideko",
+      "source": "showdown",
+      "author": "kyledove",
+      "link": "https://twitter.com/DoveKyle"
+    },
+    {
+      "id": "sd/zinnia",
+      "source": "showdown",
+      "author": "Gnomowladny",
+      "link": null
+    },
+    {
+      "id": "sd/zisu",
+      "source": "showdown",
+      "author": "Brumirage",
+      "link": "https://twitter.com/Brumirage"
+    }
+  ]
+}

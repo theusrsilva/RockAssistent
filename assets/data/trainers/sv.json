@@ -9,6 +9,7 @@
       "area": "alfornada",
       "class": "Gym Trainer",
       "name": "Emily",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 575,
@@ -47,6 +48,7 @@
       "area": "alfornada",
       "class": "Gym Trainer",
       "name": "Rafael",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 326,
@@ -99,6 +101,7 @@
       "area": "alfornada-cavern",
       "class": "Courier",
       "name": "Joel",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 750,
@@ -123,6 +126,7 @@
       "area": "alfornada-cavern",
       "class": "Dragon Tamer",
       "name": "Tamara",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 372,
@@ -175,6 +179,7 @@
       "area": "alfornada-cavern",
       "class": "Hiker",
       "name": "Daniela",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 450,
@@ -213,6 +218,7 @@
       "area": "alfornada-cavern",
       "class": "Student",
       "name": "Eloisa",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 857,
@@ -251,6 +257,7 @@
       "area": "alfornada-cavern",
       "class": "Student",
       "name": "Yolanda",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 552,
@@ -289,6 +296,7 @@
       "area": "alfornada-cavern",
       "class": "Youngster",
       "name": "Adan",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 49,
@@ -327,6 +335,7 @@
       "area": "alfornada-cavern",
       "class": "Student",
       "name": "Alexis",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 954,
@@ -351,6 +360,7 @@
       "area": "alfornada-cavern",
       "class": "Scientist",
       "name": "Domingo",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 101,
@@ -375,6 +385,7 @@
       "area": "alfornada-cavern",
       "class": "Backpacker",
       "name": "Aitor",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 405,
@@ -399,6 +410,7 @@
       "area": "asado-desert",
       "class": "Black Belt",
       "name": "Fabio",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 701,
@@ -423,6 +435,7 @@
       "area": "asado-desert",
       "class": "Black Belt",
       "name": "Elias",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 286,
@@ -461,6 +474,7 @@
       "area": "asado-desert",
       "class": "Poké Maniac",
       "name": "Gregorio",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 147,
@@ -485,6 +499,7 @@
       "area": "asado-desert",
       "class": "Musician",
       "name": "Claudia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 585,
@@ -523,6 +538,7 @@
       "area": "asado-desert",
       "class": "Scientist",
       "name": "Renardo",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 88,
@@ -547,6 +563,7 @@
       "area": "asado-desert",
       "class": "Student",
       "name": "Raquel",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 422,
@@ -599,6 +616,7 @@
       "area": "asado-desert",
       "class": "Student",
       "name": "Luis",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 550,
@@ -637,6 +655,7 @@
       "area": "asado-desert",
       "class": "Student",
       "name": "Belen",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 951,
@@ -675,6 +694,7 @@
       "area": "asado-desert",
       "class": "Student",
       "name": "Ismael",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 692,
@@ -699,6 +719,7 @@
       "area": "asado-desert",
       "class": "Youngster",
       "name": "Beltran",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 418,
@@ -723,6 +744,7 @@
       "area": "caph-squad-base",
       "class": "Team Star",
       "name": "Carmen",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 453,
@@ -761,6 +783,7 @@
       "area": "casseroya-lake",
       "class": "Dragon Tamer",
       "name": "Leticia",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 714,
@@ -799,6 +822,7 @@
       "area": "casseroya-lake",
       "class": "Model",
       "name": "Yaiza",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 615,
@@ -851,6 +875,7 @@
       "area": "casseroya-lake",
       "class": "Hiker",
       "name": "Luna",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 934,
@@ -875,6 +900,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Dolores",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 113,
@@ -899,6 +925,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Jose",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 918,
@@ -937,6 +964,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Aimar",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 212,
@@ -975,6 +1003,7 @@
       "area": "casseroya-lake",
       "class": "Cabbie",
       "name": "Oscar",
+      "sprite": "sd/cabbie-gen9",
       "party": [
         {
           "species": 879,
@@ -999,6 +1028,7 @@
       "area": "casseroya-lake",
       "class": "Office Worker",
       "name": "Ivan",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 419,
@@ -1023,6 +1053,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Maria",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 217,
@@ -1061,6 +1092,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Vicente",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 94,
@@ -1113,6 +1145,7 @@
       "area": "casseroya-lake",
       "class": "Cook",
       "name": "Valentina",
+      "sprite": "sd/cook-gen9",
       "party": [
         {
           "species": 930,
@@ -1137,6 +1170,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Ricardo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 763,
@@ -1175,6 +1209,7 @@
       "area": "casseroya-lake",
       "class": "Student",
       "name": "Leandro",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 429,
@@ -1199,6 +1234,7 @@
       "area": "casseroya-lake",
       "class": "Waiter",
       "name": "Jan",
+      "sprite": "sd/waiter-gen9",
       "party": [
         {
           "species": 26,
@@ -1223,6 +1259,7 @@
       "area": "cortondo",
       "class": "Gym Trainer",
       "name": "Esmeralda",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 402,
@@ -1246,6 +1283,7 @@
       "area": "cortondo",
       "class": "Gym Trainer",
       "name": "Antonio",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 48,
@@ -1270,6 +1308,7 @@
       "area": "dalizapa-passage",
       "class": "Hiker",
       "name": "Mar",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 750,
@@ -1294,6 +1333,7 @@
       "area": "dalizapa-passage",
       "class": "Artist",
       "name": "Carolina",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 671,
@@ -1346,6 +1386,7 @@
       "area": "dalizapa-passage",
       "class": "Artist",
       "name": "Tania",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 457,
@@ -1384,6 +1425,7 @@
       "area": "dalizapa-passage",
       "class": "Courier",
       "name": "Andre",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 823,
@@ -1408,6 +1450,7 @@
       "area": "dalizapa-passage",
       "class": "Courier",
       "name": "Martin",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 128,
@@ -1432,6 +1475,7 @@
       "area": "dalizapa-passage",
       "class": "Dragon Tamer",
       "name": "Luisa",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 997,
@@ -1456,6 +1500,7 @@
       "area": "dalizapa-passage",
       "class": "Dragon Tamer",
       "name": "Anna",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 148,
@@ -1480,6 +1525,7 @@
       "area": "dalizapa-passage",
       "class": "Black Belt",
       "name": "Sayid",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 308,
@@ -1504,6 +1550,7 @@
       "area": "dalizapa-passage",
       "class": "Black Belt",
       "name": "Roger",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 57,
@@ -1528,6 +1575,7 @@
       "area": "dalizapa-passage",
       "class": "Hiker",
       "name": "Helena",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 423,
@@ -1566,6 +1614,7 @@
       "area": "dalizapa-passage",
       "class": "Hiker",
       "name": "Leire",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 740,
@@ -1590,6 +1639,7 @@
       "area": "dalizapa-passage",
       "class": "Hiker",
       "name": "Nancy",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 844,
@@ -1614,6 +1664,7 @@
       "area": "dalizapa-passage",
       "class": "Musician",
       "name": "Sara",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 849,
@@ -1638,6 +1689,7 @@
       "area": "dalizapa-passage",
       "class": "Musician",
       "name": "Julia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 849,
@@ -1662,6 +1714,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Teo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 128,
@@ -1686,6 +1739,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Max",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 435,
@@ -1724,6 +1778,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Triana",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 575,
@@ -1748,6 +1803,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Mark",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 59,
@@ -1800,6 +1856,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Denis",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 860,
@@ -1838,6 +1895,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Alma",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 354,
@@ -1876,6 +1934,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Jana",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 196,
@@ -1914,6 +1973,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Sandra",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 242,
@@ -1938,6 +1998,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Silvia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 949,
@@ -1962,6 +2023,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Mihai",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 297,
@@ -1986,6 +2048,7 @@
       "area": "dalizapa-passage",
       "class": "Student",
       "name": "Abraham",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 332,
@@ -2024,6 +2087,7 @@
       "area": "east-paldean-sea",
       "class": "Office Worker",
       "name": "Yago",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 976,
@@ -2048,6 +2112,7 @@
       "area": "east-province-area-one",
       "class": "Office Worker",
       "name": "Mario",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 198,
@@ -2100,6 +2165,7 @@
       "area": "east-province-area-one",
       "class": "Cook",
       "name": "Eleonor",
+      "sprite": "sd/cook-gen9",
       "party": [
         {
           "species": 79,
@@ -2124,6 +2190,7 @@
       "area": "east-province-area-one",
       "class": "Janitor",
       "name": "Salvador",
+      "sprite": "sd/janitor-gen9",
       "party": [
         {
           "species": 747,
@@ -2148,6 +2215,7 @@
       "area": "east-province-area-one",
       "class": "Dragon Tamer",
       "name": "Laia",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 840,
@@ -2170,6 +2238,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Xavier",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 281,
@@ -2219,6 +2288,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Mercedes",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 953,
@@ -2243,6 +2313,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Jorge",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 775,
@@ -2267,6 +2338,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Petra",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 955,
@@ -2305,6 +2377,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Valentin",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 946,
@@ -2329,6 +2402,7 @@
       "area": "east-province-area-one",
       "class": "Student",
       "name": "Felix",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 192,
@@ -2353,6 +2427,7 @@
       "area": "east-province-area-one",
       "class": "Cabbie",
       "name": "Pablo",
+      "sprite": "sd/cabbie-gen9",
       "party": [
         {
           "species": 931,
@@ -2377,6 +2452,7 @@
       "area": "east-province-area-one",
       "class": "Waiter",
       "name": "Saul",
+      "sprite": "sd/waiter-gen9",
       "party": [
         {
           "species": 447,
@@ -2398,6 +2474,7 @@
       "area": "east-province-area-one",
       "class": "Waitress",
       "name": "Isabella",
+      "sprite": "sd/waitress-gen9",
       "party": [
         {
           "species": 54,
@@ -2422,6 +2499,7 @@
       "area": "east-province-area-one",
       "class": "Worker",
       "name": "Abel",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 820,
@@ -2446,6 +2524,7 @@
       "area": "east-province-area-one",
       "class": "Worker",
       "name": "Javier",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 479,
@@ -2470,6 +2549,7 @@
       "area": "east-province-area-two",
       "class": "Backpacker",
       "name": "Jonathan",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 585,
@@ -2508,6 +2588,7 @@
       "area": "east-province-area-two",
       "class": "Backpacker",
       "name": "Arturo",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 551,
@@ -2532,6 +2613,7 @@
       "area": "east-province-area-two",
       "class": "Office Worker",
       "name": "Cristian",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 707,
@@ -2556,6 +2638,7 @@
       "area": "east-province-area-two",
       "class": "Dragon Tamer",
       "name": "Rebeca",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 690,
@@ -2608,6 +2691,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Lina",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 613,
@@ -2632,6 +2716,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Anas",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 920,
@@ -2664,6 +2749,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Monica",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 422,
@@ -2688,6 +2774,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Rosario",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 741,
@@ -2726,6 +2813,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Ramon",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 627,
@@ -2764,6 +2852,7 @@
       "area": "east-province-area-two",
       "class": "Student",
       "name": "Beatriz",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 594,
@@ -2788,6 +2877,7 @@
       "area": "east-province-area-two",
       "class": "Cabbie",
       "name": "Omar",
+      "sprite": "sd/cabbie-gen9",
       "party": [
         {
           "species": 965,
@@ -2812,6 +2902,7 @@
       "area": "east-province-area-three",
       "class": "Backpacker",
       "name": "Lander",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 859,
@@ -2833,6 +2924,7 @@
       "area": "east-province-area-three",
       "class": "Dragon Tamer",
       "name": "Eva",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 841,
@@ -2857,6 +2949,7 @@
       "area": "east-province-area-three",
       "class": "Dragon Tamer",
       "name": "Marta",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 842,
@@ -2881,6 +2974,7 @@
       "area": "east-province-area-three",
       "class": "Black Belt",
       "name": "Herminio",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 297,
@@ -2905,6 +2999,7 @@
       "area": "east-province-area-three",
       "class": "Poké Maniac",
       "name": "Dario",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 130,
@@ -2929,6 +3024,7 @@
       "area": "east-province-area-three",
       "class": "Hiker",
       "name": "Angela",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 194,
@@ -2953,6 +3049,7 @@
       "area": "east-province-area-three",
       "class": "Hiker",
       "name": "Celia",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 933,
@@ -3005,6 +3102,7 @@
       "area": "east-province-area-three",
       "class": "Musician",
       "name": "Lidia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 402,
@@ -3029,6 +3127,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Lea",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 459,
@@ -3053,6 +3152,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Veronica",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 820,
@@ -3091,6 +3191,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Ernesto",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 916,
@@ -3129,6 +3230,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Lorenzo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 456,
@@ -3167,6 +3269,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Esther",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 192,
@@ -3219,6 +3322,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Aitana",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 549,
@@ -3257,6 +3361,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Judith",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 963,
@@ -3281,6 +3386,7 @@
       "area": "east-province-area-three",
       "class": "Student",
       "name": "Gerard",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 745,
@@ -3319,6 +3425,7 @@
       "area": "east-province-area-three",
       "class": "Worker",
       "name": "Oliver",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 965,
@@ -3343,6 +3450,7 @@
       "area": "east-province-area-three",
       "class": "Worker",
       "name": "Efren",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 874,
@@ -3367,6 +3475,7 @@
       "area": "east-province-area-three",
       "class": "Worker",
       "name": "Cristobal",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 97,
@@ -3391,6 +3500,7 @@
       "area": "glaseado-mountain",
       "class": "Backpacker",
       "name": "Markel",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 943,
@@ -3443,6 +3553,7 @@
       "area": "glaseado-mountain",
       "class": "Courier",
       "name": "Xabier",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 398,
@@ -3467,6 +3578,7 @@
       "area": "glaseado-mountain",
       "class": "Courier",
       "name": "Edgar",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 225,
@@ -3489,6 +3601,7 @@
       "area": "glaseado-mountain",
       "class": "Dragon Tamer",
       "name": "Elisabet",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 334,
@@ -3513,6 +3626,7 @@
       "area": "glaseado-mountain",
       "class": "Black Belt",
       "name": "Sebastian",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 448,
@@ -3537,6 +3651,7 @@
       "area": "glaseado-mountain",
       "class": "Black Belt",
       "name": "Marcos",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 923,
@@ -3561,6 +3676,7 @@
       "area": "glaseado-mountain",
       "class": "Hiker",
       "name": "Manuela",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 323,
@@ -3613,6 +3729,7 @@
       "area": "glaseado-mountain",
       "class": "Scientist",
       "name": "Roberto",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 135,
@@ -3637,6 +3754,7 @@
       "area": "glaseado-mountain",
       "class": "Scientist",
       "name": "Ignacio",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 462,
@@ -3689,6 +3807,7 @@
       "area": "glaseado-mountain",
       "class": "Student",
       "name": "Eduardo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 855,
@@ -3727,6 +3846,7 @@
       "area": "glaseado-mountain",
       "class": "Student",
       "name": "Valeria",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 571,
@@ -3779,6 +3899,7 @@
       "area": "levincia",
       "class": "Gym Trainer",
       "name": "Marti",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 404,
@@ -3803,6 +3924,7 @@
       "area": "levincia",
       "class": "Gym Trainer",
       "name": "Michael",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 602,
@@ -3841,6 +3963,7 @@
       "area": "levincia",
       "class": "Gym Trainer",
       "name": "Alonso",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 871,
@@ -3865,6 +3988,7 @@
       "area": "levincia",
       "class": "Gym Trainer",
       "name": "Diego",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 81,
@@ -3903,6 +4027,7 @@
       "area": "medali",
       "class": "Student",
       "name": "Santiago",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 206,
@@ -3927,6 +4052,7 @@
       "area": "medali",
       "class": "Student",
       "name": "Gisela",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 217,
@@ -3951,6 +4077,7 @@
       "area": "medali",
       "class": "Student",
       "name": "Adara",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 735,
@@ -3989,6 +4116,7 @@
       "area": "mesagoza",
       "class": "Team Star",
       "name": "Grunt",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 944,
@@ -4011,6 +4139,7 @@
       "area": "mesagoza",
       "class": "Team Star",
       "name": "Grunt",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 734,
@@ -4034,6 +4163,7 @@
       "area": "montenevera",
       "class": "Gym Trainer",
       "name": "Tas",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 353,
@@ -4072,6 +4202,7 @@
       "area": "montenevera",
       "class": "Gym Trainer",
       "name": "Lani",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 93,
@@ -4110,6 +4241,7 @@
       "area": "montenevera",
       "class": "Gym Trainer MC",
       "name": "Sledge",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 302,
@@ -4148,6 +4280,7 @@
       "area": "naranja-uva-academy",
       "class": "Nurse",
       "name": "Miriam",
+      "sprite": "sd/nurse",
       "party": [
         {
           "species": 97,
@@ -4242,6 +4375,7 @@
       "area": "naranja-uva-academy",
       "class": "Instructor",
       "name": "Raifort",
+      "sprite": "sd/teacher",
       "party": [
         {
           "species": 571,
@@ -4336,6 +4470,7 @@
       "area": "naranja-uva-academy",
       "class": "Instructor",
       "name": "Saguaro",
+      "sprite": "sd/teacher",
       "party": [
         {
           "species": 417,
@@ -4430,6 +4565,7 @@
       "area": "naranja-uva-academy",
       "class": "Instructor",
       "name": "Salvatore",
+      "sprite": "sd/teacher",
       "party": [
         {
           "species": 430,
@@ -4524,6 +4660,7 @@
       "area": "naranja-uva-academy",
       "class": "Instructor",
       "name": "Tyme",
+      "sprite": "sd/teacher",
       "party": [
         {
           "species": 745,
@@ -4618,6 +4755,7 @@
       "area": "navi-squad-base",
       "class": "Team Star",
       "name": "Youssef",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 316,
@@ -4656,6 +4794,7 @@
       "area": "north-paldean-sea",
       "class": "Office Lady",
       "name": "Susana",
+      "sprite": "sd/officeworkerf-gen9",
       "party": [
         {
           "species": 961,
@@ -4680,6 +4819,7 @@
       "area": "north-province-area-one",
       "class": "Backpacker",
       "name": "Julio",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 136,
@@ -4704,6 +4844,7 @@
       "area": "north-province-area-one",
       "class": "Dragon Tamer",
       "name": "Paloma",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 715,
@@ -4726,6 +4867,7 @@
       "area": "north-province-area-one",
       "class": "Dragon Tamer",
       "name": "Gema",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 691,
@@ -4748,6 +4890,7 @@
       "area": "north-province-area-one",
       "class": "Dragon Tamer",
       "name": "Diana",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 706,
@@ -4770,6 +4913,7 @@
       "area": "north-province-area-one",
       "class": "Poké Maniac",
       "name": "Guillermo",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 247,
@@ -4822,6 +4966,7 @@
       "area": "north-province-area-one",
       "class": "Hiker",
       "name": "Yanira",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 553,
@@ -4846,6 +4991,7 @@
       "area": "north-province-area-one",
       "class": "Student",
       "name": "Aleix",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 920,
@@ -4884,6 +5030,7 @@
       "area": "north-province-area-one",
       "class": "Student",
       "name": "Naia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 754,
@@ -4908,6 +5055,7 @@
       "area": "north-province-area-one",
       "class": "Student",
       "name": "Pedro",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 765,
@@ -4946,6 +5094,7 @@
       "area": "north-province-area-one",
       "class": "Student",
       "name": "Victoria",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 763,
@@ -4970,6 +5119,7 @@
       "area": "north-province-area-two",
       "class": "Artist",
       "name": "Blanca",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 779,
@@ -5008,6 +5158,7 @@
       "area": "north-province-area-two",
       "class": "Cook",
       "name": "Lola",
+      "sprite": "sd/cook-gen9",
       "party": [
         {
           "species": 930,
@@ -5032,6 +5183,7 @@
       "area": "north-province-area-two",
       "class": "Black Belt",
       "name": "Fernando",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 454,
@@ -5084,6 +5236,7 @@
       "area": "north-province-area-two",
       "class": "Model",
       "name": "Alexia",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 758,
@@ -5150,6 +5303,7 @@
       "area": "north-province-area-two",
       "class": "Student",
       "name": "Ali",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 939,
@@ -5174,6 +5328,7 @@
       "area": "north-province-area-two",
       "class": "Student Ana",
       "name": "Maria",
+      "sprite": "sd/schoolkidf",
       "party": [
         {
           "species": 94,
@@ -5212,6 +5367,7 @@
       "area": "north-province-area-three",
       "class": "Artist",
       "name": "Desiree",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 576,
@@ -5236,6 +5392,7 @@
       "area": "north-province-area-three",
       "class": "Poké Maniac",
       "name": "Jordi",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 636,
@@ -5274,6 +5431,7 @@
       "area": "north-province-area-three",
       "class": "Musician",
       "name": "Tatiana",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 40,
@@ -5326,6 +5484,7 @@
       "area": "north-province-area-three",
       "class": "Office Lady",
       "name": "Ester",
+      "sprite": "sd/officeworkerf-gen9",
       "party": [
         {
           "species": 308,
@@ -5350,6 +5509,7 @@
       "area": "north-province-area-three",
       "class": "Student",
       "name": "Jimena",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 952,
@@ -5388,6 +5548,7 @@
       "area": "north-province-area-three",
       "class": "Student",
       "name": "Stefan",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 861,
@@ -5412,6 +5573,7 @@
       "area": "pokemon-league",
       "class": "Student",
       "name": "Jaxon",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 52,
@@ -5436,6 +5598,7 @@
       "area": "pokemon-league",
       "class": "Cabbie",
       "name": "Paco",
+      "sprite": "sd/cabbie-gen9",
       "party": [
         {
           "species": 553,
@@ -5488,6 +5651,7 @@
       "area": "porto-marinada",
       "class": "Gym Trainer",
       "name": "Hugo",
+      "sprite": "sd/acetrainer",
       "party": [
         {
           "species": 419,
@@ -5526,6 +5690,7 @@
       "area": "ruchbah-squad-base",
       "class": "Pokémon Trainer",
       "name": "Harrington",
+      "sprite": null,
       "party": [
         {
           "species": 860,
@@ -5564,6 +5729,7 @@
       "area": "schedar-squad-base",
       "class": "Team Star",
       "name": "Grunt",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 228,
@@ -5588,6 +5754,7 @@
       "area": "segin-squad-base",
       "class": "Team Star",
       "name": "Grunt",
+      "sprite": "sd/stargrunt-s",
       "party": [
         {
           "species": 198,
@@ -5612,6 +5779,7 @@
       "area": "socarrat-trail",
       "class": "Student",
       "name": "Natalia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 927,
@@ -5636,6 +5804,7 @@
       "area": "socarrat-trail",
       "class": "Cook",
       "name": "Irma",
+      "sprite": "sd/cook-gen9",
       "party": [
         {
           "species": 286,
@@ -5688,6 +5857,7 @@
       "area": "south-paldean-sea",
       "class": "Model",
       "name": "Naiara",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 456,
@@ -5712,6 +5882,7 @@
       "area": "south-province-area-one",
       "class": "Student",
       "name": "Zahira",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 915,
@@ -5735,6 +5906,7 @@
       "area": "south-province-area-one",
       "class": "Youngster",
       "name": "Elian",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 917,
@@ -5758,6 +5930,7 @@
       "area": "south-province-area-one",
       "class": "Janitor",
       "name": "Ruben",
+      "sprite": "sd/janitor-gen9",
       "party": [
         {
           "species": 316,
@@ -5780,6 +5953,7 @@
       "area": "south-province-area-one",
       "class": "Courier",
       "name": "Iker",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 821,
@@ -5803,6 +5977,7 @@
       "area": "south-province-area-one",
       "class": "Black Belt",
       "name": "Alejandro",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 744,
@@ -5855,6 +6030,7 @@
       "area": "south-province-area-one",
       "class": "Hiker",
       "name": "Lucia",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 837,
@@ -5878,6 +6054,7 @@
       "area": "south-province-area-one",
       "class": "Hiker",
       "name": "Paula",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 287,
@@ -5901,6 +6078,7 @@
       "area": "south-province-area-one",
       "class": "Student",
       "name": "Axel",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 931,
@@ -5925,6 +6103,7 @@
       "area": "south-province-area-one",
       "class": "Student",
       "name": "Carlota",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 761,
@@ -5947,6 +6126,7 @@
       "area": "south-province-area-one",
       "class": "Student",
       "name": "Pere",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 298,
@@ -5984,6 +6164,7 @@
       "area": "south-province-area-one",
       "class": "Youngster",
       "name": "Luka",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 833,
@@ -6006,6 +6187,7 @@
       "area": "south-province-area-one",
       "class": "Worker",
       "name": "Alberto",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 403,
@@ -6029,6 +6211,7 @@
       "area": "south-province-area-two",
       "class": "Backpacker",
       "name": "Alex",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 58,
@@ -6067,6 +6250,7 @@
       "area": "south-province-area-two",
       "class": "Office Worker",
       "name": "David",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 231,
@@ -6091,6 +6275,7 @@
       "area": "south-province-area-two",
       "class": "Office Worker",
       "name": "Sergio",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 194,
@@ -6115,6 +6300,7 @@
       "area": "south-province-area-two",
       "class": "Cook",
       "name": "Angelines",
+      "sprite": "sd/cook-gen9",
       "party": [
         {
           "species": 415,
@@ -6153,6 +6339,7 @@
       "area": "south-province-area-two",
       "class": "Courier",
       "name": "Angel",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 54,
@@ -6205,6 +6392,7 @@
       "area": "south-province-area-two",
       "class": "Poké Maniac",
       "name": "Simon",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 443,
@@ -6229,6 +6417,7 @@
       "area": "south-province-area-two",
       "class": "Student",
       "name": "Noa",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 664,
@@ -6265,6 +6454,7 @@
       "area": "south-province-area-two",
       "class": "Student",
       "name": "Alessandro",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 285,
@@ -6289,6 +6479,7 @@
       "area": "south-province-area-two",
       "class": "Student",
       "name": "Raul",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 942,
@@ -6313,6 +6504,7 @@
       "area": "south-province-area-two",
       "class": "Student",
       "name": "Manuel",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 665,
@@ -6335,6 +6527,7 @@
       "area": "south-province-area-two",
       "class": "Student",
       "name": "Carlos",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 938,
@@ -6359,6 +6552,7 @@
       "area": "south-province-area-two",
       "class": "Youngster",
       "name": "Roi",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 401,
@@ -6382,6 +6576,7 @@
       "area": "south-province-area-two",
       "class": "Youngster",
       "name": "Aday",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 664,
@@ -6405,6 +6600,7 @@
       "area": "south-province-area-two",
       "class": "Waitress",
       "name": "Alba",
+      "sprite": "sd/waitress-gen9",
       "party": [
         {
           "species": 172,
@@ -6429,6 +6625,7 @@
       "area": "south-province-area-three",
       "class": "Artist",
       "name": "Laura",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 666,
@@ -6453,6 +6650,7 @@
       "area": "south-province-area-three",
       "class": "Artist",
       "name": "Irene",
+      "sprite": "sd/artist-gen9",
       "party": [
         {
           "species": 926,
@@ -6477,6 +6675,7 @@
       "area": "south-province-area-three",
       "class": "Backpacker",
       "name": "Samuel",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 396,
@@ -6501,6 +6700,7 @@
       "area": "south-province-area-three",
       "class": "Office Worker",
       "name": "Severino",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 39,
@@ -6539,6 +6739,7 @@
       "area": "south-province-area-three",
       "class": "Office Worker",
       "name": "Adrian",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 667,
@@ -6563,6 +6764,7 @@
       "area": "south-province-area-three",
       "class": "Poké Maniac",
       "name": "Arnau",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 246,
@@ -6587,6 +6789,7 @@
       "area": "south-province-area-three",
       "class": "Model",
       "name": "Andrea",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 669,
@@ -6611,6 +6814,7 @@
       "area": "south-province-area-three",
       "class": "Musician",
       "name": "Noelia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 848,
@@ -6635,6 +6839,7 @@
       "area": "south-province-area-three",
       "class": "Musician",
       "name": "Alicia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 174,
@@ -6659,6 +6864,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Rayan",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 50,
@@ -6697,6 +6903,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Martina",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 846,
@@ -6720,6 +6927,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Nora",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 370,
@@ -6744,6 +6952,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Amaia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 440,
@@ -6768,6 +6977,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Benjamin",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 191,
@@ -6806,6 +7016,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Cristina",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 92,
@@ -6844,6 +7055,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Clara",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 187,
@@ -6896,6 +7108,7 @@
       "area": "south-province-area-three",
       "class": "Student",
       "name": "Miguel",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 739,
@@ -6919,6 +7132,7 @@
       "area": "south-province-area-three",
       "class": "Glitterati",
       "name": "O'Nare",
+      "sprite": "sd/lady",
       "party": [
         {
           "species": 930,
@@ -6957,6 +7171,7 @@
       "area": "south-province-area-four",
       "class": "Backpacker",
       "name": "Jaime",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 741,
@@ -7009,6 +7224,7 @@
       "area": "south-province-area-four",
       "class": "Black Belt",
       "name": "Iago",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 870,
@@ -7033,6 +7249,7 @@
       "area": "south-province-area-four",
       "class": "Black Belt",
       "name": "Armando",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 453,
@@ -7057,6 +7274,7 @@
       "area": "south-province-area-four",
       "class": "Poké Maniac",
       "name": "Matias",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 610,
@@ -7081,6 +7299,7 @@
       "area": "south-province-area-four",
       "class": "Hiker",
       "name": "Carla",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 322,
@@ -7105,6 +7324,7 @@
       "area": "south-province-area-four",
       "class": "Student",
       "name": "Patricia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 819,
@@ -7129,6 +7349,7 @@
       "area": "south-province-area-four",
       "class": "Student",
       "name": "Pascal",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 331,
@@ -7153,6 +7374,7 @@
       "area": "south-province-area-four",
       "class": "Student",
       "name": "Isona",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 548,
@@ -7191,6 +7413,7 @@
       "area": "south-province-area-four",
       "class": "Student",
       "name": "Marc",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 971,
@@ -7215,6 +7438,7 @@
       "area": "south-province-area-four",
       "class": "Youngster",
       "name": "Julen",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 938,
@@ -7253,6 +7477,7 @@
       "area": "south-province-area-five",
       "class": "Janitor",
       "name": "Ricard",
+      "sprite": "sd/janitor-gen9",
       "party": [
         {
           "species": 88,
@@ -7277,6 +7502,7 @@
       "area": "south-province-area-five",
       "class": "Black Belt",
       "name": "Antoni",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 56,
@@ -7301,6 +7527,7 @@
       "area": "south-province-area-five",
       "class": "Black Belt",
       "name": "Roman",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 935,
@@ -7339,6 +7566,7 @@
       "area": "south-province-area-five",
       "class": "Poké Maniac",
       "name": "Federico",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 633,
@@ -7363,6 +7591,7 @@
       "area": "south-province-area-five",
       "class": "Poké Maniac",
       "name": "Iban",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 371,
@@ -7387,6 +7616,7 @@
       "area": "south-province-area-five",
       "class": "Model",
       "name": "Ainhoa",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 872,
@@ -7409,6 +7639,7 @@
       "area": "south-province-area-five",
       "class": "Hiker",
       "name": "Marina",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 948,
@@ -7433,6 +7664,7 @@
       "area": "south-province-area-five",
       "class": "Hiker",
       "name": "Nerea",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 185,
@@ -7485,6 +7717,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Elia",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 280,
@@ -7509,6 +7742,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Alain",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 339,
@@ -7533,6 +7767,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Vega",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 973,
@@ -7557,6 +7792,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Lorena",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 856,
@@ -7581,6 +7817,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Adriana",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 90,
@@ -7619,6 +7856,7 @@
       "area": "south-province-area-five",
       "class": "Student",
       "name": "Rodrigo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 96,
@@ -7657,6 +7895,7 @@
       "area": "south-province-area-five",
       "class": "Waitress",
       "name": "Sofia",
+      "sprite": "sd/waitress-gen9",
       "party": [
         {
           "species": 876,
@@ -7709,6 +7948,7 @@
       "area": "south-province-area-five",
       "class": "Worker",
       "name": "Marius",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 100,
@@ -7747,6 +7987,7 @@
       "area": "south-province-area-six",
       "class": "Backpacker",
       "name": "Pau",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 673,
@@ -7771,6 +8012,7 @@
       "area": "south-province-area-six",
       "class": "Backpacker",
       "name": "Aitor",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 405,
@@ -7795,6 +8037,7 @@
       "area": "south-province-area-six",
       "class": "Courier",
       "name": "Izan",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 966,
@@ -7819,6 +8062,7 @@
       "area": "south-province-area-six",
       "class": "Black Belt",
       "name": "Jacobo",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 766,
@@ -7857,6 +8101,7 @@
       "area": "south-province-area-six",
       "class": "Hiker",
       "name": "Rocio",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 947,
@@ -7881,6 +8126,7 @@
       "area": "south-province-area-six",
       "class": "Student",
       "name": "Andres",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 586,
@@ -7933,6 +8179,7 @@
       "area": "south-province-area-six",
       "class": "Student",
       "name": "Paul",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 875,
@@ -7957,6 +8204,7 @@
       "area": "south-province-area-six",
       "class": "Student",
       "name": "Alan",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 976,
@@ -7995,6 +8243,7 @@
       "area": "south-province-area-six",
       "class": "Worker",
       "name": "Eric",
+      "sprite": "sd/worker-gen9",
       "party": [
         {
           "species": 26,
@@ -8047,6 +8296,7 @@
       "area": "tagtree-thicket",
       "class": "Courier",
       "name": "Pol",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 279,
@@ -8071,6 +8321,7 @@
       "area": "tagtree-thicket",
       "class": "Student",
       "name": "Unai",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 189,
@@ -8123,6 +8374,7 @@
       "area": "tagtree-thicket",
       "class": "Student",
       "name": "Malak",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 778,
@@ -8147,6 +8399,7 @@
       "area": "west-paldean-sea",
       "class": "Poké Maniac",
       "name": "Jaume",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 148,
@@ -8171,6 +8424,7 @@
       "area": "west-province-area-one",
       "class": "Backpacker",
       "name": "Asier",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 590,
@@ -8195,6 +8449,7 @@
       "area": "west-province-area-one",
       "class": "Backpacker",
       "name": "Mateo",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 133,
@@ -8219,6 +8474,7 @@
       "area": "west-province-area-one",
       "class": "Backpacker",
       "name": "Kevin",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 203,
@@ -8243,6 +8499,7 @@
       "area": "west-province-area-one",
       "class": "Courier",
       "name": "Ahmed",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 278,
@@ -8267,6 +8524,7 @@
       "area": "west-province-area-one",
       "class": "Courier",
       "name": "Adam",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 878,
@@ -8291,6 +8549,7 @@
       "area": "west-province-area-one",
       "class": "Dragon Tamer",
       "name": "Alejandra",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 885,
@@ -8315,6 +8574,7 @@
       "area": "west-province-area-one",
       "class": "Black Belt",
       "name": "Esteban",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 447,
@@ -8339,6 +8599,7 @@
       "area": "west-province-area-one",
       "class": "Black Belt",
       "name": "Jon",
+      "sprite": "sd/blackbelt-gen9",
       "party": [
         {
           "species": 307,
@@ -8363,6 +8624,7 @@
       "area": "west-province-area-one",
       "class": "Model",
       "name": "Candina",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 916,
@@ -8401,6 +8663,7 @@
       "area": "west-province-area-one",
       "class": "Musician",
       "name": "Mireia",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 52,
@@ -8425,6 +8688,7 @@
       "area": "west-province-area-one",
       "class": "Scientist",
       "name": "Felipe",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 316,
@@ -8463,6 +8727,7 @@
       "area": "west-province-area-one",
       "class": "Scientist",
       "name": "Nicolas",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 132,
@@ -8484,6 +8749,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Leo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 871,
@@ -8508,6 +8774,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Maya",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 753,
@@ -8532,6 +8799,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Maren",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 25,
@@ -8570,6 +8838,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Yasmin",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 216,
@@ -8608,6 +8877,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Neizan",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 48,
@@ -8632,6 +8902,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Elena",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 179,
@@ -8656,6 +8927,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Nuria",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 206,
@@ -8680,6 +8952,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Alfredo",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 129,
@@ -8716,6 +8989,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Isabel",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 854,
@@ -8740,6 +9014,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Enrique",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 204,
@@ -8778,6 +9053,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Aroa",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 353,
@@ -8802,6 +9078,7 @@
       "area": "west-province-area-one",
       "class": "Student",
       "name": "Yeray",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 661,
@@ -8826,6 +9103,7 @@
       "area": "west-province-area-one",
       "class": "Youngster",
       "name": "Tristan",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 757,
@@ -8850,6 +9128,7 @@
       "area": "west-province-area-one",
       "class": "Youngster",
       "name": "Hernan",
+      "sprite": "sd/youngster-gen9",
       "party": [
         {
           "species": 434,
@@ -8874,6 +9153,7 @@
       "area": "west-province-area-one",
       "class": "Cabbie",
       "name": "Oriol",
+      "sprite": "sd/cabbie-gen9",
       "party": [
         {
           "species": 822,
@@ -8912,6 +9192,7 @@
       "area": "west-province-area-two",
       "class": "Courier",
       "name": "Joaquin",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 627,
@@ -8936,6 +9217,7 @@
       "area": "west-province-area-two",
       "class": "Dragon Tamer",
       "name": "Virginia",
+      "sprite": "sd/dragontamer-gen9",
       "party": [
         {
           "species": 444,
@@ -8960,6 +9242,7 @@
       "area": "west-province-area-two",
       "class": "Poké Maniac",
       "name": "Mikel",
+      "sprite": "sd/pokemaniac-gen9",
       "party": [
         {
           "species": 935,
@@ -8998,6 +9281,7 @@
       "area": "west-province-area-two",
       "class": "Hiker",
       "name": "Fatima",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 203,
@@ -9022,6 +9306,7 @@
       "area": "west-province-area-two",
       "class": "Scientist",
       "name": "Juan",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 180,
@@ -9046,6 +9331,7 @@
       "area": "west-province-area-two",
       "class": "Student",
       "name": "Yassin",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 769,
@@ -9084,6 +9370,7 @@
       "area": "west-province-area-two",
       "class": "Student",
       "name": "Aurora",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 974,
@@ -9108,6 +9395,7 @@
       "area": "west-province-area-two",
       "class": "Student",
       "name": "Abril",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 336,
@@ -9132,6 +9420,7 @@
       "area": "west-province-area-two",
       "class": "Waitress",
       "name": "Aina",
+      "sprite": "sd/waitress-gen9",
       "party": [
         {
           "species": 281,
@@ -9156,6 +9445,7 @@
       "area": "west-province-area-three",
       "class": "Office Worker",
       "name": "Daniel",
+      "sprite": "sd/officeworker-gen9",
       "party": [
         {
           "species": 215,
@@ -9194,6 +9484,7 @@
       "area": "west-province-area-three",
       "class": "Janitor",
       "name": "Tomas",
+      "sprite": "sd/janitor-gen9",
       "party": [
         {
           "species": 317,
@@ -9218,6 +9509,7 @@
       "area": "west-province-area-three",
       "class": "Courier",
       "name": "Alfonso",
+      "sprite": "sd/courier",
       "party": [
         {
           "species": 334,
@@ -9270,6 +9562,7 @@
       "area": "west-province-area-three",
       "class": "Model",
       "name": "Salma",
+      "sprite": "sd/model-gen8",
       "party": [
         {
           "species": 570,
@@ -9308,6 +9601,7 @@
       "area": "west-province-area-three",
       "class": "Hiker",
       "name": "Estela",
+      "sprite": "sd/hiker-gen9",
       "party": [
         {
           "species": 340,
@@ -9332,6 +9626,7 @@
       "area": "west-province-area-three",
       "class": "Musician",
       "name": "Sheila",
+      "sprite": "sd/musician-gen9",
       "party": [
         {
           "species": 922,
@@ -9356,6 +9651,7 @@
       "area": "west-province-area-three",
       "class": "Scientist",
       "name": "Isaac",
+      "sprite": "sd/scientist-gen9",
       "party": [
         {
           "species": 82,
@@ -9380,6 +9676,7 @@
       "area": "west-province-area-three",
       "class": "Student",
       "name": "Coral",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 702,
@@ -9404,6 +9701,7 @@
       "area": "west-province-area-three",
       "class": "Student",
       "name": "Emilio",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 128,
@@ -9428,6 +9726,7 @@
       "area": "west-province-area-three",
       "class": "Waiter",
       "name": "Ander",
+      "sprite": "sd/waiter-gen9",
       "party": [
         {
           "species": 712,
@@ -9452,6 +9751,7 @@
       "area": "west-province-area-three",
       "class": "Waitress",
       "name": "Elsa",
+      "sprite": "sd/waitress-gen9",
       "party": [
         {
           "species": 53,
@@ -9476,6 +9776,7 @@
       "area": "west-province-area-three",
       "class": "Backpacker",
       "name": "Nil",
+      "sprite": "sd/backpacker-gen9",
       "party": [
         {
           "species": 470,
@@ -9514,6 +9815,7 @@
       "area": "west-province-area-three",
       "class": "Student",
       "name": "Vidal",
+      "sprite": "sd/schoolkid",
       "party": [
         {
           "species": 454,
@@ -9552,6 +9854,7 @@
       "area": "zero-lab",
       "class": "AI AI",
       "name": "Sada",
+      "sprite": "sd/sada-ai",
       "party": [
         {
           "species": 1007,
@@ -9578,6 +9881,7 @@
       "area": "zero-lab",
       "class": "AI AI",
       "name": "Turo",
+      "sprite": "sd/turo-ai",
       "party": [
         {
           "species": 1008,

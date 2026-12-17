@@ -12,7 +12,10 @@ namespace TradeRock.Core.Nuzlocke;
 /// time do inicial da run). <see cref="Done"/>: área com encontro decidido (captura, perda ou sem encontro; o encontro
 /// pulado por cláusula não conta), área sem encontros já deixada para trás, ou luta vencida.
 /// </summary>
-public sealed record RunStep(string Id, string Kind, string RefId, string Name, string? Location, int? LevelCap, bool Done);
+/// <remarks>Nas lutas, <see cref="Sprite"/> é o sprite do treinador (D43) e <see cref="Species"/> o primeiro Pokémon do time,
+/// que a tela mostra quando não há sprite (lutas contra Pokémon).</remarks>
+public sealed record RunStep(string Id, string Kind, string RefId, string Name, string? Location, int? LevelCap, bool Done,
+    string? Sprite = null, int? Species = null);
 
 /// <summary>
 /// A run etapa a etapa (D42). As áreas seguem o <c>order</c>; cada luta que dá o cap entra logo antes da área em cujo
@@ -100,7 +103,8 @@ public static class RunSteps
         var currentIndex = current is null ? -1 : slots.ToList().FindIndex(s => IdOf(s) == current);
         return slots.Select((s, i) => s.Area is { } a
                 ? new RunStep(IdOf(s), AreaKind, a.Id, a.Name, null, null, decided.Contains(a.Id) || (!s.HasEncounters && i < currentIndex))
-                : new RunStep(IdOf(s), BossKind, s.Boss!.Id, s.Boss.Name, s.Boss.Location, s.Boss.LevelCap, defeated.Contains(s.Boss.Id)))
+                : new RunStep(IdOf(s), BossKind, s.Boss!.Id, s.Boss.Name, s.Boss.Location, s.Boss.LevelCap, defeated.Contains(s.Boss.Id),
+                    s.Boss.Sprite, s.Boss.Party.Count > 0 ? s.Boss.Party[0].Species : null))
             .ToList();
     }
 

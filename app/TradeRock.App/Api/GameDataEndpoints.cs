@@ -20,6 +20,9 @@ public static class GameDataEndpoints
             return Results.Ok(store.ShinyMethods.Where(m => m.Games.Contains(game)).ToList());
         });
 
+        // Sprites de treinador com a fonte e o autor (créditos na tela Sobre, D43).
+        group.MapGet("/trainer-sprites", (GameDataStore store) => Results.Ok(store.TrainerSprites));
+
         group.MapGet("/maps/{region}", (string region, GameDataStore store) =>
         {
             if (!Enum.TryParse<Region>(region, ignoreCase: true, out var r) || int.TryParse(region, out _))

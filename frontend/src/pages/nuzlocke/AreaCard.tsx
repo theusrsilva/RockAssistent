@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { SearchSelect } from '../../components/SearchSelect'
+import TrainerSprite from '../../components/TrainerSprite'
 import { Badge, Button, Callout, Card, Field, Modal, Segmented, Toggle, inputClass, useToast } from '../../components/ui'
 import { api, spriteUrl } from '../../lib/api'
 import { titleCase, versionName } from '../../lib/dex'
@@ -274,6 +275,7 @@ function AreaTrainers({ view, names }: { view: RunView; names: Map<number, strin
       {view.areaTrainers.map((tr) => (
         <div key={tr.id} className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-1.5 text-sm">
+            <TrainerSprite sprite={tr.sprite} size={36} />
             <span className="text-muted">{tr.class}</span>
             <span className="font-bold">{tr.name}</span>
             {!tr.verified && <Badge>{t('nuzlocke.boss.notVerified')}</Badge>}

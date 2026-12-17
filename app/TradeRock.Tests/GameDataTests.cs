@@ -199,7 +199,12 @@ public sealed class GameDataTests(DexFixture fx) : IClassFixture<DexFixture>
         Assert.Equal(["chikorita", "totodile"], rival.Variants!.Select(v => v.Starter));
         Assert.Equal(6, rival.ForStarter("chikorita").LevelCap);
         // Sem o campo "variants" continua valendo (um time só).
-        Assert.Null(FromFiles(new Dictionary<string, string> { ["bosses/frlg.json"] = GameDataStore.EmbeddedFiles()["bosses/frlg.json"] }).Bosses("frlg").Single(b => b.Id == "brock").Variants);
+        var embedded = GameDataStore.EmbeddedFiles();
+        Assert.Null(FromFiles(new Dictionary<string, string>
+        {
+            ["bosses/frlg.json"] = embedded["bosses/frlg.json"],
+            ["trainer-sprites.json"] = embedded["trainer-sprites.json"],
+        }).Bosses("frlg").Single(b => b.Id == "brock").Variants);
     }
 
     [Fact]
@@ -839,6 +844,53 @@ public sealed class GameDataTests(DexFixture fx) : IClassFixture<DexFixture>
         };
         Assert.Throws<InvalidDataException>(() => FromFiles(files));
     }
+
+    private static string SpriteManifest(string items) => $$"""{ {{Source}}, "items": [ {{items}} ] }""";
+
+    private static string OneTrainer(string sprite) => $$"""
+        { {{Source}}, "items": [ { "id": "t", "area": "route-30", "class": "Youngster", "name": "Joey", "sprite": {{sprite}},
+          "party": [ { "species": 19, "form": 0, "level": 4, "moves": [], "ability": null, "item": null, "tera_type": null } ],
+          "verified": true, "versions": null } ] }
+        """;
+
+    /// <summary>Os dados embutidos com um treinador só no Gold/Silver.</summary>
+    private static Dictionary<string, string> TrainerFiles(string sprite) =>
+        new(GameDataStore.EmbeddedFiles()) { ["trainers/gs.json"] = OneTrainer(sprite) };
+
+    [Fact]
+    public void Sprites_de_treinador_saem_do_manifesto()
+    {
+        var store = FromFiles(GameDataStore.EmbeddedFiles());
+        Assert.NotEmpty(store.TrainerSprites);
+        Assert.All(store.TrainerSprites, s => Assert.StartsWith(GameDataValidator.TrainerSpriteSources[s.Source], s.Id));
+        // Os chefes com treinador têm sprite; Totem e Titan (luta contra Pokémon) não.
+        Assert.Equal("nt/gs-falkner", store.Bosses("gs").Single(b => b.Id == "falkner").Sprite);
+        Assert.Null(store.Bosses("sv").Single(b => b.Id == "titan-klawf").Sprite);
+        Assert.Equal("sd/youngster-gen2", store.Trainers("gs").First(t => t.Class == "Youngster").Sprite);
+        // Fan art com autor; os sprites dos jogos sem.
+        Assert.Contains(store.TrainerSprites, s => s.Source == "nuzlocketracker" && s.Author is not null && s.Link is not null);
+        Assert.Contains(store.TrainerSprites, s => s.Source == "showdown" && s.Author is null);
+    }
+
+    [Fact]
+    public void Validador_rejeita_sprite_fora_do_manifesto()
+    {
+        Assert.Equal("sd/youngster-gen2", FromFiles(TrainerFiles("\"sd/youngster-gen2\"")).Trainers("gs")[0].Sprite);
+        Assert.Null(FromFiles(TrainerFiles("null")).Trainers("gs")[0].Sprite);
+        var ex = Assert.Throws<InvalidDataException>(() => FromFiles(TrainerFiles("\"sd/nao-existe\"")));
+        Assert.Contains("trainers/gs/t: sprite sd/nao-existe não está em trainer-sprites.json", ex.Message);
+    }
+
+    [Theory]
+    [InlineData("""{ "id": "nt/x", "source": "showdown", "author": null, "link": null }""", "id fora do formato sd/")]
+    [InlineData("""{ "id": "sd/X y", "source": "showdown", "author": null, "link": null }""", "id fora do formato sd/")]
+    [InlineData("""{ "id": "zz/x", "source": "bulbapedia", "author": null, "link": null }""", "fonte desconhecida bulbapedia")]
+    [InlineData("""{ "id": "nt/x", "source": "nuzlocketracker", "author": null, "link": "https://example.org" }""", "link sem autor")]
+    public void Validador_confere_o_manifesto(string item, string error)
+    {
+        var ex = Assert.Throws<InvalidDataException>(() => FromFiles(new Dictionary<string, string> { ["trainer-sprites.json"] = SpriteManifest(item) }));
+        Assert.Contains(error, ex.Message);
+    }
 }
 
 public sealed class GameDataApiTests : IAsyncLifetime
@@ -863,6 +915,22 @@ public sealed class GameDataApiTests : IAsyncLifetime
             await _app.DisposeAsync();
         SqliteConnection.ClearAllPools();
         try { Directory.Delete(_dir, true); } catch (IOException) { }
+    }
+
+    [Fact]
+    public async Task Todo_sprite_de_treinador_do_manifesto_esta_embutido()
+    {
+        var sprites = await _client.GetFromJsonAsync<JsonElement>("/api/data/trainer-sprites");
+        Assert.True(sprites.GetArrayLength() > 900);
+        foreach (var s in sprites.EnumerateArray())
+        {
+            var id = s.GetProperty("id").GetString();
+            var response = await _client.GetAsync($"/api/sprites/trainers/{id}");
+            Assert.True(response.StatusCode == HttpStatusCode.OK, id);
+            Assert.Equal("image/png", response.Content.Headers.ContentType?.MediaType);
+        }
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/api/sprites/trainers/sd/nao-existe")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/api/sprites/trainers/xx/youngster")).StatusCode);
     }
 
     [Fact]

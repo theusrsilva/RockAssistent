@@ -27,11 +27,43 @@ public static class GameDataValidator
     {
         var errors = new List<string>();
         ShinyMethods(store.ShinyMethods, errors);
+        TrainerSprites(store.TrainerSprites, errors);
         foreach (var map in store.Maps)
             Map(store, map, errors);
         foreach (var game in store.GameKeys.OrderBy(k => k))
             Game(store, GameVersions.ByKey(game), moveExists, errors);
         return errors;
+    }
+
+    /// <summary>Fontes dos sprites de treinador e o prefixo do id de cada uma.</summary>
+    public static readonly IReadOnlyDictionary<string, string> TrainerSpriteSources = new Dictionary<string, string>
+    {
+        ["nuzlocketracker"] = "nt/",
+        ["showdown"] = "sd/",
+    };
+
+    private static void TrainerSprites(IReadOnlyList<TrainerSprite> sprites, List<string> errors)
+    {
+        foreach (var dup in Duplicates(sprites.Select(s => s.Id)))
+            errors.Add($"trainer-sprites: id repetido {dup}");
+        foreach (var s in sprites)
+        {
+            if (!TrainerSpriteSources.TryGetValue(s.Source, out var prefix))
+                errors.Add($"trainer-sprites/{s.Id}: fonte desconhecida {s.Source}");
+            else if (!s.Id.StartsWith(prefix, StringComparison.Ordinal) || !IsSpriteName(s.Id[prefix.Length..]))
+                errors.Add($"trainer-sprites/{s.Id}: id fora do formato {prefix}<nome> (a-z, 0-9 e -)");
+            if (s.Link is not null && s.Author is null)
+                errors.Add($"trainer-sprites/{s.Id}: link sem autor");
+        }
+    }
+
+    private static bool IsSpriteName(string name) =>
+        name.Length > 0 && name.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '-');
+
+    private static void SpriteExists(string at, string? sprite, ISet<string> sprites, List<string> errors)
+    {
+        if (sprite is not null && !sprites.Contains(sprite))
+            errors.Add($"{at}: sprite {sprite} não está em trainer-sprites.json");
     }
 
     private static void ShinyMethods(IReadOnlyList<ShinyMethod> methods, List<string> errors)
@@ -241,6 +273,7 @@ public static class GameDataValidator
         var areaIds = areas.Select(a => a.Id).ToHashSet();
         var map = store.Map(game.Region);
         var unmapped = map?.Unmapped.Select(u => u.Id).ToHashSet() ?? [];
+        var sprites = store.TrainerSprites.Select(s => s.Id).ToHashSet();
 
         foreach (var dup in Duplicates(bosses.Select(b => b.Id)))
             errors.Add($"bosses/{key}: id repetido {dup}");
@@ -257,6 +290,7 @@ public static class GameDataValidator
                 errors.Add($"{at}: versão {v} não é do {key}");
             Party(at, b.Party, moveExists, errors);
             Variants(at, key, b.Variants, moveExists, errors);
+            SpriteExists(at, b.Sprite, sprites, errors);
         }
 
         var trainers = store.Trainers(key);
@@ -272,6 +306,7 @@ public static class GameDataValidator
             foreach (var v in (t.Versions ?? []).Where(v => !game.PokeApiVersions.Contains(v)))
                 errors.Add($"{at}: versão {v} não é do {key}");
             Party(at, t.Party, moveExists, errors);
+            SpriteExists(at, t.Sprite, sprites, errors);
         }
 
         if (map is null && areas.Count > 0)
