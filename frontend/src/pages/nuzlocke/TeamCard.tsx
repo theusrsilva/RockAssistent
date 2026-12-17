@@ -18,6 +18,35 @@ import { CardTitle, monName, type Mutate } from './parts'
 const useLearnset = (runId: string, mon: MonInfo, enabled: boolean) =>
   useApiGet<MonLearnset>(enabled ? `/api/nuzlocke/${runId}/mon/${mon.id}/learnset?v=${mon.species}-${mon.level}` : null)
 
+/** Cartões da equipe abertos, por run (começam fechados; o navegador lembra). */
+const expandedKey = (runId: string) => `traderock.nuzlocke.expanded.${runId}`
+
+function loadExpanded(runId: string): Set<string> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(expandedKey(runId)) ?? '[]')
+    return new Set(Array.isArray(saved) ? saved.filter((x): x is string => typeof x === 'string') : [])
+  } catch {
+    return new Set()
+  }
+}
+
+function useExpanded(runId: string) {
+  const [state, setState] = useState(() => ({ runId, ids: loadExpanded(runId) }))
+  const ids = state.runId === runId ? state.ids : loadExpanded(runId)
+  if (state.runId !== runId) setState({ runId, ids })
+  const toggle = (monId: string) => {
+    const next = new Set(ids)
+    if (!next.delete(monId)) next.add(monId)
+    setState({ runId, ids: next })
+    try {
+      localStorage.setItem(expandedKey(runId), JSON.stringify([...next]))
+    } catch {
+      // sem armazenamento: vale só nesta visita
+    }
+  }
+  return [ids, toggle] as const
+}
+
 /** Equipe e caixa: nível, golpes, próximos golpes, evolução, e as ações (caixa, morte, editar). */
 export default function TeamCard({
   view,
@@ -41,6 +70,7 @@ export default function TeamCard({
   /** Pokémon com mudança de nível em voo: os botões −/+ esperam a resposta (dois cliques não mandam o mesmo valor). */
   const [leveling, setLeveling] = useState<Set<string>>(new Set())
   const over = new Set(overCap(view.party, view.levelCap).map((m) => m.id))
+  const [expanded, toggleExpanded] = useExpanded(view.run.id)
 
   const toast = useToast()
   /** Evoluir: espécie e forma mudam (apelido, nível, golpes e situação ficam). */
@@ -80,6 +110,8 @@ export default function TeamCard({
               game={view.run.gameKey}
               mon={m}
               names={names}
+              expanded={expanded.has(m.id)}
+              onToggle={() => toggleExpanded(m.id)}
               cap={over.has(m.id) ? view.levelCap : null}
               readOnly={readOnly}
               levelBusy={leveling.has(m.id)}
@@ -150,6 +182,8 @@ function MonRow({
   game,
   mon,
   names,
+  expanded,
+  onToggle,
   cap,
   readOnly,
   levelBusy,
@@ -163,6 +197,9 @@ function MonRow({
   game: string
   mon: MonInfo
   names: Map<number, string>
+  /** Cartão aberto (golpes, evoluir e ações); fechado mostra só nome e nível. */
+  expanded: boolean
+  onToggle: () => void
   /** Preenchido quando o Pokémon passou do cap. */
   cap: number | null
   readOnly: boolean
@@ -175,7 +212,7 @@ function MonRow({
 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-  const learnset = useLearnset(runId, mon, true)
+  const learnset = useLearnset(runId, mon, expanded)
   const known = learnset.data?.known ?? []
   const byMove = new Map(known.map((k) => [k.move, k]))
   const current = mon.moves.length > 0 ? mon.moves : defaultMoves(known)
@@ -198,6 +235,13 @@ function MonRow({
           <span className={`min-w-12 text-center text-sm font-bold tabular-nums ${cap != null ? 'text-bad' : ''}`}>{t('nuzlocke.boss.level', { level: mon.level })}</span>
           {!readOnly && <IconButton name="add" label={t('nuzlocke.team.levelUp')} className="h-7 w-7" disabled={levelBusy || mon.level >= 100} onClick={() => onLevel(mon.level + 1)} />}
         </div>
+        <IconButton
+          name={expanded ? 'expand_less' : 'expand_more'}
+          label={expanded ? t('nuzlocke.team.collapse') : t('nuzlocke.team.expand')}
+          aria-expanded={expanded}
+          className="h-7 w-7 shrink-0"
+          onClick={onToggle}
+        />
       </div>
       {cap != null && (
         <div className="flex items-center gap-1 text-[12.5px] font-bold text-bad">
@@ -207,38 +251,42 @@ function MonRow({
           {t('nuzlocke.team.overCap', { cap })}
         </div>
       )}
-      <div className="flex flex-col gap-1 text-[12.5px]">
-        <span className="text-muted">{mon.moves.length > 0 ? t('nuzlocke.team.moves') : t('nuzlocke.team.probableMoves')}</span>
-        {current.length === 0 ? (
-          <span className="text-muted">{learnset.loading ? t('common.loading') : t('nuzlocke.team.noMoves')}</span>
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            {current.map((move) => (
-              <MoveChip key={move} move={byMove.get(move)} identifier={move} />
-            ))}
+      {expanded && (
+        <>
+          <div className="flex flex-col gap-1 text-[12.5px]">
+            <span className="text-muted">{mon.moves.length > 0 ? t('nuzlocke.team.moves') : t('nuzlocke.team.probableMoves')}</span>
+            {current.length === 0 ? (
+              <span className="text-muted">{learnset.loading ? t('common.loading') : t('nuzlocke.team.noMoves')}</span>
+            ) : (
+              <div className="flex flex-wrap gap-1">
+                {current.map((move) => (
+                  <MoveChip key={move} move={byMove.get(move)} identifier={move} />
+                ))}
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {open && learnset.data && <Upcoming learnset={learnset.data} />}
-      {learnset.data && <EvolveButtons options={evolveOptions(learnset.data.evolutions, mon.level)} disabled={readOnly} onEvolve={onEvolve} />}
-      <div className="flex flex-wrap gap-1.5">
-        <Button size="sm" variant="ghost" icon={open ? 'expand_less' : 'expand_more'} onClick={() => setOpen((o) => !o)}>
-          {open ? t('nuzlocke.team.hideMoves') : t('nuzlocke.team.showMoves')}
-        </Button>
-        {!readOnly && (
-          <>
-            <Button size="sm" variant="secondary" icon="inventory_2" onClick={onBox}>
-              {t('nuzlocke.team.toBox')}
+          {open && learnset.data && <Upcoming learnset={learnset.data} />}
+          {learnset.data && <EvolveButtons options={evolveOptions(learnset.data.evolutions, mon.level)} disabled={readOnly} onEvolve={onEvolve} />}
+          <div className="flex flex-wrap gap-1.5">
+            <Button size="sm" variant="ghost" icon={open ? 'expand_less' : 'expand_more'} onClick={() => setOpen((o) => !o)}>
+              {open ? t('nuzlocke.team.hideMoves') : t('nuzlocke.team.showMoves')}
             </Button>
-            <Button size="sm" variant="secondary" icon="edit" onClick={onEdit}>
-              {t('nuzlocke.team.edit')}
-            </Button>
-            <Button size="sm" variant="outlineDanger" icon="skull" onClick={onDie}>
-              {t('nuzlocke.team.died')}
-            </Button>
-          </>
-        )}
-      </div>
+            {!readOnly && (
+              <>
+                <Button size="sm" variant="secondary" icon="inventory_2" onClick={onBox}>
+                  {t('nuzlocke.team.toBox')}
+                </Button>
+                <Button size="sm" variant="secondary" icon="edit" onClick={onEdit}>
+                  {t('nuzlocke.team.edit')}
+                </Button>
+                <Button size="sm" variant="outlineDanger" icon="skull" onClick={onDie}>
+                  {t('nuzlocke.team.died')}
+                </Button>
+              </>
+            )}
+          </div>
+        </>
+      )}
     </li>
   )
 }
@@ -280,29 +328,49 @@ function describeHow(t: TFunction, how: EvolveHow): string {
  * disponível, com a condição escrita curta (o app não sabe se a pessoa tem a pedra ou fez a troca).
  */
 function EvolveButtons({ options, disabled, onEvolve }: { options: EvolveOption[]; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
-  const { t } = useTranslation()
   const shown = options.filter((o) => o.ready)
   if (shown.length === 0) return null
-  const how = (o: EvolveOption) => (o.how.kind === 'level' ? null : describeHow(t, o.how))
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {shown.map((o) => {
-        const condition = how(o)
-        return (
-          <Button
-            key={o.species}
-            size="sm"
-            variant={o.how.kind === 'level' ? 'primary' : 'secondary'}
-            icon="arrow_upward"
-            disabled={disabled}
-            title={condition ? `${t('nuzlocke.evolve.to', { name: o.name })} (${condition})` : undefined}
-            onClick={() => onEvolve(o)}
-          >
-            {t('nuzlocke.evolve.to', { name: o.name })}
-            {condition && <span className="font-normal opacity-80"> · {condition}</span>}
-          </Button>
-        )
-      })}
+    <div className="flex min-w-0 flex-col gap-1.5">
+      {shown.map((o) => (
+        <EvolveButton key={o.species} option={o} disabled={disabled} onEvolve={onEvolve} />
+      ))}
+    </div>
+  )
+}
+
+/** "Evoluir para X" e, quando há condição, um "i" que a mostra (dica ao passar o mouse e texto ao tocar). */
+function EvolveButton({ option: o, disabled, onEvolve }: { option: EvolveOption; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
+  const { t } = useTranslation()
+  const [showHow, setShowHow] = useState(false)
+  const condition = o.how.kind === 'level' ? null : describeHow(t, o.how)
+  const label = t('nuzlocke.evolve.to', { name: o.name })
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <div className="flex min-w-0 items-center gap-1">
+        <Button
+          size="sm"
+          variant={o.how.kind === 'level' ? 'primary' : 'secondary'}
+          icon="arrow_upward"
+          disabled={disabled}
+          title={condition ? `${label} (${condition})` : undefined}
+          className={condition ? 'min-w-0 max-w-[calc(100%-2.25rem)]' : 'min-w-0 max-w-full'}
+          onClick={() => onEvolve(o)}
+        >
+          <span className="min-w-0 truncate">{label}</span>
+        </Button>
+        {condition && (
+          <IconButton
+            name="info"
+            label={t('nuzlocke.evolve.how')}
+            title={condition}
+            aria-expanded={showHow}
+            className="h-7 w-7 shrink-0"
+            onClick={() => setShowHow((v) => !v)}
+          />
+        )}
+      </div>
+      {condition && showHow && <span className="text-[12px] text-muted">{condition}</span>}
     </div>
   )
 }

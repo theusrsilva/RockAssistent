@@ -2696,7 +2696,9 @@
         "moves": "Golpes atuais",
         "movesHelp": "Escolha até 4 entre os golpes que ele já aprendeu por nível.",
         "save": "Salvar"
-      }
+      },
+      "expand": "Abrir",
+      "collapse": "Fechar"
     },
     "graveyard": {
       "empty": "Ninguém morreu ainda. Que continue assim!",
@@ -2771,7 +2773,8 @@
         "attackEqual": "Ataque igual à Defesa",
         "tradeFor": "por {{name}}",
         "place": "em {{place}}"
-      }
+      },
+      "how": "Como evoluir"
     },
     "battle": {
       "level": "Nv.",

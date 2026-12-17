@@ -2696,7 +2696,9 @@
         "moves": "Current moves",
         "movesHelp": "Pick up to 4 among the moves it already learned by level.",
         "save": "Save"
-      }
+      },
+      "expand": "Expand",
+      "collapse": "Collapse"
     },
     "graveyard": {
       "empty": "No one has died yet. Keep it that way!",
@@ -2771,7 +2773,8 @@
         "attackEqual": "Attack equal to Defense",
         "tradeFor": "for {{name}}",
         "place": "at {{place}}"
-      }
+      },
+      "how": "How to evolve"
     },
     "battle": {
       "level": "Lv.",
