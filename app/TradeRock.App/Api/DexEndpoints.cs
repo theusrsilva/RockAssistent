@@ -49,15 +49,19 @@ public static class DexEndpoints
             return Results.Ok(await store.ImportAsync(scope, [.. body.Marks.Select(m => new DexOwned(m.SpeciesId, m.FormId, m.Shiny))], ct));
         });
 
-        group.MapGet("/species/{id:int}", async (int id, string? game, string? lang, DexService dex, GameDataStore data,
-            CancellationToken ct) =>
+        // form: id de uma forma da ficha (Grimer de Alola); a ficha vem com os dados dela. formIndex: a forma pela
+        // posição dos nossos dados (encontros, chefes, Nuzlocke; 0 = a padrão).
+        group.MapGet("/species/{id:int}", async (int id, string? game, string? lang, int? form, int? formIndex, DexService dex,
+            GameDataStore data, CancellationToken ct) =>
         {
             if (game is null || !KnownGame(game))
                 return UnknownGame();
-            if (await dex.GetAsync(id, game, lang ?? DefaultLang, ct) is not { } detail)
+            if (form is null && formIndex is > 0)
+                form = dex.FormPokemonId(id, formIndex.Value);
+            if (await dex.GetAsync(id, game, lang ?? DefaultLang, form, ct) is not { } detail)
                 return Results.NotFound();
             // "Onde achar": os nossos encontros juntos com os do PokeAPI (BDSP, Arceus, SV e Z-A: só os nossos).
-            var merged = data.MergedSpeciesEncounters(game, id, detail.Encounters);
+            var merged = data.MergedSpeciesEncounters(game, id, detail.Encounters, detail.EncounterForm);
             detail = detail with { Encounters = merged, ExistsInGame = detail.ExistsInGame || merged.Count > 0 };
             // Sem encontro próprio (vem de evolução ou de ovo): de qual parente dá para conseguir neste jogo.
             if (detail.Encounters.Count == 0)

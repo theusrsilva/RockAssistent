@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import TrainerSprite from '../../../components/TrainerSprite'
 import { Badge, Segmented } from '../../../components/ui'
 import { spriteUrl } from '../../../lib/api'
-import { dexHref, useApiGet } from '../../../lib/dex'
+import { speciesHref, useApiGet } from '../../../lib/dex'
 import { gameVersionByKey } from '../../../lib/gameVersions'
 import { useSpeciesOptions } from '../../../lib/hunts'
 import type { BossBattle, StarterInfo } from '../../nuzlocke/nuzlocke'
@@ -110,8 +110,8 @@ function BossRow({
           <BossVariantTabs boss={b} starters={starters} names={names} value={starter} onChange={onStarter} />
           <div className="flex gap-1">
             {team.party.map((p, i) => (
-              <Link key={i} to={dexHref(`/pokedex/${p.species}`, game)} className="flex w-12 shrink-0 flex-col items-center" title={names.get(p.species)}>
-                <img src={spriteUrl(p.species)} alt={names.get(p.species) ?? ''} className="pixelated h-10 w-10" loading="lazy" />
+              <Link key={i} to={speciesHref(p.species, game, { formIndex: p.form })} className="flex w-12 shrink-0 flex-col items-center" title={names.get(p.species)}>
+                <img src={spriteUrl(p.species, { formIndex: p.form })} alt={names.get(p.species) ?? ''} className="pixelated h-10 w-10" loading="lazy" />
                 <span className="text-[11px] text-muted tabular-nums">{t('guides.block.level', { level: p.level })}</span>
               </Link>
             ))}

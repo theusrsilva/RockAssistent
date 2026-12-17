@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { spriteUrl } from '../../lib/api'
-import { dexHref, dexLang, formatEvolutionCondition, type EvolutionStep } from '../../lib/dex'
+import { dexLang, speciesHref, formatEvolutionCondition, type EvolutionStep } from '../../lib/dex'
 import { Icon } from '../../components/ui'
 import { useTypeName } from './TypeBadge'
 
-/** Cadeia de evolução em estágios (colunas); cada um mostra como se chega nele. */
+/** Cadeia de evolução em estágios (colunas); cada um mostra como se chega nele, na forma da linha vista (Muk de Alola). */
 export function EvolutionChain({ chain, current, game }: { chain: EvolutionStep[]; current: number; game?: string }) {
   const { t, i18n } = useTranslation()
   const typeName = useTypeName()
@@ -27,12 +27,12 @@ export function EvolutionChain({ chain, current, game }: { chain: EvolutionStep[
             {stage.map((s) => (
               <Link
                 key={s.speciesId}
-                to={dexHref(`/pokedex/${s.speciesId}`, game)}
+                to={speciesHref(s.speciesId, game, { formId: s.formId })}
                 className={`flex w-32 flex-col items-center rounded-lg border p-2 text-center hover:bg-surface2 ${
                   s.speciesId === current ? 'border-accent bg-accent-soft' : 'border-line'
                 }`}
               >
-                <img src={spriteUrl(s.speciesId)} alt="" className="h-14 w-14 [image-rendering:pixelated]" loading="lazy" />
+                <img src={spriteUrl(s.speciesId, { form: s.formId })} alt="" className="h-14 w-14 [image-rendering:pixelated]" loading="lazy" />
                 <span className="text-sm font-semibold">{s.name}</span>
                 {s.conditions.map((c) => (
                   <span key={c} className="text-[11.5px] leading-tight text-muted">

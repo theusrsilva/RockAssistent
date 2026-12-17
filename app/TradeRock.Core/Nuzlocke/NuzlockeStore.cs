@@ -554,7 +554,8 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         }
         if (mon.Species < 1 || !DexDatabase.ResourceExists)
             return new MonLearnset(mon.Species, mon.Level, [], [], []);
-        var detail = await dex.GetAsync(mon.Species, gameKey, "en", ct);
+        // A ficha na forma do Pokémon: golpes e cadeia de evolução dela (Meowth de Galar → Perrserker).
+        var detail = await dex.GetAsync(mon.Species, gameKey, "en", dex.FormPokemonId(mon.Species, mon.Form), ct);
         if (detail is null)
             return new MonLearnset(mon.Species, mon.Level, [], [], []);
 
@@ -563,9 +564,6 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         var evolutions = new List<EvolutionLearnset>();
         foreach (var step in detail.EvolutionChain.Where(s => s.FromSpeciesId == mon.Species))
         {
-            var next = await dex.GetAsync(step.SpeciesId, gameKey, "en", ct);
-            if (next is null || !next.ExistsInGame)
-                continue;
             var form = 0;
             if (valid is not null)
             {
@@ -573,6 +571,9 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
                     continue;
                 form = valid.First(v => v.Species == step.SpeciesId).Form;
             }
+            var next = await dex.GetAsync(step.SpeciesId, gameKey, "en", dex.FormPokemonId(step.SpeciesId, form), ct);
+            if (next is null || !next.ExistsInGame)
+                continue;
             evolutions.Add(new EvolutionLearnset(step.SpeciesId, next.Name, step.Conditions,
                 LevelMoves(next, l => l == 0), LevelMoves(next, l => l > mon.Level), form, dex.FormPokemonId(step.SpeciesId, form)));
         }

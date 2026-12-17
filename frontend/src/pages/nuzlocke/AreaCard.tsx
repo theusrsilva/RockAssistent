@@ -5,7 +5,7 @@ import { SearchSelect } from '../../components/SearchSelect'
 import TrainerSprite from '../../components/TrainerSprite'
 import { Badge, Button, Callout, Card, Field, Modal, Segmented, Toggle, inputClass, useToast } from '../../components/ui'
 import { api, spriteUrl } from '../../lib/api'
-import { titleCase, versionName } from '../../lib/dex'
+import { speciesHref, titleCase, versionName } from '../../lib/dex'
 import type { Option } from '../../lib/types'
 import { BattleTeam, useBattleInfo } from './BattleTeam'
 import { areaUsed, formSprite, nuzlockeErrorMessage, type MonInfo, type MonStatus, type RunView, type SpeciesEncounterOption } from './nuzlocke'
@@ -161,6 +161,7 @@ export default function AreaCard({
               <EncounterRow
                 key={`${e.species}-${e.form}`}
                 e={e}
+                game={view.run.gameKey}
                 showVersions={!view.run.version}
                 readOnly={readOnly}
                 caught={caughtHere.has(e.species)}
@@ -289,6 +290,7 @@ function AreaTrainers({ view, names }: { view: RunView; names: Map<number, strin
 
 function EncounterRow({
   e,
+  game,
   showVersions,
   readOnly,
   caught,
@@ -296,6 +298,7 @@ function EncounterRow({
   onCatch,
 }: {
   e: SpeciesEncounterOption
+  game: string
   showVersions: boolean
   readOnly: boolean
   /** Já capturado nesta área (ex.: o inicial). */
@@ -308,7 +311,7 @@ function EncounterRow({
   const method = (m: string) => t(`dex.method.${m}`, { defaultValue: titleCase(m) })
   return (
     <li className="flex items-center gap-2 rounded-lg bg-surface2 px-2 py-1.5">
-      <Link to={`/pokedex/${e.species}`} className="shrink-0">
+      <Link to={speciesHref(e.species, game, { formId: e.formId, formIndex: e.form })} className="shrink-0">
         <img src={formSprite(e)} alt="" className="pixelated h-11 w-11" loading="lazy" />
       </Link>
       <div className="min-w-0 flex-1 text-[12.5px]">

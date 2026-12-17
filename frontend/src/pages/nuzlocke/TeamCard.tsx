@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 import { SearchSelect } from '../../components/SearchSelect'
 import { Badge, Button, Callout, Card, Field, IconButton, Modal, inputClass, useToast } from '../../components/ui'
 import { api, spriteUrl } from '../../lib/api'
-import { titleCase, useApiGet } from '../../lib/dex'
+import { speciesHref, titleCase, useApiGet } from '../../lib/dex'
 import type { Option } from '../../lib/types'
 import { TypeBadge } from '../dex/TypeBadge'
 import { conditionParts, defaultMoves, evolveHow, evolveOptions, formSprite, type EvolveHow, nuzlockeErrorMessage, overCap, type EvolveOption, type LearnsetMove, type MonInfo, type MonLearnset, type RunView } from './nuzlocke'
@@ -77,6 +77,7 @@ export default function TeamCard({
             <MonRow
               key={m.id}
               runId={view.run.id}
+              game={view.run.gameKey}
               mon={m}
               names={names}
               cap={over.has(m.id) ? view.levelCap : null}
@@ -146,6 +147,7 @@ export default function TeamCard({
 
 function MonRow({
   runId,
+  game,
   mon,
   names,
   cap,
@@ -158,6 +160,7 @@ function MonRow({
   onEvolve,
 }: {
   runId: string
+  game: string
   mon: MonInfo
   names: Map<number, string>
   /** Preenchido quando o Pokémon passou do cap. */
@@ -180,7 +183,7 @@ function MonRow({
   return (
     <li className={`flex flex-col gap-2 rounded-lg border px-2.5 py-2 ${cap != null ? 'border-bad bg-bad-soft' : 'border-line bg-surface2'}`}>
       <div className="flex items-center gap-2">
-        <Link to={`/pokedex/${mon.species}`} className="shrink-0">
+        <Link to={speciesHref(mon.species, game, { formId: mon.formId, formIndex: mon.form })} className="shrink-0">
           <img src={formSprite(mon)} alt="" className="pixelated h-12 w-12" loading="lazy" />
         </Link>
         <div className="min-w-0 flex-1">

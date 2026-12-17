@@ -77,10 +77,14 @@ public static class AppEndpoints
         // formas cosméticas (Unown, Vivillon...) e 200000 + espécie para a fêmea. Sem o arquivo pedido, tenta: shiny da
         // forma → forma → shiny da espécie → espécie.
         var assembly = typeof(AppEndpoints).Assembly;
-        api.MapGet("/sprites/{species:int}", (int species, string? shiny, int? form, HttpContext context) =>
+        // formIndex: a forma pela posição dos nossos dados (0 = a padrão; o Grimer de Alola dos encontros e dos chefes).
+        api.MapGet("/sprites/{species:int}", (int species, string? shiny, int? form, int? formIndex, TradeRock.Core.Dex.DexService dex,
+            HttpContext context) =>
         {
             if (species is < 1 or > MaxSpriteSpecies)
                 return Results.NotFound();
+            if (form is null && formIndex is > 0)
+                form = dex.FormPokemonId(species, formIndex.Value);
             var wantShiny = shiny is "1" or "true";
             var names = new List<string>(4);
             if (form is > 0)

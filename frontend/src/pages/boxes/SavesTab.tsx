@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { Badge, Button, Callout, Icon, IconButton, Segmented, selectClass, useIsMobile, useToast } from '../../components/ui'
 import { ApiError, api, spriteUrl } from '../../lib/api'
+import { speciesHref } from '../../lib/dex'
 import { GAME_VERSIONS } from '../../lib/gameVersions'
 import { gameByFamily } from '../../lib/games'
 import { VAULT_CHANGED } from '../../lib/pendingDrop'
@@ -246,6 +247,7 @@ export function SavesTab({ onForbidden }: { onForbidden: () => void }) {
     <SlotPanel
       entry={focusedSlot}
       saveId={saveId}
+      game={info.gameKey}
       place={
         focusedSlot.box === -1
           ? t('boxes.partyPlace', { file: fileName(info.path), slot: focusedSlot.slot + 1 })
@@ -569,6 +571,7 @@ function SaveCell({
 function SlotPanel({
   entry,
   saveId,
+  game,
   place,
   canMove,
   onMove,
@@ -580,6 +583,8 @@ function SlotPanel({
 }: {
   entry: SaveSlot
   saveId: string
+  /** Jogo do save, para abrir a Pokédex nele. */
+  game: string
   place: string
   canMove: boolean
   onMove: () => void
@@ -652,7 +657,7 @@ function SlotPanel({
         </div>
         <ComingSoonActions onClone={onClone} onEvolve={onEvolve} cloneHint={cloneHint} evolveHint={evolveHint} />
         <div className="flex items-center gap-1.5">
-          <IconButton name="menu_book" label={t('boxes.viewDex')} onClick={() => navigate(`/pokedex/${s.species}`)} />
+          <IconButton name="menu_book" label={t('boxes.viewDex')} onClick={() => navigate(speciesHref(s.species, game))} />
           <a
             href={`/api/boxes/saves/${saveId}/slot/${entry.box}/${entry.slot}/file`}
             download

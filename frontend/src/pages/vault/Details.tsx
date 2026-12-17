@@ -5,6 +5,7 @@ import { LegalityPanel } from '../../components/Legality'
 import { SearchSelect } from '../../components/SearchSelect'
 import { Badge, Button, Callout, HelpTip, Icon, IconButton, inputClass, selectClass, useToast } from '../../components/ui'
 import { ApiError, api, spriteUrl } from '../../lib/api'
+import { speciesHref } from '../../lib/dex'
 import { optionText, useBuilderData } from '../../lib/builderData'
 import { familyOf, formatName } from '../../lib/games'
 import { requestTrade } from '../../lib/tradeRequest'
@@ -601,7 +602,7 @@ export function Details({
                   <IconButton name="file_download" label={gen3 ? t('ui.vault.exportPk3') : t('ui.vault.exportFile')} onClick={() => onExport([pokemon.id])} />
                   {!legacy && <IconButton name="move_up" label={t('vault.transfer.action')} onClick={() => setTransferOpen(true)} />}
                   {!legacy && <IconButton name="tune" label={t('pokemon.editInBuilder')} onClick={() => navigate(`/criar/${pokemon.id}`)} />}
-                  <IconButton name="menu_book" label={t('boxes.viewDex')} onClick={() => navigate(`/pokedex/${pokemon.species}`)} />
+                  <IconButton name="menu_book" label={t('boxes.viewDex')} onClick={() => navigate(speciesHref(pokemon.species, pokemon.family))} />
                   <IconButton
                     name="delete"
                     label={t('vault.toTrash')}

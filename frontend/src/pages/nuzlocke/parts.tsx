@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../components/ui'
 import { spriteUrl } from '../../lib/api'
-import { dexHref, itemName, titleCase } from '../../lib/dex'
+import { speciesHref, itemName, titleCase } from '../../lib/dex'
 import type { BossPokemon, MonInfo, RunView } from './nuzlocke'
 
 /** O que os cartões da run recebem para alterar a run: devolve o RunView novo (ou lança o ApiError). */
@@ -16,8 +16,8 @@ export function BattlePokemon({ p, names, game }: { p: BossPokemon; names: Map<n
   const { t } = useTranslation()
   return (
     <div className="flex items-start gap-2 rounded-lg bg-surface2 px-2 py-1.5">
-      <Link to={dexHref(`/pokedex/${p.species}`, game)} className="shrink-0">
-        <img src={spriteUrl(p.species)} alt="" className="pixelated h-11 w-11" loading="lazy" />
+      <Link to={speciesHref(p.species, game, { formIndex: p.form })} className="shrink-0">
+        <img src={spriteUrl(p.species, { formIndex: p.form })} alt="" className="pixelated h-11 w-11" loading="lazy" />
       </Link>
       <div className="min-w-0 flex-1 text-[12.5px]">
         <div className="flex flex-wrap items-baseline gap-x-1.5">

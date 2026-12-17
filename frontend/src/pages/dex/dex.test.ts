@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   dexHref,
+  speciesHref,
   formatEvolutionCondition,
   formatMultiplier,
   genderRatio,
@@ -156,5 +157,18 @@ describe('link da Pokédex no jogo do guia', () => {
     expect(dexHref('/pokedex/25', undefined)).toBe('/pokedex/25')
     expect(dexHref('/pokedex', 'frlg')).toBe('/pokedex')
     expect(dexHref('/guias/games/frlg', 'frlg')).toBe('/guias/games/frlg')
+  })
+})
+
+describe('link da espécie no jogo e na forma', () => {
+  it('leva o jogo e a forma pelo id ou pela posição', () => {
+    expect(speciesHref(88, 'usum')).toBe('/pokedex/88?game=usum')
+    expect(speciesHref(88, 'usum', { formId: 10112 })).toBe('/pokedex/88?forma=10112&game=usum')
+    expect(speciesHref(88, 'usum', { formIndex: 1 })).toBe('/pokedex/88?formaN=1&game=usum')
+  })
+  it('o id vence a posição; a forma padrão não entra', () => {
+    expect(speciesHref(88, 'usum', { formId: 10112, formIndex: 1 })).toBe('/pokedex/88?forma=10112&game=usum')
+    expect(speciesHref(88, 'usum', { formId: null, formIndex: 0 })).toBe('/pokedex/88?game=usum')
+    expect(speciesHref(88, 'gen4', { formIndex: 1 })).toBe('/pokedex/88?formaN=1')
   })
 })
