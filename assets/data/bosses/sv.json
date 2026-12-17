@@ -144,6 +144,7 @@
         }
       ],
       "level_cap": 5,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -3448,6 +3449,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "Area Zero (The Way Home)",
       "versions": [
@@ -3549,6 +3551,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "Area Zero (The Way Home)",
       "versions": [
@@ -3580,6 +3583,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "Paradise Protection Protocol: luta final, só com o seu lendário; Koraidon terastaliza",
       "versions": [
@@ -3611,6 +3615,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "Paradise Protection Protocol: luta final, só com o seu lendário; Miraidon terastaliza",
       "versions": [
@@ -3670,6 +3675,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Poochyena 12, Vulpix 12, Poltchageist 13; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -3713,6 +3719,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Sentret 12, Yanma 12; Yanma terastaliza",
       "versions": null
@@ -3770,6 +3777,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Poliwag 15, Yanma 16, Furret 16; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -3841,6 +3849,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Morpeko 16, Swadloon 16, Mightyena 18, Poltchageist 19; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -3912,6 +3921,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Yanma 22, Poliwhirl 22, Furret 23, Dipplin 25; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -3941,6 +3951,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; um dos Loyal Three; nível 70 depois do fim da história de Kitakami (dupla com a Carmine do seu lado); golpes da Serebii, iguais aos últimos do learnset no nível 70",
       "versions": null
@@ -3970,6 +3981,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; um dos Loyal Three; nível 70 depois do fim da história de Kitakami (dupla com a Carmine do seu lado); golpes da Serebii, iguais aos últimos do learnset no nível 70",
       "versions": null
@@ -3999,6 +4011,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; um dos Loyal Three; nível 70 depois do fim da história de Kitakami (dupla com a Carmine do seu lado); golpes da Serebii, iguais aos últimos do learnset no nível 70",
       "versions": null
@@ -4084,6 +4097,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Yanma 26, Gligar 25, Cramorant 25, Dipplin 26, Poliwhirl 28; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4183,6 +4197,7 @@
         }
       ],
       "level_cap": 76,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Shiftry 33, Yanmega 37, Dipplin 36, Probopass 33, Poliwrath 38, Gliscor 37; Gliscor terastaliza",
       "versions": null
@@ -4254,6 +4269,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; as quatro máscaras seguidas: Hearthflame, Wellspring, Cornerstone e Teal; cada uma terastaliza no tipo da máscara",
       "versions": null
@@ -4339,6 +4355,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "The Teal Mask; DLC: se jogar antes do fim da história, o time é mais fraco: Mightyena 33, Morpeko 33, Leavanny 34, Ninetales 34, Sinistcha 35; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4394,6 +4411,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; dupla; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4465,6 +4483,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; dupla; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4564,6 +4583,7 @@
         }
       ],
       "level_cap": 79,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; Elite Four da BB League (dupla); cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4663,6 +4683,7 @@
         }
       ],
       "level_cap": 80,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; Elite Four da BB League (dupla); cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4762,6 +4783,7 @@
         }
       ],
       "level_cap": 80,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; Elite Four da BB League (dupla); cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4861,6 +4883,7 @@
         }
       ],
       "level_cap": 80,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; Elite Four da BB League (dupla); cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4960,6 +4983,7 @@
         }
       ],
       "level_cap": 82,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; campeão da BB League (dupla); cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -4988,6 +5012,7 @@
         }
       ],
       "level_cap": 85,
+      "optional": true,
       "verified": true,
       "notes": "The Indigo Disk; luta de Titan contra o Terapagos do Kieran",
       "versions": null
@@ -5031,6 +5056,7 @@
         }
       ],
       "level_cap": 80,
+      "optional": true,
       "verified": true,
       "notes": "Mochi Mayhem (epílogo do DLC): dupla com o Kieran do seu lado; dupla: Yukito e Hideko juntos; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -5074,6 +5100,7 @@
         }
       ],
       "level_cap": 82,
+      "optional": true,
       "verified": true,
       "notes": "Mochi Mayhem (epílogo do DLC): dupla com o Kieran do seu lado; dupla: Yukito e Hideko juntos; cada Pokémon tem um Tera Type; só um terastaliza por batalha",
       "versions": null
@@ -5131,6 +5158,7 @@
         }
       ],
       "level_cap": 83,
+      "optional": true,
       "verified": true,
       "notes": "Mochi Mayhem (epílogo do DLC): dupla com o Kieran do seu lado; dupla: Arven e Penny juntos",
       "versions": null
@@ -5188,6 +5216,7 @@
         }
       ],
       "level_cap": 85,
+      "optional": true,
       "verified": true,
       "notes": "Mochi Mayhem (epílogo do DLC): dupla com o Kieran do seu lado; dupla: Arven e Penny juntos; Sylveon terastaliza",
       "versions": null
@@ -5287,6 +5316,7 @@
         }
       ],
       "level_cap": 87,
+      "optional": true,
       "verified": true,
       "notes": "Mochi Mayhem (epílogo do DLC): Nemona sob o efeito dos Mochi; o inicial dela terastaliza",
       "versions": null,
@@ -5647,6 +5677,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Ursaring terastaliza",
       "versions": null
@@ -5732,6 +5763,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Sudowoodo terastaliza",
       "versions": null
@@ -5817,6 +5849,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Mismagius terastaliza",
       "versions": null
@@ -5902,6 +5935,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Crabominable terastaliza",
       "versions": null
@@ -5987,6 +6021,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Staraptor terastaliza; Dudunsparce de duas partes",
       "versions": null
@@ -6072,6 +6107,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Toxtricity terastaliza",
       "versions": null
@@ -6157,6 +6193,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Florges terastaliza",
       "versions": null
@@ -6240,6 +6277,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: inspeção dos ginásios para a Geeta; Altaria terastaliza",
       "versions": null
@@ -6325,6 +6363,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia, sem Starmobile",
       "versions": null
@@ -6410,6 +6449,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia, sem Starmobile",
       "versions": null
@@ -6495,6 +6535,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia, sem Starmobile",
       "versions": null
@@ -6580,6 +6621,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia, sem Starmobile",
       "versions": null
@@ -6665,6 +6707,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia, sem Starmobile",
       "versions": null
@@ -6764,6 +6807,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: o primeiro torneio (quatro lutas seguidas); Mabosstiff terastaliza",
       "versions": null
@@ -6863,6 +6907,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: o primeiro torneio (quatro lutas seguidas); Farigiraf terastaliza",
       "versions": null
@@ -6962,6 +7007,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: o primeiro torneio (quatro lutas seguidas); Hariyama terastaliza",
       "versions": null
@@ -7061,6 +7107,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: o primeiro torneio (quatro lutas seguidas); Glimmora terastaliza",
       "versions": null
@@ -7132,6 +7179,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7203,6 +7251,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7274,6 +7323,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7345,6 +7395,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7416,6 +7467,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7487,6 +7539,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7558,6 +7611,7 @@
         }
       ],
       "level_cap": 77,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan",
       "versions": null
@@ -7643,6 +7697,7 @@
         }
       ],
       "level_cap": 80,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo do The Teal Mask: Kitakami Ogre Clan (o chefe, depois dos outros sete)",
       "versions": null

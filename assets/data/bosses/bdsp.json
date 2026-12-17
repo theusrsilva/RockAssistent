@@ -1768,6 +1768,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Mars e Jupiter juntas, com o Barry do seu lado",
       "versions": null
@@ -2879,6 +2880,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia, com a National Pokédex",
       "versions": null
@@ -2975,6 +2977,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3071,6 +3074,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3170,6 +3174,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3269,6 +3274,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3368,6 +3374,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3464,6 +3471,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3563,6 +3571,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3662,6 +3671,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3747,6 +3757,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "revanche: com a National Pokédex",
       "versions": null
@@ -3832,6 +3843,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "revanche: com a National Pokédex",
       "versions": null
@@ -3917,6 +3929,7 @@
         }
       ],
       "level_cap": 73,
+      "optional": true,
       "verified": true,
       "notes": "revanche: com a National Pokédex",
       "versions": null
@@ -4002,6 +4015,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "revanche: com a National Pokédex",
       "versions": null
@@ -4101,6 +4115,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "revanche: com a National Pokédex",
       "versions": null
@@ -4200,6 +4215,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: sábados e domingos, depois do Heatran",
       "versions": null,
@@ -4574,6 +4590,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "rival: Dawn se você joga com o Lucas; com a Dawn, o rival é o Lucas: Mothim 58, Milotic 59, Gallade 63, Magmortar 59, Clefable 60, Torterra 64; pós-jogo: sábados e domingos, depois do Heatran",
       "versions": null,
@@ -4948,6 +4965,7 @@
         }
       ],
       "level_cap": 79,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche: depois do Heatran",
       "versions": null
@@ -5047,6 +5065,7 @@
         }
       ],
       "level_cap": 81,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche: depois do Heatran",
       "versions": null
@@ -5146,6 +5165,7 @@
         }
       ],
       "level_cap": 83,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche: depois do Heatran",
       "versions": null
@@ -5245,6 +5265,7 @@
         }
       ],
       "level_cap": 85,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche: depois do Heatran",
       "versions": null
@@ -5344,6 +5365,7 @@
         }
       ],
       "level_cap": 88,
+      "optional": true,
       "verified": true,
       "notes": "2ª revanche: depois do Heatran",
       "versions": null
@@ -5443,6 +5465,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "rival: Dawn se você joga com o Lucas; com a Dawn, o rival é o Lucas: Dusknoir 68, Flareon 69, Rampardos 70, Rotom 69, Dunsparce 70, Torterra 74; pós-jogo: depois de vencer a Elite Four 10 vezes",
       "versions": null,
@@ -5814,6 +5837,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: depois de vencer a Elite Four 20 vezes; sábados e domingos",
       "versions": null,

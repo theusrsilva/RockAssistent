@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../components/ui'
 import { spriteUrl } from '../../lib/api'
-import { dexHref, titleCase } from '../../lib/dex'
+import { dexHref, itemName, titleCase } from '../../lib/dex'
 import type { BossPokemon, MonInfo, RunView } from './nuzlocke'
 
 /** O que os cartões da run recebem para alterar a run: devolve o RunView novo (ou lança o ApiError). */
@@ -28,7 +28,7 @@ export function BattlePokemon({ p, names, game }: { p: BossPokemon; names: Map<n
         {(p.ability || p.item || p.teraType) && (
           <div className="mt-0.5 flex flex-wrap gap-1">
             {p.ability && <Badge>{`${t('nuzlocke.boss.ability')}: ${titleCase(p.ability)}`}</Badge>}
-            {p.item && <Badge>{`${t('nuzlocke.boss.item')}: ${titleCase(p.item)}`}</Badge>}
+            {p.item && <Badge>{`${t('nuzlocke.boss.item')}: ${itemName(p.item)}`}</Badge>}
             {p.teraType && <Badge tone="violet">{`${t('nuzlocke.boss.tera')}: ${titleCase(p.teraType)}`}</Badge>}
           </div>
         )}

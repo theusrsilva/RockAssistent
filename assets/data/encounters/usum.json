@@ -5,7 +5,8 @@
     "Trechos que o Serebii mostra dentro de outra página entram na área do jogo: Hau'oli Outskirts (na página da Route 1) fica em route-1 no Sun/Moon e em route-1-hauoli-outskirts no Ultra Sun/Ultra Moon; Trainers' School em trainers-school; Outer Cape (página de Malie City) em malie-outer-cape. O Poké Pelago (Isle Abeens) não é área do mapa e não entra.",
     "Não entram: encontros fixos e 'Interactable' (lendários, Ultra Beasts, Ultra Space Wilds, Pokémon parados no mapa), presentes, trocas, fósseis e ovos.",
     "verified = o PKHeX (EncounterArea7 de Encounters7USUM, tabela Standard ou SOS) tem a mesma espécie e forma no local e na versão, com faixa de nível que se cruza. O Island Scan não está nas tabelas de slots do PKHeX (é encontro fixo lá), por isso fica verified=false.",
-    "Poké Pelago (Isle Abeens): espécies das páginas https://www.serebii.net/sunmoon/pokepelago.shtml e https://www.serebii.net/ultrasunultramoon/pokepelago.shtml; níveis das tabelas do PKHeX (local 30016). Method poke_pelago."
+    "Poké Pelago (Isle Abeens): espécies das páginas https://www.serebii.net/sunmoon/pokepelago.shtml e https://www.serebii.net/ultrasunultramoon/pokepelago.shtml; níveis das tabelas do PKHeX (local 30016). Method poke_pelago.",
+    "Linhas acrescentadas em 17/12/2026: espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX confirmam (níveis e método do PKHeX, chance desconhecida)."
   ],
   "items": [
     {
@@ -12703,6 +12704,22 @@
       "method": "poke_pelago",
       "min_level": 21,
       "max_level": 55,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "ultra-sun",
+        "ultra-moon"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "mount-lanakila",
+      "species": 582,
+      "form": 0,
+      "method": "sos",
+      "min_level": 30,
+      "max_level": 33,
       "chance": null,
       "conditions": null,
       "versions": [

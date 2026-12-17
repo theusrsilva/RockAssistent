@@ -725,6 +725,7 @@
         }
       ],
       "level_cap": 15,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -1089,6 +1090,7 @@
         }
       ],
       "level_cap": 19,
+      "optional": true,
       "verified": true,
       "notes": "todos contra todos: The Masked Royal (Rockruff 19), Hau (o inicial dele, 19) e Gladion (Type: Null 19)",
       "versions": null,
@@ -1461,6 +1463,7 @@
         }
       ],
       "level_cap": 27,
+      "optional": true,
       "verified": true,
       "notes": "opcional",
       "versions": null
@@ -1515,6 +1518,7 @@
         }
       ],
       "level_cap": 27,
+      "optional": true,
       "verified": true,
       "notes": "opcional, à noite",
       "versions": [
@@ -1574,6 +1578,7 @@
         }
       ],
       "level_cap": 27,
+      "optional": true,
       "verified": true,
       "notes": "opcional, de dia",
       "versions": [
@@ -1605,6 +1610,7 @@
         }
       ],
       "level_cap": 27,
+      "optional": true,
       "verified": true,
       "notes": "só derrotar (não dá para capturar aqui); Defesa aumentada",
       "versions": null
@@ -3913,6 +3919,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (Ultra Beasts)",
       "versions": null
@@ -3998,6 +4005,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -4083,6 +4091,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (Ultra Beasts)",
       "versions": null
@@ -4168,6 +4177,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo (Ultra Beasts)",
       "versions": null
@@ -4253,6 +4263,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; dá a Key Stone e a Alakazite; Alakazam megaevolui",
       "versions": null
@@ -4337,6 +4348,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -4436,6 +4448,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia",
       "versions": null
@@ -4521,6 +4534,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: trial da Mina (Fairium Z) depois de vencer os treinadores do Poni Gauntlet",
       "versions": null
@@ -4606,6 +4620,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -4691,6 +4706,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -4776,6 +4792,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -4861,6 +4878,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título",
       "versions": null
@@ -4945,6 +4963,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null,
@@ -5260,6 +5279,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null,
@@ -5578,6 +5598,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado); Faba só no dia 1 de cada mês",
       "versions": null
@@ -5663,6 +5684,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -5748,6 +5770,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -5833,6 +5856,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -5918,6 +5942,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -6003,6 +6028,7 @@
         }
       ],
       "level_cap": 61,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -6088,6 +6114,7 @@
         }
       ],
       "level_cap": 59,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null
@@ -6187,6 +6214,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "defesa do título: um dos desafiantes depois da Elite Four (sorteado)",
       "versions": null,

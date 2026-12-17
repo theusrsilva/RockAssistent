@@ -806,6 +806,16 @@ public sealed class DexApiTests : IAsyncLifetime
         Assert.Equal("evolution", availability.EnumerateArray().First(a => a.GetProperty("gameKey").GetString() == "frlg")
             .GetProperty("kind").GetString());
 
+        // Cartões dos adversários do Nuzlocke: tipos e status por forma, tipo e poder dos golpes no jogo.
+        var battle = await _client.GetFromJsonAsync<JsonElement>("/api/dex/battle-info?game=usum&mons=20-1,25-0&moves=tackle,hyper-fang,nada");
+        var raticate = battle.GetProperty("pokemon").EnumerateArray().Single(p => p.GetProperty("species").GetInt32() == 20);
+        Assert.Equal(["dark", "normal"], raticate.GetProperty("types").EnumerateArray().Select(t => t.GetString()!).Order().ToArray());
+        Assert.Equal(413, raticate.GetProperty("stats").GetProperty("total").GetInt32());
+        var hyperFang = battle.GetProperty("moves").EnumerateArray().Single(m => m.GetProperty("identifier").GetString() == "hyper-fang");
+        Assert.Equal(("normal", 80), (hyperFang.GetProperty("type").GetString(), hyperFang.GetProperty("power").GetInt32()));
+        Assert.Equal(2, battle.GetProperty("moves").GetArrayLength());
+        Assert.Equal(HttpStatusCode.BadRequest, (await _client.GetAsync("/api/dex/battle-info?game=nada&mons=1-0")).StatusCode);
+
         Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync("/api/dex/moves/33?game=frlg")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync("/api/dex/abilities/26")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync("/api/dex/items/1")).StatusCode);

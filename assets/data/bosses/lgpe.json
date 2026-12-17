@@ -537,6 +537,7 @@
         }
       ],
       "level_cap": 22,
+      "optional": true,
       "verified": true,
       "notes": "opcional",
       "versions": null
@@ -2034,6 +2035,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "Pidgeot megaevolui",
       "versions": [
@@ -2092,6 +2094,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia (Bottle Cap)",
       "versions": null
@@ -2135,6 +2138,7 @@
         }
       ],
       "level_cap": 52,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Jessie e James juntos; pós-jogo: a última luta",
       "versions": null
@@ -2206,6 +2210,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -2284,6 +2289,7 @@
         }
       ],
       "level_cap": 52,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo",
       "versions": null
@@ -2383,6 +2389,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia",
       "versions": null
@@ -2468,6 +2475,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2553,6 +2561,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2638,6 +2647,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2723,6 +2733,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2808,6 +2819,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2893,6 +2905,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -2978,6 +2991,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: revanche uma vez por dia",
       "versions": null
@@ -3077,6 +3091,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: Blue é o novo líder de Viridian; Charizard megaevolui",
       "versions": null
@@ -3176,6 +3191,7 @@
         }
       ],
       "level_cap": 68,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; depois repete em Cerulean a cada vitória na Elite Four; Blastoise megaevolui",
       "versions": null
@@ -3275,6 +3291,7 @@
         }
       ],
       "level_cap": 85,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: depois de vencer 6 Master Trainers; repete a cada vitória na Elite Four; Venusaur megaevolui",
       "versions": null
@@ -3374,6 +3391,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "revanche",
       "versions": null
@@ -3473,6 +3491,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "revanche",
       "versions": null
@@ -3572,6 +3591,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": "revanche",
       "versions": null
@@ -3671,6 +3691,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche; Charizard megaevolui",
       "versions": null
@@ -3770,6 +3791,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título; Pidgeot megaevolui",
       "versions": [
@@ -3871,6 +3893,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "revanche: defesa do título; Pidgeot megaevolui",
       "versions": [

@@ -2,32 +2,39 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { SearchSelect } from '../../components/SearchSelect'
-import { Badge, Button, Callout, Card, Field, IconButton, Modal, Segmented, Toggle, inputClass, useToast } from '../../components/ui'
+import { Badge, Button, Callout, Card, Field, Modal, Segmented, Toggle, inputClass, useToast } from '../../components/ui'
 import { api, spriteUrl } from '../../lib/api'
 import { titleCase, versionName } from '../../lib/dex'
 import type { Option } from '../../lib/types'
-import { areaUsed, formSprite, neighborAreas, nuzlockeErrorMessage, type GameArea, type MonInfo, type MonStatus, type RunView, type SpeciesEncounterOption } from './nuzlocke'
-import { CardTitle, monName, type Mutate } from './parts'
+import { BattleTeam, useBattleInfo } from './BattleTeam'
+import { areaUsed, formSprite, nuzlockeErrorMessage, type MonInfo, type MonStatus, type RunView, type SpeciesEncounterOption } from './nuzlocke'
+import { monName, type Mutate } from './parts'
 
 type CatchStatus = Exclude<MonStatus, 'dead'>
 const CATCH_STATUSES: CatchStatus[] = ['party', 'box', 'failed', 'missed']
 
-/** Área atual: escolher a área, ver os encontros e registrar o que aconteceu ("Capturei", outro ou sem encontro). */
+/**
+ * Etapa de área: o que aparece aqui (escolher a espécie abre o "Capturei"), outro Pokémon, sem encontro ou pular por
+ * agora. Os treinadores comuns e as lutas opcionais da área ficam fechados embaixo.
+ */
 export default function AreaCard({
   view,
-  areas,
   names,
   speciesOptions,
   readOnly,
   mutate,
+  onNext,
+  children,
 }: {
   view: RunView
-  /** Áreas do jogo já em ordem de progressão. */
-  areas: GameArea[]
   names: Map<number, string>
   speciesOptions: Option[]
   readOnly: boolean
   mutate: Mutate
+  /** Vai para a próxima etapa sem decidir esta (null na última). */
+  onNext: (() => void) | null
+  /** Partes fechadas da área (lutas opcionais). */
+  children?: React.ReactNode
 }) {
   const { t } = useTranslation()
   const toast = useToast()
@@ -36,6 +43,7 @@ export default function AreaCard({
   const [confirmNone, setConfirmNone] = useState(false)
   const area = view.currentArea
   const lostHere = area ? view.lost.filter((m) => m.areaId === area.id) : []
+  const runId = view.run.id
 
   /** "Capturei afinal": o encontro perdido vira captura (o servidor confere as cláusulas de novo). */
   async function recover(mon: MonInfo, status: 'party' | 'box') {
@@ -50,22 +58,10 @@ export default function AreaCard({
   const used = area ? areaUsed(view, area) : false
   // Pela regra do primeiro encontro, área usada não pede mais "Capturei" (o inicial já vem capturado na área dele).
   const closed = used && view.run.rules.firstEncounterOnly
-  const caughtHere = new Set(area ? [...view.party, ...view.box, ...view.graveyard].filter((m) => m.areaId === area.id).map((m) => m.species) : [])
-  const runId = view.run.id
-
-  const areaOptions = useMemo(() => areas.map((a, i) => ({ value: i, text: a.name })), [areas])
-  const areaIndex = area ? areas.findIndex((a) => a.id === area.id) : -1
-  const { prev, next } = neighborAreas(areas, area?.id)
-
-  async function changeArea(index: number | null) {
-    if (index == null || !areas[index] || areas[index].id === area?.id) return
-    setError(null)
-    try {
-      await mutate(api.put<RunView>(`/api/nuzlocke/${runId}/area`, { areaId: areas[index].id }))
-    } catch (e) {
-      setError(nuzlockeErrorMessage(t, e))
-    }
-  }
+  // O inicial dado fora de uma cidade não conta como o encontro da área (igual ao areaUsed).
+  const here = area ? [...view.party, ...view.box, ...view.graveyard].filter((m) => m.areaId === area.id && !(m.isStarter && area.kind !== 'city')) : []
+  const caughtHere = new Set(here.map((m) => m.species))
+  const pickOptions = useMemo(() => view.areaEncounters.map((e, i) => ({ value: i, text: e.name })), [view.areaEncounters])
 
   async function noEncounter() {
     setConfirmNone(false)
@@ -79,106 +75,141 @@ export default function AreaCard({
     }
   }
 
+  if (!area) return null
   return (
     <Card className="flex flex-col gap-3">
-      <CardTitle icon="location_on" extra={used && <Badge tone="amber" icon="flag">{t('nuzlocke.area.used')}</Badge>}>
-        {t('nuzlocke.area.title')}
-      </CardTitle>
-      {areas.length === 0 && !area ? (
-        <p className="text-sm text-muted">{t('nuzlocke.area.noAreas')}</p>
-      ) : (
-        <div className="flex items-end gap-1.5">
-          <IconButton
-            name="chevron_left"
-            label={prev ? t('nuzlocke.area.prev', { name: prev.name }) : t('nuzlocke.area.prevNone')}
-            className="h-10 w-10"
-            disabled={!prev || readOnly}
-            onClick={() => void changeArea(areaIndex - 1)}
-          />
-          <div className="min-w-0 flex-1">
-            <Field label={t('nuzlocke.area.change')}>
-              <SearchSelect options={areaOptions} value={areaIndex >= 0 ? areaIndex : null} onChange={(i) => void changeArea(i)} placeholder={t('nuzlocke.area.search')} />
-            </Field>
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 text-[12px] font-bold tracking-wide text-muted uppercase">
+            <span aria-hidden className="icon text-[17px]">
+              location_on
+            </span>
+            {t('nuzlocke.steps.areaStep')}
           </div>
-          <IconButton
-            name="chevron_right"
-            label={next ? t('nuzlocke.area.next', { name: next.name }) : t('nuzlocke.area.nextNone')}
-            className="h-10 w-10"
-            disabled={!next || readOnly}
-            onClick={() => void changeArea(areaIndex + 1)}
-          />
+          <h2 className="font-display text-xl font-bold">{area.name}</h2>
         </div>
-      )}
+        {used && (
+          <Badge tone="amber" icon="flag">
+            {t('nuzlocke.area.used')}
+          </Badge>
+        )}
+        {view.levelCap != null && (
+          <div className="rounded-lg bg-accent-soft px-3 py-1.5 text-center">
+            <div className="text-[11px] font-bold tracking-wide text-muted uppercase">{t('nuzlocke.boss.cap')}</div>
+            <div className="font-display text-2xl leading-none font-extrabold tabular-nums">{view.levelCap}</div>
+          </div>
+        )}
+      </div>
       {error && (
         <Callout tone="red" icon="error">
           {error}
         </Callout>
       )}
 
-      {area && (
-        <>
-          <div className="text-sm font-bold">{t('nuzlocke.area.encounters')}</div>
-          {view.areaEncounters.length === 0 ? (
-            <p className="text-sm text-muted">{t('nuzlocke.area.noEncounters')}</p>
-          ) : (
-            <ul className="flex flex-col gap-1.5">
-              {view.areaEncounters.map((e) => (
-                <EncounterRow
-                  key={`${e.species}-${e.form}`}
-                  e={e}
-                  showVersions={!view.run.version}
-                  readOnly={readOnly}
-                  caught={caughtHere.has(e.species)}
-                  closed={closed}
-                  onCatch={() => setCatching({ species: e.species, form: e.form, formId: e.formId, level: e.minLevel })} />
-              ))}
-            </ul>
-          )}
-          {!readOnly && (
-            <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" size="sm" icon="add" onClick={() => setCatching({ species: null, level: 5 })}>
-                {t('nuzlocke.area.other')}
-              </Button>
-              <Button variant="ghost" size="sm" icon="block" disabled={used && view.run.rules.firstEncounterOnly} onClick={() => setConfirmNone(true)}>
-                {t('nuzlocke.area.noEncounter')}
-              </Button>
-            </div>
-          )}
-          {lostHere.length > 0 && (
-            <details className="text-sm">
-              <summary className="cursor-pointer font-semibold text-muted">{t('nuzlocke.area.lostTitle', { count: lostHere.length })}</summary>
-              <ul className="mt-1.5 flex flex-col gap-1.5">
-                {lostHere.map((m) => (
-                  <li key={m.id} className="flex flex-wrap items-center gap-2">
-                    {m.species > 0 ? (
-                      <img src={formSprite(m)} alt="" className="pixelated h-9 w-9 opacity-70" loading="lazy" />
-                    ) : (
-                      <span aria-hidden className="icon flex h-9 w-9 items-center justify-center text-muted">
-                        block
-                      </span>
-                    )}
-                    <span className="min-w-0 flex-1 truncate">
-                      <span className="font-semibold">{m.species > 0 ? monName(m, names) : t('nuzlocke.area.noEncounter')}</span>{' '}
-                      <span className="text-muted">· {t(`nuzlocke.area.form.statuses.${m.status}`)}</span>
-                    </span>
-                    {!readOnly && m.species > 0 && (
-                      <span className="flex items-center gap-1">
-                        <span className="text-[12px] text-muted">{t('nuzlocke.area.caughtAfterAll')}:</span>
-                        <Button size="sm" variant="secondary" disabled={view.party.length >= 6} onClick={() => void recover(m, 'party')}>
-                          {t('nuzlocke.area.toParty')}
-                        </Button>
-                        <Button size="sm" variant="secondary" onClick={() => void recover(m, 'box')}>
-                          {t('nuzlocke.area.toBox')}
-                        </Button>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </>
+      {here.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="font-semibold text-muted">{t('nuzlocke.steps.caughtHere')}:</span>
+          {here.map((m) => (
+            <span key={m.id} className="flex items-center gap-1 rounded-full bg-surface2 py-0.5 pr-2.5 pl-1">
+              <img src={formSprite(m)} alt="" className={`pixelated h-7 w-7 ${m.status === 'dead' ? 'grayscale' : ''}`} loading="lazy" />
+              <span className="font-semibold">{monName(m, names)}</span>
+            </span>
+          ))}
+        </div>
       )}
+
+      {view.areaEncounters.length === 0 ? (
+        <p className="text-sm text-muted">{t('nuzlocke.area.noEncounters')}</p>
+      ) : (
+        !readOnly &&
+        !closed && (
+          <Field label={t('nuzlocke.steps.whichAppeared')}>
+            <SearchSelect
+              options={pickOptions}
+              value={null}
+              onChange={(i) => {
+                const e = i == null ? null : view.areaEncounters[i]
+                if (e) setCatching({ species: e.species, form: e.form, formId: e.formId, level: e.minLevel })
+              }}
+              placeholder={t('nuzlocke.steps.pickSpecies')}
+              renderIcon={(i) => <img src={formSprite(view.areaEncounters[i])} alt="" className="pixelated h-8 w-8" loading="lazy" />}
+            />
+          </Field>
+        )
+      )}
+      {!readOnly && (
+        <div className="flex flex-wrap gap-2">
+          <Button className="touch-hit" variant="secondary" size="sm" icon="add" disabled={closed} onClick={() => setCatching({ species: null, level: 5 })}>
+            {t('nuzlocke.area.other')}
+          </Button>
+          <Button className="touch-hit" variant="ghost" size="sm" icon="block" disabled={closed} onClick={() => setConfirmNone(true)}>
+            {t('nuzlocke.area.noEncounter')}
+          </Button>
+          {onNext && (
+            <Button className="touch-hit" variant="ghost" size="sm" icon="skip_next" onClick={onNext}>
+              {used || view.areaEncounters.length === 0 ? t('nuzlocke.steps.continue') : t('nuzlocke.steps.skip')}
+            </Button>
+          )}
+        </div>
+      )}
+
+      {view.areaEncounters.length > 0 && (
+        <Section title={t('nuzlocke.steps.available', { count: view.areaEncounters.length })} icon="grass">
+          <ul className="flex flex-col gap-1.5">
+            {view.areaEncounters.map((e) => (
+              <EncounterRow
+                key={`${e.species}-${e.form}`}
+                e={e}
+                showVersions={!view.run.version}
+                readOnly={readOnly}
+                caught={caughtHere.has(e.species)}
+                closed={closed}
+                onCatch={() => setCatching({ species: e.species, form: e.form, formId: e.formId, level: e.minLevel })}
+              />
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {lostHere.length > 0 && (
+        <Section title={t('nuzlocke.area.lostTitle', { count: lostHere.length })} icon="block">
+          <ul className="flex flex-col gap-1.5 text-sm">
+            {lostHere.map((m) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-2">
+                {m.species > 0 ? (
+                  <img src={formSprite(m)} alt="" className="pixelated h-9 w-9 opacity-70" loading="lazy" />
+                ) : (
+                  <span aria-hidden className="icon flex h-9 w-9 items-center justify-center text-muted">
+                    block
+                  </span>
+                )}
+                <span className="min-w-0 flex-1 truncate">
+                  <span className="font-semibold">{m.species > 0 ? monName(m, names) : t('nuzlocke.area.noEncounter')}</span>{' '}
+                  <span className="text-muted">· {t(`nuzlocke.area.form.statuses.${m.status}`)}</span>
+                </span>
+                {!readOnly && m.species > 0 && (
+                  <span className="flex items-center gap-1">
+                    <span className="text-[12px] text-muted">{t('nuzlocke.area.caughtAfterAll')}:</span>
+                    <Button className="touch-hit" size="sm" variant="secondary" disabled={view.party.length >= 6} onClick={() => void recover(m, 'party')}>
+                      {t('nuzlocke.area.toParty')}
+                    </Button>
+                    <Button className="touch-hit" size="sm" variant="secondary" onClick={() => void recover(m, 'box')}>
+                      {t('nuzlocke.area.toBox')}
+                    </Button>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {view.trainersAvailable && view.areaTrainers.length > 0 && (
+        <Section title={t('nuzlocke.steps.trainers', { count: view.areaTrainers.length })} icon="groups">
+          <AreaTrainers view={view} names={names} />
+        </Section>
+      )}
+      {children}
 
       {confirmNone && (
         <Modal
@@ -198,7 +229,7 @@ export default function AreaCard({
         </Modal>
       )}
 
-      {catching && area && (
+      {catching && (
         <CatchDialog
           view={view}
           areaId={area.id}
@@ -210,6 +241,47 @@ export default function AreaCard({
         />
       )}
     </Card>
+  )
+}
+
+/** Parte fechada da etapa (abre ao clicar). */
+export function Section({ title, icon, children }: { title: string; icon: string; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-xl border border-line">
+      <summary className="flex cursor-pointer items-center gap-1.5 px-3 py-2 text-sm font-semibold">
+        <span aria-hidden className="icon text-[18px] text-muted transition group-open:rotate-90">
+          chevron_right
+        </span>
+        <span aria-hidden className="icon text-[18px] text-muted">
+          {icon}
+        </span>
+        {title}
+      </summary>
+      <div className="px-3 pb-3">{children}</div>
+    </details>
+  )
+}
+
+/** Treinadores comuns da área, com os times em cartões compactos. */
+function AreaTrainers({ view, names }: { view: RunView; names: Map<number, string> }) {
+  const { t } = useTranslation()
+  const info = useBattleInfo(
+    view.run.gameKey,
+    view.areaTrainers.map((tr) => tr.party),
+  )
+  return (
+    <div className="flex flex-col gap-3">
+      {view.areaTrainers.map((tr) => (
+        <div key={tr.id} className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-sm">
+            <span className="text-muted">{tr.class}</span>
+            <span className="font-bold">{tr.name}</span>
+            {!tr.verified && <Badge>{t('nuzlocke.boss.notVerified')}</Badge>}
+          </div>
+          <BattleTeam party={tr.party} names={names} game={view.run.gameKey} info={info} compact />
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -259,7 +331,7 @@ function EncounterRow({
       ) : (
         !readOnly &&
         !closed && (
-          <Button size="sm" icon="radio_button_checked" onClick={onCatch}>
+          <Button className="touch-hit" size="sm" icon="radio_button_checked" onClick={onCatch}>
             {t('nuzlocke.area.caught')}
           </Button>
         )

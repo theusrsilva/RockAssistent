@@ -54,6 +54,8 @@ public sealed record ShinyStep(string Label, int Min, int? Max, double Odds, int
 /// <para><see cref="Variants"/>: times que dependem do inicial escolhido pelo jogador (rivais, alguns amigos e campeões).
 /// <see cref="Party"/> e <see cref="LevelCap"/> continuam como o time padrão (o que aparece sem inicial escolhido).
 /// Nulo ou ausente no JSON = um time só. Use <see cref="ForStarter"/> para o time de uma run.</para>
+/// <para><see cref="Optional"/>: luta que não dá o level cap (revanche, pós-jogo, luta extra). As outras seguem a divisão
+/// de lutas grandes do nuzlocketracker.org (D42).</para>
 /// </remarks>
 public sealed record BossBattle(
     string Id,
@@ -68,7 +70,8 @@ public sealed record BossBattle(
     bool Verified,
     string? Notes,
     IReadOnlyList<string>? Versions,
-    IReadOnlyList<BossVariant>? Variants = null)
+    IReadOnlyList<BossVariant>? Variants = null,
+    bool Optional = false)
 {
     /// <summary>A variante do inicial dado (identificador do PokeAPI); nula sem inicial ou sem variante dele.</summary>
     public BossVariant? VariantFor(string? starter) =>
@@ -119,7 +122,10 @@ public sealed record GameArea(
     int? PokeApiLocationId,
     IReadOnlyList<string> BossesBefore);
 
-/// <summary>Encontro escrito por nós (o PokeAPI não cobre tudo). <see cref="Alpha"/> só nos jogos Legends.</summary>
+/// <summary>
+/// Encontro escrito por nós (o PokeAPI não cobre tudo). <see cref="Alpha"/> só nos jogos Legends. <see cref="Supplement"/>:
+/// a linha completa a área sem tirar as do PokeAPI (<see cref="EncounterSources"/>).
+/// </summary>
 public sealed record OwnEncounter(
     string Area,
     int Species,
@@ -131,7 +137,8 @@ public sealed record OwnEncounter(
     string? Conditions,
     IReadOnlyList<string> Versions,
     bool Alpha,
-    bool Verified);
+    bool Verified,
+    bool Supplement = false);
 
 /// <summary>
 /// Mapa da região em estilo metrô (<c>assets/data/maps/&lt;região&gt;.json</c>; manual em

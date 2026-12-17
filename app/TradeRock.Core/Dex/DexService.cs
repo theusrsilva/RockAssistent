@@ -468,6 +468,43 @@ public sealed class DexService(DexDatabase db)
         return Task.FromResult<IReadOnlyList<MoveBattleInfo>>(result);
     }
 
+    /// <summary>
+    /// Tipos e status base de cada (espécie, forma) e os golpes dados por identificador, como valem no jogo. Espécie,
+    /// forma ou golpe desconhecido fica fora. Para os cartões de chefe do Nuzlocke.
+    /// </summary>
+    public async Task<BattleInfo> BattleInfoAsync(string gameKey, IEnumerable<(int Species, int Form)> pokemon, IEnumerable<string> moves,
+        CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        var data = Data;
+        var game = data.Game(gameKey);
+        using var c = db.Open();
+        var mons = new List<BattleMon>();
+        foreach (var (species, form) in pokemon.Distinct())
+        {
+            if (!data.Species.ContainsKey(species))
+                continue;
+            var pokemonId = form > 0 ? FormPokemonId(species, form) ?? species : species;
+            var types = Strings(c, "SELECT type_id FROM pokemon_types WHERE pokemon_id = $p ORDER BY slot", ("$p", pokemonId))
+                .Select(t => data.TypeName(int.Parse(t))).ToArray();
+            var stats = new Dictionary<int, (int Base, int Effort)>();
+            using (var cmd = Command(c, "SELECT stat_id, base_stat, effort FROM pokemon_stats WHERE pokemon_id = $p", ("$p", pokemonId)))
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                    stats[r.GetInt32(0)] = (r.GetInt32(1), r.GetInt32(2));
+            mons.Add(new BattleMon(species, form, data.PokemonTypes(pokemonId, types, game.Generation), Stats(stats)));
+        }
+
+        var ids = new List<int>();
+        foreach (var identifier in moves.Distinct())
+        {
+            using var cmd = Command(c, "SELECT id FROM moves WHERE identifier = $i", ("$i", identifier));
+            if (cmd.ExecuteScalar() is long id)
+                ids.Add((int)id);
+        }
+        return new BattleInfo(mons, await MovesBattleInfoAsync(ids, gameKey, ct));
+    }
+
     public Task<AbilityDetail?> GetAbilityAsync(int id, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();

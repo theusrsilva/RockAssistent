@@ -1944,6 +1944,7 @@
         }
       ],
       "level_cap": 46,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Mars e Jupiter juntos, com o Barry do seu lado",
       "versions": null
@@ -2970,6 +2971,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Flint e Volkner juntos, com o Barry do seu lado",
       "versions": null
@@ -3027,6 +3029,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Flint e Volkner juntos, com o Barry do seu lado",
       "versions": null
@@ -3084,6 +3087,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Mars e Jupiter juntos, com o Buck do seu lado",
       "versions": null
@@ -3141,6 +3145,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Mars e Jupiter juntos, com o Buck do seu lado",
       "versions": null
@@ -3240,6 +3245,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo",
       "versions": null,
@@ -3614,6 +3620,7 @@
         }
       ],
       "level_cap": 85,
+      "optional": true,
       "verified": true,
       "notes": "revanche no pós-jogo, só nos fins de semana, na porta do Battleground; o time sobe por etapas e chega a este (Lv 79–85) depois de 10 vitórias na Liga (Serebii)",
       "versions": null,
@@ -3974,6 +3981,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de completar o Pokédex Nacional",
       "versions": null
@@ -4059,6 +4067,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de completar o Pokédex Nacional",
       "versions": null
@@ -4144,6 +4153,7 @@
         }
       ],
       "level_cap": 73,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de completar o Pokédex Nacional",
       "versions": null
@@ -4229,6 +4239,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de completar o Pokédex Nacional",
       "versions": null
@@ -4328,6 +4339,7 @@
         }
       ],
       "level_cap": 78,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois de completar o Pokédex Nacional",
       "versions": null
@@ -4413,6 +4425,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -4498,6 +4511,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -4583,6 +4597,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -4668,6 +4683,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -4753,6 +4769,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional; níveis da decompilação (leader_wake_rematch.json: Quagsire 61, Gyarados 62, Floatzel 63); a Serebii e a pokemondb dão 63/66/63",
       "versions": null
@@ -4838,6 +4855,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -4923,6 +4941,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -5008,6 +5027,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "revanche no Battleground (Survival Area), pós-jogo, depois de completar o Pokédex Nacional",
       "versions": null
@@ -5093,6 +5113,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "luta no Battleground (Survival Area), pós-jogo",
       "versions": null
@@ -5178,6 +5199,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "luta no Battleground (Survival Area), pós-jogo; níveis da decompilação (buck_battleground.json: Umbreon 62); a Serebii e a pokemondb dão 63",
       "versions": null
@@ -5263,6 +5285,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "luta no Battleground (Survival Area), pós-jogo",
       "versions": null
@@ -5348,6 +5371,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "luta no Battleground (Survival Area), pós-jogo",
       "versions": null
@@ -5433,6 +5457,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "luta no Battleground (Survival Area), pós-jogo",
       "versions": null

@@ -649,6 +649,7 @@
         }
       ],
       "level_cap": 32,
+      "optional": true,
       "verified": true,
       "notes": "Lucario contra Lucario: você usa o Lucario que ela empresta; o dela megaevolui",
       "versions": null
@@ -922,6 +923,7 @@
         }
       ],
       "level_cap": 36,
+      "optional": true,
       "verified": true,
       "notes": "espécies e níveis conferidos na Serebii (Pokéarth) e no detonado; golpes não listados nas fontes",
       "versions": null
@@ -1292,6 +1294,7 @@
         }
       ],
       "level_cap": 38,
+      "optional": true,
       "verified": true,
       "notes": "espécies e níveis conferidos na Serebii (Pokéarth) e no detonado; golpes não listados nas fontes",
       "versions": null
@@ -1927,6 +1930,7 @@
         }
       ],
       "level_cap": 48,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -3278,6 +3282,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: depois do desfile",
       "versions": null
@@ -3374,6 +3379,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "rival: Serena se você joga com o Calem; com a Serena, o rival é o Calem (mesmo time, Meowstic macho); pós-jogo: depois de uma batalha na Battle Maison; depois, uma vez por dia; o Absol megaevolui",
       "versions": null,
@@ -3683,6 +3689,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, capítulo 5 das missões do Looker (Emma de Essentia, com os Pokémon do Xerosic)",
       "versions": null

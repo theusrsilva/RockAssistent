@@ -2,7 +2,8 @@
   "source": [
     "https://www.serebii.net/pokearth/unova/ (páginas por área; só as tabelas de Black/White)",
     "Métodos: walk (grama), cave (chão de caverna ou prédio), dark_grass (grama escura), shaking_grass (grama que balança), dust_cloud (nuvem de poeira), flying_shadow (sombra na ponte), surf, rippling_water (água borbulhando; conditions surf ou fish), fish (conditions super_rod), outbreak (Swarm), White Forest (só White, sem chance na página). Estações (spring, summer, autumn, winter) em conditions só quando a tabela muda por estação. Andares e sub-áreas da mesma área foram juntados: faixa de nível do menor ao maior e a maior chance entre eles.",
-    "chance: o que a página mostra (slots repetidos da mesma espécie somados). verified = o PKHeX (Encounters5BW) tem a espécie naquele local, versão e tipo de encontro, com a nossa faixa de nível dentro da faixa dele."
+    "chance: o que a página mostra (slots repetidos da mesma espécie somados). verified = o PKHeX (Encounters5BW) tem a espécie naquele local, versão e tipo de encontro, com a nossa faixa de nível dentro da faixa dele.",
+    "Linhas acrescentadas em 17/12/2026: espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX confirmam (níveis e método do PKHeX, chance desconhecida)."
   ],
   "items": [
     {
@@ -15494,6 +15495,22 @@
       "min_level": 48,
       "max_level": 50,
       "chance": "100%",
+      "conditions": null,
+      "versions": [
+        "black",
+        "white"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "desert-resort",
+      "species": 555,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 35,
+      "max_level": 35,
+      "chance": null,
       "conditions": null,
       "versions": [
         "black",

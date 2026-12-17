@@ -2547,6 +2547,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "rival: May se você joga com o Brendan; com a May, o rival é o Brendan (mesmo time); pós-jogo, depois dos créditos; o inicial megaevolui",
       "versions": null,
@@ -2809,6 +2810,7 @@
         }
       ],
       "level_cap": 53,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": [
@@ -2840,6 +2842,7 @@
         }
       ],
       "level_cap": 53,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": [
@@ -2899,6 +2902,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -2928,6 +2932,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "dupla: o Admin e um Grunt juntos, com o Steven do seu lado; o Camerupt [OR] / Sharpedo [AS] megaevolui",
       "versions": [
@@ -2959,6 +2964,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "dupla: o Admin e um Grunt juntos, com o Steven do seu lado; o Camerupt [OR] / Sharpedo [AS] megaevolui",
       "versions": [
@@ -3060,6 +3066,7 @@
         }
       ],
       "level_cap": 57,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -3145,6 +3152,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "você usa o Rayquaza (Mega); o Salamence dela megaevolui",
       "versions": null
@@ -3244,6 +3252,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois do Delta Episode; Absol megaevolui",
       "versions": null
@@ -3343,6 +3352,7 @@
         }
       ],
       "level_cap": 73,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois do Delta Episode; Sableye megaevolui",
       "versions": null
@@ -3442,6 +3452,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois do Delta Episode; Glalie megaevolui",
       "versions": null
@@ -3541,6 +3552,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois do Delta Episode; Salamence megaevolui",
       "versions": null
@@ -3640,6 +3652,7 @@
         }
       ],
       "level_cap": 79,
+      "optional": true,
       "verified": true,
       "notes": "revanche: depois do Delta Episode; Metagross megaevolui",
       "versions": null
@@ -3725,6 +3738,7 @@
         }
       ],
       "level_cap": 66,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; Gallade megaevolui",
       "versions": null
@@ -3824,6 +3838,7 @@
         }
       ],
       "level_cap": 81,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia; Gallade megaevolui",
       "versions": null

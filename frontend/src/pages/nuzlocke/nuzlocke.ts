@@ -118,6 +118,8 @@ export interface BossBattle {
    * run já vem o time do inicial da run (e sem variantes, se o backend achou a dele).
    */
   variants?: BossVariant[] | null
+  /** Luta que não dá o level cap (revanche, pós-jogo, luta extra): fica fechada na etapa da área. */
+  optional?: boolean
 }
 
 /** Time de um chefe para quem escolheu o inicial `starter` (identificador do PokeAPI do inicial do jogador). */
@@ -184,6 +186,47 @@ export interface RunView {
   lost: MonInfo[]
   defeatedBosses: string[]
   visitedAreas: string[]
+  /** A run etapa a etapa: áreas e lutas que dão o cap, na ordem do jogo. */
+  steps: RunStep[]
+  /** Id da etapa aberta (`area:<id>` ou `boss:<id>`). */
+  currentStep: string | null
+  /** A luta da etapa aberta (time do inicial da run), quando ela é uma luta. */
+  stepBoss: BossBattle | null
+  /** Lutas opcionais da etapa da área atual. */
+  optionalBosses: BossBattle[]
+}
+
+/** Uma etapa da run (área para decidir o encontro, ou luta que dá o cap). */
+export interface RunStep {
+  id: string
+  kind: 'area' | 'boss'
+  refId: string
+  name: string
+  location: string | null
+  levelCap: number | null
+  done: boolean
+}
+
+/** Tipos e status base de uma espécie e forma no jogo (GET /api/dex/battle-info). */
+export interface BattleMon {
+  species: number
+  form: number
+  types: string[]
+  stats: { hp: number; attack: number; defense: number; specialAttack: number; specialDefense: number; speed: number; total: number }
+}
+
+export interface MoveBattleInfo {
+  id: number
+  identifier: string
+  name: string
+  type: string
+  class: string | null
+  power: number | null
+}
+
+export interface BattleInfo {
+  pokemon: BattleMon[]
+  moves: MoveBattleInfo[]
 }
 
 export interface RunSummary {
@@ -248,28 +291,6 @@ export function formatRules(t: TFunction, rules: NuzlockeRules): string[] {
   return list.length ? list : [t('nuzlocke.rules.none')]
 }
 
-export type AreaState = 'none' | 'visited' | 'caught' | 'dead' | 'missed'
-
-/** Peso de cada estado: numa área com mais de um registro, vale o maior. */
-export const statePriority: Record<AreaState, number> = { none: 0, visited: 1, missed: 2, caught: 3, dead: 4 }
-
-/**
- * Estado de cada área para o mapa (Tarefa 24): visitada, capturado (equipe ou caixa), morto (cemitério) ou perdido
- * (fugiu, desmaiou, sem encontro ou pulado). Áreas que não aparecem ficam de fora (= 'none').
- */
-export function areaStates(view: RunView): Record<string, AreaState> {
-  const states: Record<string, AreaState> = {}
-  const mark = (areaId: string, state: AreaState) => {
-    if (statePriority[state] > statePriority[states[areaId] ?? 'none']) states[areaId] = state
-  }
-  view.visitedAreas.forEach((a) => mark(a, 'visited'))
-  view.lost.forEach((m) => mark(m.areaId, 'missed'))
-  view.party.forEach((m) => mark(m.areaId, 'caught'))
-  view.box.forEach((m) => mark(m.areaId, 'caught'))
-  view.graveyard.forEach((m) => mark(m.areaId, 'dead'))
-  return states
-}
-
 /**
  * Área já usada: tem algum registro que não seja "pulado" (missed). O inicial automático só conta numa cidade (dado numa
  * rota, o primeiro selvagem ainda vale). Igual ao backend.
@@ -326,6 +347,7 @@ export const NUZLOCKE_ERRORS = [
   'version_required',
   'unknown_area',
   'unknown_boss',
+  'unknown_step',
   'invalid_name',
   'invalid_status',
   'invalid_species',
@@ -424,13 +446,6 @@ export function evolveOptions(evolutions: EvolutionLearnset[], level: number): E
     if (levels.length > 0) return { ...target, how: levels[0], ready: level >= levels[0].level }
     return { ...target, how: hows[0] ?? { kind: 'other', text: '' }, ready: true }
   })
-}
-
-/** Área anterior e próxima da atual, na ordem do seletor (null nas pontas ou sem área atual). */
-export function neighborAreas(areas: GameArea[], currentId: string | null | undefined): { prev: GameArea | null; next: GameArea | null } {
-  const i = currentId ? areas.findIndex((a) => a.id === currentId) : -1
-  if (i < 0) return { prev: null, next: null }
-  return { prev: areas[i - 1] ?? null, next: areas[i + 1] ?? null }
 }
 
 /** Pedaço de uma condição de evolução já entendida: chave em nuzlocke.evolve.parts.* e os valores. */

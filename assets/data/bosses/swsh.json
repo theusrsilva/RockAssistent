@@ -3568,6 +3568,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "não capturável nesta luta; depois vem a Max Raid do Eternamax Eternatus; nível 60 (Serebii e detonado); golpes não listados nas fontes",
       "versions": null
@@ -4041,6 +4042,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo; o inicial dele usa Dynamax",
       "versions": null,
@@ -4387,6 +4389,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "depois vêm as Max Raids nos estádios (lv 62): Dynamax Tsareena (Turffield), Gyarados (Hulbury) e Torkoal (Motostoke), com o líder de cada um do seu lado",
       "versions": [
@@ -4460,6 +4463,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "depois vêm as Max Raids nos estádios (lv 62): Dynamax Tsareena (Turffield), Gyarados (Hulbury) e Torkoal (Motostoke), com o líder de cada um do seu lado",
       "versions": [
@@ -4519,6 +4523,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Sordward e Shielbert juntos, com o Hop do seu lado; depois, Max Raids lv 62 em Stow-on-Side (Dynamax Conkeldurr no Sword, Dusknoir no Shield), Circhester (Gigalith no Sword, Froslass no Shield) e Hammerlocke (Haxorus)",
       "versions": null
@@ -4576,6 +4581,7 @@
         }
       ],
       "level_cap": 62,
+      "optional": true,
       "verified": true,
       "notes": "dupla: Sordward e Shielbert juntos, com o Hop do seu lado; depois, Max Raids lv 62 em Stow-on-Side (Dynamax Conkeldurr no Sword, Dusknoir no Shield), Circhester (Gigalith no Sword, Froslass no Shield) e Hammerlocke (Haxorus)",
       "versions": null
@@ -4647,6 +4653,7 @@
         }
       ],
       "level_cap": 63,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: Bede é o novo líder de Ballonlea",
       "versions": null
@@ -4718,6 +4725,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": [
@@ -4791,6 +4799,7 @@
         }
       ],
       "level_cap": 64,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": [
@@ -4892,6 +4901,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: a última luta",
       "versions": [
@@ -5268,6 +5278,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: a última luta",
       "versions": [
@@ -5630,6 +5641,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia",
       "versions": null
@@ -5729,6 +5741,7 @@
         }
       ],
       "level_cap": 65,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo, uma vez por dia (dupla)",
       "versions": null
@@ -6115,6 +6128,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "só o Kubfu, no topo da torre; Isle of Armor; com a DLC antes da Champion Cup, o time é mais fraco: Kubfu 30",
       "versions": null
@@ -6214,6 +6228,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "o Urshifu dele é o oposto do seu: Rapid Strike se você subiu a Tower of Darkness (Single Strike com a Tower of Waters); depois, uma vez por dia; Urshifu usa Gigantamax",
       "versions": null
@@ -6285,6 +6300,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo da Isle of Armor, uma vez por dia; Slowbro usa Dynamax",
       "versions": [
@@ -6358,6 +6374,7 @@
         }
       ],
       "level_cap": 67,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo da Isle of Armor, uma vez por dia; Slowbro usa Dynamax",
       "versions": [
@@ -6429,6 +6446,7 @@
         }
       ],
       "level_cap": 60,
+      "optional": true,
       "verified": true,
       "notes": "Isle of Armor: depois do 1.000.000 de watts; o último é o Gigantamax Venusaur se você escolheu o Squirtle (Blastoise com o Bulbasaur); níveis conferidos na samurai-gamers; golpes não listados nas fontes",
       "versions": null
@@ -6498,6 +6516,7 @@
         }
       ],
       "level_cap": 75,
+      "optional": true,
       "verified": true,
       "notes": "Isle of Armor: revanche uma vez por dia; o último é o Gigantamax Venusaur se você escolheu o Squirtle (Blastoise com o Bulbasaur); níveis conferidos na samurai-gamers; golpes não listados nas fontes",
       "versions": null
@@ -6711,6 +6730,7 @@
         }
       ],
       "level_cap": 74,
+      "optional": true,
       "verified": true,
       "notes": "depois do Galarian Star Tournament (Crown Tundra), uma vez por dia; Grimmsnarl usa Gigantamax",
       "versions": null
@@ -6796,6 +6816,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "depois do Galarian Star Tournament; Slowbro usa Dynamax",
       "versions": [
@@ -6883,6 +6904,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "depois do Galarian Star Tournament; Slowking usa Dynamax",
       "versions": [

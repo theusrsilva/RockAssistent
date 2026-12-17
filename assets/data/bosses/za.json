@@ -56,6 +56,7 @@
         }
       ],
       "level_cap": 4,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -286,6 +287,7 @@
         }
       ],
       "level_cap": 11,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -315,6 +317,7 @@
         }
       ],
       "level_cap": 15,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -1100,6 +1103,7 @@
         }
       ],
       "level_cap": 35,
+      "optional": true,
       "verified": true,
       "notes": "3ª rodada do quiz da Canari",
       "versions": null
@@ -1157,6 +1161,7 @@
         }
       ],
       "level_cap": 37,
+      "optional": true,
       "verified": true,
       "notes": "Excadrill megaevolui",
       "versions": null
@@ -1343,6 +1348,7 @@
         }
       ],
       "level_cap": 43,
+      "optional": true,
       "verified": true,
       "notes": null,
       "versions": null
@@ -1414,6 +1420,7 @@
         }
       ],
       "level_cap": 44,
+      "optional": true,
       "verified": true,
       "notes": "revanche para conseguir a ajuda dela (caso da Gwynn); Eelektross megaevolui",
       "versions": null
@@ -1471,6 +1478,7 @@
         }
       ],
       "level_cap": 45,
+      "optional": true,
       "verified": true,
       "notes": "Chandelure megaevolui",
       "versions": null
@@ -1718,6 +1726,7 @@
         }
       ],
       "level_cap": 47,
+      "optional": true,
       "verified": true,
       "notes": "Chandelure megaevolui",
       "versions": null
@@ -1984,6 +1993,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "vença usando Mega Evolução",
       "versions": null
@@ -2127,6 +2137,7 @@
         }
       ],
       "level_cap": 54,
+      "optional": true,
       "verified": true,
       "notes": "Dragalge megaevolui",
       "versions": null
@@ -2198,6 +2209,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "Super-Tournoi da SBC, lutas seguidas; Eelektross megaevolui",
       "versions": null
@@ -2269,6 +2281,7 @@
         }
       ],
       "level_cap": 55,
+      "optional": true,
       "verified": true,
       "notes": "Super-Tournoi da SBC, lutas seguidas; Falinks megaevolui",
       "versions": null
@@ -2340,6 +2353,7 @@
         }
       ],
       "level_cap": 56,
+      "optional": true,
       "verified": true,
       "notes": "Super-Tournoi da SBC, lutas seguidas; Scolipede megaevolui",
       "versions": null
@@ -2653,6 +2667,7 @@
         }
       ],
       "level_cap": 58,
+      "optional": true,
       "verified": true,
       "notes": "Malamar megaevolui",
       "versions": null
@@ -3582,6 +3597,7 @@
         }
       ],
       "level_cap": 10,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 1 do Infinite Z-A Royale (Quasartico Inc.)",
       "versions": null
@@ -3667,6 +3683,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 2 do Infinite Z-A Royale (Quasartico Inc.); Pyroar megaevolui",
       "versions": null
@@ -3752,6 +3769,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 3 do Infinite Z-A Royale (Quasartico Inc.); Starmie megaevolui",
       "versions": null
@@ -3837,6 +3855,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 4 do Infinite Z-A Royale (Quasartico Inc.); Excadrill megaevolui",
       "versions": null
@@ -3922,6 +3941,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 5 do Infinite Z-A Royale (Quasartico Inc.)",
       "versions": null
@@ -4007,6 +4027,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 6 do Infinite Z-A Royale (Quasartico Inc.); Chandelure megaevolui",
       "versions": null
@@ -4092,6 +4113,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 7 do Infinite Z-A Royale (Quasartico Inc.); Dragalge megaevolui",
       "versions": null
@@ -4177,6 +4199,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 8 do Infinite Z-A Royale (Quasartico Inc.); Scrafty megaevolui",
       "versions": null
@@ -4262,6 +4285,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 9 do Infinite Z-A Royale (Quasartico Inc.)",
       "versions": null
@@ -4347,6 +4371,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 10 do Infinite Z-A Royale (Quasartico Inc.)",
       "versions": null
@@ -4446,6 +4471,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 11 do Infinite Z-A Royale (Quasartico Inc.); Eelektross megaevolui",
       "versions": null
@@ -4531,6 +4557,7 @@
         }
       ],
       "level_cap": 69,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 12 do Infinite Z-A Royale (Quasartico Inc.)",
       "versions": null
@@ -4630,6 +4657,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 13 do Infinite Z-A Royale (Quasartico Inc.); Malamar megaevolui",
       "versions": null
@@ -4729,6 +4757,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 14 do Infinite Z-A Royale (Quasartico Inc.); Scolipede megaevolui",
       "versions": null
@@ -4828,6 +4857,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 15 do Infinite Z-A Royale (Quasartico Inc.); usa os dois iniciais que você não escolheu; Floette megaevolui",
       "versions": null,
@@ -5202,6 +5232,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 16 do Infinite Z-A Royale (Quasartico Inc.); Falinks megaevolui",
       "versions": null
@@ -5287,6 +5318,7 @@
         }
       ],
       "level_cap": 70,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 17 do Infinite Z-A Royale (Quasartico Inc.); Skarmory megaevolui",
       "versions": null
@@ -5386,6 +5418,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 18 do Infinite Z-A Royale (Quasartico Inc.); Clefable megaevolui",
       "versions": null
@@ -5485,6 +5518,7 @@
         }
       ],
       "level_cap": 72,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 19 do Infinite Z-A Royale (Quasartico Inc.); Charizard megaevolui",
       "versions": null
@@ -5570,6 +5604,7 @@
         }
       ],
       "level_cap": 71,
+      "optional": true,
       "verified": true,
       "notes": "pós-jogo: partida de recompensa 20 do Infinite Z-A Royale (Quasartico Inc.); Drampa megaevolui",
       "versions": null

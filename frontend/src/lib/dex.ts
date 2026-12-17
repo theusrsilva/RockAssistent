@@ -443,6 +443,9 @@ export const titleCase = (identifier: string) =>
     .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
     .join(' ')
 
+/** Nome de um item pelo identificador do PokeAPI; os cristais Z segurados ("normalium-z--held") ficam sem o "--held". */
+export const itemName = (identifier: string) => titleCase(identifier.replace(/--held$/, ''))
+
 /** Nome de uma versão do PokeAPI ("leafgreen" → "LeafGreen") pelo nome do jogo; sem par, vira "Leafgreen". */
 export function versionName(version: string): string {
   for (const game of GAME_VERSIONS) {

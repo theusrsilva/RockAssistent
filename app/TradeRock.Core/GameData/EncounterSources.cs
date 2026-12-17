@@ -4,7 +4,8 @@ namespace TradeRock.Core.GameData;
 /// Como os nossos encontros (<c>assets/data/encounters</c>) e os do PokeAPI se juntam. No BDSP, no Arceus, no SV e no
 /// Z-A só valem os nossos (o PokeAPI não cobre esses jogos). Nos outros jogos com arquivo próprio (ORAS, BW, B2W2, XY,
 /// SM, USUM) o arquivo completa e corrige o PokeAPI: numa área (e versão) que tem linhas nossas, as linhas selvagens
-/// do PokeAPI saem e ficam as nossas; encontros fixos, presentes e trocas do PokeAPI continuam.
+/// do PokeAPI saem e ficam as nossas; encontros fixos, presentes e trocas do PokeAPI continuam. Linhas nossas com
+/// <c>supplement</c> só completam a área: não tiram nada do PokeAPI.
 /// </summary>
 public static class EncounterSources
 {
@@ -46,7 +47,7 @@ public static class EncounterSources
             .ToDictionary(a => a.Id, a => a.PokeApiLocationId!.Value);
         var wild = new HashSet<(int Location, string Version)>();
         var kept = new HashSet<(int Location, string Version, int Species)>();
-        foreach (var e in own)
+        foreach (var e in own.Where(e => !e.Supplement))
         {
             if (!locations.TryGetValue(e.Area, out var location))
                 continue;

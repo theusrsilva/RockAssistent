@@ -1,0 +1,376 @@
+{
+  "source": [
+    "Linhas com \"supplement\": true (17/12/2026): espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX (slots e encontros fixos do local, na versão) confirmam, mas que faltavam aqui e no PokeAPI. Níveis e método do PKHeX; chance desconhecida. Elas completam a área sem tirar as linhas do PokeAPI."
+  ],
+  "items": [
+    {
+      "area": "cliff-cave",
+      "species": 41,
+      "form": 0,
+      "method": "walk",
+      "min_level": 18,
+      "max_level": 18,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 42,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 66,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 19,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 67,
+      "form": 0,
+      "method": "walk",
+      "min_level": 22,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 74,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 19,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 75,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 95,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 98,
+      "form": 0,
+      "method": "rock_smash",
+      "min_level": 20,
+      "max_level": 26,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 98,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 99,
+      "form": 0,
+      "method": "rock_smash",
+      "min_level": 28,
+      "max_level": 31,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 99,
+      "form": 0,
+      "method": "walk",
+      "min_level": 22,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 194,
+      "form": 0,
+      "method": "walk",
+      "min_level": 18,
+      "max_level": 18,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 195,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 200,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 208,
+      "form": 0,
+      "method": "walk",
+      "min_level": 23,
+      "max_level": 23,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 296,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 359,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 433,
+      "form": 0,
+      "method": "walk",
+      "min_level": 19,
+      "max_level": 20,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "cliff-cave",
+      "species": 436,
+      "form": 0,
+      "method": "walk",
+      "min_level": 20,
+      "max_level": 22,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "ilex-forest",
+      "species": 172,
+      "form": 1,
+      "method": "fixed",
+      "min_level": 30,
+      "max_level": 30,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold",
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pewter-city",
+      "species": 380,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 40,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "soulsilver"
+      ],
+      "alpha": false,
+      "verified": true
+    },
+    {
+      "area": "pewter-city",
+      "species": 381,
+      "form": 0,
+      "method": "fixed",
+      "min_level": 40,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "heartgold"
+      ],
+      "alpha": false,
+      "verified": true
+    }
+  ]
+}

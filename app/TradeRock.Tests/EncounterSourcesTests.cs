@@ -36,6 +36,24 @@ public sealed class EncounterSourcesTests(DexFixture fx) : IClassFixture<DexFixt
     }
 
     [Fact]
+    public async Task Linha_supplement_completa_a_area_sem_tirar_o_PokeAPI()
+    {
+        var files = new Dictionary<string, string>(GameDataStore.EmbeddedFiles())
+        {
+            ["encounters/frlg.json"] = """
+                {"source": ["https://example.org"], "items": [
+                  {"area": "route-1", "species": 25, "form": 0, "method": "walk", "min_level": 3, "max_level": 4,
+                   "chance": null, "conditions": null, "versions": ["firered"], "alpha": false, "verified": true, "supplement": true}]}
+                """,
+        };
+        var rows = await AreaEncounters.ListAsync("frlg", "route-1", new GameDataStore(files, null, NullLogger.Instance), fx.Service, Ct);
+        Assert.NotNull(rows);
+        Assert.Contains(rows, r => r.Species == 25 && r.Versions.SequenceEqual(["firered"]));
+        Assert.Contains(rows, r => r.Species == 16 && r.Versions.Contains("firered"));
+        Assert.Contains(rows, r => r.Species == 19 && r.Versions.Contains("firered"));
+    }
+
+    [Fact]
     public async Task Ficha_da_especie_junta_as_duas_fontes()
     {
         var store = WithFrlgFile();
@@ -65,8 +83,8 @@ public sealed class EncounterSourcesTests(DexFixture fx) : IClassFixture<DexFixt
     public async Task Jogo_sem_arquivo_proprio_fica_como_o_PokeAPI()
     {
         var store = new GameDataStore(GameDataStore.EmbeddedFiles(), null, NullLogger.Instance);
-        var pidgey = (await fx.Service.GetAsync(16, "frlg", "en", Ct))!;
-        Assert.Same(pidgey.Encounters, store.MergedSpeciesEncounters("frlg", 16, pidgey.Encounters));
+        var pidgey = (await fx.Service.GetAsync(16, "rb", "en", Ct))!;
+        Assert.Same(pidgey.Encounters, store.MergedSpeciesEncounters("rb", 16, pidgey.Encounters));
     }
 
     /// <summary>

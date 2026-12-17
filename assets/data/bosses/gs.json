@@ -119,6 +119,7 @@
         }
       ],
       "level_cap": 10,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível",
       "versions": null
@@ -868,6 +869,7 @@
         }
       ],
       "level_cap": 34,
+      "optional": true,
       "verified": true,
       "notes": "golpes padrão do nível; luta opcional",
       "versions": null
@@ -1526,6 +1528,7 @@
         }
       ],
       "level_cap": 32,
+      "optional": true,
       "verified": true,
       "notes": "em Gold/Silver/Crystal o nome é só \"Executive\"; no HeartGold/SoulSilver é Ariana",
       "versions": null
@@ -3550,6 +3553,7 @@
         }
       ],
       "level_cap": 50,
+      "optional": true,
       "verified": true,
       "notes": "revanche: só às segundas e quartas, uma vez por dia, depois da luta no Mt. Moon",
       "versions": null,

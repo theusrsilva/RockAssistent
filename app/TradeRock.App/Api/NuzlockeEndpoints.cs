@@ -12,6 +12,7 @@ public static class NuzlockeEndpoints
         string? StarterNickname = null);
     public sealed record UpdateDto(string? Name, string? Status, NuzlockeRules? Rules, string? Starter = null, string? StarterNickname = null);
     public sealed record AreaDto(string AreaId);
+    public sealed record StepDto(string StepId);
     public sealed record EncounterDto(string AreaId, int Species, int Form, string? Nickname, int Level, string Status, bool Shiny);
     public sealed record MonDto(string? Status, int? Level, string? Nickname, string? DeathCause, IReadOnlyList<string>? Moves,
         int? Species, int? Form);
@@ -29,6 +30,8 @@ public static class NuzlockeEndpoints
             Run(() => store.UpdateAsync(id, new RunChanges(body.Name, body.Status, body.Rules, body.Starter, body.StarterNickname), ct)));
         runs.MapPut("/{id:guid}/area", (Guid id, AreaDto body, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.SetAreaAsync(id, body.AreaId, ct)));
+        runs.MapPut("/{id:guid}/step", (Guid id, StepDto body, NuzlockeStore store, CancellationToken ct) =>
+            Run(() => store.SetStepAsync(id, body.StepId, ct)));
         runs.MapPost("/{id:guid}/encounter", (Guid id, EncounterDto body, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.EncounterAsync(id,
                 new NewEncounter(body.AreaId, body.Species, body.Form, body.Nickname, body.Level, body.Status, body.Shiny), ct)));
@@ -39,6 +42,8 @@ public static class NuzlockeEndpoints
             Run(() => store.LearnsetAsync(id, monId, ct)));
         runs.MapPost("/{id:guid}/boss/{bossId}/defeated", (Guid id, string bossId, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.DefeatBossAsync(id, bossId, ct)));
+        runs.MapDelete("/{id:guid}/boss/{bossId}/defeated", (Guid id, string bossId, NuzlockeStore store, CancellationToken ct) =>
+            Run(() => store.UndoBossAsync(id, bossId, ct)));
         runs.MapPost("/{id:guid}/finish", (Guid id, FinishDto body, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.FinishAsync(id, body.Status, ct)));
         runs.MapDelete("/{id:guid}", async (Guid id, NuzlockeStore store, CancellationToken ct) =>

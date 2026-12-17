@@ -1,0 +1,258 @@
+{
+  "source": [
+    "Linhas com \"supplement\": true (17/12/2026): espécies que o nuzlocketracker.org lista na área e que as tabelas do PKHeX (slots e encontros fixos do local, na versão) confirmam, mas que faltavam aqui e no PokeAPI. Níveis e método do PKHeX; chance desconhecida. Elas completam a área sem tirar as linhas do PokeAPI."
+  ],
+  "items": [
+    {
+      "area": "blackthorn-city",
+      "species": 61,
+      "form": 0,
+      "method": "surf",
+      "min_level": 35,
+      "max_level": 44,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 10,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 18,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 11,
+      "form": 0,
+      "method": "walk",
+      "min_level": 9,
+      "max_level": 18,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 12,
+      "form": 0,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 15,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 13,
+      "form": 0,
+      "method": "walk",
+      "min_level": 7,
+      "max_level": 18,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 14,
+      "form": 0,
+      "method": "walk",
+      "min_level": 9,
+      "max_level": 18,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 15,
+      "form": 0,
+      "method": "walk",
+      "min_level": 12,
+      "max_level": 15,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 46,
+      "form": 0,
+      "method": "walk",
+      "min_level": 10,
+      "max_level": 17,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 48,
+      "form": 0,
+      "method": "walk",
+      "min_level": 10,
+      "max_level": 16,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 123,
+      "form": 0,
+      "method": "walk",
+      "min_level": 13,
+      "max_level": 14,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "national-park",
+      "species": 127,
+      "form": 0,
+      "method": "walk",
+      "min_level": 13,
+      "max_level": 14,
+      "chance": null,
+      "conditions": "bug contest",
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "olivine-city",
+      "species": 90,
+      "form": 0,
+      "method": "fish",
+      "min_level": 20,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "olivine-city",
+      "species": 170,
+      "form": 0,
+      "method": "fish",
+      "min_level": 20,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "olivine-city",
+      "species": 171,
+      "form": 0,
+      "method": "fish",
+      "min_level": 40,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    },
+    {
+      "area": "viridian-city",
+      "species": 129,
+      "form": 0,
+      "method": "fish",
+      "min_level": 10,
+      "max_level": 40,
+      "chance": null,
+      "conditions": null,
+      "versions": [
+        "gold",
+        "silver"
+      ],
+      "alpha": false,
+      "verified": true,
+      "supplement": true
+    }
+  ]
+}

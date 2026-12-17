@@ -164,6 +164,12 @@ public static class Requires
 /// <summary>O essencial de um golpe para análise de time: tipo, categoria (physical/special/status) e poder.</summary>
 public sealed record MoveBattleInfo(int Id, string Identifier, string Name, string Type, string? Class, int? Power);
 
+/// <summary>Tipos e status base de uma espécie e forma (posição no PokeAPI) no jogo: para os cartões de chefe.</summary>
+public sealed record BattleMon(int Species, int Form, string[] Types, BaseStats Stats);
+
+/// <summary>Tipos e status dos Pokémon e tipo, categoria e poder dos golpes (por identificador) de times de chefes.</summary>
+public sealed record BattleInfo(IReadOnlyList<BattleMon> Pokemon, IReadOnlyList<MoveBattleInfo> Moves);
+
 /// <summary>Uma marcação da coleção: a espécie (<paramref name="FormId"/> 0) ou uma forma da lista, normal ou shiny.</summary>
 public sealed record DexOwned(int SpeciesId, int FormId, bool Shiny);
 
