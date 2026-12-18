@@ -29,7 +29,9 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D43).
   `packaging/release-notes.md` e a lista automática do GitHub.
 - Rode `scripts/ci.sh` antes de commitar. Ele roda os testes dos scripts e o `build-dex.py`, o `check-guides.py`,
   typecheck, testes e build do frontend, os testes do worker (Python `unittest`), os testes do pokeldn
-  (`scripts/test-pokeldn.sh`, ~5 min) e o build e os testes do .NET.
+  (`scripts/test-pokeldn.sh`, ~5 min) e o build e os testes do .NET. Por padrão é rápido: cada parte guarda uma impressão
+  digital dos arquivos de que depende (`~/.cache/traderock/ci-stamps`) e é pulada se nada mudou desde a última vez que
+  passou; worker, pokeldn e .NET rodam em paralelo. `scripts/ci.sh --full` roda tudo (o CI do GitHub usa o `--full`).
 - **Dados e guias:** fatos do jogo podem ser pesquisados em qualquer site e escritos no nosso formato; texto corrido
   (guias, mitologia) é sempre escrito do zero, nunca copiado. Dado sem fonte conferida leva `"verified": false` e entra
   em `docs/superpowers/data-doubts.md`.
