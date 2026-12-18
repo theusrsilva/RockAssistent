@@ -101,10 +101,19 @@
       "bosses_before": []
     },
     {
+      "id": "sandy-cave",
+      "name": "Sandy Cave",
+      "kind": "dungeon",
+      "order": 11,
+      "map_node": "sandy-cave",
+      "poke_api_location_id": 1048,
+      "bosses_before": []
+    },
+    {
       "id": "berry-fields",
       "name": "Berry Fields",
       "kind": "route",
-      "order": 11,
+      "order": 12,
       "map_node": "berry-fields",
       "poke_api_location_id": 728,
       "bosses_before": []
@@ -113,7 +122,7 @@
       "id": "verdant-cavern",
       "name": "Verdant Cavern",
       "kind": "dungeon",
-      "order": 12,
+      "order": 13,
       "map_node": "verdant-cavern",
       "poke_api_location_id": 1043,
       "bosses_before": []
@@ -122,7 +131,7 @@
       "id": "route-3",
       "name": "Route 3",
       "kind": "route",
-      "order": 13,
+      "order": 14,
       "map_node": "route-3",
       "poke_api_location_id": 712,
       "bosses_before": [
@@ -134,7 +143,7 @@
       "id": "kalae-bay",
       "name": "Kala'e Bay",
       "kind": "sea",
-      "order": 14,
+      "order": 15,
       "map_node": "kalae-bay",
       "poke_api_location_id": 714,
       "bosses_before": []
@@ -143,7 +152,7 @@
       "id": "melemele-meadow",
       "name": "Melemele Meadow",
       "kind": "route",
-      "order": 15,
+      "order": 16,
       "map_node": "melemele-meadow",
       "poke_api_location_id": 726,
       "bosses_before": []
@@ -152,7 +161,7 @@
       "id": "seaward-cave",
       "name": "Seaward Cave",
       "kind": "dungeon",
-      "order": 16,
+      "order": 17,
       "map_node": "seaward-cave",
       "poke_api_location_id": 727,
       "bosses_before": []
@@ -161,7 +170,7 @@
       "id": "ten-carat-hill",
       "name": "Ten Carat Hill",
       "kind": "dungeon",
-      "order": 17,
+      "order": 18,
       "map_node": "ten-carat-hill",
       "poke_api_location_id": 723,
       "bosses_before": [
@@ -175,7 +184,7 @@
       "id": "alola-photo-club",
       "name": "Alola Photo Club",
       "kind": "building",
-      "order": 18,
+      "order": 19,
       "map_node": "hauoli-city",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -184,7 +193,7 @@
       "id": "heahea-beach",
       "name": "Heahea Beach",
       "kind": "route",
-      "order": 19,
+      "order": 20,
       "map_node": "heahea-beach",
       "poke_api_location_id": 1047,
       "bosses_before": []
@@ -193,7 +202,7 @@
       "id": "heahea-city",
       "name": "Heahea City",
       "kind": "city",
-      "order": 20,
+      "order": 21,
       "map_node": "heahea-city",
       "poke_api_location_id": 741,
       "bosses_before": []
@@ -202,7 +211,7 @@
       "id": "route-4",
       "name": "Route 4",
       "kind": "route",
-      "order": 21,
+      "order": 22,
       "map_node": "route-4",
       "poke_api_location_id": 731,
       "bosses_before": [
@@ -214,7 +223,7 @@
       "id": "pikachu-valley",
       "name": "Pikachu Valley",
       "kind": "route",
-      "order": 22,
+      "order": 23,
       "map_node": "pikachu-valley",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -223,7 +232,7 @@
       "id": "paniola-town",
       "name": "Paniola Town",
       "kind": "city",
-      "order": 23,
+      "order": 24,
       "map_node": "paniola-town",
       "poke_api_location_id": 740,
       "bosses_before": []
@@ -232,7 +241,7 @@
       "id": "paniola-ranch",
       "name": "Paniola Ranch",
       "kind": "route",
-      "order": 24,
+      "order": 25,
       "map_node": "paniola-ranch",
       "poke_api_location_id": 745,
       "bosses_before": [
@@ -243,7 +252,7 @@
       "id": "route-5",
       "name": "Route 5",
       "kind": "route",
-      "order": 25,
+      "order": 26,
       "map_node": "route-5",
       "poke_api_location_id": 732,
       "bosses_before": [
@@ -254,7 +263,7 @@
       "id": "brooklet-hill",
       "name": "Brooklet Hill",
       "kind": "route",
-      "order": 26,
+      "order": 27,
       "map_node": "brooklet-hill",
       "poke_api_location_id": 748,
       "bosses_before": []
@@ -263,7 +272,7 @@
       "id": "route-6",
       "name": "Route 6",
       "kind": "route",
-      "order": 27,
+      "order": 28,
       "map_node": "route-6",
       "poke_api_location_id": 733,
       "bosses_before": [
@@ -276,7 +285,7 @@
       "id": "royal-avenue",
       "name": "Royal Avenue",
       "kind": "city",
-      "order": 28,
+      "order": 29,
       "map_node": "royal-avenue",
       "poke_api_location_id": 743,
       "bosses_before": []
@@ -285,7 +294,7 @@
       "id": "battle-royal-dome",
       "name": "Battle Royal Dome",
       "kind": "building",
-      "order": 29,
+      "order": 30,
       "map_node": "royal-avenue",
       "poke_api_location_id": 754,
       "bosses_before": []
@@ -294,7 +303,7 @@
       "id": "route-7",
       "name": "Route 7",
       "kind": "route",
-      "order": 30,
+      "order": 31,
       "map_node": "route-7",
       "poke_api_location_id": 734,
       "bosses_before": [
@@ -305,7 +314,7 @@
       "id": "wela-volcano-park",
       "name": "Wela Volcano Park",
       "kind": "route",
-      "order": 31,
+      "order": 32,
       "map_node": "wela-volcano-park",
       "poke_api_location_id": 746,
       "bosses_before": []
@@ -314,7 +323,7 @@
       "id": "dividing-peak-tunnel",
       "name": "Dividing Peak Tunnel",
       "kind": "dungeon",
-      "order": 32,
+      "order": 33,
       "map_node": "dividing-peak-tunnel",
       "poke_api_location_id": 1046,
       "bosses_before": [
@@ -325,7 +334,7 @@
       "id": "route-8",
       "name": "Route 8",
       "kind": "route",
-      "order": 33,
+      "order": 34,
       "map_node": "route-8",
       "poke_api_location_id": 735,
       "bosses_before": []
@@ -334,7 +343,7 @@
       "id": "lush-jungle",
       "name": "Lush Jungle",
       "kind": "route",
-      "order": 34,
+      "order": 35,
       "map_node": "lush-jungle",
       "poke_api_location_id": 750,
       "bosses_before": []
@@ -343,7 +352,7 @@
       "id": "dimensional-research-lab",
       "name": "Dimensional Research Lab",
       "kind": "building",
-      "order": 35,
+      "order": 36,
       "map_node": "heahea-city",
       "poke_api_location_id": null,
       "bosses_before": [
@@ -354,7 +363,7 @@
       "id": "diglett-tunnel",
       "name": "Diglett's Tunnel",
       "kind": "dungeon",
-      "order": 36,
+      "order": 37,
       "map_node": "diglett-tunnel",
       "poke_api_location_id": 753,
       "bosses_before": []
@@ -363,7 +372,7 @@
       "id": "route-9",
       "name": "Route 9",
       "kind": "route",
-      "order": 37,
+      "order": 38,
       "map_node": "route-9",
       "poke_api_location_id": 736,
       "bosses_before": []
@@ -372,7 +381,7 @@
       "id": "memorial-hill",
       "name": "Memorial Hill",
       "kind": "route",
-      "order": 38,
+      "order": 39,
       "map_node": "memorial-hill",
       "poke_api_location_id": 744,
       "bosses_before": []
@@ -381,7 +390,7 @@
       "id": "akala-outskirts",
       "name": "Akala Outskirts",
       "kind": "route",
-      "order": 39,
+      "order": 40,
       "map_node": "akala-outskirts",
       "poke_api_location_id": 752,
       "bosses_before": [
@@ -392,7 +401,7 @@
       "id": "konikoni-city",
       "name": "Konikoni City",
       "kind": "city",
-      "order": 40,
+      "order": 41,
       "map_node": "konikoni-city",
       "poke_api_location_id": 742,
       "bosses_before": []
@@ -401,7 +410,7 @@
       "id": "ruins-of-life",
       "name": "Ruins of Life",
       "kind": "dungeon",
-      "order": 41,
+      "order": 42,
       "map_node": "ruins-of-life",
       "poke_api_location_id": 751,
       "bosses_before": []
@@ -410,7 +419,7 @@
       "id": "hano-grand-resort",
       "name": "Hano Grand Resort",
       "kind": "building",
-      "order": 42,
+      "order": 43,
       "map_node": "hano-grand-resort",
       "poke_api_location_id": 737,
       "bosses_before": [
@@ -421,7 +430,7 @@
       "id": "hano-beach",
       "name": "Hano Beach",
       "kind": "route",
-      "order": 43,
+      "order": 44,
       "map_node": "hano-beach",
       "poke_api_location_id": 738,
       "bosses_before": []
@@ -430,7 +439,7 @@
       "id": "aether-paradise",
       "name": "Aether Paradise",
       "kind": "building",
-      "order": 44,
+      "order": 45,
       "map_node": "aether-paradise",
       "poke_api_location_id": 796,
       "bosses_before": []
@@ -439,7 +448,7 @@
       "id": "malie-city",
       "name": "Malie City",
       "kind": "city",
-      "order": 45,
+      "order": 46,
       "map_node": "malie-city",
       "poke_api_location_id": 1045,
       "bosses_before": []
@@ -448,7 +457,7 @@
       "id": "malie-garden",
       "name": "Malie Garden",
       "kind": "route",
-      "order": 46,
+      "order": 47,
       "map_node": "malie-garden",
       "poke_api_location_id": 769,
       "bosses_before": [
@@ -459,7 +468,7 @@
       "id": "malie-library",
       "name": "Malie Library",
       "kind": "building",
-      "order": 47,
+      "order": 48,
       "map_node": "malie-city",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -468,7 +477,7 @@
       "id": "malie-outer-cape",
       "name": "Malie City Outer Cape",
       "kind": "route",
-      "order": 48,
+      "order": 49,
       "map_node": "malie-outer-cape",
       "poke_api_location_id": 798,
       "bosses_before": []
@@ -477,7 +486,7 @@
       "id": "kantonian-gym",
       "name": "Kantonian Gym",
       "kind": "building",
-      "order": 49,
+      "order": 50,
       "map_node": "malie-city",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -486,7 +495,7 @@
       "id": "route-10",
       "name": "Route 10",
       "kind": "route",
-      "order": 50,
+      "order": 51,
       "map_node": "route-10",
       "poke_api_location_id": 755,
       "bosses_before": []
@@ -495,7 +504,7 @@
       "id": "mount-hokulani",
       "name": "Mount Hokulani",
       "kind": "route",
-      "order": 51,
+      "order": 52,
       "map_node": "mount-hokulani",
       "poke_api_location_id": 770,
       "bosses_before": []
@@ -504,7 +513,7 @@
       "id": "hokulani-observatory",
       "name": "Hokulani Observatory",
       "kind": "building",
-      "order": 52,
+      "order": 53,
       "map_node": "mount-hokulani",
       "poke_api_location_id": 778,
       "bosses_before": []
@@ -513,7 +522,7 @@
       "id": "route-11",
       "name": "Route 11",
       "kind": "route",
-      "order": 53,
+      "order": 54,
       "map_node": "route-11",
       "poke_api_location_id": 756,
       "bosses_before": [
@@ -525,7 +534,7 @@
       "id": "route-12",
       "name": "Route 12",
       "kind": "route",
-      "order": 54,
+      "order": 55,
       "map_node": "route-12",
       "poke_api_location_id": 763,
       "bosses_before": []
@@ -534,7 +543,7 @@
       "id": "blush-mountain",
       "name": "Blush Mountain",
       "kind": "route",
-      "order": 55,
+      "order": 56,
       "map_node": "blush-mountain",
       "poke_api_location_id": 771,
       "bosses_before": []
@@ -543,7 +552,7 @@
       "id": "geothermal-power-plant",
       "name": "Geothermal Power Plant",
       "kind": "building",
-      "order": 56,
+      "order": 57,
       "map_node": "blush-mountain",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -552,7 +561,7 @@
       "id": "ulaula-beach",
       "name": "Ula'ula Beach",
       "kind": "route",
-      "order": 57,
+      "order": 58,
       "map_node": "ulaula-beach",
       "poke_api_location_id": 1049,
       "bosses_before": []
@@ -561,7 +570,7 @@
       "id": "route-13",
       "name": "Route 13",
       "kind": "route",
-      "order": 58,
+      "order": 59,
       "map_node": "route-13",
       "poke_api_location_id": 758,
       "bosses_before": []
@@ -570,7 +579,7 @@
       "id": "tapu-village",
       "name": "Tapu Village",
       "kind": "city",
-      "order": 59,
+      "order": 60,
       "map_node": "tapu-village",
       "poke_api_location_id": 759,
       "bosses_before": []
@@ -579,7 +588,7 @@
       "id": "route-14",
       "name": "Route 14",
       "kind": "route",
-      "order": 60,
+      "order": 61,
       "map_node": "route-14",
       "poke_api_location_id": 765,
       "bosses_before": []
@@ -588,7 +597,7 @@
       "id": "route-15",
       "name": "Route 15",
       "kind": "route",
-      "order": 61,
+      "order": 62,
       "map_node": "route-15",
       "poke_api_location_id": 760,
       "bosses_before": []
@@ -597,7 +606,7 @@
       "id": "aether-house",
       "name": "Aether House",
       "kind": "building",
-      "order": 62,
+      "order": 63,
       "map_node": "route-15",
       "poke_api_location_id": null,
       "bosses_before": []
@@ -606,7 +615,7 @@
       "id": "abandoned-thrifty-megamart",
       "name": "Abandoned Thrifty Megamart",
       "kind": "building",
-      "order": 63,
+      "order": 64,
       "map_node": "route-14",
       "poke_api_location_id": 777,
       "bosses_before": []
@@ -615,7 +624,7 @@
       "id": "haina-desert",
       "name": "Haina Desert",
       "kind": "route",
-      "order": 64,
+      "order": 65,
       "map_node": "haina-desert",
       "poke_api_location_id": 764,
       "bosses_before": [
@@ -627,7 +636,7 @@
       "id": "ruins-of-abundance",
       "name": "Ruins of Abundance",
       "kind": "dungeon",
-      "order": 65,
+      "order": 66,
       "map_node": "ruins-of-abundance",
       "poke_api_location_id": 772,
       "bosses_before": []
@@ -636,18 +645,9 @@
       "id": "melemele-sea",
       "name": "Melemele Sea",
       "kind": "sea",
-      "order": 66,
+      "order": 67,
       "map_node": "melemele-sea",
       "poke_api_location_id": 715,
-      "bosses_before": []
-    },
-    {
-      "id": "sandy-cave",
-      "name": "Sandy Cave",
-      "kind": "dungeon",
-      "order": 67,
-      "map_node": "sandy-cave",
-      "poke_api_location_id": 1048,
       "bosses_before": []
     },
     {
