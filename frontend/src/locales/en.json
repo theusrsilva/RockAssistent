@@ -2707,7 +2707,9 @@
         "species": "Species (to record an evolution)",
         "moves": "Current moves",
         "movesHelp": "Pick up to 4 among the moves it already learned by level.",
-        "save": "Save"
+        "save": "Save",
+        "area": "Encounter area",
+        "areaHelp": "Change it if you logged the encounter in the wrong place. An area that already has an encounter does not take another."
       },
       "expand": "Expand",
       "collapse": "Collapse"
@@ -2825,6 +2827,13 @@
       "trainers": "Trainers in the area ({{count}})",
       "optional": "Optional fights ({{count}})",
       "optionalHelp": "These fights don't change the level cap: rematches, extra fights and post-game."
+    },
+    "undo": {
+      "action": "Undo entry",
+      "title": "Undo the entry for {{name}} at {{area}}?",
+      "text": "The entry leaves the run, along with its level, nickname and moves, and the area is free for a new encounter. Your current step does not change.",
+      "confirm": "Undo",
+      "done": "Entry undone."
     }
   },
   "hunt": {

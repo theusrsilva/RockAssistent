@@ -10,6 +10,7 @@ import type { Option } from '../../lib/types'
 import { BattleTeam, useBattleInfo } from './BattleTeam'
 import { areaUsed, formSprite, nuzlockeErrorMessage, type MonInfo, type MonStatus, type RunView, type SpeciesEncounterOption } from './nuzlocke'
 import { monName, type Mutate } from './parts'
+import { UndoEncounterDialog } from './UndoEncounter'
 
 type CatchStatus = Exclude<MonStatus, 'dead'>
 const CATCH_STATUSES: CatchStatus[] = ['party', 'box', 'failed', 'missed']
@@ -42,6 +43,7 @@ export default function AreaCard({
   const [catching, setCatching] = useState<{ species: number | null; form?: number; formId?: number | null; level: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [confirmNone, setConfirmNone] = useState(false)
+  const [undoing, setUndoing] = useState<MonInfo | null>(null)
   const area = view.currentArea
   const lostHere = area ? view.lost.filter((m) => m.areaId === area.id) : []
   const runId = view.run.id
@@ -114,6 +116,19 @@ export default function AreaCard({
             <span key={m.id} className="flex items-center gap-1 rounded-full bg-surface2 py-0.5 pr-2.5 pl-1">
               <img src={formSprite(m)} alt="" className={`pixelated h-7 w-7 ${m.status === 'dead' ? 'grayscale' : ''}`} loading="lazy" />
               <span className="font-semibold">{monName(m, names)}</span>
+              {!readOnly && (
+                <button
+                  type="button"
+                  title={t('nuzlocke.undo.action')}
+                  aria-label={`${t('nuzlocke.undo.action')}: ${monName(m, names)}`}
+                  onClick={() => setUndoing(m)}
+                  className="touch-hit -mr-1 ml-0.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink"
+                >
+                  <span aria-hidden className="icon text-[16px]">
+                    undo
+                  </span>
+                </button>
+              )}
             </span>
           ))}
         </div>
@@ -189,6 +204,11 @@ export default function AreaCard({
                   <span className="font-semibold">{m.species > 0 ? monName(m, names) : t('nuzlocke.area.noEncounter')}</span>{' '}
                   <span className="text-muted">· {t(`nuzlocke.area.form.statuses.${m.status}`)}</span>
                 </span>
+                {!readOnly && (
+                  <Button className="touch-hit" size="sm" variant="ghost" icon="undo" onClick={() => setUndoing(m)}>
+                    {t('nuzlocke.undo.action')}
+                  </Button>
+                )}
                 {!readOnly && m.species > 0 && (
                   <span className="flex items-center gap-1">
                     <span className="text-[12px] text-muted">{t('nuzlocke.area.caughtAfterAll')}:</span>
@@ -213,6 +233,7 @@ export default function AreaCard({
       )}
       {children}
 
+      {undoing && <UndoEncounterDialog view={view} mon={undoing} names={names} mutate={mutate} onClose={() => setUndoing(null)} />}
       {confirmNone && (
         <Modal
           title={t('nuzlocke.area.noEncounterConfirm')}
