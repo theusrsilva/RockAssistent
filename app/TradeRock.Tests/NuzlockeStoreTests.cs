@@ -109,6 +109,34 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
     }
 
     [Fact]
+    public async Task Registro_desfeito_libera_a_area_e_troca_de_area_confere_a_clausula()
+    {
+        var view = await NewFrlg();
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-1", 16, 0, "Pidge", 3, NuzlockeStatus.Box), Ct);
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-22", 19, 0, "Rat", 3, NuzlockeStatus.Box), Ct);
+        var pidgey = view.Box.Single(m => m.Species == 16);
+        var rattata = view.Box.Single(m => m.Species == 19);
+
+        // Trocar para uma área já usada recusa; para uma livre, passa e libera a antiga.
+        Assert.Equal("area_already_used", await Fails(() => _store.UpdateMonAsync(view.Run.Id, pidgey.Id,
+            new MonChanges(null, null, null, null, null, AreaId: "route-22"), Ct)));
+        Assert.Equal("unknown_area", await Fails(() => _store.UpdateMonAsync(view.Run.Id, pidgey.Id,
+            new MonChanges(null, null, null, null, null, AreaId: "nao-existe"), Ct)));
+        view = await _store.UpdateMonAsync(view.Run.Id, pidgey.Id, new MonChanges(null, null, null, null, null, AreaId: "viridian-forest"), Ct);
+        Assert.Equal("viridian-forest", view.Box.Single(m => m.Id == pidgey.Id).AreaId);
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-1", 21, 0, "Spear", 3, NuzlockeStatus.Box), Ct);
+
+        // Desfazer: o Rattata sai, a Route 22 volta a aceitar um encontro e fica o evento.
+        view = await _store.UndoEncounterAsync(view.Run.Id, rattata.Id, Ct);
+        Assert.DoesNotContain(view.Box, m => m.Id == rattata.Id);
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-22", 56, 0, "Mank", 3, NuzlockeStatus.Box), Ct);
+        Assert.Contains(view.Box, m => m.Species == 56);
+        await using (var db = await _db.CreateDbContextAsync(Ct))
+            Assert.Single(db.NuzlockeEvents.Where(e => e.RunId == view.Run.Id && e.Kind == NuzlockeEvents.EncounterUndone));
+        Assert.Equal("mon_not_found", await Fails(() => _store.UndoEncounterAsync(view.Run.Id, rattata.Id, Ct)));
+    }
+
+    [Fact]
     public async Task Inicial_dado_numa_rota_nao_gasta_a_area()
     {
         // Emerald: o Torchic é da Route 101, e o primeiro selvagem dela ainda vale.
