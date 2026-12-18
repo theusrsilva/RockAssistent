@@ -10,6 +10,7 @@ import type { Option } from '../../lib/types'
 import { TypeBadge } from '../dex/TypeBadge'
 import { conditionParts, defaultMoves, evolveHow, evolveOptions, formSprite, type EvolveHow, nuzlockeErrorMessage, overCap, type EvolveOption, type LearnsetMove, type MonInfo, type MonLearnset, type RunView } from './nuzlocke'
 import { CardTitle, monName, type Mutate } from './parts'
+import { UndoEncounterDialog } from './UndoEncounter'
 
 /**
  * Learnset do Pokémon da run. O caminho leva espécie e nível só para buscar de novo quando eles mudam (o servidor
@@ -172,7 +173,7 @@ export default function TeamCard({
       </details>
 
       {dying && <DeathDialog mon={dying} names={names} onClose={() => setDying(null)} onConfirm={(cause) => update(dying, { status: 'dead', deathCause: cause })} />}
-      {editing && <EditDialog runId={view.run.id} mon={editing} names={names} speciesOptions={speciesOptions} mutate={mutate} onClose={() => setEditing(null)} />}
+      {editing && <EditDialog view={view} mon={editing} names={names} speciesOptions={speciesOptions} mutate={mutate} onClose={() => setEditing(null)} />}
     </Card>
   )
 }
@@ -470,14 +471,14 @@ function DeathDialog({ mon, names, onClose, onConfirm }: { mon: MonInfo; names: 
 
 /** Editar: apelido, nível, espécie (evolução) e os golpes atuais (até 4 dos aprendidos por nível). */
 function EditDialog({
-  runId,
+  view,
   mon,
   names,
   speciesOptions,
   mutate,
   onClose,
 }: {
-  runId: string
+  view: RunView
   mon: MonInfo
   names: Map<number, string>
   speciesOptions: Option[]
@@ -490,9 +491,19 @@ function EditDialog({
   const [level, setLevel] = useState(String(mon.level))
   const [species, setSpecies] = useState<number | null>(mon.species)
   const [moves, setMoves] = useState<string[] | null>(mon.moves.length > 0 ? mon.moves : null)
+  const runId = view.run.id
+  const [areaId, setAreaId] = useState(mon.areaId)
+  const [undoing, setUndoing] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const learnset = useLearnset(runId, mon, true)
+  const areaOptions = useMemo(() => {
+    const areas = view.steps.filter((s) => s.kind === 'area').map((s, i) => ({ value: i, text: s.name, id: s.refId }))
+    // Área que saiu da lista de etapas (dados mudaram): continua escolhível para não sumir.
+    if (!areas.some((a) => a.id === mon.areaId)) areas.unshift({ value: -1, text: mon.areaId, id: mon.areaId })
+    return areas
+  }, [view.steps, mon.areaId])
+  const areaValue = areaOptions.find((a) => a.id === areaId)?.value ?? null
   const known = useMemo(() => {
     const seen = new Map<string, LearnsetMove>()
     for (const k of learnset.data?.known ?? []) seen.set(k.move, k)
@@ -510,6 +521,7 @@ function EditDialog({
     try {
       const body: Record<string, unknown> = { nickname: nickname.trim(), level: Number(level) || mon.level }
       if (moves) body.moves = moves
+      if (areaId !== mon.areaId) body.areaId = areaId
       if (species && species !== mon.species) {
         body.species = species
         body.form = 0
@@ -529,6 +541,9 @@ function EditDialog({
       title={t('nuzlocke.team.editDialog.title', { name: monName(mon, names) })}
       actions={
         <>
+          <Button variant="ghost" icon="undo" className="mr-auto" onClick={() => setUndoing(true)}>
+            {t('nuzlocke.undo.action')}
+          </Button>
           <Button variant="secondary" onClick={onClose}>
             {t('common.cancel')}
           </Button>
@@ -549,6 +564,16 @@ function EditDialog({
         </div>
         <Field label={t('nuzlocke.team.editDialog.species')}>
           <SearchSelect options={options} value={species} onChange={setSpecies} renderIcon={(v) => <img src={spriteUrl(v)} alt="" className="pixelated h-8 w-8" loading="lazy" />} />
+        </Field>
+        <Field label={t('nuzlocke.team.editDialog.area')} help={t('nuzlocke.team.editDialog.areaHelp')}>
+          <SearchSelect
+            options={areaOptions}
+            value={areaValue}
+            onChange={(v) => {
+              const a = areaOptions.find((o) => o.value === v)
+              if (a) setAreaId(a.id)
+            }}
+          />
         </Field>
         <div className="flex flex-col gap-1.5 text-sm">
           <span className="font-bold">{t('nuzlocke.team.editDialog.moves')}</span>
@@ -583,6 +608,7 @@ function EditDialog({
           </Callout>
         )}
       </div>
+      {undoing && <UndoEncounterDialog view={view} mon={mon} names={names} mutate={mutate} onClose={() => setUndoing(false)} onDone={onClose} />}
     </Modal>
   )
 }

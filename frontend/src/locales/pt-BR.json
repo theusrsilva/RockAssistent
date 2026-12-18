@@ -2707,7 +2707,9 @@
         "species": "Espécie (para registrar a evolução)",
         "moves": "Golpes atuais",
         "movesHelp": "Escolha até 4 entre os golpes que ele já aprendeu por nível.",
-        "save": "Salvar"
+        "save": "Salvar",
+        "area": "Área do encontro",
+        "areaHelp": "Mude se registrou o encontro no lugar errado. Uma área que já tem encontro não aceita outro."
       },
       "expand": "Abrir",
       "collapse": "Fechar"
@@ -2825,6 +2827,13 @@
       "trainers": "Treinadores da área ({{count}})",
       "optional": "Lutas opcionais ({{count}})",
       "optionalHelp": "Estas lutas não mudam o level cap: revanches, lutas extras e pós-jogo."
+    },
+    "undo": {
+      "action": "Desfazer registro",
+      "title": "Desfazer o registro de {{name}} em {{area}}?",
+      "text": "O registro sai da run, com nível, apelido e golpes, e a área volta a ficar livre para um novo encontro. A etapa em que você está não muda.",
+      "confirm": "Desfazer",
+      "done": "Registro desfeito."
     }
   },
   "hunt": {

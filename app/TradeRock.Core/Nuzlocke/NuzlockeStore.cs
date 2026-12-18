@@ -40,6 +40,7 @@ public static class NuzlockeEvents
     public const string AreaChanged = "area_changed";
     public const string Encounter = "encounter";
     public const string MonUpdated = "mon_updated";
+    public const string EncounterUndone = "encounter_undone";
     public const string BossDefeated = "boss_defeated";
     public const string BossUndone = "boss_undone";
     public const string StepChanged = "step_changed";
@@ -64,9 +65,12 @@ public sealed record RunChanges(string? Name, string? Status, NuzlockeRules? Rul
 /// <summary>Encontro registrado. <see cref="Species"/> 0 = sem encontro (só com <c>missed</c>/<c>failed</c>).</summary>
 public sealed record NewEncounter(string AreaId, int Species, int Form, string? Nickname, int Level, string Status, bool Shiny = false);
 
-/// <summary>Campos nulos ficam como estão. Texto vazio apaga o apelido ou a causa da morte. Espécie/forma = evolução.</summary>
+/// <summary>
+/// Campos nulos ficam como estão. Texto vazio apaga o apelido ou a causa da morte. Espécie/forma = evolução.
+/// <see cref="AreaId"/>: passa o registro para outra área (área já usada por outro recusa, como numa captura).
+/// </summary>
 public sealed record MonChanges(string? Status, int? Level, string? Nickname, string? DeathCause, IReadOnlyList<string>? Moves,
-    int? Species = null, int? Form = null);
+    int? Species = null, int? Form = null, string? AreaId = null);
 
 /// <summary>Golpe por nível: identificador do PokeAPI, nome em inglês, tipo e nível (0 = ao evoluir).</summary>
 public sealed record LearnsetMove(string Move, string Name, string Type, int Level);
@@ -451,6 +455,17 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         }
         if (changes.Moves is { } moves)
             mon.MovesJson = JsonSerializer.Serialize(Moves(moves), RunProgress.Json);
+        if (changes.AreaId is { } areaId && areaId != mon.AreaId)
+        {
+            var area = Area(run, areaId);
+            var others = await db.NuzlockeMons.Where(m => m.RunId == run.Id && m.Id != mon.Id).ToListAsync(ct);
+            // Escolhida pela pessoa, a área passa a contar mesmo para o inicial que a run pôs sozinha.
+            mon.IsStarter = false;
+            if (rules.FirstEncounterOnly && UsesArea(mon, area) && !(rules.ShinyClause && mon.Shiny)
+                && others.Any(m => m.AreaId == area.Id && UsesArea(m, area)))
+                throw new NuzlockeException("area_already_used");
+            mon.AreaId = area.Id;
+        }
         var becameCaught = false;
         if (changes.Status is { } status && status != mon.Status)
         {
@@ -476,6 +491,25 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         AddEvent(db, run, NuzlockeEvents.MonUpdated, new
         {
             monId = mon.Id, changes.Status, changes.Level, changes.Nickname, changes.DeathCause, changes.Moves, changes.Species, changes.Form,
+            changes.AreaId,
+        });
+        await db.SaveChangesAsync(ct);
+        return await ViewAsync(db, run, ct);
+    }
+
+    /// <summary>
+    /// Desfaz um registro (captura, fuga ou "sem encontro"): o Pokémon sai da run com golpes, nível e apelido, e a área
+    /// volta a ficar livre. A etapa aberta não muda. Fica o evento <c>encounter_undone</c>.
+    /// </summary>
+    public async Task<RunView> UndoEncounterAsync(Guid id, Guid monId, CancellationToken ct)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var run = await FindActive(db, id, ct);
+        var mon = await FindMon(db, run, monId, ct);
+        db.NuzlockeMons.Remove(mon);
+        AddEvent(db, run, NuzlockeEvents.EncounterUndone, new
+        {
+            monId = mon.Id, areaId = mon.AreaId, species = mon.Species, form = mon.Form, status = mon.Status,
         });
         await db.SaveChangesAsync(ct);
         return await ViewAsync(db, run, ct);

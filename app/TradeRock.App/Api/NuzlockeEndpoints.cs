@@ -15,7 +15,7 @@ public static class NuzlockeEndpoints
     public sealed record StepDto(string StepId);
     public sealed record EncounterDto(string AreaId, int Species, int Form, string? Nickname, int Level, string Status, bool Shiny);
     public sealed record MonDto(string? Status, int? Level, string? Nickname, string? DeathCause, IReadOnlyList<string>? Moves,
-        int? Species, int? Form);
+        int? Species, int? Form, string? AreaId = null);
     public sealed record FinishDto(string Status);
 
     public static void MapNuzlocke(this IEndpointRouteBuilder api)
@@ -37,7 +37,9 @@ public static class NuzlockeEndpoints
                 new NewEncounter(body.AreaId, body.Species, body.Form, body.Nickname, body.Level, body.Status, body.Shiny), ct)));
         runs.MapPut("/{id:guid}/mon/{monId:guid}", (Guid id, Guid monId, MonDto body, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.UpdateMonAsync(id, monId,
-                new MonChanges(body.Status, body.Level, body.Nickname, body.DeathCause, body.Moves, body.Species, body.Form), ct)));
+                new MonChanges(body.Status, body.Level, body.Nickname, body.DeathCause, body.Moves, body.Species, body.Form, body.AreaId), ct)));
+        runs.MapDelete("/{id:guid}/mon/{monId:guid}", (Guid id, Guid monId, NuzlockeStore store, CancellationToken ct) =>
+            Run(() => store.UndoEncounterAsync(id, monId, ct)));
         runs.MapGet("/{id:guid}/mon/{monId:guid}/learnset", (Guid id, Guid monId, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.LearnsetAsync(id, monId, ct)));
         runs.MapPost("/{id:guid}/boss/{bossId}/defeated", (Guid id, string bossId, NuzlockeStore store, CancellationToken ct) =>
