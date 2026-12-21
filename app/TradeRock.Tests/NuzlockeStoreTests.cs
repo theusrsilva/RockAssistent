@@ -158,6 +158,25 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
     }
 
     [Fact]
+    public async Task Run_terminada_pode_ser_reaberta()
+    {
+        var view = await NewFrlg();
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-1", 16, 0, "Pidge", 3, NuzlockeStatus.Party), Ct);
+        view = await _store.FinishAsync(view.Run.Id, "wipe", Ct);
+        Assert.Equal("run_finished", await Fails(() => _store.EncounterAsync(view.Run.Id,
+            new NewEncounter("route-22", 19, 0, "Rat", 3, NuzlockeStatus.Box), Ct)));
+
+        view = await _store.ReopenAsync(view.Run.Id, Ct);
+        Assert.Equal("active", view.Run.Status);
+        Assert.Null(view.Run.EndedAt);
+        Assert.Single(view.Party);
+        view = await _store.EncounterAsync(view.Run.Id, new NewEncounter("route-22", 19, 0, "Rat", 3, NuzlockeStatus.Box), Ct);
+        Assert.Single(view.Box);
+        // Reabrir uma run em andamento não muda nada.
+        Assert.Equal("active", (await _store.ReopenAsync(view.Run.Id, Ct)).Run.Status);
+    }
+
+    [Fact]
     public async Task Inicial_dado_numa_rota_nao_gasta_a_area()
     {
         // Emerald: o Torchic é da Route 101, e o primeiro selvagem dela ainda vale.

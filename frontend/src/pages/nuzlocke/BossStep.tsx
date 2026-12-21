@@ -38,7 +38,7 @@ export default function BossStep({
             <span aria-hidden className="icon text-[17px]">
               swords
             </span>
-            {t('nuzlocke.steps.bossStep')}
+            {t(boss.cap === false ? 'nuzlocke.steps.storyStep' : 'nuzlocke.steps.bossStep')}
           </div>
           <h2 className="font-display text-xl font-bold">{boss.name}</h2>
           <div className="text-[12.5px] text-muted">{[boss.title, boss.location].filter(Boolean).join(' · ')}</div>

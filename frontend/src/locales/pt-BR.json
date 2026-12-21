@@ -2612,9 +2612,9 @@
       "confirmDelete": "Apagar esta run?",
       "confirmDeleteText": "A run, a equipe e o cemitério somem de vez.",
       "confirmChampion": "Terminar como campeão?",
-      "confirmChampionText": "Parabéns! A run fica guardada nas terminadas e não muda mais.",
+      "confirmChampionText": "Parabéns! A run fica guardada nas terminadas. Se foi engano, dá para reabrir depois.",
       "confirmWipe": "Terminar com wipe?",
-      "confirmWipeText": "A equipe toda caiu. A run fica guardada nas terminadas e não muda mais.",
+      "confirmWipeText": "A equipe toda caiu. A run fica guardada nas terminadas. Se foi engano, dá para reabrir depois.",
       "finishedOn": "Terminou em {{date}}",
       "pausedNote": "Run pausada. Dá para registrar tudo normalmente; continue quando quiser.",
       "notFound": "Não achamos esta run.",
@@ -2622,7 +2622,10 @@
         "run": "Run",
         "graveyard": "Cemitério",
         "stats": "Estatísticas"
-      }
+      },
+      "reopen": "Reabrir run",
+      "confirmReopen": "Reabrir esta run?",
+      "confirmReopenText": "A run volta a ficar em andamento, com a equipe, a caixa e o cemitério como estavam, e continua de onde parou."
     },
     "boss": {
       "cap": "Level cap",
@@ -2828,7 +2831,8 @@
       "available": "O que aparece aqui ({{count}})",
       "trainers": "Treinadores da área ({{count}})",
       "optional": "Lutas opcionais ({{count}})",
-      "optionalHelp": "Estas lutas não mudam o level cap: revanches, lutas extras e pós-jogo."
+      "optionalHelp": "Estas lutas não mudam o level cap: revanches, lutas extras e pós-jogo.",
+      "storyStep": "Luta da história"
     },
     "undo": {
       "action": "Desfazer registro",

@@ -16,7 +16,8 @@ import { monName, type Mutate } from './parts'
 import { StarterPicker, starterName, useStarters } from './StarterPicker'
 
 type Tab = 'run' | 'graveyard' | 'stats'
-type Confirm = 'champion' | 'wipe' | 'delete'
+type Confirm = 'champion' | 'wipe' | 'delete' | 'reopen'
+const confirmKey: Record<Confirm, string> = { champion: 'Champion', wipe: 'Wipe', delete: 'Delete', reopen: 'Reopen' }
 
 /** Tela da run: a faixa de etapas, a etapa aberta (área ou luta) e a equipe ao lado; abas de cemitério e estatísticas. */
 export default function RunPage() {
@@ -84,6 +85,10 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
       }
       return
     }
+    if (kind === 'reopen') {
+      await act(() => api.post<RunView>(`/api/nuzlocke/${run.id}/reopen`))
+      return
+    }
     await act(() => api.post<RunView>(`/api/nuzlocke/${run.id}/finish`, { status: kind }))
   }
 
@@ -113,6 +118,11 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
                   {t('nuzlocke.run.wipe')}
                 </Button>
               </>
+            )}
+            {run.endedAt && (
+              <Button variant="secondary" icon="replay" onClick={() => setConfirm('reopen')}>
+                {t('nuzlocke.run.reopen')}
+              </Button>
             )}
             <Button variant="ghost" icon="delete" onClick={() => setConfirm('delete')}>
               {t('nuzlocke.run.delete')}
@@ -225,19 +235,19 @@ function Run({ view, mutate }: { view: RunView; mutate: Mutate }) {
 
       {confirm && (
         <Modal
-          title={t(confirm === 'delete' ? 'nuzlocke.run.confirmDelete' : confirm === 'champion' ? 'nuzlocke.run.confirmChampion' : 'nuzlocke.run.confirmWipe')}
+          title={t(`nuzlocke.run.confirm${confirmKey[confirm]}`)}
           actions={
             <>
               <Button variant="secondary" onClick={() => setConfirm(null)}>
                 {t('common.cancel')}
               </Button>
-              <Button variant={confirm === 'champion' ? 'primary' : 'danger'} onClick={() => void confirmAction(confirm)}>
-                {t(confirm === 'delete' ? 'common.delete' : confirm === 'champion' ? 'nuzlocke.run.champion' : 'nuzlocke.run.wipe')}
+              <Button variant={confirm === 'champion' || confirm === 'reopen' ? 'primary' : 'danger'} onClick={() => void confirmAction(confirm)}>
+                {t(confirm === 'delete' ? 'common.delete' : `nuzlocke.run.${confirm}`)}
               </Button>
             </>
           }
         >
-          {t(confirm === 'delete' ? 'nuzlocke.run.confirmDeleteText' : confirm === 'champion' ? 'nuzlocke.run.confirmChampionText' : 'nuzlocke.run.confirmWipeText')}
+          {t(`nuzlocke.run.confirm${confirmKey[confirm]}Text`)}
         </Modal>
       )}
     </div>

@@ -45,6 +45,7 @@ public static class NuzlockeEvents
     public const string BossUndone = "boss_undone";
     public const string StepChanged = "step_changed";
     public const string RunFinished = "run_finished";
+    public const string RunReopened = "run_reopened";
 }
 
 /// <summary>
@@ -559,6 +560,24 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         run.EndedAt = time.GetUtcNow();
         AddEvent(db, run, NuzlockeEvents.RunFinished, new { status });
         await db.SaveChangesAsync(ct);
+        return await ViewAsync(db, run, ct);
+    }
+
+    /// <summary>
+    /// Reabre uma run terminada (wipe ou campeão por engano): volta a <c>active</c> e continua de onde parou. Run que não
+    /// terminou não muda.
+    /// </summary>
+    public async Task<RunView> ReopenAsync(Guid id, CancellationToken ct)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var run = await Find(db, id, ct);
+        if (run.EndedAt is not null)
+        {
+            AddEvent(db, run, NuzlockeEvents.RunReopened, new { previous = run.Status });
+            run.Status = "active";
+            run.EndedAt = null;
+            await db.SaveChangesAsync(ct);
+        }
         return await ViewAsync(db, run, ct);
     }
 
