@@ -48,6 +48,8 @@ public static class NuzlockeEndpoints
             Run(() => store.UndoBossAsync(id, bossId, ct)));
         runs.MapPost("/{id:guid}/finish", (Guid id, FinishDto body, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.FinishAsync(id, body.Status, ct)));
+        runs.MapPost("/{id:guid}/reopen", (Guid id, NuzlockeStore store, CancellationToken ct) =>
+            Run(() => store.ReopenAsync(id, ct)));
         runs.MapDelete("/{id:guid}", async (Guid id, NuzlockeStore store, CancellationToken ct) =>
         {
             try

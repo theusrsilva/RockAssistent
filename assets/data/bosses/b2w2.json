@@ -1577,7 +1577,8 @@
       "level_cap": 52,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "hugh-victory-road",

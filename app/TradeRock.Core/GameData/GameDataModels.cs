@@ -56,6 +56,8 @@ public sealed record ShinyStep(string Label, int Min, int? Max, double Odds, int
 /// Nulo ou ausente no JSON = um time só. Use <see cref="ForStarter"/> para o time de uma run.</para>
 /// <para><see cref="Optional"/>: luta que não dá o level cap (revanche, pós-jogo, luta extra). As outras seguem a divisão
 /// de lutas grandes do nuzlocketracker.org (D42).</para>
+/// <para><see cref="Cap"/>: se a luta dá o level cap do Nuzlocke. No JSON só aparece para mudar o padrão (o chefe principal da
+/// equipe do mal ganha <c>true</c>); o <c>GameDataStore</c> preenche o valor de cada luta com <see cref="GivesCap"/>.</para>
 /// <para><see cref="Sprite"/>: id do sprite do treinador em <c>trainer-sprites.json</c> (ex.: <c>nt/gs-falkner</c>); nulo nas
 /// lutas contra Pokémon (Totem, Titan, Nobre, Mega Rogue...) e em quem não tem sprite: a tela mostra o primeiro Pokémon (D43).</para>
 /// </remarks>
@@ -74,8 +76,23 @@ public sealed record BossBattle(
     IReadOnlyList<string>? Versions,
     IReadOnlyList<BossVariant>? Variants = null,
     bool Optional = false,
-    string? Sprite = null)
+    string? Sprite = null,
+    bool? Cap = null)
 {
+    /// <summary>Jogos sem ginásio (Arceus e Legends Z-A): toda luta não opcional dá o cap.</summary>
+    public static readonly IReadOnlySet<string> GamesWithoutGyms = new HashSet<string> { "pla", "za" };
+
+    /// <summary>Tipos que dão o cap por padrão: líderes (e trials, kahunas), rivais, Elite 4 e campeão.</summary>
+    public static readonly IReadOnlySet<string> CapKinds = new HashSet<string> { "gym", "rival", "elite", "champion" };
+
+    /// <summary>
+    /// Se a luta dá o level cap: opcional nunca; senão o <see cref="Cap"/> do JSON, se houver; senão pelo tipo
+    /// (<see cref="CapKinds"/>), com todas valendo nos jogos sem ginásio. Lutas de história e comandantes da equipe do mal
+    /// ficam na lista de etapas sem mexer no cap.
+    /// </summary>
+    public bool GivesCap(string gameKey) =>
+        !Optional && (Cap ?? (CapKinds.Contains(Kind) || GamesWithoutGyms.Contains(gameKey)));
+
     /// <summary>A variante do inicial dado (identificador do PokeAPI); nula sem inicial ou sem variante dele.</summary>
     public BossVariant? VariantFor(string? starter) =>
         starter is null ? null : Variants?.FirstOrDefault(v => v.Starter == starter);

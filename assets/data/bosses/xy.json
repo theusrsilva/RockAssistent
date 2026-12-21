@@ -381,7 +381,8 @@
       "level_cap": 25,
       "verified": true,
       "notes": "luta simples: dois Lucario, um de cada vez",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "serena-1",
@@ -1784,7 +1785,8 @@
       "level_cap": 49,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "aliana-2",
@@ -2075,7 +2077,8 @@
       "level_cap": 51,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "lysandre-3",
@@ -2145,7 +2148,8 @@
       "level_cap": 53,
       "verified": true,
       "notes": "o Gyarados megaevolui; o detonado dá Gyarados 51",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "sycamore-2",

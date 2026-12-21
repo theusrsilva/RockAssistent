@@ -2612,9 +2612,9 @@
       "confirmDelete": "Delete this run?",
       "confirmDeleteText": "The run, the team and the graveyard are gone for good.",
       "confirmChampion": "Finish as champion?",
-      "confirmChampionText": "Congratulations! The run is kept with the finished ones and won't change anymore.",
+      "confirmChampionText": "Congratulations! The run is kept with the finished ones. If it was a mistake, you can reopen it later.",
       "confirmWipe": "Finish with a wipe?",
-      "confirmWipeText": "The whole team fell. The run is kept with the finished ones and won't change anymore.",
+      "confirmWipeText": "The whole team fell. The run is kept with the finished ones. If it was a mistake, you can reopen it later.",
       "finishedOn": "Finished on {{date}}",
       "pausedNote": "Paused run. You can still record everything; resume whenever you want.",
       "notFound": "We couldn't find this run.",
@@ -2622,7 +2622,10 @@
         "run": "Run",
         "graveyard": "Graveyard",
         "stats": "Statistics"
-      }
+      },
+      "reopen": "Reopen run",
+      "confirmReopen": "Reopen this run?",
+      "confirmReopenText": "The run goes back to in progress, with the team, box and graveyard as they were, and picks up where it left off."
     },
     "boss": {
       "cap": "Level cap",
@@ -2633,7 +2636,9 @@
       "notVerified": "not verified",
       "level": "Lv. {{level}}",
       "undo": "Undo win",
-      "defeated": "Defeated"
+      "defeated": "Defeated",
+      "noCap": "No level cap",
+      "noCapHint": "Story battle: the level cap stays the one of the next big battle (gym, trial, rival, villain team boss, Elite Four or Champion)."
     },
     "area": {
       "noAreas": "We don't have the areas of this game yet.",
@@ -2826,7 +2831,8 @@
       "available": "What shows up here ({{count}})",
       "trainers": "Trainers in the area ({{count}})",
       "optional": "Optional fights ({{count}})",
-      "optionalHelp": "These fights don't change the level cap: rematches, extra fights and post-game."
+      "optionalHelp": "These fights don't change the level cap: rematches, extra fights and post-game.",
+      "storyStep": "Story fight"
     },
     "undo": {
       "action": "Undo entry",

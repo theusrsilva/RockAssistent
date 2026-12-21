@@ -717,7 +717,8 @@
       "notes": null,
       "versions": [
         "omega-ruby"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "archie-chimney",
@@ -777,7 +778,8 @@
       "notes": null,
       "versions": [
         "alpha-sapphire"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "flannery",
@@ -1809,7 +1811,8 @@
       "notes": "o último megaevolui",
       "versions": [
         "omega-ruby"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "archie-seafloor-cavern",
@@ -1883,7 +1886,8 @@
       "notes": "o último megaevolui",
       "versions": [
         "alpha-sapphire"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "wallace",

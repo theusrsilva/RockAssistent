@@ -1672,7 +1672,8 @@
       "level_cap": 43,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "saturn-2",
@@ -1919,7 +1920,8 @@
       "level_cap": 48,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "volkner",

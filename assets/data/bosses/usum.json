@@ -2103,7 +2103,8 @@
       "level_cap": 34,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "totem-mimikyu",
@@ -2257,7 +2258,8 @@
       "level_cap": 41,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "gladion-2",
@@ -2525,7 +2527,8 @@
       "level_cap": 45,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "dulse-3",
@@ -2674,7 +2677,8 @@
       "level_cap": 47,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "dulse-4",
@@ -2892,7 +2896,8 @@
       "level_cap": 60,
       "verified": true,
       "notes": "não capturável",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "mina-1",
@@ -5341,7 +5346,8 @@
       "level_cap": 66,
       "verified": true,
       "notes": "Episode RR",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "maxie-rr",
@@ -5427,7 +5433,8 @@
       "level_cap": 66,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "cyrus-rr-us",
@@ -5515,7 +5522,8 @@
       "notes": null,
       "versions": [
         "ultra-sun"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "cyrus-rr-um",
@@ -5603,7 +5611,8 @@
       "notes": null,
       "versions": [
         "ultra-moon"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "lysandre-rr-us",
@@ -5691,7 +5700,8 @@
       "notes": "Gyarados megaevolui",
       "versions": [
         "ultra-sun"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "lysandre-rr-um",
@@ -5779,7 +5789,8 @@
       "notes": "Gyarados megaevolui",
       "versions": [
         "ultra-moon"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "ghetsis-rr-us",
@@ -5867,7 +5878,8 @@
       "notes": null,
       "versions": [
         "ultra-sun"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "ghetsis-rr-um",
@@ -5955,7 +5967,8 @@
       "notes": null,
       "versions": [
         "ultra-moon"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "giovanni-rr-us",
@@ -6043,7 +6056,8 @@
       "notes": "Mewtwo megaevolui",
       "versions": [
         "ultra-sun"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "giovanni-rr-um",
@@ -6131,7 +6145,8 @@
       "notes": "Mewtwo megaevolui",
       "versions": [
         "ultra-moon"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "faba-2",

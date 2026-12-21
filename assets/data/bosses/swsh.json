@@ -3231,7 +3231,8 @@
       "level_cap": 53,
       "verified": true,
       "notes": "final da Champion Cup, 1ª luta; Drednaw usa Gigantamax",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "bea-cup",
@@ -3318,7 +3319,8 @@
       "notes": "final da Champion Cup, 2ª luta; Machamp usa Gigantamax",
       "versions": [
         "sword"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "allister-cup",
@@ -3405,7 +3407,8 @@
       "notes": "final da Champion Cup, 2ª luta; Gengar usa Gigantamax",
       "versions": [
         "shield"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "raihan-cup",
@@ -3491,7 +3494,8 @@
       "level_cap": 55,
       "verified": true,
       "notes": "final da Champion Cup, 3ª luta (dupla); Duraludon usa Gigantamax",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "rose",
@@ -3577,7 +3581,8 @@
       "level_cap": 57,
       "verified": true,
       "notes": "Copperajah usa Gigantamax",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "eternatus-1",
@@ -5912,7 +5917,8 @@
       "level_cap": 61,
       "verified": true,
       "notes": "Isle of Armor; com a DLC antes da Champion Cup, o time é mais fraco: Mienfoo 13, Shinx 13",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "klara-2",
@@ -6621,7 +6627,8 @@
       "level_cap": 70,
       "verified": true,
       "notes": "Crown Tundra",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "peony-rematch",
