@@ -491,7 +491,8 @@
       "notes": "golpes padrão do nível",
       "versions": [
         "ruby"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "matt-mt-chimney",
@@ -581,7 +582,8 @@
       "notes": "golpes padrão do nível",
       "versions": [
         "sapphire"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "flannery",
@@ -1386,7 +1388,8 @@
       "notes": "golpes padrão do nível",
       "versions": [
         "ruby"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "shelly-seafloor",
@@ -1467,7 +1470,8 @@
       "notes": "golpes padrão do nível",
       "versions": [
         "sapphire"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "wallace",
@@ -1639,7 +1643,8 @@
       "level_cap": 45,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "sidney",

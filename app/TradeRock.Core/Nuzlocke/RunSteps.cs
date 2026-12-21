@@ -103,7 +103,7 @@ public static class RunSteps
         var currentIndex = current is null ? -1 : slots.ToList().FindIndex(s => IdOf(s) == current);
         return slots.Select((s, i) => s.Area is { } a
                 ? new RunStep(IdOf(s), AreaKind, a.Id, a.Name, null, null, decided.Contains(a.Id) || (!s.HasEncounters && i < currentIndex))
-                : new RunStep(IdOf(s), BossKind, s.Boss!.Id, s.Boss.Name, s.Boss.Location, s.Boss.LevelCap, defeated.Contains(s.Boss.Id),
+                : new RunStep(IdOf(s), BossKind, s.Boss!.Id, s.Boss.Name, s.Boss.Location, s.Boss.Cap == false ? null : s.Boss.LevelCap, defeated.Contains(s.Boss.Id),
                     s.Boss.Sprite, s.Boss.Party.Count > 0 ? s.Boss.Party[0].Species : null))
             .ToList();
     }

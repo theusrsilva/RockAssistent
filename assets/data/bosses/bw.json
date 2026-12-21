@@ -218,7 +218,8 @@
       "level_cap": 7,
       "verified": true,
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "bianca-2",
@@ -864,7 +865,8 @@
       "level_cap": 13,
       "verified": true,
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "lenora",
@@ -1564,7 +1566,8 @@
       "level_cap": 22,
       "verified": true,
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "elesa",
@@ -2278,7 +2281,8 @@
       "level_cap": 28,
       "verified": true,
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "skyla",
@@ -3694,7 +3698,8 @@
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
       "versions": [
         "black"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "n-castle-white",
@@ -3796,7 +3801,8 @@
       "notes": "no Black/White o N é o rei do Team Plasma (kind evil); no B2W2 ele não é mais vilão",
       "versions": [
         "white"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "ghetsis",
@@ -3896,7 +3902,8 @@
       "level_cap": 54,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "shauntal-rematch",

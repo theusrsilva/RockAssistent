@@ -1666,7 +1666,8 @@
       "level_cap": 35,
       "verified": true,
       "notes": "em Gold/Silver/Crystal o nome é só \"Executive\"; no HeartGold/SoulSilver é Archer",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "clair",
@@ -4026,7 +4027,8 @@
       "level_cap": 81,
       "verified": true,
       "notes": "luta final do jogo, com as 16 insígnias",
-      "versions": null
+      "versions": null,
+      "cap": true
     }
   ]
 }

@@ -164,13 +164,15 @@ public static class RunProgress
         areas.FirstOrDefault(a => a.Id == areaId) ?? areas.MinBy(a => a.Order);
 
     /// <summary>
-    /// O chefe de menor <c>Order</c> ainda não vencido entre os que dão o cap (sem <see cref="BossBattle.Optional"/>). Com versão escolhida, só os chefes dela (os sem
+    /// O chefe de menor <c>Order</c> ainda não vencido entre os que dão o cap (sem <see cref="BossBattle.Optional"/> e com
+    /// <see cref="BossBattle.Cap"/>, que o <c>GameDataStore</c> preenche). Com versão escolhida, só os chefes dela (os sem
     /// <c>Versions</c> valem para todas); sem versão, todos. Com inicial, o time (e o cap) da variante dele, quando
     /// a batalha tem uma (<see cref="BossBattle.ForStarter"/>); sem, o time padrão.
     /// </summary>
     public static BossBattle? NextBoss(IReadOnlyList<BossBattle> bosses, IReadOnlyCollection<string> defeated, string? version,
         string? starter = null) =>
-        bosses.Where(b => !b.Optional && !defeated.Contains(b.Id) && InVersion(b.Versions, version)).MinBy(b => b.Order)?.ForStarter(starter);
+        bosses.Where(b => b is { Optional: false, Cap: not false } && !defeated.Contains(b.Id) && InVersion(b.Versions, version))
+            .MinBy(b => b.Order)?.ForStarter(starter);
 
     /// <summary>Quem da equipe está acima do cap (sem cap, ninguém).</summary>
     public static IReadOnlyList<MonInfo> OverCap(IReadOnlyList<MonInfo> party, int? cap) =>

@@ -898,7 +898,8 @@
       "level_cap": 35,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "jessie-james-3",
@@ -1136,7 +1137,8 @@
       "level_cap": 39,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "sabrina",

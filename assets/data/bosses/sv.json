@@ -370,7 +370,8 @@
       "level_cap": 16,
       "verified": true,
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "brassius",
@@ -452,7 +453,8 @@
       "level_cap": 20,
       "verified": true,
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "giacomo",
@@ -496,7 +498,8 @@
       "level_cap": 21,
       "verified": true,
       "notes": "chefe da Segin Squad (Dark); depois do time, a luta contra o Starmobile (Revavroom)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "nemona-3",
@@ -811,7 +814,8 @@
       "level_cap": 27,
       "verified": true,
       "notes": "chefe da Schedar Squad (Fire); depois do time, a luta contra o Starmobile (Revavroom)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "titan-orthworm",
@@ -841,7 +845,8 @@
       "level_cap": 29,
       "verified": true,
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "kofu",
@@ -965,7 +970,8 @@
       "level_cap": 33,
       "verified": true,
       "notes": "chefe da Navi Squad (Poison); depois do time, a luta contra o Starmobile (Revavroom)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "larry",
@@ -1370,7 +1376,8 @@
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
       "versions": [
         "scarlet"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "titan-iron-treads",
@@ -1402,7 +1409,8 @@
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
       "versions": [
         "violet"
-      ]
+      ],
+      "cap": true
     },
     {
       "id": "nemona-5",
@@ -1866,7 +1874,8 @@
       "level_cap": 51,
       "verified": true,
       "notes": "chefe da Ruchbah Squad (Fairy); depois do time, a luta contra o Starmobile (Revavroom)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "titan-dondozo-tatsugiri",
@@ -1910,7 +1919,8 @@
       "level_cap": 57,
       "verified": true,
       "notes": "Titan: duas lutas seguidas (sozinho e depois com o Arven); dá um Herba Mystica; o 4º golpe só aparece na 2ª fase (depois da Herba Mystica)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "eri",
@@ -1993,7 +2003,8 @@
       "level_cap": 56,
       "verified": true,
       "notes": "chefe da Caph Squad (Fighting); depois do time, a luta contra o Starmobile (Revavroom)",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "arven-2",
@@ -2568,7 +2579,8 @@
       "level_cap": 63,
       "verified": true,
       "notes": "fim do Starfall Street: a Cassiopeia é a Penny; Sylveon terastaliza",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "rika",

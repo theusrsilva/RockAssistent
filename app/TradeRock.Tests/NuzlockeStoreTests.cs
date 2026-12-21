@@ -137,6 +137,27 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
     }
 
     [Fact]
+    public async Task Cap_so_vem_das_lutas_grandes()
+    {
+        // USUM: depois do Hala (16), o cap é o do Hau em Paniola (16), não o do Dexio (15, luta de história).
+        var run = await _store.CreateAsync(new NewRun(null, "usum", "ultra-sun", null), Ct);
+        foreach (var id in new[] { "hau-1", "hau-2", "totem-gumshoos", "hau-3", "hala-1" })
+            run = await _store.DefeatBossAsync(run.Run.Id, id, Ct);
+        Assert.Equal(("hau-4", 16), (run.NextBoss!.Id, run.LevelCap));
+        var dexio = run.Steps.Single(s => s.RefId == "dexio-1");
+        Assert.Null(dexio.LevelCap);
+        Assert.Equal(16, run.Steps.Single(s => s.RefId == "hala-1").LevelCap);
+
+        // Chefe principal da equipe do mal dá cap; comandante não. Arceus: sem ginásio, tudo dá.
+        var usum = _data.Bosses("usum");
+        Assert.True(usum.Single(b => b.Id == "guzma-1").Cap);
+        Assert.False(usum.Single(b => b.Id == "plumeria-1").Cap);
+        Assert.False(usum.Single(b => b.Id == "ilima-1").Cap);
+        Assert.False(usum.Single(b => b.Id == "battle-royal").Cap);
+        Assert.All(_data.Bosses("pla").Where(b => !b.Optional), b => Assert.True(b.Cap));
+    }
+
+    [Fact]
     public async Task Inicial_dado_numa_rota_nao_gasta_a_area()
     {
         // Emerald: o Torchic é da Route 101, e o primeiro selvagem dela ainda vale.

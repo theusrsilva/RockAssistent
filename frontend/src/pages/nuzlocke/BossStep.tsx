@@ -54,12 +54,20 @@ export default function BossStep({
               </Badge>
             )}
             {!boss.verified && <Badge>{t('nuzlocke.boss.notVerified')}</Badge>}
+            {boss.cap === false && (
+              <span title={t('nuzlocke.boss.noCapHint')}>
+                <Badge icon="info">{t('nuzlocke.boss.noCap')}</Badge>
+              </span>
+            )}
           </div>
         </div>
-        <div className="rounded-lg bg-accent-soft px-3 py-1.5 text-center">
-          <div className="text-[11px] font-bold tracking-wide text-muted uppercase">{t('nuzlocke.boss.cap')}</div>
-          <div className="font-display text-2xl leading-none font-extrabold tabular-nums">{boss.levelCap}</div>
-        </div>
+        {/* Luta que não dá cap: vale o cap da próxima que dá. */}
+        {(boss.cap === false ? view.levelCap : boss.levelCap) != null && (
+          <div className="rounded-lg bg-accent-soft px-3 py-1.5 text-center">
+            <div className="text-[11px] font-bold tracking-wide text-muted uppercase">{t('nuzlocke.boss.cap')}</div>
+            <div className="font-display text-2xl leading-none font-extrabold tabular-nums">{boss.cap === false ? view.levelCap : boss.levelCap}</div>
+          </div>
+        )}
       </div>
       <BattleTeam party={boss.party} names={names} game={view.run.gameKey} info={info} />
       {boss.variants && boss.variants.length > 0 && <p className="text-[12.5px] text-muted">{t('nuzlocke.starter.bossHint')}</p>}

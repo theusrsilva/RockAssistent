@@ -1700,7 +1700,8 @@
       "level_cap": 38,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "clair",
@@ -4013,7 +4014,8 @@
       "level_cap": 88,
       "verified": true,
       "notes": "luta final do jogo, com as 16 insígnias",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "rival-indigo-plateau",

@@ -651,7 +651,8 @@
       "level_cap": 25,
       "verified": true,
       "notes": "golpes padrão do nível",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "flannery",
@@ -1340,7 +1341,8 @@
       "level_cap": 39,
       "verified": true,
       "notes": "golpes padrão do nível",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "matt-aqua-hideout",
@@ -1489,7 +1491,8 @@
       "level_cap": 44,
       "verified": true,
       "notes": "golpes padrão do nível; batalha dupla com o Steven contra Maxie e Tabitha",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "tabitha-space-center",
@@ -1610,7 +1613,8 @@
       "level_cap": 43,
       "verified": true,
       "notes": "golpes padrão do nível",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "juan",
@@ -1782,7 +1786,8 @@
       "level_cap": 45,
       "verified": true,
       "notes": null,
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "sidney",

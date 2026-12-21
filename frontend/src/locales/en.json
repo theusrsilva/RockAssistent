@@ -2633,7 +2633,9 @@
       "notVerified": "not verified",
       "level": "Lv. {{level}}",
       "undo": "Undo win",
-      "defeated": "Defeated"
+      "defeated": "Defeated",
+      "noCap": "No level cap",
+      "noCapHint": "Story battle: the level cap stays the one of the next big battle (gym, trial, rival, villain team boss, Elite Four or Champion)."
     },
     "area": {
       "noAreas": "We don't have the areas of this game yet.",

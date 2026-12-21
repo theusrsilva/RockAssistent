@@ -753,7 +753,8 @@
       "level_cap": 29,
       "verified": true,
       "notes": "golpes padrão do nível",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "rival-5",
@@ -1243,7 +1244,8 @@
       "level_cap": 41,
       "verified": true,
       "notes": "golpes padrão do nível",
-      "versions": null
+      "versions": null,
+      "cap": true
     },
     {
       "id": "koga",

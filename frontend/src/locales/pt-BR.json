@@ -2633,7 +2633,9 @@
       "notVerified": "não conferido",
       "level": "Nv. {{level}}",
       "undo": "Desfazer vitória",
-      "defeated": "Vencido"
+      "defeated": "Vencido",
+      "noCap": "Não dá cap",
+      "noCapHint": "Luta de história: o level cap continua o da próxima luta grande (ginásio, trial, rival, chefe da equipe do mal, Elite 4 ou campeão)."
     },
     "area": {
       "noAreas": "Ainda não temos as áreas deste jogo.",

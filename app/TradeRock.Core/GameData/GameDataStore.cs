@@ -61,7 +61,7 @@ public sealed class GameDataStore
             {
                 case DataFile<ShinyMethod> f: shiny.AddRange(f.Items); break;
                 case DataFile<TrainerSprite> f: _trainerSprites = f.Items; break;
-                case DataFile<BossBattle> f: _bosses[key!] = f.Items; break;
+                case DataFile<BossBattle> f: _bosses[key!] = f.Items.Select(b => b with { Cap = b.GivesCap(key!) }).ToList(); break;
                 case DataFile<TrainerBattle> f: _trainers[key!] = f.Items; break;
                 case DataFile<GameArea> f: _areas[key!] = f.Items; break;
                 case DataFile<OwnEncounter> f: _encounters[key!] = f.Items; break;

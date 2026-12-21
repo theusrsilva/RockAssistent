@@ -122,6 +122,8 @@ export interface BossBattle {
   optional?: boolean
   /** Sprite do treinador (id de trainer-sprites.json); null nas lutas contra Pokémon e em quem não tem sprite (D43). */
   sprite?: string | null
+  /** Se a luta dá o level cap (ginásios, trials, rivais, Elite 4, campeão, chefe da equipe do mal). */
+  cap?: boolean
 }
 
 /** Time de um chefe para quem escolheu o inicial `starter` (identificador do PokeAPI do inicial do jogador). */
