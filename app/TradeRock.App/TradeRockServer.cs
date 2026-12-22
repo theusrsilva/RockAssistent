@@ -145,6 +145,7 @@ public static class TradeRockServer
         api.MapWorker();
         api.MapServer();
         api.MapDex();
+        api.MapCompetitive();
         api.MapGameData();
         api.MapVgc();
         api.MapHunts();

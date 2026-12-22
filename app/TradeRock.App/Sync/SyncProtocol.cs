@@ -19,13 +19,14 @@ public sealed record PullItem(string Kind, string Key, string? Value);
 
 public sealed record RejectedItem(string Kind, string Key, string Error);
 
-public sealed record SyncCounts(int Marks, int Pins, int Prefs, int Hunts, int Runs)
+public sealed record SyncCounts(int Marks, int Pins, int Prefs, int Hunts, int Runs, int Builds)
 {
     public static SyncCounts Of(IEnumerable<SyncKey> keys, string? pins)
     {
         var counts = keys.CountBy(k => k.Kind).ToDictionary();
         return new(counts.GetValueOrDefault(SyncData.Mark), SyncData.Parse<List<Api.DexEndpoints.DexPin>>(pins)?.Count ?? 0,
-            counts.GetValueOrDefault(SyncData.Pref), counts.GetValueOrDefault(SyncData.Hunt), counts.GetValueOrDefault(SyncData.Run));
+            counts.GetValueOrDefault(SyncData.Pref), counts.GetValueOrDefault(SyncData.Hunt), counts.GetValueOrDefault(SyncData.Run),
+            counts.GetValueOrDefault(SyncData.Build));
     }
 }
 

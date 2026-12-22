@@ -92,7 +92,7 @@ public sealed class CloudSyncWorker(CloudSync sync, TimeProvider time) : Backgro
 
 public static class CloudEndpoints
 {
-    private static readonly string[] Watched = ["/api/dex/collection", "/api/dex/pins", "/api/hunts", "/api/nuzlocke", "/api/settings/preferences"];
+    private static readonly string[] Watched = ["/api/dex/collection", "/api/dex/pins", "/api/dex/competitive", "/api/hunts", "/api/nuzlocke", "/api/settings/preferences"];
 
     /// <summary>Depois de uma mudança do dono do PC nos dados que se sincronizam, avisa o trabalho em segundo plano.</summary>
     public static void UseCloudSyncSignal(this WebApplication app)

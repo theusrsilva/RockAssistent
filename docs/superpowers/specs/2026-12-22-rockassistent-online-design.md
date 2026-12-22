@@ -48,6 +48,7 @@ aparelho), hunts e runs.
 | --- | --- |
 | Coleção, fixados | entra o que cada lado pôs, sai o que cada lado tirou |
 | Preferências | a mais nova (a hora do PC não passa da do servidor) |
+| Montagens do Competitivo | fica a salva por último |
 | Hunts | contador e tempo somam o que cada lado andou; terminada de um lado, terminada |
 | Runs | mudou só de um lado: vale essa. Dos dois: a pessoa escolhe e a outra vira cópia |
 | Mexido × apagado | fica o mexido |

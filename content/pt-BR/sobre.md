@@ -14,7 +14,7 @@ GPL-2.0, e o `iw` com a libnl, LGPL-2.1).
 O RockAssistent **nunca** distribui, baixa ou indica onde conseguir `prod.keys`, chaves do Switch ou
 ROMs. Use só as chaves extraídas do seu próprio console. Sem a sincronização,
 ele não envia dados para lugar nenhum. Se você ligar a sincronização (Configurações → Sincronização), a
-coleção, os fixados, as preferências, as hunts e as runs vão para a versão online, na sua conta. Chaves,
+coleção, os fixados, as preferências, as hunts, as runs e as montagens do Competitivo vão para a versão online, na sua conta. Chaves,
 saves e o cofre nunca saem do PC.
 
 Pokémon, FireRed e LeafGreen são marcas da Nintendo, Game Freak e The Pokémon Company. O RockAssistent

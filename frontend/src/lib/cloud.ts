@@ -45,6 +45,7 @@ export interface SyncCounts {
   prefs: number
   hunts: number
   runs: number
+  builds: number
 }
 export interface CloudPreview {
   account: string | null

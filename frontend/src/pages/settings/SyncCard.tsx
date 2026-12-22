@@ -209,7 +209,7 @@ function Pairing({ status, problem, onDone, onCancel }: { status: CloudStatus; p
   )
 }
 
-const rows: (keyof SyncCounts)[] = ['marks', 'pins', 'hunts', 'runs', 'prefs']
+const rows: (keyof SyncCounts)[] = ['marks', 'pins', 'hunts', 'runs', 'builds', 'prefs']
 
 function Preview({ local, busy, problem, onConfirm, onCancel }: { local: boolean; busy: boolean; problem: ReactNode; onConfirm: () => void; onCancel: () => void }) {
   const { t } = useTranslation()

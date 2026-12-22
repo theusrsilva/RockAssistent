@@ -33,6 +33,7 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
     public DbSet<SyncState> SyncStates => Set<SyncState>();
     public DbSet<SyncPush> SyncPushes => Set<SyncPush>();
     public DbSet<SyncConflict> SyncConflicts => Set<SyncConflict>();
+    public DbSet<CompetitiveBuild> CompetitiveBuilds => Set<CompetitiveBuild>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
@@ -138,6 +139,12 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
         {
             e.HasQueryFilter(m => m.OwnerId == Owner);
             e.HasIndex(m => new { m.OwnerId, m.Scope, m.SpeciesId, m.FormId, m.Shiny }).IsUnique();
+        });
+
+        model.Entity<CompetitiveBuild>(e =>
+        {
+            e.HasQueryFilter(b => b.OwnerId == Owner);
+            e.HasIndex(b => new { b.OwnerId, b.SpeciesId });
         });
 
         model.Entity<ShinyHunt>(e =>

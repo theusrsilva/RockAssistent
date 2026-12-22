@@ -369,6 +369,34 @@ public sealed class SyncTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Montagens_do_competitivo_vao_juntas_e_a_salva_por_ultimo_vence()
+    {
+        const string path = "/api/dex/competitive/460/builds";
+        async Task<string> Names(HttpClient http) =>
+            string.Join(',', (await Send(http, HttpMethod.Get, path)).EnumerateArray().Select(b => b.GetProperty("name").GetString()).Order(StringComparer.OrdinalIgnoreCase));
+        var id = (await Send(_pc.Http, HttpMethod.Post, path, CompetitiveBuildApiTests.Body("Do PC"))).GetProperty("id").GetString();
+        await Send(_web, HttpMethod.Post, path, CompetitiveBuildApiTests.Body("Do celular"));
+        await _pc.ConnectAsync();
+        Assert.Equal("Do celular,Do PC", await Names(_pc.Http));
+        Assert.Equal("Do celular,Do PC", await Names(_web));
+
+        // Salva nos dois lados: fica a última.
+        await Send(_pc.Http, HttpMethod.Put, $"/api/dex/competitive/builds/{id}", CompetitiveBuildApiTests.Body("Antes"));
+        await Task.Delay(20, Ct);
+        await Send(_web, HttpMethod.Put, $"/api/dex/competitive/builds/{id}", CompetitiveBuildApiTests.Body("Depois"));
+        await _pc.SyncAsync();
+        Assert.Equal("Depois,Do celular", await Names(_pc.Http));
+        Assert.Equal("Depois,Do celular", await Names(_web));
+
+        // Apagada online: some do PC, e não volta.
+        await Send(_web, HttpMethod.Delete, $"/api/dex/competitive/builds/{id}", null, HttpStatusCode.NoContent);
+        await _pc.SyncAsync();
+        await _pc.SyncAsync();
+        Assert.Equal("Do celular", await Names(_pc.Http));
+        Assert.Equal("Do celular", await Names(_web));
+    }
+
+    [Fact]
     public async Task Sem_internet_o_app_segue_e_junta_quando_voltar()
     {
         await _pc.ConnectAsync();
@@ -494,6 +522,8 @@ public sealed class SyncTests : IAsyncLifetime
             new("hunt", id.ToString("N"), null, hunt), new("hunt", id.ToString(), null, hunt.Replace("\"count\":1", "\"count\":-1")),
             new("hunt", Guid.NewGuid().ToString(), null, hunt.Replace("masuda", "inventado")), new("run", id.ToString(), null, "{}"),
             new("run", stolen, null, null),
+            new("build", Guid.NewGuid().ToString(), null, SyncData.ToJson(new BuildDoc(460, 0, "champions", "Nome", "{}", DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch))),
+            new("build", Guid.NewGuid().ToString(), null, "{}"),
         ];
         var response = await Send(bia, HttpMethod.Post, "/api/sync/exchange", new ExchangeRequest(1, Guid.NewGuid(), 0, [.. bad]));
         Assert.Equal(bad.Length, response.GetProperty("rejected").GetArrayLength());

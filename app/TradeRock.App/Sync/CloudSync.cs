@@ -389,7 +389,7 @@ public sealed class CloudSync(IDbContextFactory<TradeRockDb> dbFactory, CloudCli
             var key = new SyncKey(item.Kind, item.Key);
             skip.Add(key);
             // O id já é de outra conta (este PC já sincronizou com outra pessoa): a daqui ganha um id novo e vai no próximo envio.
-            if (item.Error != "id_taken" || live.GetValueOrDefault(key) is not { } json || item.Kind is not (SyncData.Hunt or SyncData.Run))
+            if (item.Error != "id_taken" || live.GetValueOrDefault(key) is not { } json || item.Kind is not (SyncData.Hunt or SyncData.Run or SyncData.Build))
                 continue;
             var id = Guid.CreateVersion7();
             var step = new SyncKey(SyncData.Pref, Server.PreferenceStore.HuntStep(Guid.Parse(item.Key)));

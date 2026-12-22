@@ -54,6 +54,7 @@ public static class OnlineSetup
         api.MapAccountSettings();
         api.MapHunts();
         api.MapNuzlocke();
+        api.MapCompetitive();
         api.MapHistory();
         api.MapSync();
         routes.Publish();

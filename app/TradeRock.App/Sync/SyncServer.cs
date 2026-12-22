@@ -13,7 +13,7 @@ namespace TradeRock.App.Sync;
 /// </summary>
 public sealed class SyncServer(IDbContextFactory<TradeRockDb> dbFactory, GameDataStore games, DexService dex, TimeProvider time)
 {
-    // Relógio adiantado no PC: a preferência dele ganharia para sempre.
+    // Relógio adiantado no PC: a preferência (ou a montagem) dele ganharia para sempre.
     private static readonly TimeSpan ClockSlack = TimeSpan.FromMinutes(5);
 
     private readonly ConcurrentDictionary<Guid, SemaphoreSlim> _locks = new();
@@ -118,7 +118,9 @@ public sealed class SyncServer(IDbContextFactory<TradeRockDb> dbFactory, GameDat
     private static string? OnTime(string kind, string? json, DateTimeOffset now) =>
         kind == SyncData.Pref && SyncData.Parse<Preference>(json) is { } value && value.UpdatedAt > now + ClockSlack
             ? SyncData.ToJson(value with { UpdatedAt = now })
-            : json;
+            : kind == SyncData.Build && SyncData.Parse<BuildDoc>(json) is { } build && build.UpdatedAt > now + ClockSlack
+                ? SyncData.ToJson(build with { UpdatedAt = now })
+                : json;
 }
 
 public static class SyncEndpoints

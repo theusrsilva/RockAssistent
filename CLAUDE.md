@@ -6,7 +6,7 @@ do Switch via wireless local (LDN). O nome visível é **RockAssistent**; namesp
 `traderock`, worker e pasta de dados continuam **TradeRock** (D33). Especificação original da troca:
 [docs/spec.md](docs/spec.md) (o projeto se chamava "FRLG Trade Studio"); do RockAssistent:
 [docs/superpowers/specs/2026-11-05-rockassistent-design.md](docs/superpowers/specs/2026-11-05-rockassistent-design.md).
-Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D47).
+Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D48).
 
 ## Regras de trabalho (pedidas pelo autor, valem sempre)
 
@@ -45,7 +45,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D47).
 - O app principal **nunca** roda como root e nunca pede nem guarda senha. O root fica isolado no
   worker (pkexec + polkit, D15).
 - **O que pode sair do PC** (exceção aprovada pelo autor em 22/12/2026, D47): só pela sincronização com a versão online,
-  desligada por padrão, e só a coleção, os fixados, as preferências, as hunts e as runs de Nuzlocke do dono do PC. A lista é
+  desligada por padrão, e só a coleção, os fixados, as preferências, as hunts, as runs de Nuzlocke e as montagens do Competitivo do dono do PC. A lista é
   fechada em `SyncData`. **Nunca saem:** prod.keys, saves, cofre, logs, caminhos de pastas e o que é do rádio. Só HTTPS, com
   token revogável (`sync.token`, 600). Nenhuma tela espera a rede.
 - Rota nova na API: classifique em `OnlineRoutes` (só do PC ou liberada online), senão o teste reprova.
@@ -89,6 +89,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D47).
 | Nuzlocke por etapas | Uma decisão por vez: áreas e lutas que dão o cap na ordem do jogo, faixa com setas e lista para voltar e corrigir; vitória desfazível. Cap = próxima luta não `optional` que dá cap: ginásios, trials e kahunas, rivais, Elite 4, campeão e o chefe principal da equipe do mal (`"cap": true` no JSON; também Titãs do SV, Champion Cup e DLC do SwSh, Korrina, Wally e Ultra Necrozma); lutas de história e comandantes ficam nas etapas sem cap; no Arceus e no Z-A toda luta dá (`BossBattle.GivesCap`). Divisão das lutas do nuzlocketracker.org (conferida, nunca acessada pelo app). Cartões do adversário no estilo do site; equipe e caixa ao lado; sem mapa. Treinadores comuns fechados por padrão; Arceus e Z-A sem eles (D42) |
 | Evolução por jogo | Só o que vale no jogo da ficha, com "ou" entre os jeitos; o número da amizade fica num "i". Existe mas o jogo não deixa (FRLG sem relógio, HGSS sem Moss Rock...): diz o motivo. O resto atrás de "Ver evoluções de outros jogos (N)". PKHeX para quem evolui, forma e método; PokeAPI para lugares e Gen 2; exceções em `evolution-rules.json` (D44) |
 | Preferências | No banco, por conta, iguais no PC e no celular (a janela muda de porta a cada abertura e perde o localStorage). Preferência nova entra na lista fechada de `PreferenceStore` e em `lib/preferences.ts`, nunca direto no localStorage. A Pokédex abre no último jogo; o endereço (`?jogo=`, `?game=`) vence (D45) |
+| Aba Competitivo | Na ficha da Pokédex: montar uma versão por etapas (item, habilidade, golpes, pontos, detalhes) e ver se ela funciona (atributos finais, fraquezas, cobertura, avisos), comparar duas lado a lado e trocar texto com o Showdown. Abre no jogo da Pokédex; Champions (66 pontos, sem IVs, nível 50) é um formato do seletor. Só simulação; combinação incomum avisa, não bloqueia. Montagens por conta (`CompetitiveBuild`, GUID e exclusão lógica, pronta para sincronizar). Calculadora de dano fica para depois (D48) |
 
 ## Estado das entregas
 
@@ -129,6 +130,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D47).
 | 33 | Evolução no jogo escolhido: condições em partes (`EvolutionRules`, `EvolutionWay`, `assets/data/evolution-rules.json`), um tradutor só (`lib/evolution.ts`) para a ficha e o Nuzlocke, motivo quando o jogo não deixa evoluir, "Ver evoluções de outros jogos (N)" e o item como link para a ficha dele (D44) | feita, **tela vista só no Chromium** |
 | 34 | Preferências da interface no banco, por conta: último jogo da Pokédex (lista e ficha, com "Todos"), tema, idioma, "contar o cofre", somar por vez, inicial dos guias, cartões do Nuzlocke, "Minha equipe" do VGC e posição dos fixados (`PreferenceStore`, `GET/PUT /api/settings/preferences`, `lib/preferences.ts`); o localStorage é só cópia (D45) | feita, **vista só no Chromium** |
 | 36 | Versão online e sincronização: modo `--online` sem as rotas do PC, imagem Docker e atualização da VPS pela tag (`deploy-online`, com cópia dos dados e volta à versão anterior), telas online de 360 a 1280 px, aba Sincronização no PC (código, prévia com cópia local, conflitos), migration `SyncTables`, `GET/POST/DELETE /api/cloud*` no PC e `/api/sync/*` online; o login fica no módulo RockAssistent do Amigues (D47) | feita, **conferida em localhost com nginx, Laravel e Chromium; sem VPS nem celular reais** |
+| 37 | Aba Competitivo na ficha da Pokédex: 22 jogos e Champions, etapas livres, resumo na hora, montagens salvas por conta, comparar, copiar e importar o texto do Showdown (`CompetitiveService`, `CompetitiveBuildStore`, migration `CompetitiveBuilds`, `/api/dex/competitive/...`, `scripts/build-competitive.py`) (D48) | feita, **tela vista só no Chromium** |
 
 As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `scripts/ci.sh` ao mesmo tempo (em worktrees) brigam pelo cache do pokeldn em `~/.cache/traderock/pokeldn-test`: rode um por vez. O primeiro pré-lançamento foi a tag `v0.00.01`; a última tag é a
 `v02.00.02` (09/11/2026). As branches das entregas foram apagadas depois do merge.
@@ -169,7 +171,7 @@ As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `
 | Pasta | Conteúdo |
 | --- | --- |
 | `app/TradeRock.App` | ASP.NET Core + Photino (API em `Api/`, DI em `ServiceSetup.cs`, modo servidor em `Server/`: contas, logins, `AccessPolicy`, liga/desliga; atalho global do contador em `Hotkeys/`: Windows, X11) |
-| `app/TradeRock.Core` | Domínio: `Games/` (catálogo dos jogos do Switch, IDs de treinador, `GameVersions` com os 22 jogos), `Trading/`, `Engines/` (Fake, PythonLdn, `Pokeldn/` com ESP32 e LAN, `Worker/`), `Esp32/` (firmware, serial, esptool), `Pokemon/`, `Builder/`, `Storage/` (EF Core + SQLite, `HistoryFeed`), `Saves/` (`SaveFileAccess`, `SaveFolders`, `SaveLibrary` das Boxes), `Setup/` (catálogo, probe do Linux, verificações, prod.keys), `Dex/` (`DexService` sobre o `dex.sqlite`), `GameData/` (`GameDataStore` e validador dos JSON de `assets/data`), `Hunts/` (`ShinyOdds`, `HuntStore`), `Nuzlocke/` (runs, regras, `RunProgress`), `Vgc/` (regulamentação, times, análise, Smogon, pokepast.es), `Activities/`, `Updates/` |
+| `app/TradeRock.Core` | Domínio: `Games/` (catálogo dos jogos do Switch, IDs de treinador, `GameVersions` com os 22 jogos), `Trading/`, `Engines/` (Fake, PythonLdn, `Pokeldn/` com ESP32 e LAN, `Worker/`), `Esp32/` (firmware, serial, esptool), `Pokemon/`, `Builder/`, `Storage/` (EF Core + SQLite, `HistoryFeed`), `Saves/` (`SaveFileAccess`, `SaveFolders`, `SaveLibrary` das Boxes), `Setup/` (catálogo, probe do Linux, verificações, prod.keys), `Dex/` (`DexService` sobre o `dex.sqlite`), `GameData/` (`GameDataStore` e validador dos JSON de `assets/data`), `Competitive/` (aba Competitivo: formatos, o que cada Pokémon pode ter, montagens salvas), `Hunts/` (`ShinyOdds`, `HuntStore`), `Nuzlocke/` (runs, regras, `RunProgress`), `Vgc/` (regulamentação, times, análise, Smogon, pokepast.es), `Activities/`, `Updates/` |
 | `app/TradeRock.Tests` | xUnit v3; worker falso em `FakeWorker.cs`, pokeldn falso em `FakePokeldn` (`Esp32Tests.cs`) |
 | `worker/` | Worker Python: `traderock_worker/` (server, radio, trade_child, card_child, beacon_child, esp32_flash, events, protocol) e `tests/` (dublês de trio/ldn em `fake_ldn`) |
 | `app/TradeRock.App/{Online,Sync}` | Versão online (`OnlineRoutes`, `OnlineAuthMiddleware`: segredo e identidade do nginx) e sincronização (`SyncData` o que vai, `SyncMerge` como junta, `SyncServer` o lado online, `CloudSync` e `CloudSyncWorker` o lado do PC) (D47) |
@@ -177,10 +179,11 @@ As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `
 | `frontend/` | React + Vite + TS + Tailwind; o build vai para `app/TradeRock.App/wwwroot`. Cores do tema em `src/index.css` (tokens `bg-surface`, `text-muted`, `bg-accent`...); componentes base em `src/components/ui.tsx`; fontes e ícones embutidos (`src/assets/fonts`) |
 | `catalog/hardware-catalog.json` | Catálogo de placas |
 | `assets/` | Sprites 1–1025 do PokeAPI (`sprites/`, com `shiny/` e `forms/`; `scripts/fetch-sprites.sh`), sprites de treinador (`sprites/trainers/nt` e `sd`, D43), Pokémon de demonstração (`demo/`), firmware do ESP32 (`firmware/pokeldn/`) e dados (`data/`: `dex.sqlite` gerado e git-ignorado; nossos `bosses/`, `trainers/`, `areas/`, `encounters/`, `maps/`, `vgc/` e `shiny-methods.json`) |
+| `assets/competitive/showdown.json` | Champions, formas de batalha e efeitos curtos do Pokémon Showdown (MIT), gerado por `scripts/build-competitive.py` (`--check` confere) |
 | `content/*/guides` | Guias em markdown (`index.json`, `games/<jogo>/`, `mechanics/`, `vgc/`, `mythology/`) com diretivas `:::bosses`, `:::boss`, `:::encounters`, `:::tms`, `:::shiny-methods`, `:::vgc-*` |
 | `docs/superpowers/` | Spec e plano do RockAssistent, `data-doubts.md` e `sources/` (fatos tirados dos detonados do autor, nunca a prosa) |
 | `engines/` | Submódulos (frlg-ldn-trade, pokeldn, PKHeX-Plugins) e `patches/` |
-| `scripts/` | `ci.sh`, `build-dex.py` (Pokédex do PokeAPI), `check-guides.py` (`--strict`), `dev-host.sh`, `build-worker.sh`, `stage-pokeldn.sh`, `test-pokeldn.sh`, `build-nettools.sh`, `install-worker.sh`, `package-linux.sh`, `smoke-linux.sh`, `package-windows.sh`, `smoke-windows.ps1`, `package-macos.sh`, `smoke-macos.sh` |
+| `scripts/` | `ci.sh`, `build-dex.py` (Pokédex do PokeAPI), `build-competitive.py` (dados do Showdown para a aba Competitivo), `check-guides.py` (`--strict`), `dev-host.sh`, `build-worker.sh`, `stage-pokeldn.sh`, `test-pokeldn.sh`, `build-nettools.sh`, `install-worker.sh`, `package-linux.sh`, `smoke-linux.sh`, `package-windows.sh`, `smoke-windows.ps1`, `package-macos.sh`, `smoke-macos.sh` |
 | `packaging/linux/` | Atalho, ícone e `worker-setup.sh` (instalação do worker do AppImage como root) |
 | `packaging/windows/` | `traderock.iss` (Inno Setup), `traderock.ico` e `make-icon.py` |
 | `packaging/macos/` | `Info.plist` do `.app`, `traderock.icns` e `make-icns.py` |

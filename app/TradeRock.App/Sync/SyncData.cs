@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using TradeRock.App.Api;
 using TradeRock.App.Server;
+using TradeRock.Core.Competitive;
 using TradeRock.Core.Dex;
 using TradeRock.Core.GameData;
 using TradeRock.Core.Games;
@@ -27,16 +28,20 @@ public sealed record RunMonDoc(Guid Id, string Area, int Species, int Form, stri
 
 public sealed record RunEventDoc(Guid Id, DateTimeOffset At, string Kind, string Json);
 
+/// <summary>Uma montagem da aba Competitivo (D48); <paramref name="Build"/> é o JSON dela.</summary>
+public sealed record BuildDoc(int Species, int Form, string Format, string Name, string Build, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt);
+
 /// <summary>
-/// O que a sincronização (D47) lê e grava, para o dono atual: coleção, fixados, preferências, hunts e runs. É a lista fechada do
+/// O que a sincronização (D47) lê e grava, para o dono atual: coleção, fixados, preferências, hunts, runs e
+/// montagens do Competitivo. É a lista fechada do
 /// que pode sair do PC: cofre, saves, prod.keys, logs, pastas e rádio não passam por aqui.
 /// </summary>
 public sealed class SyncData(TradeRockDb db, GameDataStore games, DexService dex)
 {
-    public const string Mark = "mark", Pins = "pins", Pref = "pref", Hunt = "hunt", Run = "run";
+    public const string Mark = "mark", Pins = "pins", Pref = "pref", Hunt = "hunt", Run = "run", Build = "build";
 
     /// <summary>Ordem de gravação: a preferência de uma hunt só entra se a hunt existir.</summary>
-    public static readonly string[] Kinds = [Mark, Pins, Hunt, Run, Pref];
+    public static readonly string[] Kinds = [Mark, Pins, Hunt, Run, Build, Pref];
 
     public const int MaxValueLength = 4_000_000;
     private const int MaxHunts = 5000, MaxRuns = 500, MaxMons = 2000, MaxEvents = 20_000, MaxEventLength = 8000;
@@ -47,6 +52,7 @@ public sealed class SyncData(TradeRockDb db, GameDataStore games, DexService dex
     private Dictionary<string, DexMark> _marks = [];
     private Dictionary<Guid, ShinyHunt> _hunts = [];
     private Dictionary<Guid, NuzlockeRun> _runs = [];
+    private Dictionary<Guid, CompetitiveBuild> _builds = []; // com as apagadas: apagar é lógico
     private Dictionary<string, (SettingEntry Row, Preference Value)> _prefs = [];
 
     public static string ToJson<T>(T value) => JsonSerializer.Serialize(value, Json);
@@ -94,6 +100,10 @@ public sealed class SyncData(TradeRockDb db, GameDataStore games, DexService dex
                     m.Level, m.Status, m.Shiny, m.DeathCause, m.CaughtAt, m.DiedAt, m.IsStarter, m.MovesJson)).ToList(),
                 events[r.Id].OrderBy(e => e.Id.ToString(), StringComparer.Ordinal).Select(e => new RunEventDoc(e.Id, e.At, e.Kind, e.Json)).ToList()));
         }
+
+        _builds = await db.CompetitiveBuilds.ToDictionaryAsync(b => b.Id, ct);
+        foreach (var b in _builds.Values.Where(b => b.DeletedAt is null))
+            all[new(Build, b.Id.ToString())] = ToJson(new BuildDoc(b.SpeciesId, b.FormId, b.Format, b.Name, b.BuildJson, b.CreatedAt, b.UpdatedAt));
 
         _prefs = await PreferenceStore.LoadAsync(db, ct);
         foreach (var (key, (_, value)) in _prefs)
@@ -200,6 +210,27 @@ public sealed class SyncData(TradeRockDb db, GameDataStore games, DexService dex
                 }));
                 db.NuzlockeEvents.AddRange(r.Events.Select(e => new NuzlockeEvent { Id = e.Id, RunId = runId, At = e.At, Kind = e.Kind, Json = e.Json }));
                 break;
+
+            case Build:
+                var buildId = Guid.Parse(key.Key);
+                var build = _builds.GetValueOrDefault(buildId);
+                if (json is null)
+                {
+                    if (build is not null)
+                        build.DeletedAt ??= now;
+                    break;
+                }
+                var doc = Parse<BuildDoc>(json)!;
+                if (build is null)
+                {
+                    db.CompetitiveBuilds.Add(_builds[buildId] = build = new CompetitiveBuild
+                    {
+                        Id = buildId, Format = doc.Format, Name = doc.Name, BuildJson = doc.Build,
+                    });
+                }
+                (build.SpeciesId, build.FormId, build.Format, build.Name, build.BuildJson) = (doc.Species, doc.Form, doc.Format, doc.Name, doc.Build);
+                (build.CreatedAt, build.UpdatedAt, build.DeletedAt) = (doc.CreatedAt, doc.UpdatedAt, null);
+                break;
         }
     }
 
@@ -265,6 +296,18 @@ public sealed class SyncData(TradeRockDb db, GameDataStore games, DexService dex
                     var events = run.Events.Select(e => e.Id).ToList();
                     return await db.NuzlockeMons.AnyAsync(m => mons.Contains(m.Id) && m.RunId != runId, ct)
                         || await db.NuzlockeEvents.AnyAsync(e => events.Contains(e.Id) && e.RunId != runId, ct) ? "id_taken" : null;
+
+                case Build:
+                    if (!IsId(key.Key, out var buildId))
+                        return "invalid";
+                    if (await db.CompetitiveBuilds.IgnoreQueryFilters().AnyAsync(b => b.Id == buildId && b.OwnerId != db.Owner, ct))
+                        return "id_taken";
+                    if (json is null)
+                        return null;
+                    if (!_builds.ContainsKey(buildId) && _builds.Values.Count(b => b.DeletedAt is null) >= CompetitiveBuildStore.MaxPerAccount)
+                        return "too_many";
+                    return Canonical<BuildDoc>(json) is { } doc
+                        && CompetitiveBuildStore.IsCanonical(doc.Species, doc.Form, doc.Format, doc.Name, doc.Build) ? null : "invalid";
 
                 default:
                     return "invalid";

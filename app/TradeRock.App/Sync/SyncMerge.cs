@@ -24,6 +24,8 @@ public static class SyncMerge
         return kind switch
         {
             SyncData.Pref => new(Preference(server, client)),
+            // A versão salva por último.
+            SyncData.Build => new(SyncData.Parse<BuildDoc>(client)!.UpdatedAt > SyncData.Parse<BuildDoc>(server)!.UpdatedAt ? client : server),
             SyncData.Pins => new(Pins(@base, server, client)),
             SyncData.Hunt => new(Hunt(@base, server, client)),
             SyncData.Run => new(server, Conflict: true),

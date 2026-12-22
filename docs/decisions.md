@@ -1724,6 +1724,7 @@ entrada pela rede (tema e idioma) e o caso de o servidor não responder.
   | `vgc.myTeam` | texto, até 20 KB |
   | `pins.dock`, `pins.bubble` | `{right, bottom}` em px: barra do PC e bolinha do celular, separadas |
   | `hunt.step.<id da hunt>` | 1 a 10 |
+  | `dex.draft.<nº do Pokémon>` | rascunho da aba Competitivo (D48), até 4 KB |
   | `guides.starter.<jogo>` | inicial escolhido |
   | `nuzlocke.expanded.<id da run>` | ids dos Pokémon abertos |
 
@@ -1767,3 +1768,30 @@ dentro do Amigues (dois apps para manter); contas próprias online (mais uma sen
 **Limites.** O "Sair" encerra a sessão do Amigues inteira. A página online aberta só relê ao voltar para ela. As
 preferências de uma hunt ou run apagada somem junto. Se a VPS voltar a uma cópia antiga, o PC percebe e junta de novo do
 zero, sem apagar nada.
+
+## D48. Aba Competitivo na ficha da Pokédex
+
+O autor quer testar cada Pokémon para o competitivo: montar uma versão por etapas (item, habilidade, golpes, pontos,
+detalhes), ver como fica e guardar na conta. Spec em
+[superpowers/specs/2026-12-22-pokedex-competitivo-design.md](superpowers/specs/2026-12-22-pokedex-competitivo-design.md).
+
+- **Formato = o jogo da Pokédex.** Os 22 jogos e o Champions. Se o Pokémon não existe no jogo escolhido, abre no
+  primeiro jogo em que existe e diz isso. As regras são as de cada geração: DVs e Stat Exp, EVs, AVs, níveis de
+  esforço; sem habilidade no Let's Go, no Arceus e no Z-A.
+- **Champions.** 66 pontos, até 32 por atributo, nível 50, sem IVs: HP = base + pontos + 75, os outros = base + pontos
+  + 20 com a natureza (a conta do Showdown). Confere com a tela dele: Abomasnow Serious sem pontos dá
+  165/112/95/112/105/80.
+- **Fontes.** Status, tipos, habilidades, golpes e itens de cada jogo saem do PKHeX; os números dos golpes, do PokeAPI
+  (com correções das Gens 6 e 8 que faltam lá); Champions, formas de batalha e efeitos curtos, dos dados do Showdown (MIT,
+  commit fixo, lidos como texto, nunca executados) por `scripts/build-competitive.py`. O arquivo gerado
+  (`assets/competitive/showdown.json`, ~430 KB) vai no repositório, então o build não precisa de rede.
+- **Conferência.** A conta do frontend roda contra 192 vetores calculados pelo PKHeX (Gens 1 a 9, Let's Go e Arceus);
+  os golpes de cada jogo foram comparados com os learnsets do Showdown.
+- **O resumo responde "funciona?".** Atributos com natureza e efeito direto do item e da habilidade, fraquezas (com
+  Tera, Mega e habilidade), cobertura no critério da análise de times do VGC (o melhor golpe contra cada tipo) e o que
+  vale conferir. Combinação incomum importada avisa e não bloqueia.
+- **Guardar.** `CompetitiveBuilds` por conta, até 50 por Pokémon, com GUID, datas em UTC e exclusão lógica para a
+  sincronização futura. O rascunho é uma preferência da conta por Pokémon (`dex.draft.<nº>`, D45).
+
+**Limites.** Golpes só de evento ou do Dream World não aparecem na lista (entram pelo texto importado). Os efeitos
+curtos estão em inglês. A cobertura conta Pokémon de um tipo só. Sem calculadora de dano contra um adversário.
