@@ -175,8 +175,8 @@ public sealed record OwnEncounter(
 /// no jogo (o PKHeX separa versões do mesmo item, como as três metades de um objeto).
 /// </summary>
 /// <remarks>
-/// <para><see cref="Status"/>: <c>normal</c>, <c>event</c> (só por distribuição) ou <c>unreleased</c> (está no jogo, mas nunca
-/// saiu). <see cref="Price"/>: preço de compra no próprio jogo; nulo = não sabemos.</para>
+/// <para><see cref="Status"/>: <c>normal</c>, <c>event</c> (só por distribuição) ou <c>unreleased</c> (está no jogo, mas não dá
+/// para conseguir). <see cref="Price"/>: preço de compra no próprio jogo; nulo = não sabemos.</para>
 /// <para><see cref="Verified"/>: os lugares vêm da decompilação do jogo ou de duas fontes. Sem lugar = <see cref="Locations"/>
 /// vazio, e a tela avisa. <see cref="Holders"/>: selvagens que seguram o item, só onde o PKHeX não tem a tabela (Arceus, SV e Z-A).</para>
 /// </remarks>

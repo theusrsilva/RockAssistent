@@ -62,7 +62,15 @@ public sealed class ItemdexTests : IAsyncLifetime
         var theirs = PkhexItems.Of(game);
         Assert.Equal(theirs.Select(i => i.Id).Order(), ours.SelectMany(i => i.PkhexIds).Order());
         var released = theirs.Where(i => i.Released).Select(i => i.Id).ToHashSet();
-        Assert.All(ours, i => Assert.Equal(i.PkhexIds.Any(released.Contains), i.Status != "unreleased"));
+        // O que o PKHeX não libera nunca é obtível; o que ele libera só sai da lista (pela tabela da Serebii) sem nenhum lugar.
+        Assert.All(ours.Where(i => !i.PkhexIds.Any(released.Contains)), i => Assert.Equal("unreleased", i.Status));
+        Assert.All(ours.Where(i => i.PkhexIds.Any(released.Contains) && i.Status == "unreleased"), i =>
+        {
+            Assert.Empty(i.Locations);
+            Assert.Null(i.Holders);
+            Assert.NotEqual("key", i.Category);
+            Assert.DoesNotContain(game, new[] { "sv", "za" });
+        });
     }
 
     [Fact]
