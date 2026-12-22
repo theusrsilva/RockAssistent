@@ -24,6 +24,15 @@ public sealed class ServerOptions
     /// <summary>Habilita as ferramentas de desenvolvedor do WebView.</summary>
     public bool DevTools { get; set; }
 
+    /// <summary>Versão online (D47): container atrás do nginx, sem nada do PC e com o login do Amigues.</summary>
+    public bool Online { get; set; }
+
+    /// <summary>Versão online: segredo que o nginx manda em toda requisição. Só por variável de ambiente (Server__GateSecret).</summary>
+    public string? GateSecret { get; set; }
+
+    /// <summary>Versão online: de onde vem o login.</summary>
+    public string AmiguesUrl { get; set; } = "https://amigues.matheusrocha.tech";
+
     /// <summary>
     /// Converte flags simples (--no-window, --port 5080, --bind 0.0.0.0, --data-dir X, --dev-tools)
     /// para chaves de configuração "Server:*". Demais argumentos seguem para o ASP.NET Core.
@@ -41,6 +50,7 @@ public sealed class ServerOptions
         {
             ["--no-window"] = "Server:NoWindow",
             ["--dev-tools"] = "Server:DevTools",
+            ["--online"] = "Server:Online",
         };
 
         var result = new List<string>();

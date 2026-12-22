@@ -72,6 +72,11 @@ public static class AppEndpoints
             return Results.Ok(new MiniWindowDto(true, window.IsMini, saved.OnMinimize));
         });
 
+        api.MapSprites();
+    }
+
+    public static void MapSprites(this IEndpointRouteBuilder api)
+    {
         // Sprites do PokeAPI embutidos de assets/sprites (scripts/fetch-sprites.sh). "form" é o id do pokemon no PokeAPI
         // (> 10000: Mega, regionais...), ou os ids da lista da Pokédex (DexService): 100000 + id do pokemon_form para as
         // formas cosméticas (Unown, Vivillon...) e 200000 + espécie para a fêmea. Sem o arquivo pedido, tenta: shiny da

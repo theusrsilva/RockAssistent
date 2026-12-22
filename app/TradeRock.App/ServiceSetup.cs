@@ -23,7 +23,8 @@ public static class ServiceSetup
 {
     public static JsonNamingPolicy EnumNaming { get; } = JsonNamingPolicy.SnakeCaseLower;
 
-    public static void AddTradeRock(this IServiceCollection services, AppPaths paths, IConfiguration config)
+    /// <summary>O que não depende do PC: vale para o app e para a versão online.</summary>
+    public static void AddTradeRockCore(this IServiceCollection services, AppPaths paths)
     {
         services.ConfigureHttpJsonOptions(o =>
         {
@@ -34,6 +35,26 @@ public static class ServiceSetup
         services.AddSingleton(TimeProvider.System);
         services.AddMemoryCache();
         services.AddDbContextFactory<TradeRockDb>(o => o.UseSqlite($"Data Source={paths.DatabasePath}"));
+        services.AddSingleton<SettingsStore>();
+        services.AddSingleton(new TradeRock.Core.Dex.DexDatabase(paths));
+        services.AddSingleton<TradeRock.Core.Dex.DexService>();
+        services.AddSingleton<TradeRock.Core.GameData.GameDataStore>();
+        services.AddSingleton<TradeRock.Core.Hunts.HuntStore>();
+        services.AddSingleton<TradeRock.Core.Dex.DexCollectionStore>();
+        services.AddSingleton<TradeRock.Core.Nuzlocke.NuzlockeStore>();
+        services.AddSingleton<HistoryFeed>();
+        services.AddSingleton<Hotkeys.GlobalHotkeyService>();
+        // Atalho global do Contador Hunt: aqui, nenhum; o app do PC troca pelo do sistema.
+        services.AddSingleton<Hotkeys.IGlobalHotkeys>(new Hotkeys.NoHotkeys("remote"));
+
+        // Internet opcional (D32): estatísticas do Smogon e links do pokepast.es, desligadas por padrão; só GET.
+        services.AddSingleton<SmogonUsageStore>();
+        services.AddHttpClient(InternetHttp.ClientName, http => InternetHttp.Configure(http, AppVersion.Current))
+            .ConfigurePrimaryHttpMessageHandler(InternetHttp.CreateHandler);
+    }
+
+    public static void AddTradeRock(this IServiceCollection services, AppPaths paths, IConfiguration config)
+    {
         services.AddSingleton<PokemonStore>();
         services.AddSingleton<VaultStore>();
         services.AddSingleton<TradeRock.Core.Setup.ProdKeys>();
@@ -42,23 +63,14 @@ public static class ServiceSetup
         services.AddSingleton<TradeRock.Core.Saves.SaveBackups>();
         services.AddSingleton<TradeRock.Core.Saves.SaveFolders>();
         services.AddSingleton<TradeRock.Core.Saves.SaveLibrary>();
-        services.AddSingleton<SettingsStore>();
         services.AddSingleton<TradeRecorder>();
         services.AddSingleton<ITradeRecorder>(sp => sp.GetRequiredService<TradeRecorder>());
         services.AddSingleton<TradeCoordinator>();
         services.AddSingleton<TradeQueue>();
         services.AddSingleton<TradeRock.Core.Activities.ActivityService>();
         services.AddSingleton<WindowBridge>();
-        services.AddSingleton(new TradeRock.Core.Dex.DexDatabase(paths));
-        services.AddSingleton<TradeRock.Core.Dex.DexService>();
-        services.AddSingleton<TradeRock.Core.GameData.GameDataStore>();
-        services.AddSingleton<TradeRock.Core.Hunts.HuntStore>();
-        services.AddSingleton<TradeRock.Core.Dex.DexCollectionStore>();
-        services.AddSingleton<TradeRock.Core.Nuzlocke.NuzlockeStore>();
-        services.AddSingleton<HistoryFeed>();
         // Atalho global do Contador Hunt (Windows e X11; só a janela local liga).
         services.AddSingleton(sp => Hotkeys.GlobalHotkeys.Create(sp.GetRequiredService<ILoggerFactory>()));
-        services.AddSingleton<Hotkeys.GlobalHotkeyService>();
         services.AddHostedService(sp => sp.GetRequiredService<Hotkeys.GlobalHotkeyService>());
 
         // Worker privilegiado (placa Wi-Fi, só Linux). Em desenvolvimento, a instalação dev
@@ -114,11 +126,6 @@ public static class ServiceSetup
         services.AddSingleton(sp => ActivatorUtilities.CreateInstance<UpdateService>(sp,
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(UpdateService))));
         services.AddHostedService<UpdateAutoCheck>();
-
-        // Internet opcional (D32): estatísticas do Smogon e links do pokepast.es, desligadas por padrão; só GET.
-        services.AddSingleton<SmogonUsageStore>();
-        services.AddHttpClient(InternetHttp.ClientName, http => InternetHttp.Configure(http, AppVersion.Current))
-            .ConfigurePrimaryHttpMessageHandler(InternetHttp.CreateHandler);
     }
 
     /// <summary>
@@ -196,8 +203,8 @@ public static class ServiceSetup
         return result;
     }
 
-    /// <summary>Cria as pastas, aplica as migrações e, na primeira execução, coloca os Pokémon de demonstração.</summary>
-    public static async Task InitializeDataAsync(this WebApplication app)
+    /// <summary>Cria as pastas e aplica as migrações.</summary>
+    public static async Task MigrateAsync(this WebApplication app)
     {
         app.Services.GetRequiredService<AppPaths>().EnsureCreated();
 
@@ -206,7 +213,11 @@ public static class ServiceSetup
         {
             await db.Database.MigrateAsync();
         }
+    }
 
+    /// <summary>App do PC: prepara a legalidade e, na primeira execução, coloca os Pokémon de demonstração.</summary>
+    public static async Task InitializeDataAsync(this WebApplication app)
+    {
         // Em segundo plano: carregar a base do AutoMod (a 1ª geração fica rápida) e reanalisar a
         // legalidade de quem ainda não tem resultado ou foi analisado por outra versão do PKHeX.
         var logger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("TradeRock.Startup");
