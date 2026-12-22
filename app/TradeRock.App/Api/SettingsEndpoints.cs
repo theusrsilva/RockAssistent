@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using TradeRock.App.Hotkeys;
 using TradeRock.App.Server;
@@ -101,6 +102,16 @@ public static class SettingsEndpoints
             var normalized = body.Normalized();
             await settings.SetAsync(TradeSettingsKey, normalized, ct);
             return normalized;
+        });
+
+        // Preferências da interface (tema, idioma, último jogo...), por conta: o PUT muda só as chaves enviadas (D45).
+        api.MapGet("/settings/preferences", async (PreferenceStore store, CancellationToken ct) =>
+            Results.Ok(await store.GetAllAsync(ct)));
+
+        api.MapPut("/settings/preferences", async (Dictionary<string, JsonElement> body, PreferenceStore store, CancellationToken ct) =>
+        {
+            var (saved, error) = await store.SetAsync(body, ct);
+            return error is null ? Results.Ok(saved) : Results.BadRequest(new { error });
         });
 
         // Atalhos do Contador Hunt: na janela local e, no modo servidor, por conta. O atalho global só na janela local.

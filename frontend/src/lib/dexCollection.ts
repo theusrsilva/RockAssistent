@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import type { SpeciesSummary } from './dex'
+import { getPreference, setPreference } from './preferences'
 
 /** Uma linha da coleção: a espécie (formId 0) ou uma forma da lista, normal ou shiny. */
 export interface DexOwned {
@@ -90,23 +91,13 @@ export function collectionProgress(entries: Entry[], sets: CollectionSets, count
   return { owned, shiny, total: entries.length }
 }
 
-const countVaultKey = 'traderock.dex.countVault'
-
-/** "Contar o que está no cofre": ligado por padrão; a escolha fica neste navegador. */
+/** "Contar o que está no cofre": ligado por padrão; a escolha é uma preferência da conta. */
 export function loadCountVault(): boolean {
-  try {
-    return localStorage.getItem(countVaultKey) !== '0'
-  } catch {
-    return true
-  }
+  return getPreference('dex.countVault') ?? true
 }
 
 export function saveCountVault(on: boolean) {
-  try {
-    localStorage.setItem(countVaultKey, on ? '1' : '0')
-  } catch {
-    // sem armazenamento: vale só nesta visita
-  }
+  void setPreference('dex.countVault', on)
 }
 
 /**

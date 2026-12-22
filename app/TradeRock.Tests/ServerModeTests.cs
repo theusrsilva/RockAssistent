@@ -191,6 +191,26 @@ public sealed class ServerModeTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Preferencias_sao_de_cada_conta()
+    {
+        await EnableAsync();
+        await CreateAccountAsync("eva");
+        await CreateAccountAsync("leo");
+        var eva = await LoginAsync("eva");
+        var leo = await LoginAsync("leo");
+        const string path = "/api/settings/preferences";
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Lan().GetAsync(path)).StatusCode);
+
+        await _local.PutAsJsonAsync(path, new Dictionary<string, object> { ["dex.game"] = "sv" }, Ct);
+        Assert.Equal(HttpStatusCode.OK, (await eva.PutAsync(path, new Dictionary<string, object> { ["dex.game"] = "e", ["theme"] = "dark" })).StatusCode);
+
+        Assert.Equal("sv", (await _local.GetFromJsonAsync<JsonElement>(path, Ct)).GetProperty("dex.game").GetProperty("value").GetString());
+        Assert.Single((await _local.GetFromJsonAsync<JsonElement>(path, Ct)).EnumerateObject());
+        Assert.Equal("e", (await eva.GetJsonAsync(path)).GetProperty("dex.game").GetProperty("value").GetString());
+        Assert.Empty((await leo.GetJsonAsync(path)).EnumerateObject());
+    }
+
+    [Fact]
     public async Task Alteracao_pela_rede_exige_o_token_anti_csrf_e_a_mesma_origem()
     {
         await EnableAsync();

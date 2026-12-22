@@ -3037,9 +3037,9 @@
       "label": "Paste do time",
       "placeholder": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Fake Out\n- Parting Shot\n- Flare Blitz\n- Darkest Lariat",
       "size": "{{kb}} KB de {{max}} KB",
-      "save": "Salvar neste computador",
-      "saved": "Equipe salva neste computador.",
-      "saveFailed": "O navegador não deixou salvar. O texto continua aqui enquanto a página estiver aberta.",
+      "save": "Salvar",
+      "saved": "Equipe salva.",
+      "saveFailed": "Não deu para salvar. O texto continua aqui enquanto a página estiver aberta.",
       "offline": "Nada sai do seu computador: a análise roda no próprio RockAssistent."
     },
     "regulation": {

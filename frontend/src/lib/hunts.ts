@@ -4,6 +4,7 @@ import type { Requirement } from './dex'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { api, ApiError, csrfHeaders } from './api'
+import { getPreference, setPreference } from './preferences'
 import type { Option } from './types'
 
 /** Hunt como a API devolve. <modifiers>: id → "true"/"false" (toggle) ou número em texto (steps). */
@@ -259,29 +260,19 @@ export function useGlobalHotkeyEvents(enabled: boolean, increment: (delta: numbe
 /** Valores do seletor "Somar por vez" do contador. */
 export const HUNT_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-const stepKey = (huntId: string | undefined) => `traderock.hunt.step.${huntId ?? ''}`
-
 /** Só de 1 a 10; qualquer outra coisa vira 1. */
 export function validHuntStep(value: unknown): number {
   const n = Number(value)
   return Number.isInteger(n) && n >= 1 && n <= 10 ? n : 1
 }
 
-/** Quanto a hunt soma por vez, guardado neste navegador (1 sem nada guardado ou sem localStorage). */
+/** Quanto a hunt soma por vez (preferência da conta; 1 sem nada escolhido). */
 export function loadHuntStep(huntId: string | undefined): number {
-  try {
-    return validHuntStep(localStorage.getItem(stepKey(huntId)) ?? 1)
-  } catch {
-    return 1
-  }
+  return huntId ? validHuntStep(getPreference(`hunt.step.${huntId}`) ?? 1) : 1
 }
 
 export function saveHuntStep(huntId: string | undefined, step: number) {
-  try {
-    localStorage.setItem(stepKey(huntId), String(validHuntStep(step)))
-  } catch {
-    // Sem localStorage (janela privada): vale só enquanto a tela estiver aberta.
-  }
+  if (huntId) void setPreference(`hunt.step.${huntId}`, validHuntStep(step))
 }
 
 // ---- Contas e textos ----
