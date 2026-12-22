@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { api, ApiError } from './api'
 import { GAME_VERSIONS } from './gameVersions'
+import type { EvolutionWay } from './evolution'
 import { getPreference, setPreference, usePreference } from './preferences'
 
 export type DexLang = 'pt-BR' | 'en'
@@ -31,7 +32,13 @@ export interface EvolutionStep {
   speciesId: number
   name: string
   fromSpeciesId: number | null
-  conditions: string[]
+  /** here: acontece no jogo; blocked: existe, mas o jogo não deixa evoluir (reason); elsewhere: não existe no jogo. */
+  status: 'here' | 'blocked' | 'elsewhere'
+  /** Jeitos de evoluir no jogo: qualquer um serve. */
+  ways: EvolutionWay[]
+  reason?: string | null
+  /** Sem jeito neste jogo: como é nos outros, juntando os de mesma regra. */
+  others: { games: string[]; ways: EvolutionWay[] }[]
   /** Forma da etapa na linha da forma vista (Muk de Alola na linha do Grimer de Alola); null na padrão. */
   formId?: number | null
 }
@@ -362,46 +369,6 @@ export const useTypeChart = (generation: number) => useApiGet<TypeChart>(`/api/d
 export const useAvailability = (id: number) => useApiGet<GameAvailability[]>(`/api/dex/species/${id}/availability`)
 
 // ---- Funções puras ----
-
-/** Regras de tradução das frases que o backend monta (em inglês). Nomes próprios (itens, golpes, lugares) ficam. */
-const evolutionRules = (typeName: (t: string) => string): [RegExp, string | ((...m: string[]) => string)][] => [
-  [/\blevel up\b/g, 'subir de nível'],
-  [/\blevel (\d+)/g, 'nível $1'],
-  [/^trade\b/g, 'troca'],
-  [/^use (?=[A-Z])/g, 'usar '],
-  [/\bholding (?=[A-Z])/g, 'segurando '],
-  [/\bknowing a ([a-z]+) move\b/g, (_, t) => `sabendo um golpe do tipo ${typeName(t)}`],
-  [/\bknowing (?=[A-Z])/g, 'sabendo '],
-  [/\bwith a ([a-z]+) type in party\b/g, (_, t) => `com um Pokémon do tipo ${typeName(t)} na equipe`],
-  [/\bwith (.+?) in party\b/g, 'com $1 na equipe'],
-  [/\bwith (?=[A-Z])/g, 'com '],
-  [/\bfor (?=[A-Z])/g, 'por '],
-  [/\bat day\b/g, 'de dia'],
-  [/\bat night\b/g, 'à noite'],
-  [/\bat dusk\b/g, 'ao entardecer'],
-  [/\bat full-moon\b/g, 'na lua cheia'],
-  [/\bat (?=[A-Z])/g, 'em '],
-  [/\bfriendship (\d+)/g, 'amizade $1'],
-  [/\bbeauty (\d+)/g, 'beleza $1'],
-  [/\baffection (\d+)/g, 'afeição $1'],
-  [/\bfemale\b/g, 'fêmea'],
-  [/\bmale\b/g, 'macho'],
-  [/\bAttack ([<>=]) Defense\b/g, 'Ataque $1 Defesa'],
-  [/\bin rain\b/g, 'na chuva'],
-  [/\bupside down\b/g, 'com o console de cabeça para baixo'],
-]
-
-/**
- * Condição de evolução no idioma da tela. O backend manda frases curtas em inglês ("trade holding Metal Coat");
- * em português, as partes conhecidas são traduzidas e o resto (nomes, gatilhos raros) passa como veio.
- */
-export function formatEvolutionCondition(condition: string, lang: DexLang, typeName: (t: string) => string = (t) => t): string {
-  if (lang === 'en') return condition
-  let text = condition
-  for (const [pattern, replacement] of evolutionRules(typeName))
-    text = typeof replacement === 'string' ? text.replace(pattern, replacement) : text.replace(pattern, replacement as never)
-  return text
-}
 
 /** Classe de cor da célula da grade de dano: fraqueza em vermelho, resistência em verde, imunidade apagada. */
 export function multiplierClass(multiplier: number): string {

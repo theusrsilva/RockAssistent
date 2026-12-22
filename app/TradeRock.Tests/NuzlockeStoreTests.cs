@@ -560,7 +560,7 @@ public sealed class NuzlockeStoreTests(DexFixture fx) : IClassFixture<DexFixture
         Assert.Equal(("whirlwind", 19), (at15.Upcoming[0].Move, at15.Upcoming[0].Level));
         var pidgeotto = Assert.Single(learnset.Evolutions);
         Assert.Equal(17, pidgeotto.Species);
-        Assert.Contains("level 18", pidgeotto.Conditions);
+        Assert.Equal(new EvolutionWay("level", Level: 18), Assert.Single(pidgeotto.Ways));
         Assert.All(pidgeotto.Upcoming, m => Assert.True(m.Level > 5));
     }
 
@@ -879,7 +879,7 @@ public sealed class NuzlockeApiTests : IAsyncLifetime
         var monId = view.GetProperty("party")[0].GetProperty("id").GetGuid();
         await Ok(await _client.PutAsJsonAsync($"/api/nuzlocke/{id}/mon/{monId}", new { moves = new[] { "gust", "quick-attack" } }, Ct));
         var learnset = await Ok(await _client.GetAsync($"/api/nuzlocke/{id}/mon/{monId}/learnset", Ct));
-        Assert.Equal("level 18", learnset.GetProperty("evolutions")[0].GetProperty("conditions")[0].GetString());
+        Assert.Equal(18, learnset.GetProperty("evolutions")[0].GetProperty("ways")[0].GetProperty("level").GetInt32());
 
         view = await Ok(await _client.PutAsJsonAsync($"/api/nuzlocke/{id}/mon/{monId}", new { species = 17 }, Ct));
         var mon = view.GetProperty("party")[0];

@@ -94,6 +94,10 @@ public static class PkhexAvailability
     public static ShinyInfo? Shiny(string gameKey, int species) =>
         Table.Value.TryGetValue(gameKey, out var game) ? game.Shiny.GetValueOrDefault(species) : null;
 
+    /// <summary>Se a forma normal da espécie existe no jogo (tabela pessoal do PKHeX).</summary>
+    public static bool HasDefaultForm(string gameKey, int species) => !Games.TryGetValue(gameKey, out var game)
+        || PKHeX.Core.GameData.GetPersonal(game.Versions[0]).IsPresentInGame((ushort)species, 0);
+
     /// <summary>Ordem de força: Encounter &gt; Gift &gt; Trade &gt; Evolution &gt; Egg &gt; None.</summary>
     public static int Strength(AvailabilityKind kind) => kind switch
     {
