@@ -43,6 +43,7 @@ public static class ServiceSetup
         services.AddSingleton<TradeRock.Core.Saves.SaveFolders>();
         services.AddSingleton<TradeRock.Core.Saves.SaveLibrary>();
         services.AddSingleton<SettingsStore>();
+        services.AddSingleton<PreferenceStore>();
         services.AddSingleton<TradeRecorder>();
         services.AddSingleton<ITradeRecorder>(sp => sp.GetRequiredService<TradeRecorder>());
         services.AddSingleton<TradeCoordinator>();

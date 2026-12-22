@@ -4,38 +4,23 @@ import { Link, useNavigate } from 'react-router'
 import { spriteUrl } from '../lib/api'
 import { speciesHref } from '../lib/dex'
 import { gameVersionByKey } from '../lib/gameVersions'
+import { getPreference, setPreference } from '../lib/preferences'
 import { MAX_PINS, usePins, type DexPin } from '../lib/pins'
 import { Icon, useToast } from './ui'
 
-/** Posição guardada neste aparelho (a tela do PC e a do celular têm tamanhos diferentes). */
+type SpotKey = typeof DOCK_KEY | typeof BUBBLE_KEY
+
+/** Posição guardada na conta: uma para a barra do PC e outra para a bolinha do celular (as telas têm tamanhos diferentes). */
 interface Spot {
   /** Distância da borda direita e da de baixo, em px. */
   right: number
   bottom: number
 }
 
-const DOCK_KEY = 'traderock.pins.dock'
-const BUBBLE_KEY = 'traderock.pins.bubble'
+const DOCK_KEY = 'pins.dock'
+const BUBBLE_KEY = 'pins.bubble'
 /** Altura da barra de menu de baixo no celular (h-16) e uma folga. */
 const MOBILE_NAV = 64
-
-function loadSpot(key: string, fallback: Spot): Spot {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? 'null') as Partial<Spot> | null
-    if (saved && typeof saved.right === 'number' && typeof saved.bottom === 'number') return { right: saved.right, bottom: saved.bottom }
-  } catch {
-    // sem posição guardada
-  }
-  return fallback
-}
-
-function saveSpot(key: string, spot: Spot) {
-  try {
-    localStorage.setItem(key, JSON.stringify(spot))
-  } catch {
-    // sem armazenamento: vale só nesta visita
-  }
-}
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max))
 
@@ -53,12 +38,12 @@ const gameName = (key: string) => {
  * disso é um toque. A posição fica dentro da janela.
  */
 function useDrag(
-  key: string,
+  key: SpotKey,
   fallback: Spot,
   limits: { minBottom: number },
   onDrop?: (spot: Spot, el: HTMLElement) => Spot,
 ) {
-  const [spot, setSpot] = useState(() => loadSpot(key, fallback))
+  const [spot, setSpot] = useState(() => getPreference(key) ?? fallback)
   const ref = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number; start: Spot; moved: boolean } | null>(null)
 
@@ -101,11 +86,9 @@ function useDrag(
     drag.current = null
     if (!d) return false
     if (!d.moved) return true
-    setSpot((s) => {
-      const next = onDrop && ref.current ? onDrop(s, ref.current) : s
-      saveSpot(key, next)
-      return next
-    })
+    const next = onDrop && ref.current ? onDrop(spot, ref.current) : spot
+    setSpot(next)
+    void setPreference(key, next)
     return false
   }
   return { spot, ref, onPointerDown, onPointerMove, onPointerUp }

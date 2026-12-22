@@ -6,7 +6,7 @@ import { analyzePaste, loadMyTeam, MAX_PASTE_BYTES, pasteBytes, saveMyTeam, type
 import { analyzeErrorText, PasteLinkField, TeamReportView } from './PasteDialog'
 import { CopyPasteButton, ImportButton } from './TeamsPage'
 
-/** /guias/vgc/minha-equipe — cola um paste do Showdown, analisa e guarda neste computador. Sem internet. */
+/** /guias/vgc/minha-equipe — cola um paste do Showdown, analisa e guarda na conta. Sem internet. */
 export default function MyTeamPage() {
   const { t } = useTranslation()
   const toast = useToast()
@@ -31,15 +31,15 @@ export default function MyTeamPage() {
     }
   }
 
-  function save() {
-    toast(saveMyTeam(paste) ? t('vgc.myTeam.saved') : t('vgc.myTeam.saveFailed'))
+  async function save() {
+    toast((await saveMyTeam(paste)) ? t('vgc.myTeam.saved') : t('vgc.myTeam.saveFailed'))
   }
 
   function clear() {
     setPaste('')
     setResult(null)
     setError(null)
-    saveMyTeam('')
+    void saveMyTeam('')
   }
 
   return (
