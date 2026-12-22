@@ -325,6 +325,35 @@ public sealed class ServerModeTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Montagens_do_competitivo_sao_de_cada_conta()
+    {
+        await EnableAsync();
+        await CreateAccountAsync("nina");
+        await CreateAccountAsync("otto");
+        var nina = await LoginAsync("nina");
+        var otto = await LoginAsync("otto");
+        const string builds = "/api/dex/competitive/460/builds";
+
+        var response = await nina.PostAsync(builds, CompetitiveBuildApiTests.Body("Da Nina"));
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var id = (await response.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetGuid();
+
+        Assert.Equal("[]", await (await otto.GetAsync(builds)).Content.ReadAsStringAsync(Ct));
+        Assert.Equal("[]", await _local.GetStringAsync(builds, Ct));
+        Assert.Equal(HttpStatusCode.NotFound, (await otto.PutAsync($"/api/dex/competitive/builds/{id}", CompetitiveBuildApiTests.Body("Roubada"))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await otto.DeleteAsync($"/api/dex/competitive/builds/{id}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await otto.GetAsync("/api/dex/competitive/460?format=champions")).StatusCode);
+        Assert.Contains("Da Nina", await (await nina.GetAsync(builds)).Content.ReadAsStringAsync(Ct));
+
+        // Conta apagada leva as montagens junto.
+        var accounts = await _local.GetFromJsonAsync<JsonElement>("/api/accounts", Ct);
+        var account = accounts.EnumerateArray().Single(a => a.GetProperty("username").GetString() == "nina").GetProperty("id").GetGuid();
+        Assert.True((await _local.DeleteAsync($"/api/accounts/{account}", Ct)).IsSuccessStatusCode);
+        await using var db = await _app.Services.GetRequiredService<IDbContextFactory<TradeRockDb>>().CreateDbContextAsync(Ct);
+        Assert.Equal(0, await db.CompetitiveBuilds.IgnoreQueryFilters().CountAsync(Ct));
+    }
+
+    [Fact]
     public async Task Pela_rede_o_PC_e_so_de_administradores_e_o_que_nao_pode_trafegar_fica_na_janela()
     {
         await EnableAsync();
