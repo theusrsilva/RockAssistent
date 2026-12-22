@@ -1312,8 +1312,6 @@
       "activate": "Falta ligar as trocas de verdade"
     },
     "theme": {
-      "darkOn": "Tema escuro",
-      "lightOn": "Tema claro",
       "toggle": "Claro / escuro"
     },
     "mobileNav": {
@@ -1326,7 +1324,6 @@
       "skull": "Nuzlocke",
       "auto_awesome": "Hunt"
     },
-    "logoutAs": "Sair da conta {{name}}",
     "login": {
       "homeOnly": "Só funciona na rede da sua casa"
     },
@@ -3328,6 +3325,15 @@
       "folder_denied": "Sem permissão para abrir essa pasta.",
       "folder_invalid": "Caminho inválido."
     }
+  },
+  "account": {
+    "connect": "Conectar conta",
+    "now": "Sincronizar agora",
+    "retry": "A última sincronização falhou. Tentar de novo",
+    "choose": "Escolher qual run continua",
+    "refresh": "Atualizar com o que o PC já enviou",
+    "refreshed": "Tela atualizada.",
+    "refreshFailed": "Não deu para atualizar. Confira a internet e tente de novo."
   },
   "sync": {
     "title": "Sincronização",

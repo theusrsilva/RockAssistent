@@ -113,6 +113,13 @@ export function useCloudWatcher() {
   }, [online])
 }
 
+/** Versão online: relê o que o PC já mandou. Falha se o servidor não responder. */
+export async function refreshOnline(owner: string) {
+  await api.get('/api/dex/pins')
+  await Promise.all([loadPreferences(owner), reloadPins()])
+  appliedChanged()
+}
+
 const known = new Set(['offline', 'denied', 'unavailable', 'busy', 'app_outdated', 'online_outdated'])
 
 /** Chave do texto de um erro da sincronização (do estado ou de um pedido). */

@@ -9,6 +9,7 @@ import { requiredKeys, useConnection } from '../lib/connection'
 import { useScrollRestoration } from '../lib/scrollRestoration'
 import type { TradeSession } from '../lib/types'
 import { useTheme } from '../theme'
+import { AccountBar } from './AccountBar'
 import { GlobalDrop } from './GlobalDrop'
 import { PinnedPokemon } from './PinnedPokemon'
 import { Button, Icon, Logo, Modal, useIsMobile } from './ui'
@@ -87,7 +88,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [closeRequested, setCloseRequested] = useState(false)
   const [closing, setClosing] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
-  const { me, logout } = useAuth()
+  const { me } = useAuth()
   const remote = me?.local === false
   const pc = canUsePc(me)
   const online = !!me?.online
@@ -161,9 +162,18 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="flex h-full overflow-hidden bg-bg text-ink">
       {!mobile && !bare && (
         <aside className="flex w-[232px] shrink-0 flex-col overflow-y-auto border-r border-side-line bg-side px-3 py-[18px] text-side-ink [scrollbar-width:thin]">
-          <div className="flex items-center gap-2.5 px-2 pt-1 pb-[22px]">
-            <Logo />
-            <div className="font-logo text-xl font-bold tracking-[.2px]">{t('app.name')}</div>
+          <div className="flex items-center pt-1 pb-[22px] pl-2">
+            <Logo size={28} />
+            <div className="min-w-0 flex-1 pl-2 font-logo text-[17px] font-bold">{t('app.name')}</div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={t('ui.theme.toggle')}
+              aria-label={t('ui.theme.toggle')}
+              className="flex h-9 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-side-muted hover:bg-side-active hover:text-side-ink"
+            >
+              <Icon name={themeIcon} className="text-[20px]" />
+            </button>
           </div>
           <nav className="flex flex-col gap-0.5">
             {menu.all.map((l) => (
@@ -205,27 +215,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <span className="text-xs text-side-muted">{status.sub}</span>
             </span>
           </Link>}
-          {remote && (
-            <div className="mb-2 flex items-center gap-2 px-2 text-[13px] text-side-muted">
-              <Icon name="person" className="text-[18px]" />
-              <span className="flex-1 truncate">{me?.username}</span>
-              <button type="button" onClick={() => void logout()} className="cursor-pointer font-semibold text-side-ink underline">
-                {t('login.logout')}
-              </button>
-            </div>
-          )}
-          <div className="flex items-center gap-2 border-t border-side-line px-2 pt-2.5">
-            <span className="flex-1 text-[13px] text-side-muted">{theme === 'dark' ? t('ui.theme.darkOn') : t('ui.theme.lightOn')}</span>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              title={t('ui.theme.toggle')}
-              aria-label={t('ui.theme.toggle')}
-              className="flex h-8 w-10 cursor-pointer items-center justify-center rounded-lg border border-side-line text-side-ink"
-            >
-              <Icon name={themeIcon} className="text-[19px]" />
-            </button>
-          </div>
+          <AccountBar />
         </aside>
       )}
 
@@ -288,16 +278,7 @@ export function Layout({ children }: { children: ReactNode }) {
             ))}
             <MoreItem to="/configuracoes" icon="settings" label={t('nav.settings')} badge={status.missing || undefined} />
             <MoreItem to="/sobre" icon="info" label={t('about.link')} />
-            {remote && (
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="flex h-[54px] cursor-pointer items-center gap-3.5 border-t border-line px-3 text-left text-base font-semibold text-bad"
-              >
-                <Icon name="logout" className="text-[23px]" />
-                {t('ui.logoutAs', { name: me?.username })}
-              </button>
-            )}
+            <AccountBar sheet />
           </div>
         </div>
       )}

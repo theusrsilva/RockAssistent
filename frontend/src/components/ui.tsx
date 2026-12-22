@@ -280,15 +280,16 @@ export function HelpTip({ children, label = '?', mark = '?' }: { children: React
 
 // ---- Avisos rápidos ----
 
-const ToastContext = createContext<(message: string) => void>(() => undefined)
+const ToastContext = createContext<(message: string, icon?: string) => void>(() => undefined)
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [message, setMessage] = useState<string | null>(null)
+  const [message, setMessage] = useState<{ text: string; icon?: string } | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const show = useCallback((m: string) => {
+  /** Com ícone é um problema: fica mais tempo, para dar para ler. */
+  const show = useCallback((text: string, icon?: string) => {
     clearTimeout(timer.current)
-    setMessage(m)
-    timer.current = setTimeout(() => setMessage(null), 2400)
+    setMessage({ text, icon })
+    timer.current = setTimeout(() => setMessage(null), icon ? 6000 : 2400)
   }, [])
   return (
     <ToastContext.Provider value={show}>
@@ -298,8 +299,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           role="status"
           className="fixed bottom-[84px] left-1/2 z-[55] flex -translate-x-1/2 items-center gap-2.5 rounded-lg bg-ink px-4 py-3 font-semibold text-bg shadow-[0_8px_30px_rgba(0,0,0,.25)] md:bottom-7"
         >
-          <Icon name="check_circle" />
-          {message}
+          <Icon name={message.icon ?? 'check_circle'} />
+          {message.text}
         </div>
       )}
     </ToastContext.Provider>
