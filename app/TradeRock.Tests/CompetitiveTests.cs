@@ -309,6 +309,8 @@ public sealed class CompetitiveStatVectorsTests
                     (ivs[4], points[4]) = (ivs[3], points[3]);
                     ivs[0] = (ivs[1] & 1) << 3 | (ivs[2] & 1) << 2 | (ivs[5] & 1) << 1 | ivs[3] & 1;
                 }
+                else if (pk is PK3)
+                    pk.PID = (uint)nature; // na Gen 3 a natureza sai do PID
                 else
                     pk.Nature = pk.StatAlignment = (Nature)nature; // da Gen 8 em diante, a segunda é a que vale na conta
                 if (stats == "effort")

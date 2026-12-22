@@ -1671,3 +1671,30 @@ comuns também, um sprite por classe.
 sprite padrão do Showdown, às vezes do outro gênero. Algumas classes não têm sprite próprio e usam um parecido
 (nobres do Battle Château como Gentleman/Lady, Gym Trainer como Ace Trainer); ver `data-doubts.md`. O README do
 smogon/sprites pede contato antes de usar os sprites feitos pela comunidade; o autor decidiu embutir com crédito.
+
+## D48. Aba Competitivo na ficha da Pokédex
+
+O autor quer testar cada Pokémon para o competitivo: montar uma versão por etapas (item, habilidade, golpes, pontos,
+detalhes), ver como fica e guardar na conta. Spec em
+[superpowers/specs/2026-12-22-pokedex-competitivo-design.md](superpowers/specs/2026-12-22-pokedex-competitivo-design.md).
+
+- **Formato = o jogo da Pokédex.** Os 22 jogos e o Champions. Se o Pokémon não existe no jogo escolhido, abre no
+  primeiro jogo em que existe e diz isso. As regras são as de cada geração: DVs e Stat Exp, EVs, AVs, níveis de
+  esforço; sem habilidade no Let's Go, no Arceus e no Z-A.
+- **Champions.** 66 pontos, até 32 por atributo, nível 50, sem IVs: HP = base + pontos + 75, os outros = base + pontos
+  + 20 com a natureza (a conta do Showdown). Confere com a tela dele: Abomasnow Serious sem pontos dá
+  165/112/95/112/105/80.
+- **Fontes.** Status, tipos, habilidades, golpes e itens de cada jogo saem do PKHeX; os números dos golpes, do PokeAPI
+  (com correções das Gens 6 e 8 que faltam lá); Champions, formas de batalha e efeitos curtos, dos dados do Showdown (MIT,
+  commit fixo, lidos como texto, nunca executados) por `scripts/build-competitive.py`. O arquivo gerado
+  (`assets/competitive/showdown.json`, ~430 KB) vai no repositório, então o build não precisa de rede.
+- **Conferência.** A conta do frontend roda contra 192 vetores calculados pelo PKHeX (Gens 1 a 9, Let's Go e Arceus);
+  os golpes de cada jogo foram comparados com os learnsets do Showdown.
+- **O resumo responde "funciona?".** Atributos com natureza e efeito direto do item e da habilidade, fraquezas (com
+  Tera, Mega e habilidade), cobertura no critério da análise de times do VGC (o melhor golpe contra cada tipo) e o que
+  vale conferir. Combinação incomum importada avisa e não bloqueia.
+- **Guardar.** `CompetitiveBuilds` por conta, até 50 por Pokémon, com GUID, datas em UTC e exclusão lógica para a
+  sincronização futura. Rascunho no navegador, por conta e por Pokémon.
+
+**Limites.** Golpes só de evento ou do Dream World não aparecem na lista (entram pelo texto importado). Os efeitos
+curtos estão em inglês. A cobertura conta Pokémon de um tipo só. Sem calculadora de dano contra um adversário.

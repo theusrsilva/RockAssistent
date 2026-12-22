@@ -23,7 +23,7 @@ public sealed class CompetitiveService(DexService dex)
     {
         Champions => new(StatSystem.Champions, 50, 32, 66, 0, true, true, true, true, true, false, false, true),
         "rb" or "y" => new(StatSystem.Classic, null, 65535, null, 15, false, false, false, false, false, false, false, true),
-        "gs" or "c" => new(StatSystem.Classic, null, 65535, null, 15, false, false, true, true, true, false, false, true),
+        "gs" or "c" => new(StatSystem.Classic, null, 65535, null, 15, false, false, true, true, false, false, false, true),
         "lgpe" => new(StatSystem.Awakening, null, 200, null, 31, true, false, false, true, true, false, false, true),
         "pla" => new(StatSystem.Effort, null, 10, null, 0, true, false, false, true, true, false, false, true),
         "za" => new(StatSystem.Modern, null, 252, 510, 31, true, false, true, true, true, false, false, false),
