@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { TFunction } from 'i18next'
 import { Link } from 'react-router'
 import { SearchSelect } from '../../components/SearchSelect'
 import { Badge, Button, Callout, Card, Field, IconButton, Modal, inputClass, useToast } from '../../components/ui'
 import { api, spriteUrl } from '../../lib/api'
 import { speciesHref, titleCase, useApiGet } from '../../lib/dex'
+import { useWays } from '../../lib/evolution'
 import type { Option } from '../../lib/types'
 import { TypeBadge } from '../dex/TypeBadge'
-import { conditionParts, defaultMoves, evolveHow, evolveOptions, formSprite, type EvolveHow, nuzlockeErrorMessage, overCap, type EvolveOption, type LearnsetMove, type MonInfo, type MonLearnset, type RunView } from './nuzlocke'
+import { WaySentence } from '../dex/WaySentence'
+import { defaultMoves, evolveOptions, formSprite, onlyLevel, nuzlockeErrorMessage, overCap, type EvolveOption, type LearnsetMove, type MonInfo, type MonLearnset, type RunView } from './nuzlocke'
 import { CardTitle, monName, type Mutate } from './parts'
 import { UndoEncounterDialog } from './UndoEncounter'
 
@@ -165,7 +166,7 @@ export default function TeamCard({
                     </>
                   )}
                 </div>
-                {evolvingBox === m.id && !readOnly && <BoxEvolve runId={view.run.id} mon={m} readOnly={readOnly} onEvolve={(o) => void evolve(m, o)} />}
+                {evolvingBox === m.id && !readOnly && <BoxEvolve runId={view.run.id} game={view.run.gameKey} mon={m} readOnly={readOnly} onEvolve={(o) => void evolve(m, o)} />}
               </li>
             ))}
           </ul>
@@ -266,8 +267,8 @@ function MonRow({
               </div>
             )}
           </div>
-          {open && learnset.data && <Upcoming learnset={learnset.data} />}
-          {learnset.data && <EvolveButtons options={evolveOptions(learnset.data.evolutions, mon.level)} disabled={readOnly} onEvolve={onEvolve} />}
+          {open && learnset.data && <Upcoming learnset={learnset.data} game={game} />}
+          {learnset.data && <EvolveButtons game={game} options={evolveOptions(learnset.data.evolutions, mon.level)} disabled={readOnly} onEvolve={onEvolve} />}
           <div className="flex flex-wrap gap-1.5">
             <Button size="sm" variant="ghost" icon={open ? 'expand_less' : 'expand_more'} onClick={() => setOpen((o) => !o)}>
               {open ? t('nuzlocke.team.hideMoves') : t('nuzlocke.team.showMoves')}
@@ -293,68 +294,49 @@ function MonRow({
 }
 
 /** Pokémon da caixa: busca o learnset só para os botões de evoluir. */
-function BoxEvolve({ runId, mon, readOnly, onEvolve }: { runId: string; mon: MonInfo; readOnly: boolean; onEvolve: (option: EvolveOption) => void }) {
+function BoxEvolve({ runId, game, mon, readOnly, onEvolve }: { runId: string; game: string; mon: MonInfo; readOnly: boolean; onEvolve: (option: EvolveOption) => void }) {
   const { t } = useTranslation()
   const learnset = useLearnset(runId, mon, true)
   if (learnset.loading) return <span className="text-[12px] text-muted">{t('common.loading')}</span>
   const options = learnset.data ? evolveOptions(learnset.data.evolutions, mon.level).filter((o) => o.ready) : []
   if (options.length === 0) return <span className="text-[12px] text-muted">{t('nuzlocke.evolve.none')}</span>
-  return <EvolveButtons options={options} disabled={readOnly} onEvolve={onEvolve} />
-}
-
-/** Condição de evolução em texto curto, traduzido (nada de frase do PokeAPI em inglês). */
-function describeHow(t: TFunction, how: EvolveHow): string {
-  const parts = (text: string) =>
-    conditionParts(text)
-      .map((p) => t(`nuzlocke.evolve.parts.${p.key}`, p.values ?? {}))
-      .join(', ')
-  switch (how.kind) {
-    case 'level':
-      return t('nuzlocke.evolve.level', { level: how.level })
-    case 'item':
-      return t('nuzlocke.evolve.item', { item: how.item })
-    case 'trade': {
-      const detail = how.detail ? parts(how.detail) : ''
-      return detail ? t('nuzlocke.evolve.tradeDetail', { detail }) : t('nuzlocke.evolve.trade')
-    }
-    case 'friendship':
-      return t('nuzlocke.evolve.friendship')
-    default:
-      return parts(how.text) || t('nuzlocke.evolve.other')
-  }
+  return <EvolveButtons game={game} options={options} disabled={readOnly} onEvolve={onEvolve} />
 }
 
 /**
  * Um botão por evolução. Por nível: só aparece quando o nível chegou (em destaque). Por item, troca, amizade etc.: sempre
  * disponível, com a condição escrita curta (o app não sabe se a pessoa tem a pedra ou fez a troca).
  */
-function EvolveButtons({ options, disabled, onEvolve }: { options: EvolveOption[]; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
+function EvolveButtons({ game, options, disabled, onEvolve }: { game: string; options: EvolveOption[]; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
   const shown = options.filter((o) => o.ready)
   if (shown.length === 0) return null
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       {shown.map((o) => (
-        <EvolveButton key={o.species} option={o} disabled={disabled} onEvolve={onEvolve} />
+        <EvolveButton game={game} key={`${o.species}-${o.form}`} option={o} disabled={disabled} onEvolve={onEvolve} />
       ))}
     </div>
   )
 }
 
 /** "Evoluir para X" e, quando há condição, um "i" que a mostra (dica ao passar o mouse e texto ao tocar). */
-function EvolveButton({ option: o, disabled, onEvolve }: { option: EvolveOption; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
+function EvolveButton({ game, option: o, disabled, onEvolve }: { game: string; option: EvolveOption; disabled: boolean; onEvolve: (option: EvolveOption) => void }) {
   const { t } = useTranslation()
   const [showHow, setShowHow] = useState(false)
-  const condition = o.how.kind === 'level' ? null : describeHow(t, o.how)
+  const describe = useWays()
+  const byLevel = o.ways.some(onlyLevel)
+  const how = byLevel ? null : describe(o.ways)
+  const condition = how?.text ?? null
   const label = t('nuzlocke.evolve.to', { name: o.name })
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <div className="flex min-w-0 items-center gap-1">
         <Button
           size="sm"
-          variant={o.how.kind === 'level' ? 'primary' : 'secondary'}
+          variant={byLevel ? 'primary' : 'secondary'}
           icon="arrow_upward"
           disabled={disabled}
-          title={condition ? `${label} (${condition})` : undefined}
+          title={condition ? `${label}: ${condition}` : undefined}
           className={condition ? 'min-w-0 max-w-[calc(100%-2.25rem)]' : 'min-w-0 max-w-full'}
           onClick={() => onEvolve(o)}
         >
@@ -371,7 +353,11 @@ function EvolveButton({ option: o, disabled, onEvolve }: { option: EvolveOption;
           />
         )}
       </div>
-      {condition && showHow && <span className="text-[12px] text-muted">{condition}</span>}
+      {how && showHow && (
+        <span className="text-[12px] text-muted">
+          <WaySentence way={how} game={game} /> {how.info}
+        </span>
+      )}
     </div>
   )
 }
@@ -388,8 +374,9 @@ function MoveChip({ move, identifier, level }: { move?: LearnsetMove; identifier
 }
 
 /** Próximos golpes por nível e o que muda em cada evolução. */
-function Upcoming({ learnset }: { learnset: MonLearnset }) {
+function Upcoming({ learnset, game }: { learnset: MonLearnset; game: string }) {
   const { t } = useTranslation()
+  const describe = useWays()
   return (
     <div className="flex flex-col gap-2 text-[12.5px]">
       <div className="flex flex-col gap-1">
@@ -405,12 +392,16 @@ function Upcoming({ learnset }: { learnset: MonLearnset }) {
         )}
       </div>
       {learnset.evolutions.map((ev) => (
-        <div key={ev.species} className="flex flex-col gap-1 rounded-md border border-dashed border-line p-1.5">
+        <div key={`${ev.species}-${ev.form ?? 0}`} className="flex flex-col gap-1 rounded-md border border-dashed border-line p-1.5">
           <div className="flex items-center gap-1.5">
             <img src={formSprite(ev)} alt="" className="pixelated h-8 w-8" loading="lazy" />
             <span className="font-semibold">{t('nuzlocke.team.evolution', { name: ev.name })}</span>
-            {ev.conditions.length > 0 && <span className="text-muted">({ev.conditions.map((c) => describeHow(t, evolveHow(c))).join('; ')})</span>}
           </div>
+          {ev.ways.length > 0 && (
+            <span className="text-muted">
+              <WaySentence way={describe(ev.ways)} game={game} />
+            </span>
+          )}
           {ev.onEvolve.length > 0 && (
             <div className="flex flex-wrap items-center gap-1">
               <span className="text-muted">{t('nuzlocke.team.onEvolve')}:</span>

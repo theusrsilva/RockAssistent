@@ -1671,3 +1671,33 @@ comuns também, um sprite por classe.
 sprite padrão do Showdown, às vezes do outro gênero. Algumas classes não têm sprite próprio e usam um parecido
 (nobres do Battle Château como Gentleman/Lady, Gym Trainer como Ace Trainer); ver `data-doubts.md`. O README do
 smogon/sprites pede contato antes de usar os sprites feitos pela comunidade; o autor decidiu embutir com crédito.
+
+## D44. Evolução no jogo escolhido
+
+**Contexto.** A ficha da Pokédex e o Nuzlocke mostravam todas as linhas de evolução do PokeAPI juntas, sem dizer de que
+jogo era cada uma ("level up at Eterna Forest", "level up at Pinwheel Forest", "use Leaf Stone"...), em frases inglesas
+traduzidas por expressões regulares. O `build-dex.py` jogava fora o `version_group_id`, e mesmo ele só diz onde a regra
+começou: não há linhas do FRLG, Platinum, HGSS, B2W2 nem BDSP.
+
+**Decisão.**
+
+- **Três fontes** (`Dex/EvolutionRules.cs`). A tabela de evoluções do PKHeX do jogo (`EvolutionTree`) diz quem vira quem,
+  em que forma e por qual método. O PokeAPI dá os lugares, as contagens e as regras da Gen 2, que o PKHeX não detalha.
+  `assets/data/evolution-rules.json` traz só o que falta: valor da amizade (220 até a Gen 7, 160 desde a 8), lugares do
+  Arceus e do Mount Lanakila, jogos que repetem o mapa de outro, onde a Beleza existe, a National Dex do FRLG e o que
+  cada jogo não deixa fazer.
+- **Condição em partes na API** (`EvolutionWay`: método, nível, item com id, hora, amizade, lugar...). A frase sai dos
+  locales (`evolution.*`) por um tradutor só (`lib/evolution.ts`), usado na ficha e no Nuzlocke.
+- **Cada etapa tem um estado.** `here`: acontece no jogo, com um "ou" entre os jeitos. `blocked`: existe, mas o jogo não
+  deixa, com o motivo (FRLG sem relógio ou concursos; HGSS sem Moss Rock, Ice Rock e campo magnético; Meltan só no
+  Pokémon GO; forma que não sai lá). `elsewhere`: não existe no jogo; fica atrás de "Ver evoluções de outros jogos (N)",
+  com os jogos de mesma regra juntos. A travada mostra primeiro os jogos que trocam com ele.
+- **Forma do destino do jogo:** o Pikachu do Sun/Moon vira o Raichu de Alola; o Rockruff mostra os dois Lycanroc.
+- **Números no "i"** (amizade, Beleza, Natures): a frase diz só "amizade alta".
+- **O item é um link** para `/pokedex/item/{id}?game=<jogo da condição>`. Ao voltar, a ficha reabre na mesma forma, aba,
+  jogo e rolagem; a lista dos outros jogos fica no endereço (`?outros=1`).
+- **Nuzlocke:** só as evoluções que dá para fazer no jogo e na versão da run. Nível com outra condição também espera o
+  nível.
+
+**Limites.** O jogo vem sempre escolhido na ficha (o padrão é o FRLG), então não há visão "sem jogo". Um método novo do
+PKHeX sem tradução derruba o teste que passa por todas as espécies e jogos.
