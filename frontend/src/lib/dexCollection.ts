@@ -1,3 +1,4 @@
+import { useAppliedChanges } from './synced'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import type { SpeciesSummary } from './dex'
@@ -108,12 +109,17 @@ export function useDexCollection(scope: string) {
   const [sets, setSets] = useState<CollectionSets>(emptyCollection)
   const [error, setError] = useState(false)
   const [version, setVersion] = useState(0)
+  const applied = useAppliedChanges()
   const current = useRef(scope)
   current.current = scope
+  const [shown, setShown] = useState(scope)
+  if (shown !== scope) {
+    setShown(scope)
+    setSets(emptyCollection)
+  }
 
   useEffect(() => {
     let alive = true
-    setSets(emptyCollection)
     api
       .get<DexCollectionData>(`/api/dex/collection?scope=${encodeURIComponent(scope)}`)
       .then((c) => {
@@ -126,7 +132,7 @@ export function useDexCollection(scope: string) {
     return () => {
       alive = false
     }
-  }, [scope, version])
+  }, [scope, version, applied])
 
   /** Importa as marcações na visão atual (soma, não desmarca) e recarrega a coleção. */
   const importMarks = useCallback(

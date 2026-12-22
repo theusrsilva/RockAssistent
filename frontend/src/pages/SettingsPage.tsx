@@ -17,6 +17,8 @@ import { LogsTab } from './settings/LogsTab'
 import { SaveFoldersCard } from './settings/SaveFoldersCard'
 import { HotkeysCard } from './settings/HotkeysCard'
 import { InternetCard } from './settings/InternetCard'
+import { SyncCard } from './settings/SyncCard'
+import { canSync, useCloudStatus } from '../lib/cloud'
 import { canUsePc, useAuth, useIsRemote } from '../lib/auth'
 import { useConnection } from '../lib/connection'
 import { useConnectionSummary } from '../components/Layout'
@@ -31,7 +33,7 @@ const numberFields: { key: NumberSetting; min: number; max: number; unit: string
   { key: 'totalTimeoutMinutes', min: 1, max: 180, unit: 'ui.settings.unitMin' },
 ]
 
-type Tab = 'conexao' | 'treinador' | 'preferencias' | 'avancado' | 'logs'
+type Tab = 'conexao' | 'treinador' | 'preferencias' | 'sincronizacao' | 'avancado' | 'logs'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -42,6 +44,7 @@ export default function SettingsPage() {
   const local = canUsePc(caller)
   const online = !!caller?.online
   const status = useConnectionSummary()
+  const cloud = useCloudStatus()
   const mobile = useIsMobile()
   const [settings, setSettings] = useState<TradeSettings | null>(null)
 
@@ -57,6 +60,7 @@ export default function SettingsPage() {
           { key: 'treinador' as Tab, label: t('settings.myTrainerTitle'), icon: 'badge' },
         ]),
     { key: 'preferencias', label: t('ui.settings.tabs.preferencias'), icon: 'palette' },
+    ...(canSync(caller) ? [{ key: 'sincronizacao' as Tab, label: t('sync.title'), icon: 'sync', badge: cloud?.conflicts.length || undefined }] : []),
     ...(local ? [{ key: 'avancado' as Tab, label: t('ui.settings.tabs.avancado'), icon: 'tune' }] : []),
     ...(local ? [{ key: 'logs' as Tab, label: t('logs.tab'), icon: 'receipt_long' }] : []),
   ]
@@ -113,6 +117,7 @@ export default function SettingsPage() {
           {!online && <InternetCard />}
         </div>
       )}
+      {tab === 'sincronizacao' && <SyncCard />}
       {tab === 'avancado' && local && <AdvancedTab settings={settings} onSave={saveSettings} />}
       {tab === 'logs' && local && <LogsTab />}
     </div>
@@ -280,7 +285,7 @@ function PreferencesTab({ settings, onSave }: { settings: TradeSettings | null; 
   return (
     <div className="flex max-w-[760px] flex-col rounded-xl border border-line bg-surface px-[22px] py-1.5">
       <div className={`${row} border-b border-line`}>
-        <div className="flex-1">
+        <div className="min-w-[160px] flex-1">
           <div className="font-bold">{t('settings.theme')}</div>
           <div className="text-[13px] text-muted">{t('ui.settings.themeSub')}</div>
         </div>

@@ -1,3 +1,4 @@
+import { useCloudStatus } from '../lib/cloud'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -86,6 +87,21 @@ export default function HomePage() {
   )
 }
 
+/** Uma run mudou no PC e online: a pessoa escolhe em Configurações → Sincronização. */
+function SyncNotice() {
+  const { t } = useTranslation()
+  const conflicts = useCloudStatus()?.conflicts.length ?? 0
+  if (conflicts === 0) return null
+  return (
+    <Callout tone="amber" icon="sync_problem">
+      {t('sync.conflictNotice', { count: conflicts })}{' '}
+      <Link to="/configuracoes?aba=sincronizacao" className="font-semibold text-accent underline">
+        {t('sync.conflictOpen')}
+      </Link>
+    </Callout>
+  )
+}
+
 /** Atualização, troca em andamento, estado da conexão e última troca: só no app do PC. */
 function PcStatus() {
   const { t, i18n } = useTranslation()
@@ -135,6 +151,7 @@ function PcStatus() {
 
   return (
     <>
+      <SyncNotice />
       {pc && <UpdateNotice />}
 
       {session?.status === 'running' && (
@@ -259,7 +276,7 @@ function InProgress() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 xl:grid-cols-3">
           {activeHunts.length > 0 && <ActiveHunts hunts={activeHunts} />}
           {activeRuns.map((r) => (
             <RunCard key={r.id} run={r} />

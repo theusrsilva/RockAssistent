@@ -25,6 +25,7 @@ import {
   type HuntGame,
 } from '../../lib/hunts'
 import { changeMiniWindow, useMiniWindow } from '../../lib/miniWindow'
+import { useAppliedChanges } from '../../lib/synced'
 import { BackLink } from '../dex/tabs/parts'
 import { MiniHunt } from './MiniHunt'
 import { gameName } from '../../components/HuntCard'
@@ -70,10 +71,23 @@ export default function HuntCounter() {
           savedSeconds.current = h.elapsedSeconds
           runningSince.current = null
           setRunning(false)
+        } else {
+          // O total de fora mais o que esta tela ainda não gravou.
+          baseSeconds.current += h.elapsedSeconds - savedSeconds.current
+          savedSeconds.current = h.elapsedSeconds
         }
       })
       .catch((e: Error) => setLoadError(e))
   }, [id])
+
+  // Contada no celular e sincronizada com a tela aberta: relê (a primeira leitura é a de baixo).
+  const applied = useAppliedChanges()
+  const seenChanges = useRef(applied)
+  useEffect(() => {
+    if (seenChanges.current === applied) return
+    seenChanges.current = applied
+    reload()
+  }, [applied, reload])
 
   // ---- Cronômetro (no navegador; o servidor guarda o total) ----
   // O que vai para o servidor é só o que passou desde a última gravação: a mesma hunt aberta no celular soma o tempo dela.

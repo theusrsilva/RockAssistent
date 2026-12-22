@@ -1,5 +1,6 @@
 // Pokédex offline: tipos espelho dos DTOs de GET /api/dex/* (TradeRock.Core/Dex/DexModels.cs) e funções puras.
 
+import { isSyncedPath, useAppliedChanges } from './synced'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { api, ApiError } from './api'
@@ -321,6 +322,8 @@ export interface Loaded<T> {
 export function useApiGet<T>(path: string | null): Loaded<T> {
   const [state, setState] = useState<Loaded<T> & { path: string | null }>({ data: null, error: null, loading: !!path, path })
   if (state.path !== path) setState({ data: null, error: null, loading: !!path, path })
+  const applied = useAppliedChanges()
+  const version = isSyncedPath(path) ? applied : 0
   useEffect(() => {
     if (!path) return
     let current = true
@@ -331,7 +334,7 @@ export function useApiGet<T>(path: string | null): Loaded<T> {
     return () => {
       current = false
     }
-  }, [path])
+  }, [path, version])
   return state
 }
 

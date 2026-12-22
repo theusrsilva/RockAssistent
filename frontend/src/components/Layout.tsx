@@ -1,3 +1,4 @@
+import { useCloudWatcher } from '../lib/cloud'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
@@ -87,6 +88,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const pc = canUsePc(me)
   const online = !!me?.online
   const menu = menuFor({ pc, online })
+  useCloudWatcher()
   const mobile = useIsMobile()
   const [, setTheme, theme] = useTheme()
   const status = useConnectionSummary()
