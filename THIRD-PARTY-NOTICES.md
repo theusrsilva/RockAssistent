@@ -41,6 +41,7 @@ compatíveis com a AGPL-3.0. Licenças conferidas no código-fonte em 2026-09-29
 | [PokeAPI/sprites](https://github.com/PokeAPI/sprites) | Sprites 1–1025 em `assets/sprites` (1–386 copiados do easyworld/frlg-ldn-trade-esp32; 387–1025 do commit `1dd55c0`, `scripts/fetch-sprites.sh`), os shiny (`assets/sprites/shiny`) e os das formas alternativas e as versões shiny delas (`assets/sprites/forms`, pelo id do pokemon no PokeAPI), do mesmo commit | Arte © Nintendo, Game Freak e The Pokémon Company; uso não autorizado por eles |
 | [nuzlocketracker.org](https://nuzlocketracker.org) | Sprites dos líderes, rivais e chefes no Nuzlocke e nos guias: 229 em `assets/sprites/trainers/nt`, baixados uma vez em 17/12/2026 e recortados na borda transparente (o app não acessa o site; lista e autores em `assets/data/trainer-sprites.json`, D43). Fan art das Gen 6 em diante por [Kyledove](https://www.deviantart.com/kyle-dove), [Brumirage](https://www.instagram.com/brumirage), [Beliot419](https://www.deviantart.com/beliot419), [Drawnamu](https://www.deviantart.com/drawnamu), [Muzyun](https://www.deviantart.com/muzyun), [Gnomowladny](https://www.deviantart.com/gnomowladny), [Hyo](https://www.deviantart.com/hyo-oppa), [PKMNTrainerSpriterC](https://www.deviantart.com/PKMNTrainerSpriterC), [Sugar and Spice](https://chipsncookies.tumblr.com/), Poffin Case ([pokengine.org](https://pokengine.org)), [tebited15](https://www.deviantart.com/tebited15) e [TintjeMadelintje101](https://www.deviantart.com/tintjemadelintje101); os outros são os sprites dos jogos | Fan art: dos artistas citados, usada com crédito; sprites dos jogos © Nintendo, Game Freak e The Pokémon Company |
 | [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/) | Sprites dos chefes que o nuzlocketracker.org não tem (Red/Blue, Yellow, Let's Go, Legends: Arceus, Legends: Z-A, revanches) e das classes dos treinadores comuns: 705 em `assets/sprites/trainers/sd`, recortados na borda transparente (D43). Fan art por [kyledove](https://twitter.com/DoveKyle), [Beliot419](https://www.deviantart.com/beliot419), [Brumirage](https://twitter.com/Brumirage), ZacWeavile, Gnomowladny, Horo, [Grapo](https://twitter.com/Grapo_Sprites) e [hyo-oppa](https://twitter.com/hyo_oppa), como o próprio Showdown credita (`server/chat-commands/avatars.tsx` do smogon/pokemon-showdown); os outros são os sprites dos jogos | Fan art: dos artistas citados, usada com crédito; sprites dos jogos © Nintendo, Game Freak e The Pokémon Company |
+| [smogon/pokemon-showdown](https://github.com/smogon/pokemon-showdown) | Dados da aba Competitivo em `assets/competitive/showdown.json` (Pokémon, golpes, itens e habilidades do Champions, formas de batalha e efeitos curtos em inglês), gerado por `scripts/build-competitive.py` no commit `8d01c971dc3896917e331e34fa43fe266fc71f93` (D48). Texto da licença abaixo | MIT |
 | [projectpokemon/EventsGallery](https://github.com/projectpokemon/EventsGallery) | Raids de evento do Sword/Shield e do Scarlet/Violet em `assets/raid-events/raid-events.zip` (commits `0595d45` e `bc61f78`, `scripts/fetch-raid-events.sh`) | Sem licença declarada; dados dos eventos oficiais © Nintendo, Game Freak e The Pokémon Company, como os sprites |
 | Dados dos jogos em `assets/data` (chefes, treinadores, áreas, encontros, itens, mapas, métodos de shiny, VGC) e guias em `content/` | Fatos conferidos nas decompilações da [pret](https://github.com/pret) (pokered, pokecrystal, pokeemerald, pokefirered, pokeplatinum, pokeheartgold...) e do pokebw2, no PokeAPI, na Serebii, na Bulbapedia e nos detonados da Pokémon Mythology; nenhum código ou texto copiado (as fontes de cada arquivo estão no campo `source`) | Escritos pelo projeto (AGPL-3.0); nomes e dados dos jogos © Nintendo, Game Freak e The Pokémon Company |
 | Estatísticas do [Smogon](https://www.smogon.com/stats/) e [pokepast.es](https://pokepast.es) | Consultados só quando a pessoa liga a internet opcional (D32); nada deles vem embutido | Não distribuído |
@@ -66,4 +67,31 @@ Redistribution and use in source and binary forms, with or without modification,
 * Neither the name of PokéAPI nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## Licença do Pokémon Showdown (MIT)
+
+Vale para `assets/competitive/showdown.json`.
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2011-2026 Guangcong Luo and other contributors http://pokemonshowdown.com/
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```

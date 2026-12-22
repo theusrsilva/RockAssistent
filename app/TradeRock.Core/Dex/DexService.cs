@@ -512,6 +512,31 @@ public sealed class DexService(DexDatabase db)
     }
 
     /// <summary>
+    /// Os golpes dados (nulo = todos os que já existiam na geração) como valem no jogo, com precisão, PP e prioridade
+    /// (aba Competitivo da Pokédex).
+    /// </summary>
+    public IReadOnlyList<MoveNumbers> MoveNumbers(IReadOnlySet<int>? ids, string gameKey)
+    {
+        var data = Data;
+        var game = data.Game(gameKey);
+        using var c = db.Open();
+        using var cmd = Command(c, "SELECT id, name_en, type_id, power, pp, accuracy, damage_class, priority FROM moves WHERE id < 10000 AND generation_id <= $g ORDER BY id",
+            ("$g", game.Generation));
+        using var r = cmd.ExecuteReader();
+        var result = new List<MoveNumbers>();
+        while (r.Read())
+        {
+            var id = r.GetInt32(0);
+            if (ids?.Contains(id) == false)
+                continue;
+            var stats = data.MoveAt(id, game.Order, Int(r, 2) ?? 0, Int(r, 3), Int(r, 4), Int(r, 5));
+            result.Add(new MoveNumbers(id, Str(r, 1) ?? $"#{id}", data.TypeName(stats.Type), Str(r, 6) ?? "status", stats.Power,
+                stats.Accuracy, stats.Pp, Int(r, 7) ?? 0));
+        }
+        return result;
+    }
+
+    /// <summary>
     /// Tipos e status base de cada (espécie, forma) e os golpes dados por identificador, como valem no jogo. Espécie,
     /// forma ou golpe desconhecido fica fora. Para os cartões de chefe do Nuzlocke.
     /// </summary>

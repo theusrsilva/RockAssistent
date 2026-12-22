@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { api } from './api'
+import type { Draft } from './competitive/build'
 
 // Preferências da interface (D45). Quem guarda é o servidor, por conta (GET/PUT /api/settings/preferences): a janela do PC
 // abre numa porta diferente a cada vez e perde o localStorage. O localStorage é só uma cópia, para a tela já nascer certa
@@ -18,6 +19,8 @@ export interface PreferenceValues {
   'pins.dock': { right: number; bottom: number }
   'pins.bubble': { right: number; bottom: number }
   [key: `hunt.step.${string}`]: number
+  /** Rascunho da aba Competitivo, por Pokémon (readDraft confere). */
+  [key: `dex.draft.${number}`]: Draft
   [key: `guides.starter.${string}`]: string
   [key: `nuzlocke.expanded.${string}`]: string[]
 }
@@ -34,7 +37,7 @@ const OWNER_KEY = 'traderock.prefs.owner'
 // Nomes que o localStorage já usava antes de as preferências irem para o servidor.
 const cacheNames: Record<string, string> = { 'dex.allGames': 'dex.allGames', 'dex.countVault': 'dex.countVault', 'vgc.myTeam': 'vgc.myteam' }
 const plain = new Set(['theme', 'language', 'dex.game', 'dex.allGames', 'dex.countVault', 'vgc.myTeam', 'pins.dock', 'pins.bubble'])
-const perItem = ['hunt.step.', 'guides.starter.', 'nuzlocke.expanded.']
+const perItem = ['dex.draft.', 'hunt.step.', 'guides.starter.', 'nuzlocke.expanded.']
 
 const cacheName = (key: string) => CACHE + (cacheNames[key] ?? key)
 const isText = (key: string) => ['theme', 'language', 'dex.game', 'vgc.myTeam'].includes(key) || key.startsWith('guides.starter.')

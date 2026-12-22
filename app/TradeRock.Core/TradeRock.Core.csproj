@@ -42,6 +42,8 @@
     <EmbeddedResource Include="..\..\assets\data\dex.sqlite" LogicalName="data/dex.sqlite" />
     <!-- Dados dos jogos (métodos de shiny, chefes, treinadores, áreas, encontros, mapas), validados no GameDataStore. -->
     <EmbeddedResource Include="..\..\assets\data\**\*.json" LogicalName="data/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Aba Competitivo (dados do Pokémon Showdown, MIT), gerado por scripts/build-competitive.py. -->
+    <EmbeddedResource Include="..\..\assets\competitive\showdown.json" LogicalName="competitive/showdown.json" />
   </ItemGroup>
   <Target Name="CheckDexDatabase" BeforeTargets="PrepareForBuild">
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\..\assets\data\dex.sqlite')"

@@ -68,7 +68,7 @@ dex() {
   python3 -I scripts/fetch-item-sprites.py --check
 }
 step dex "Pokédex offline (scripts/build-dex.py)" \
-  "$(fingerprint scripts/build-dex.py scripts/build-items.py scripts/fetch-item-sprites.py scripts/itemdata scripts/tests assets/sprites/items exists:assets/data/dex.sqlite)" dex
+  "$(fingerprint scripts/build-dex.py scripts/build-competitive.py scripts/build-items.py scripts/fetch-item-sprites.py scripts/itemdata scripts/tests assets/sprites/items exists:assets/data/dex.sqlite)" dex
 
 step guides "Guias (scripts/check-guides.py --strict)" \
   "$(fingerprint scripts/check-guides.py content assets/data)" python3 -I scripts/check-guides.py --strict
