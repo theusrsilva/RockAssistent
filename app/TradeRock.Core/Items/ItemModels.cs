@@ -1,3 +1,5 @@
+using TradeRock.Core.Dex;
+
 namespace TradeRock.Core.Items;
 
 /// <summary>
@@ -24,8 +26,8 @@ public sealed record ItemHolderInfo(int SpeciesId, int? FormId, string Name, int
 /// <summary>Item que os selvagens de uma espécie seguram no jogo.</summary>
 public sealed record HeldItem(string Slug, string Name, string? Sprite, int? Chance);
 
-/// <summary>Quem evolui com o item no jogo. <see cref="Kind"/>: <c>use</c>, <c>hold</c> (segurando, por nível) ou <c>trade</c>.</summary>
-public sealed record ItemEvolution(int FromId, int? FromFormId, string FromName, int ToId, int? ToFormId, string ToName, string Kind);
+/// <summary>Quem evolui com o item no jogo, com os jeitos que pedem o item (os mesmos da ficha da Pokédex, D44).</summary>
+public sealed record ItemEvolution(int FromId, int? FromFormId, string FromName, int ToId, int? ToFormId, string ToName, IReadOnlyList<EvolutionWay> Ways);
 
 public sealed record ItemMachine(int MoveId, string Move, string Type, string? Class, int? Power, int? Accuracy, int? Pp);
 

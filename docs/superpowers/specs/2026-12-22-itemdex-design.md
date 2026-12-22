@@ -23,7 +23,8 @@ sentidos, voltando para onde a pessoa estava. Decisão: D46.
 | Lugares e preços das Gens 1 a 3 | decompilações da pret |
 | Lugares da Gen 4 em diante | Itemdex e tabelas de TM da Serebii |
 | Segunda fonte dos TMs | os nossos guias (`tms.md`) |
-| Quem segura e quem evolui | PKHeX, na hora |
+| Quem segura | PKHeX, na hora |
+| Quem evolui | `EvolutionRules` (D44), o mesmo da Pokédex |
 
 `scripts/fetch-item-pages.py` baixa (uma requisição por vez, com pausa, respeitando o robots.txt; para se o site recusar) e
 `scripts/build-items.py` monta `assets/data/items/<jogo>.json` sem rede. Só entram fatos: área, jeito de pegar (lista

@@ -160,6 +160,8 @@ public sealed class GameDataStore
         {
             if (!name.StartsWith(ResourcePrefix, StringComparison.Ordinal) || !name.EndsWith(".json", StringComparison.Ordinal))
                 continue;
+            if (name == ResourcePrefix + EvolutionRules.FileName) // da Pokédex, lido por ela
+                continue;
             using var stream = assembly.GetManifestResourceStream(name)!;
             using var reader = new StreamReader(stream);
             // No Windows o %(RecursiveDir) vem com "\".

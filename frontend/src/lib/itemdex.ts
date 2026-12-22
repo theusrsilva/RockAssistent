@@ -1,5 +1,6 @@
 // Itemdex (D46): tipos espelho de GET /api/dex/itemdex (TradeRock.Core/Items/ItemModels.cs) e funções puras.
 
+import type { EvolutionWay } from './evolution'
 import { isDexGame, useApiGet } from './dex'
 
 export type ItemStatus = 'normal' | 'event' | 'unreleased'
@@ -45,7 +46,8 @@ export interface ItemEvolution {
   toId: number
   toFormId: number | null
   toName: string
-  kind: 'use' | 'hold' | 'trade'
+  /** Os jeitos que pedem o item, como na ficha da Pokédex. */
+  ways: EvolutionWay[]
 }
 
 export interface ItemPageData {

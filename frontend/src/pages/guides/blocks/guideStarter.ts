@@ -1,47 +1,20 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from '../../../lib/api'
+import { getPreference, setPreference, usePreference } from '../../../lib/preferences'
 import type { StarterInfo } from '../../nuzlocke/nuzlocke'
 
 // Inicial escolhido nas abas "Se você escolheu X" dos guias: um por jogo, o mesmo para todos os chefes da página (e
-// lembrado no localStorage). A lista de iniciais é pedida uma vez por jogo.
+// lembrado na conta). A lista de iniciais é pedida uma vez por jogo.
 
-const storageKey = (game: string) => `traderock.guides.starter.${game}`
-const listeners = new Set<() => void>()
-const memory = new Map<string, string | null>()
+/** A escolha guardada do jogo. */
+export const readGuideStarter = (game: string): string | null => getPreference(`guides.starter.${game}`)
 
-/** A escolha guardada do jogo (memória, senão localStorage). */
-export function readGuideStarter(game: string): string | null {
-  if (memory.has(game)) return memory.get(game) ?? null
-  let value: string | null = null
-  try {
-    value = localStorage.getItem(storageKey(game))
-  } catch {
-    // Sem localStorage (janela privada, preview): fica só na memória.
-  }
-  memory.set(game, value)
-  return value
-}
-
-/** Guarda a escolha do jogo e avisa todas as tabelas e cartões abertos. */
-export function chooseGuideStarter(game: string, starter: string) {
-  memory.set(game, starter)
-  try {
-    localStorage.setItem(storageKey(game), starter)
-  } catch {
-    // idem
-  }
-  listeners.forEach((l) => l())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+/** Guarda a escolha do jogo; todas as tabelas e cartões abertos mudam juntos. */
+export const chooseGuideStarter = (game: string, starter: string) => void setPreference(`guides.starter.${game}`, starter)
 
 /** O inicial escolhido para os guias do jogo (null = nenhum ainda: vale a primeira variante de cada chefe). */
 export function useGuideStarter(game: string): [string | null, (starter: string) => void] {
-  const value = useSyncExternalStore(subscribe, () => readGuideStarter(game), () => null)
-  return [value, (starter) => chooseGuideStarter(game, starter)]
+  return [usePreference(`guides.starter.${game}`), (starter) => chooseGuideStarter(game, starter)]
 }
 
 const starterLists = new Map<string, Promise<StarterInfo[]>>()

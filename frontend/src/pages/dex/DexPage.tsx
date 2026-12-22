@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { api, spriteUrl } from '../../lib/api'
-import { TYPES, isDexGame, saveDexGame, type SpeciesSummary } from '../../lib/dex'
+import { TYPES, isDexGame, listGame, saveDexGame, saveListGame, type SpeciesSummary } from '../../lib/dex'
 import {
   collectionProgress,
   loadCountVault,
@@ -15,6 +15,7 @@ import {
   type CollectionFilter,
 } from '../../lib/dexCollection'
 import { GAME_VERSIONS } from '../../lib/gameVersions'
+import { usePreference } from '../../lib/preferences'
 import { useDebouncedEffect } from '../../lib/useDebouncedEffect'
 import { Button, Callout, Field, Icon, Modal, PageTitle, inputClass, selectClass } from '../../components/ui'
 import { speciesEntryName } from './entryName'
@@ -27,7 +28,8 @@ const canObserve = typeof IntersectionObserver !== 'undefined'
 const filters: CollectionFilter[] = ['', 'tenho', 'faltam', 'shiny']
 
 /**
- * Lista da Pokédex: busca por nome ou número e filtros de tipo, geração e jogo (guardados no endereço). As formas
+ * Lista da Pokédex: busca por nome ou número e filtros de tipo, geração e jogo (guardados no endereço; sem jogo nele,
+ * abre no último escolhido). As formas
  * regionais aparecem cada uma no seu cartão, logo depois da espécie; as outras formas, as fêmeas diferentes e as do
  * Unown, do Vivillon e do Alcremie, só quando ligadas (três caixas, desligadas por padrão). A lista continua sozinha ao
  * chegar perto do fim.
@@ -42,7 +44,7 @@ export default function DexPage() {
   const text = params.get('q') ?? ''
   const type = params.get('tipo') ?? ''
   const generation = params.get('geracao') ?? ''
-  const game = params.get('jogo') ?? ''
+  const game = listGame(params.get('jogo'), usePreference('dex.game'), usePreference('dex.allGames'))
   const otherForms = params.get('formas') === '1'
   const manyForms = params.get('muitas') === '1'
   const genderForms = params.get('genero') === '1'
@@ -92,8 +94,14 @@ export default function DexPage() {
     )
   const setParam = (key: string, value: string) => update({ [key]: value })
   // A coleção de um jogo é sempre a do jogo filtrado: os dois mudam juntos.
-  const setGame = (key: string) => update(scope ? { jogo: key, colecao: key } : { jogo: key })
-  const setScope = (key: string) => update(key ? { colecao: key, jogo: key } : { colecao: '' })
+  const setGame = (key: string) => {
+    saveListGame(key)
+    update(scope ? { jogo: key, colecao: key } : { jogo: key })
+  }
+  const setScope = (key: string) => {
+    if (key) saveListGame(key)
+    update(key ? { colecao: key, jogo: key } : { colecao: '' })
+  }
 
   useDebouncedEffect(
     (isCurrent) => {

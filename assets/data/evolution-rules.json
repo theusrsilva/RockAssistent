@@ -1,0 +1,26 @@
+{
+  "friendship": [
+    { "from_generation": 2, "value": 220 },
+    { "from_generation": 8, "value": 160 }
+  ],
+  "places": {
+    "sm": { "summit": ["Mount Lanakila"] },
+    "usum": { "summit": ["Mount Lanakila"] },
+    "pla": {
+      "magnetic_field": ["Coronet Highlands"],
+      "moss_rock": ["Obsidian Fieldlands"],
+      "ice_rock": ["Alabaster Icelands"]
+    }
+  },
+  "same_places": { "pt": "dp", "bdsp": "dp", "b2w2": "bw", "usum": "sm" },
+  "beauty_games": ["rs", "e", "dp", "pt", "hgss", "oras", "bdsp"],
+  "national_dex": { "frlg": 151 },
+  "blocked": [
+    { "game": "frlg", "need": "time", "reason": "no_clock" },
+    { "game": "hgss", "need": "moss_rock", "reason": "no_moss_rock" },
+    { "game": "hgss", "need": "ice_rock", "reason": "no_ice_rock" },
+    { "game": "hgss", "need": "magnetic_field", "reason": "no_magnetic_field" },
+    { "game": "frlg", "need": "beauty", "reason": "no_beauty" }
+  ],
+  "go_only": [809]
+}

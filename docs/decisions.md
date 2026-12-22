@@ -1672,6 +1672,75 @@ sprite padrão do Showdown, às vezes do outro gênero. Algumas classes não tê
 (nobres do Battle Château como Gentleman/Lady, Gym Trainer como Ace Trainer); ver `data-doubts.md`. O README do
 smogon/sprites pede contato antes de usar os sprites feitos pela comunidade; o autor decidiu embutir com crédito.
 
+## D44. Evolução no jogo escolhido
+
+**Contexto.** A ficha da Pokédex e o Nuzlocke mostravam todas as linhas de evolução do PokeAPI juntas, sem dizer de que
+jogo era cada uma ("level up at Eterna Forest", "level up at Pinwheel Forest", "use Leaf Stone"...), em frases inglesas
+traduzidas por expressões regulares. O `build-dex.py` jogava fora o `version_group_id`, e mesmo ele só diz onde a regra
+começou: não há linhas do FRLG, Platinum, HGSS, B2W2 nem BDSP.
+
+**Decisão.**
+
+- **Três fontes** (`Dex/EvolutionRules.cs`). A tabela de evoluções do PKHeX do jogo (`EvolutionTree`) diz quem vira quem,
+  em que forma e por qual método. O PokeAPI dá os lugares, as contagens e as regras da Gen 2, que o PKHeX não detalha.
+  `assets/data/evolution-rules.json` traz só o que falta: valor da amizade (220 até a Gen 7, 160 desde a 8), lugares do
+  Arceus e do Mount Lanakila, jogos que repetem o mapa de outro, onde a Beleza existe, a National Dex do FRLG e o que
+  cada jogo não deixa fazer.
+- **Condição em partes na API** (`EvolutionWay`: método, nível, item com id, hora, amizade, lugar...). A frase sai dos
+  locales (`evolution.*`) por um tradutor só (`lib/evolution.ts`), usado na ficha e no Nuzlocke.
+- **Cada etapa tem um estado.** `here`: acontece no jogo, com um "ou" entre os jeitos. `blocked`: existe, mas o jogo não
+  deixa, com o motivo (FRLG sem relógio ou concursos; HGSS sem Moss Rock, Ice Rock e campo magnético; Meltan só no
+  Pokémon GO; forma que não sai lá). `elsewhere`: não existe no jogo; fica atrás de "Ver evoluções de outros jogos (N)",
+  com os jogos de mesma regra juntos. A travada mostra primeiro os jogos que trocam com ele.
+- **Forma do destino do jogo:** o Pikachu do Sun/Moon vira o Raichu de Alola; o Rockruff mostra os dois Lycanroc.
+- **Números no "i"** (amizade, Beleza, Natures): a frase diz só "amizade alta".
+- **O item é um link** para `/pokedex/item/{id}?game=<jogo da condição>`. Ao voltar, a ficha reabre na mesma forma, aba,
+  jogo e rolagem; a lista dos outros jogos fica no endereço (`?outros=1`).
+- **Nuzlocke:** só as evoluções que dá para fazer no jogo e na versão da run. Nível com outra condição também espera o
+  nível.
+
+**Limites.** O jogo vem sempre escolhido na ficha (o padrão é o FRLG), então não há visão "sem jogo". Um método novo do
+PKHeX sem tradução derruba o teste que passa por todas as espécies e jogos.
+
+## D45. Preferências da interface no banco, por conta
+
+**Problema (22/12/2026).** A janela abre em `http://127.0.0.1:<porta livre>`; cada porta é outra origem e o localStorage
+começa vazio. O jogo da Pokédex voltava ao FireRed/LeafGreen, e o tema, o idioma e a "Minha equipe" do VGC se perdiam. A
+lista da Pokédex, além disso, nunca lia o último jogo.
+
+**Decisão.** `GET/PUT /api/settings/preferences` (`PreferenceStore`), por conta. O localStorage vira cópia: serve a tela de
+entrada pela rede (tema e idioma) e o caso de o servidor não responder.
+
+- **Lista fechada de chaves**, com o valor conferido. Uma chave desconhecida ou um valor inválido recusa o pedido inteiro.
+
+  | Chave | Valor |
+  | --- | --- |
+  | `theme` | `system`, `light`, `dark` |
+  | `language` | `pt-BR`, `en` |
+  | `dex.game` | chave do último jogo escolhido na Pokédex |
+  | `dex.allGames` | `true` se a lista ficou em "Todos os jogos" |
+  | `dex.countVault` | `true`/`false` |
+  | `vgc.myTeam` | texto, até 20 KB |
+  | `pins.dock`, `pins.bubble` | `{right, bottom}` em px: barra do PC e bolinha do celular, separadas |
+  | `hunt.step.<id da hunt>` | 1 a 10 |
+  | `guides.starter.<jogo>` | inicial escolhido |
+  | `nuzlocke.expanded.<id da run>` | ids dos Pokémon abertos |
+
+- **Formato no banco**, sem migration: uma linha de `Settings` por preferência, chave `pref:<chave>` (com `@<id da conta>`
+  nas contas que não são a do dono, como em `UserSettings`) e JSON `{"value": ..., "updatedAt": "<UTC>"}`. Dois aparelhos
+  mudando coisas diferentes não se sobrescrevem.
+- **Para a sincronização:** `updatedAt` é a hora do servidor na última mudança de verdade (repetir o valor não mexe nela).
+  Apagar é gravar `value: null`, que continua na lista com a data. A exceção é apagar a hunt ou a run, que leva a linha
+  junto: ali quem manda é a exclusão da hunt ou da run. Até 2000 preferências por conta.
+- **Pokédex.** `?jogo=` e `?game=` no endereço vencem sem mudar o que está salvo (`?jogo=` vazio = todos). "Todos" não apaga
+  o último jogo, que segue valendo nas fichas. Escolher o jogo na ficha muda também a lista, menos quando ela está em
+  "Todos". A busca do Início procura em todos os jogos. A run nova do Nuzlocke e o "Meu treinador" começam no último jogo.
+- **O que já estava no localStorage** sobe uma vez, só no que o servidor ainda não tem, e nunca de uma conta para outra (o
+  navegador anota de quem é a cópia). Ao sair da conta ficam só o tema e o idioma.
+
+**Limites.** Com o tema escuro escolhido, a janela do PC pode piscar clara por um instante ao abrir, enquanto as
+preferências chegam. Visto no Chromium, não na janela do Photino.
+
 ## D46. Itemdex: os itens de cada jogo e onde encontrar
 
 **Pedido do autor (22/12/2026).** "Quero um menu de itemdex que funcione como o da pokedex só que me ajude a ver os itens
@@ -1689,16 +1758,16 @@ fonte e a ligação com a Pokédex, voltando para onde estava.
   fechadas, conferidas pelo validador: frase da página nunca entra no app.
 - **`verified`.** Verdadeiro quando vem da decompilação ou quando a Serebii e o nosso guia de TMs dizem a mesma área. O
   resto da Gen 4 em diante tem uma fonte só: `verified: false`, com aviso na ficha.
-- **Quem segura e quem evolui é calculado** com as tabelas do PKHeX, só para espécies com encontro selvagem no jogo. No
+- **Quem evolui com o item** sai do `EvolutionRules` (D44), o mesmo da ficha da Pokédex: as duas nunca se contradizem.
+- **Quem segura é calculado** com as tabelas do PKHeX, só para espécies com encontro selvagem no jogo. No
   Arceus, no SV e no Z-A o PKHeX não traz isso: fica quem a Serebii lista (e, nos materiais do SV, o Pokémon do nome), como
   "Pokémon que deixam este item", sem porcentagem.
 - **Uma ficha só.** `/pokedex/item/:id` virou redirecionamento (`replace`, com consulta e estado) para `/itemdex/:id`. O
   "Voltar" olha a posição no histórico da janela; o grupo de golpes aberto na Pokédex passou para o endereço (`golpes=`),
   para a volta cair no mesmo lugar.
 - **PokeAPI no commit `acf7a9d`.** Traz as descrições dos itens até o Z-A. Na Pokédex: +2.378 textos, golpes do Arceus,
-  BDSP e Z-A completados, BDSP com as 100 máquinas, encontros corrigidos em Crystal, HGSS e ORAS. Dois ajustes para
-  nada piorar: a cadeia de evolução ignora os usos do Arceus (Linking Cord e itens de troca usados direto), que não valem
-  nos outros jogos, e os TMs da DLC do Z-A continuam marcados.
+  BDSP e Z-A completados, BDSP com as 100 máquinas, encontros corrigidos em Crystal, HGSS e ORAS. Os TMs da
+  DLC do Z-A, que agora vêm também no grupo principal, continuam marcados como DLC.
 - **Sprites:** 1.445 PNG do PokeAPI/sprites (1,9 MB, os grandes reduzidos a 96 px); sem sprite, o ícone da categoria.
 
 **Limites.** Descrições em inglês. O preço de referência do PokeAPI é dos jogos mais novos e a ficha diz isso. Nome de área é

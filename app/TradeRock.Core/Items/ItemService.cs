@@ -9,7 +9,7 @@ namespace TradeRock.Core.Items;
 
 /// <summary>
 /// A Itemdex (D46): junta a lista de itens e lugares de cada jogo (<c>assets/data/items</c>), o texto, o efeito e o preço do PokeAPI
-/// (<c>dex.sqlite</c>) e, do PKHeX, o que os selvagens seguram e quem evolui com o item naquele jogo.
+/// (<c>dex.sqlite</c>) e, do PKHeX, o que os selvagens seguram. Quem evolui com o item vem das regras da Pokédex (D44).
 /// </summary>
 public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore data)
 {
@@ -87,7 +87,7 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
             machine is null ? null : new ItemMachine(machine.MoveId, machine.MoveName, machine.Type, machine.DamageClass, machine.Power, machine.Accuracy, machine.Pp),
             [.. (item?.Locations ?? []).Select(l => new ItemPlace(l.Method, l.Area, l.Area is null ? null : areas.GetValueOrDefault(l.Area),
                 l.Place, l.Condition, l.Cost, l.Count, l.Versions))],
-            holders, item is null ? [] : Evolutions(c, game, item), games);
+            holders, item?.ItemId is { } itemId ? [.. _evolutions.GetOrAdd(game, EvolutionsOf)[itemId]] : [], games);
     }
 
     /// <summary>
@@ -262,28 +262,9 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
     private int? FormId(string game, int species, int form) =>
         dex.ListFormId(species, form, PkhexAvailability.Games[game].Context) is > 0 and var id ? id : null;
 
-    private IReadOnlyList<ItemEvolution> Evolutions(SqliteConnection c, string game, GameItem item)
-    {
-        var found = item.PkhexIds.SelectMany(id => _evolutions.GetOrAdd(game, EvolutionsOf)[id]).Distinct().ToList();
-        // Na Gen 2 o PKHeX só diz "por troca"; o item segurado vem do PokeAPI (as trocas de lá não mudaram).
-        if (GameVersions.ByKey(game).Generation == 2 && item.ItemId is { } number)
-        {
-            using var cmd = Command(c, """
-                SELECT DISTINCT s.evolves_from_species_id, s.id FROM evolution e JOIN species s ON s.id = e.evolved_species_id
-                WHERE e.held_item_id = $i AND e.evolution_trigger = 'trade' AND s.id <= 251
-                """, ("$i", number));
-            using var r = cmd.ExecuteReader();
-            while (r.Read())
-                found.Add(new ItemEvolution(r.GetInt32(0), null, Name(r.GetInt32(0)), r.GetInt32(1), null, Name(r.GetInt32(1)), "trade"));
-        }
-        return found;
-    }
-
-    /// <summary>Número do item → evoluções que pedem ele, pela tabela de evoluções do PKHeX do jogo.</summary>
+    /// <summary>Número do item no PokeAPI → evoluções que pedem ele no jogo, das mesmas regras da ficha da Pokédex (D44).</summary>
     private ILookup<int, ItemEvolution> EvolutionsOf(string game)
     {
-        var context = PkhexAvailability.Games[game].Context;
-        var tree = EvolutionTree.GetEvolutionTree(context);
         var table = Table(game);
         var found = new List<(int Item, ItemEvolution Evolution)>();
         for (ushort species = 1; species <= table.MaxSpeciesID; species++)
@@ -294,22 +275,11 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
                 var fromForm = FormId(game, species, form);
                 if (form > 0 && fromForm is null)
                     continue;
-                foreach (var m in tree.Forward.GetForward(species, form).Span)
-                {
-                    if (m.Species == 0 || m.Argument == 0 || Kind(m.Method) is not { } kind || !table.IsSpeciesInGame(m.Species))
-                        continue;
-                    found.Add((m.Argument, new ItemEvolution(species, fromForm, Name(species), m.Species,
-                        FormId(game, m.Species, m.GetDestinationForm(form)), Name(m.Species), kind)));
-                }
+                foreach (var (to, toForm, ways) in dex.EvolutionsFrom(game, species, fromForm).Where(e => table.IsSpeciesInGame((ushort)e.Species)))
+                    foreach (var item in ways.SelectMany(w => new[] { w.ItemId, w.HeldItemId }).OfType<int>().Distinct())
+                        found.Add((item, new ItemEvolution(species, fromForm, Name(species), to, toForm, Name(to),
+                            [.. ways.Where(w => w.ItemId == item || w.HeldItemId == item)])));
             }
         return found.ToLookup(f => f.Item, f => f.Evolution);
     }
-
-    private static string? Kind(EvolutionType method) => method switch
-    {
-        EvolutionType.TradeHeldItem => "trade",
-        _ when method.ToString().StartsWith("UseItem", StringComparison.Ordinal) => "use",
-        _ when method.ToString().Contains("HeldItem", StringComparison.Ordinal) => "hold",
-        _ => null,
-    };
 }

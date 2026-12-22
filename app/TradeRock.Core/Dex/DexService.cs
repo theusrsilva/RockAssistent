@@ -26,6 +26,7 @@ public sealed class DexService(DexDatabase db)
 {
     private const string English = "en";
     private const int NationalDex = 1;
+    private readonly EvolutionRules _evolution = new(db);
 
     /// <summary>
     /// Ids das linhas da lista que não são um <c>pokemon</c> do PokeAPI: as formas cosméticas (letras do Unown, padrões
@@ -211,6 +212,20 @@ public sealed class DexService(DexDatabase db)
         using var cmd = Command(c, "SELECT id FROM pokemon WHERE species_id = $s ORDER BY is_default DESC, form_order IS NULL, form_order, id LIMIT 1 OFFSET $f",
             ("$s", speciesId), ("$f", form));
         return cmd.ExecuteScalar() is long id ? (int)id : null;
+    }
+
+    /// <summary>As evoluções que a forma pode fazer no jogo (<see cref="EvolutionRules"/>), com o id da forma do destino.</summary>
+    internal IEnumerable<(int Species, int? FormId, IReadOnlyList<EvolutionWay> Ways)> EvolutionsFrom(string game, int speciesId, int? formId) =>
+        _evolution.From(game, speciesId, FormPosition(speciesId, formId)).Where(t => t.Ways.Count > 0)
+            .Select(t => (t.Species, FormPokemonId(t.Species, t.Form), t.Ways));
+
+    /// <summary>O contrário de <see cref="FormPokemonId"/>: a posição da forma; 0 na padrão.</summary>
+    public int FormPosition(int speciesId, int? pokemonId)
+    {
+        if (pokemonId is not { } id)
+            return 0;
+        using var c = db.Open();
+        return FormIndex(c, speciesId, id) ?? 0;
     }
 
     /// <summary>Identificador do PokeAPI da espécie (<c>meowth</c>); null se não existe.</summary>
@@ -414,7 +429,7 @@ public sealed class DexService(DexDatabase db)
             color,
             eggGroups,
             exists ? Abilities(c, pokemon.Id, game.Generation) : [],
-            Chain(c, data, speciesId, chosen is { Id: < CosmeticFormBase } ? chosen.Id : null),
+            Chain(c, data, game, speciesId, chosen is { Id: < CosmeticFormBase } ? chosen.Id : null),
             DamageTaken(data, shown.Types, game.Generation),
             exists ? Flavor(c, speciesId, game, language) : [],
             exists ? Encounters(c, speciesId, game, regional ? pokemon.Id : null) : [],
@@ -950,8 +965,11 @@ public sealed class DexService(DexDatabase db)
     /// mesma linha: a regional da mesma região (Grimer de Alola → Muk de Alola) ou a de mesmo sufixo; as
     /// pré-evoluções sem essa forma ficam na padrão (Pikachu → Raichu de Alola). As evoluções que a forma não faz
     /// saem (Meowth de Galar não vira Persian; o Pikachu de boné não evolui).
+    /// <para>As condições são as do jogo (<see cref="EvolutionRules"/>, D44), e a forma do destino também: no Sun/Moon o
+    /// Pikachu vira o Raichu de Alola. Quando a mesma espécie sai em mais de uma forma, cada forma é uma etapa
+    /// (Lycanroc). As que não existem no jogo ficam com <see cref="EvolutionStatus.Elsewhere"/> e as regras dos outros.</para>
     /// </summary>
-    private static List<EvolutionStep> Chain(SqliteConnection c, Catalog data, int speciesId, int? formId)
+    private List<EvolutionStep> Chain(SqliteConnection c, Catalog data, GameInfo game, int speciesId, int? formId)
     {
         var chainId = data.Species[speciesId].ChainId;
         var members = data.Species.Values.Where(s => chainId is not null && s.ChainId == chainId).ToList();
@@ -968,26 +986,6 @@ public sealed class DexService(DexDatabase db)
             foreach (var child in members.Where(m => m.EvolvesFrom == s.Id))
                 queue.Enqueue(child);
         }
-
-        var conditions = new Dictionary<int, List<string>>();
-        using (var cmd = Command(c, $"""
-            SELECT evolved_species_id, evolution_trigger, trigger_item_id, minimum_level, gender_id, location_id, held_item_id,
-                   time_of_day, known_move_id, known_move_type_id, minimum_happiness, minimum_beauty, minimum_affection,
-                   relative_physical_stats, party_species_id, party_type_id, trade_species_id, needs_overworld_rain, turn_upside_down
-            FROM evolution e WHERE evolved_species_id IN ({idList})
-              -- O Arceus usa direto o item que os outros jogos pedem na troca (e a Linking Cord no lugar da troca): esta lista
-              -- não separa por jogo, então ficam de fora.
-              AND NOT (evolution_trigger = 'use-item' AND (trigger_item_id = (SELECT id FROM items WHERE identifier = 'linking-cord')
-                OR EXISTS (SELECT 1 FROM evolution h WHERE h.evolved_species_id = e.evolved_species_id AND h.held_item_id = e.trigger_item_id)))
-            """))
-        using (var r = cmd.ExecuteReader())
-            while (r.Read())
-            {
-                var text = Condition(c, data, r);
-                var list = conditions.GetOrAdd(r.GetInt32(0));
-                if (!list.Contains(text))
-                    list.Add(text);
-            }
 
         // Identificadores das espécies e dos pokemon não padrão da cadeia, na ordem das formas.
         var speciesIdent = new Dictionary<int, string>();
@@ -1049,6 +1047,18 @@ public sealed class DexService(DexDatabase db)
             && data.Species[speciesId].EvolvesFrom is { } from)
             line = Line(from, ByIdentifier(from, formSource));
 
+        // Posição da forma (0 = a padrão), como nas regras de evolução, e o caminho de volta.
+        int IndexOf(int species, int? id) => id is null ? 0 : pokemon.GetValueOrDefault(species)?.FindIndex(p => p.Id == id) + 1 ?? 0;
+        int? IdOf(int species, int index) => index <= 0 ? null : pokemon.GetValueOrDefault(species)?.ElementAtOrDefault(index - 1).Id;
+        // A forma normal também pode faltar: no Arceus só há o Growlithe de Hisui.
+        bool In(GameInfo g, int species, int? id) => g.Exists.Contains(species)
+            && (id is { } pid
+                ? Region(species, pid) is null || g.Forms.Contains(pid)
+                : !data.RegionalForms.TryGetValue(species, out var all) || all.All(f => f.Kind != FormKind.Regional)
+                  || PkhexAvailability.HasDefaultForm(g.Key, species));
+        List<EvolutionRules.Target> Targets(GameInfo g, int parent, int? parentForm, int child) =>
+            [.. _evolution.From(g.Key, parent, IndexOf(parent, parentForm)).Where(t => t.Species == child)];
+
         // Pré-evoluções da espécie vista: sempre ficam, na forma da linha se tiverem.
         var pick = new Dictionary<int, int?> { [speciesId] = formId };
         var ancestors = new HashSet<int>();
@@ -1057,6 +1067,7 @@ public sealed class DexService(DexDatabase db)
 
         // Da raiz para baixo: uma evolução fica se a forma de quem evolui a faz.
         var included = new HashSet<int>();
+        var extraForms = new Dictionary<int, List<int?>>();
         foreach (var s in ordered)
         {
             if (s.Id == speciesId || ancestors.Contains(s.Id))
@@ -1088,80 +1099,90 @@ public sealed class DexService(DexDatabase db)
             else if (parentPick is not null)
             {
                 // A forma de quem evolui só faz a evolução que tem a mesma forma (Pikachu de boné e Eevee parceiro não evoluem).
+                // O Gimmighoul Roaming vira o Gholdengo, que só tem uma forma.
                 if (Match(s.Id, Line(parentId, parentPick)) is not { } same)
-                    continue;
-                pick[s.Id] = same;
+                {
+                    if (parentIdent != "gimmighoul-roaming")
+                        continue;
+                    pick[s.Id] = null;
+                }
+                else
+                    pick[s.Id] = same;
             }
             else
                 pick[s.Id] = null;
+            // No jogo escolhido, a forma é a que sai lá (Koffing → Weezing de Galar no Sword/Shield).
+            if (In(game, parentId, parentPick))
+            {
+                var forms = Targets(game, parentId, parentPick, s.Id).Where(t => t.Ways.Count > 0)
+                    .Select(t => IdOf(s.Id, t.Form)).Where(f => In(game, s.Id, f)).Distinct().ToList();
+                if (forms.Count > 0 && !forms.Contains(pick[s.Id]))
+                    pick[s.Id] = forms[0];
+                extraForms[s.Id] = [.. forms.Where(f => f != pick[s.Id])];
+            }
             included.Add(s.Id);
         }
 
-        return ordered.Where(s => included.Contains(s.Id)).Select(s => new EvolutionStep(s.Id, s.Name,
-            s.EvolvesFrom is { } f && ids.Contains(f) ? f : null, conditions.GetValueOrDefault(s.Id) ?? [], pick.GetValueOrDefault(s.Id))).ToList();
-    }
+        var steps = new List<EvolutionStep>();
+        foreach (var s in ordered.Where(s => included.Contains(s.Id)))
+            foreach (var form in extraForms.GetValueOrDefault(s.Id, []).Prepend(pick.GetValueOrDefault(s.Id)))
+                steps.Add(Step(s, form));
+        return steps;
 
-    /// <summary>Frase curta, em inglês, para uma linha de <c>evolution</c>.</summary>
-    private static string Condition(SqliteConnection c, Catalog data, SqliteDataReader r)
-    {
-        var trigger = Str(r, 1) ?? "level-up";
-        var parts = new List<string>();
-        switch (trigger)
+        EvolutionStep Step(SpeciesRow s, int? form)
         {
-            case "level-up":
-                parts.Add(Int(r, 3) is { } level ? $"level {level}" : "level up");
-                break;
-            case "trade":
-                parts.Add("trade");
-                break;
-            case "use-item":
-                parts.Add($"use {Name(c, "items", Int(r, 2))}");
-                break;
-            default:
-                parts.Add(trigger.Replace('-', ' '));
-                if (Int(r, 3) is { } min)
-                    parts.Add($"level {min}");
-                break;
-        }
-        if (trigger != "use-item" && Int(r, 2) is { } item)
-            parts.Add($"with {Name(c, "items", item)}");
-        if (Int(r, 4) is { } gender)
-            parts.Add(gender == 1 ? "female" : "male");
-        if (Int(r, 6) is { } held)
-            parts.Add($"holding {Name(c, "items", held)}");
-        if (Str(r, 7) is { Length: > 0 } time)
-            parts.Add($"at {time}");
-        if (Int(r, 8) is { } move)
-            parts.Add($"knowing {Name(c, "moves", move)}");
-        if (Int(r, 9) is { } moveType)
-            parts.Add($"knowing a {data.TypeName(moveType)} move");
-        if (Int(r, 10) is { } happiness)
-            parts.Add($"friendship {happiness}");
-        if (Int(r, 11) is { } beauty)
-            parts.Add($"beauty {beauty}");
-        if (Int(r, 12) is { } affection)
-            parts.Add($"affection {affection}");
-        if (Int(r, 13) is { } relative)
-            parts.Add(relative switch { 1 => "Attack > Defense", -1 => "Attack < Defense", _ => "Attack = Defense" });
-        if (Int(r, 14) is { } party)
-            parts.Add($"with {(data.Species.TryGetValue(party, out var p) ? p.Name : $"#{party}")} in party");
-        if (Int(r, 15) is { } partyType)
-            parts.Add($"with a {data.TypeName(partyType)} type in party");
-        if (Int(r, 16) is { } tradeFor)
-            parts.Add($"for {(data.Species.TryGetValue(tradeFor, out var t) ? t.Name : $"#{tradeFor}")}");
-        if (Int(r, 5) is { } location)
-            parts.Add($"at {Name(c, "locations", location)}");
-        if (Int(r, 17) == 1)
-            parts.Add("in rain");
-        if (Int(r, 18) == 1)
-            parts.Add("upside down");
-        return string.Join(" ", parts);
-    }
+            var exists = In(game, s.Id, form);
+            if (s.EvolvesFrom is not { } parentId || !ids.Contains(parentId))
+                return new EvolutionStep(s.Id, s.Name, null, exists ? EvolutionStatus.Here : EvolutionStatus.Elsewhere, [], null, [], form);
+            var parentForm = pick.GetValueOrDefault(parentId);
+            // Uma forma que não sai de evolução nenhuma (Mega, Gigantamax) evolui como a padrão.
+            var index = IndexOf(s.Id, form);
+            if (index > 0 && !data.Games.Values.Any(g => Targets(g, parentId, parentForm, s.Id).Any(t => t.Form == index)))
+                index = 0;
 
-    private static string Name(SqliteConnection c, string table, int? id)
-    {
-        using var cmd = Command(c, $"SELECT coalesce(name_en, identifier) FROM {table} WHERE id = $i", ("$i", id));
-        return cmd.ExecuteScalar() as string ?? $"#{id}";
+            var status = EvolutionStatus.Elsewhere;
+            IReadOnlyList<EvolutionWay> ways = [];
+            string? reason = null;
+            if (exists)
+            {
+                status = EvolutionStatus.Here;
+                if (In(game, parentId, parentForm))
+                {
+                    var targets = Targets(game, parentId, parentForm, s.Id);
+                    var target = targets.FirstOrDefault(t => t.Form == index);
+                    ways = target?.Ways ?? [];
+                    if (ways.Count == 0)
+                    {
+                        status = EvolutionStatus.Blocked;
+                        reason = target?.Reason ?? (EvolutionRules.GoOnly(s.Id) ? "go_only"
+                            : targets.Any(t => t.Ways.Count > 0) ? "other_form" : "no_method");
+                    }
+                }
+            }
+
+            // Travada: primeiro os jogos de onde dá para trazer de volta; sem nenhum, todos.
+            var others = ways.Count > 0 ? [] : Others(g => status != EvolutionStatus.Blocked || EvolutionRules.SamePool(g.Key, game.Key));
+            if (others.Count == 0 && status == EvolutionStatus.Blocked)
+                others = Others(_ => true);
+            return new EvolutionStep(s.Id, s.Name, parentId, status, ways, reason, others, form);
+
+            List<EvolutionElsewhere> Others(Func<GameInfo, bool> wanted)
+            {
+                var groups = new List<(string Key, List<string> Games, IReadOnlyList<EvolutionWay> Ways)>();
+                foreach (var g in GameVersions.All.Select(v => data.Games[v.Key]).Where(g => g.Key != game.Key && wanted(g)))
+                {
+                    if (!In(g, s.Id, form) || !In(g, parentId, parentForm)
+                        || Targets(g, parentId, parentForm, s.Id).FirstOrDefault(t => t.Form == index)?.Ways is not { Count: > 0 } there)
+                        continue;
+                    var key = string.Join("\n", there.Select(w => w.Key));
+                    if (groups.FindIndex(e => e.Key == key) is var i and >= 0)
+                        groups[i].Games.Add(g.Key);
+                    else
+                        groups.Add((key, [g.Key], there));
+                }
+                return [.. groups.Select(e => new EvolutionElsewhere(e.Games, e.Ways))];
+            }
+        }
     }
 
     private static Dictionary<string, double> DamageTaken(Catalog data, string[] defender, int generation)

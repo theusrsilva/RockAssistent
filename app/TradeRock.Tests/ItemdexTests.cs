@@ -11,6 +11,7 @@ using TradeRock.App;
 using TradeRock.Core;
 using TradeRock.Core.GameData;
 using TradeRock.Core.Games;
+using TradeRock.Core.Dex;
 using TradeRock.Core.Items;
 
 namespace TradeRock.Tests;
@@ -41,6 +42,7 @@ public sealed class ItemdexTests : IAsyncLifetime
         try { Directory.Delete(_dir, true); } catch (IOException) { }
     }
 
+    private DexService Dex => _app.Services.GetRequiredService<DexService>();
     private ItemService Items => _app.Services.GetRequiredService<ItemService>();
 
     private async Task<ItemPage> Page(string key, string game)
@@ -93,13 +95,35 @@ public sealed class ItemdexTests : IAsyncLifetime
     {
         // O Eevee vira Leafeon com a Leaf Stone só da Gen 8 em diante; no Diamond é a Moss Rock.
         Assert.DoesNotContain((await Page("leaf-stone", "dp")).Evolutions, e => e.ToId == 470);
-        Assert.Contains((await Page("leaf-stone", "swsh")).Evolutions, e => e is { FromId: 133, ToId: 470, Kind: "use" });
+        Assert.Contains((await Page("leaf-stone", "swsh")).Evolutions, e => e is { FromId: 133, ToId: 470, Ways: [{ Method: "item" }] });
         Assert.Contains((await Page("fire-stone", "rb")).Evolutions, e => e is { FromId: 133, ToId: 136 });
-        // Metal Coat: na Gen 2 a troca vem do PokeAPI; no Arceus se usa direto.
-        Assert.Contains((await Page("metal-coat", "gs")).Evolutions, e => e is { FromId: 95, ToId: 208, Kind: "trade" });
-        Assert.Contains((await Page("metal-coat", "pla")).Evolutions, e => e is { FromId: 95, ToId: 208, Kind: "use" });
+        // Metal Coat: troca nos outros jogos; no Arceus se usa direto.
+        Assert.Contains((await Page("metal-coat", "gs")).Evolutions, e => e is { FromId: 95, ToId: 208, Ways: [{ Method: "trade" }] });
+        Assert.Contains((await Page("metal-coat", "pla")).Evolutions, e => e is { FromId: 95, ToId: 208, Ways: [{ Method: "item" }] });
         // Forma regional: o Slowpoke de Galar usa a Galarica Cuff.
         Assert.Contains((await Page("galarica-cuff", "swsh")).Evolutions, e => e is { FromId: 79, FromFormId: > 10000, ToId: 80 });
+    }
+
+    [Theory]
+    [MemberData(nameof(Games))]
+    public async Task Pokedex_e_Itemdex_dizem_as_mesmas_evolucoes(string game)
+    {
+        // Ida: todo item que a cadeia da Pokédex pede no jogo tem a evolução na ficha dele.
+        var pages = new Dictionary<int, ItemPage>();
+        for (var species = 1; species <= 1025; species++)
+        {
+            var mon = await Dex.GetAsync(species, game, "en", Ct);
+            if (mon is not { ExistsInGame: true })
+                continue;
+            foreach (var step in mon.EvolutionChain.Where(s => s.SpeciesId == species && s.FromSpeciesId is not null))
+                foreach (var id in step.Ways.SelectMany(w => new[] { w.ItemId, w.HeldItemId }).OfType<int>())
+                {
+                    if (!pages.TryGetValue(id, out var page))
+                        pages[id] = page = (await Items.GetAsync(id.ToString(), game, Ct))!;
+                    Assert.True(page.InGame, $"{page.Slug} ({game})");
+                    Assert.Contains(page.Evolutions, e => e.FromId == step.FromSpeciesId && e.ToId == species);
+                }
+        }
     }
 
     [Theory]

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { ApiError, spriteUrl } from '../../lib/api'
 import { dexHref, dexLang, speciesHref, titleCase, useDexGame, versionName } from '../../lib/dex'
+import { useWays } from '../../lib/evolution'
 import { GAME_VERSIONS, gameVersionByKey } from '../../lib/gameVersions'
 import { groupPlaces, itemHref, useItemPage, type ItemEvolution, type ItemPlace } from '../../lib/itemdex'
 import { Badge, Callout, Icon, selectClass } from '../../components/ui'
@@ -128,7 +129,7 @@ export default function ItemPage() {
             <Section title={t('items.evolves')}>
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {item.evolutions.map((e) => (
-                  <EvolutionRow key={`${e.fromId}-${e.fromFormId}-${e.toId}-${e.toFormId}-${e.kind}`} evolution={e} game={game} />
+                  <EvolutionRow key={`${e.fromId}-${e.fromFormId}-${e.toId}-${e.toFormId}`} evolution={e} game={game} />
                 ))}
               </div>
             </Section>
@@ -222,7 +223,7 @@ function PlaceRow({ place: p }: { place: ItemPlace }) {
 }
 
 function EvolutionRow({ evolution: e, game }: { evolution: ItemEvolution; game: string }) {
-  const { t } = useTranslation()
+  const { text } = useWays()(e.ways)
   const mon = (id: number, form: number | null, name: string) => (
     <Link to={speciesHref(id, game, { formId: form })} className="flex min-w-0 items-center gap-1 font-semibold hover:text-accent">
       <img src={spriteUrl(id, { form })} alt="" loading="lazy" className="h-10 w-10 shrink-0 [image-rendering:pixelated]" />
@@ -234,7 +235,7 @@ function EvolutionRow({ evolution: e, game }: { evolution: ItemEvolution; game: 
       {mon(e.fromId, e.fromFormId, e.fromName)}
       <Icon name="arrow_forward" className="text-[18px] text-muted" />
       {mon(e.toId, e.toFormId, e.toName)}
-      <span className="ml-auto text-xs text-muted">{t(`items.evolveKind.${e.kind}`)}</span>
+      <span className="ml-auto text-xs text-muted">{text}</span>
     </div>
   )
 }

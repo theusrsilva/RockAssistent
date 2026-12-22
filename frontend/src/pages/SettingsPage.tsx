@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Badge, Button, Callout, Field, HelpTip, Icon, Segmented, Toggle, inputClass, selectClass, useIsMobile, useToast } from '../components/ui'
 import { ApiError, api } from '../lib/api'
-import { languages } from '../i18n'
+import { chooseLanguage, languages, type Language } from '../i18n'
+import { loadDexGame } from '../lib/dex'
+import { gameVersionByKey } from '../lib/gameVersions'
 import { familyOf, GAMES, gameByFamily, idLimits } from '../lib/games'
 import { trainerNameErrors } from '../lib/trainer'
 import type { GameFamily, MyTrainer, Pokemon, SetupStatus, TradeSettings } from '../lib/types'
@@ -136,7 +138,7 @@ function TrainerTab() {
   const toast = useToast()
   const empty: MyTrainer = { name: '', tid: 0, sid: null, gender: 0, badges: 8, hasNationalDex: true }
   // Um "Meu treinador" para cada jogo (decisão do autor, multijogos.md): os IDs e o nome mudam de formato.
-  const [family, setFamily] = useState<GameFamily>('frlg')
+  const [family, setFamily] = useState<GameFamily>(() => gameVersionByKey(loadDexGame()).family ?? 'frlg')
   const game = gameByFamily(family)
   const limits = idLimits(game)
   const [me, setMe] = useState<MyTrainer>(empty)
@@ -289,7 +291,7 @@ function PreferencesTab({ settings, onSave }: { settings: TradeSettings | null; 
       </div>
       <div className={`${row} ${settings ? 'border-b border-line' : ''}`}>
         <div className="flex-1 font-bold">{t('settings.language')}</div>
-        <select className={`${selectClass} h-10! w-auto!`} value={i18n.language} onChange={(e) => void i18n.changeLanguage(e.target.value)}>
+        <select className={`${selectClass} h-10! w-auto!`} value={i18n.language} onChange={(e) => chooseLanguage(e.target.value as Language)}>
           {languages.map((l) => (
             <option key={l.code} value={l.code}>
               {l.label}

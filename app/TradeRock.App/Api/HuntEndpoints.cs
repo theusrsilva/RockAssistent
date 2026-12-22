@@ -1,5 +1,6 @@
 using System.Text.Json;
 using TradeRock.App.Hotkeys;
+using TradeRock.App.Server;
 using TradeRock.Core.Hunts;
 
 namespace TradeRock.App.Api;
@@ -31,11 +32,12 @@ public static class HuntEndpoints
             Run(() => store.IncrementAsync(id, body.Delta, ct)));
         hunts.MapPost("/{id:guid}/finish", (Guid id, FinishDto body, HuntStore store, CancellationToken ct) =>
             Run(() => store.FinishAsync(id, body.Found, body.ElapsedSeconds, ct)));
-        hunts.MapDelete("/{id:guid}", async (Guid id, HuntStore store, CancellationToken ct) =>
+        hunts.MapDelete("/{id:guid}", async (Guid id, HuntStore store, PreferenceStore preferences, CancellationToken ct) =>
         {
             try
             {
                 await store.DeleteAsync(id, ct);
+                await preferences.RemoveAsync(PreferenceStore.HuntStep(id), ct);
                 return Results.NoContent();
             }
             catch (HuntException ex)

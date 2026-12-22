@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Callout, Field, Modal, Segmented, Toggle, inputClass, selectClass } from '../../components/ui'
 import { api } from '../../lib/api'
-import { versionName } from '../../lib/dex'
+import { loadDexGame, versionName } from '../../lib/dex'
 import { gameVersionByKey, gameVersionsByGeneration } from '../../lib/gameVersions'
 import { DEFAULT_RULES, RULE_KEYS, nuzlockeErrorMessage, type NuzlockeRules, type RunView } from './nuzlocke'
 import { StarterPicker, useStarters } from './StarterPicker'
@@ -11,7 +11,7 @@ import { StarterPicker, useStarters } from './StarterPicker'
 export default function NewRunDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
-  const [gameKey, setGameKey] = useState('frlg')
+  const [gameKey, setGameKey] = useState(loadDexGame)
   const [version, setVersion] = useState<string | null>(null)
   const [starter, setStarter] = useState<string | null>(null)
   const [starterNickname, setStarterNickname] = useState('')

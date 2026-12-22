@@ -118,8 +118,8 @@ public sealed class DexServiceTests(DexFixture fx) : IClassFixture<DexFixture>
         Assert.Equal([92, 93, 94], g.EvolutionChain.Select(s => s.SpeciesId));
         var haunter = g.EvolutionChain.Single(s => s.SpeciesId == 93);
         Assert.Equal(92, haunter.FromSpeciesId);
-        Assert.Equal("level 25", Assert.Single(haunter.Conditions));
-        Assert.Equal("trade", Assert.Single(g.EvolutionChain.Single(s => s.SpeciesId == 94).Conditions));
+        Assert.Equal(new EvolutionWay("level", Level: 25), Assert.Single(haunter.Ways));
+        Assert.Equal(new EvolutionWay("trade"), Assert.Single(g.EvolutionChain.Single(s => s.SpeciesId == 94).Ways));
 
         Assert.Equal(2, g.DamageTaken["ground"]);
         Assert.Equal(0, g.DamageTaken["normal"]);
@@ -443,7 +443,7 @@ public sealed class DexServiceTests(DexFixture fx) : IClassFixture<DexFixture>
         // Lycanroc Dusk só vem do Rockruff Own Tempo.
         Assert.Equal([(744, 10151), (745, 10152)], await ChainAsync(744, "usum", 10151));
         Assert.Equal([(744, 10151), (745, 10152)], await ChainAsync(745, "usum", 10152));
-        Assert.Equal([(744, null), (745, null)], await ChainAsync(744, "usum"));
+        Assert.Equal([(744, null), (745, null), (745, 10126)], await ChainAsync(744, "usum"));
     }
 
     [Fact]
