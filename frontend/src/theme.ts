@@ -1,42 +1,15 @@
 import { useEffect, useSyncExternalStore } from 'react'
+import { setPreference, usePreference } from './lib/preferences'
 
 export type ThemeChoice = 'system' | 'light' | 'dark'
-
-const storageKey = 'traderock.theme'
 
 export function resolveTheme(choice: ThemeChoice, systemPrefersDark: boolean): 'light' | 'dark' {
   if (choice === 'system') return systemPrefersDark ? 'dark' : 'light'
   return choice
 }
 
-function readChoice(): ThemeChoice {
-  try {
-    const saved = localStorage.getItem(storageKey)
-    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved
-  } catch {
-    // ignora
-  }
-  return 'system'
-}
-
-// Escolha compartilhada entre o menu (botão claro/escuro) e Configurações → Preferências.
-let current: ThemeChoice = typeof window === 'undefined' ? 'system' : readChoice()
-const listeners = new Set<() => void>()
-
-function setChoice(choice: ThemeChoice) {
-  current = choice
-  try {
-    localStorage.setItem(storageKey, choice)
-  } catch {
-    // ignora
-  }
-  listeners.forEach((l) => l())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+/** A escolha é uma preferência da conta (lib/preferences.ts), a mesma no menu e em Configurações → Preferências. */
+const setChoice = (choice: ThemeChoice) => void setPreference('theme', choice)
 
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -48,7 +21,7 @@ function subscribeSystem(listener: () => void) {
 
 /** Tema escolhido, o tema em uso (claro/escuro) e a função para trocar. Aplica a classe `dark` no <html>. */
 export function useTheme() {
-  const choice = useSyncExternalStore(subscribe, () => current, () => current)
+  const choice = usePreference('theme') ?? 'system'
   const systemDark = useSyncExternalStore(subscribeSystem, () => media().matches, () => false)
   const theme = resolveTheme(choice, systemDark)
 

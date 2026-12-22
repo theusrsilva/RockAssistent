@@ -8,7 +8,6 @@ import {
   isPokepasteUrl,
   isTeamWeakness,
   loadMyTeam,
-  MY_TEAM_KEY,
   pasteBytes,
   saveMyTeam,
   uncovered,
@@ -53,19 +52,22 @@ describe('vgc', () => {
     expect(pasteBytes('é')).toBe(2)
   })
 
-  it('Minha equipe fica no localStorage; vazio apaga', () => {
+  it('Minha equipe: vazio apaga e avisa quando não gravou', async () => {
+    const puts: unknown[] = []
+    vi.stubGlobal('fetch', async (_: string, init: RequestInit) => {
+      puts.push(JSON.parse(init.body as string))
+      return new Response('{}')
+    })
     expect(loadMyTeam()).toBe('')
-    expect(saveMyTeam('Pikachu')).toBe(true)
-    expect(localStorage.getItem(MY_TEAM_KEY)).toBe('Pikachu')
+    expect(await saveMyTeam('Pikachu')).toBe(true)
     expect(loadMyTeam()).toBe('Pikachu')
-    saveMyTeam('  ')
-    expect(localStorage.getItem(MY_TEAM_KEY)).toBeNull()
-  })
-
-  it('sem localStorage (bloqueado), não quebra', () => {
-    vi.stubGlobal('localStorage', undefined)
+    await saveMyTeam('  ')
     expect(loadMyTeam()).toBe('')
-    expect(saveMyTeam('x')).toBe(false)
+    expect(puts).toEqual([{ 'vgc.myTeam': 'Pikachu' }, { 'vgc.myTeam': null }])
+    vi.stubGlobal('fetch', async () => {
+      throw new TypeError('sem servidor')
+    })
+    expect(await saveMyTeam('x')).toBe(false)
   })
 
   it('importa para o cofre: showdown → generate → save, e lista os que falharam', async () => {

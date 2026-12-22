@@ -48,7 +48,7 @@ export default function HuntCounter() {
   const [notes, setNotes] = useState('')
   const [confirm, setConfirm] = useState<'giveUp' | 'delete' | null>(null)
   const [busy, setBusy] = useState(false)
-  // Quanto cada clique (ou tecla) soma ou tira: de 1 a 10, guardado por hunt neste navegador (horda = 5 por vez).
+  // Quanto cada clique (ou tecla) soma ou tira: de 1 a 10, guardado por hunt na conta (horda = 5 por vez).
   const [step, setStepState] = useState(() => loadHuntStep(id))
   const setStep = (value: number) => {
     setStepState(value)

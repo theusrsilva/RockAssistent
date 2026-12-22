@@ -49,6 +49,8 @@ public static class OnlineRoutes
         "GET /api/settings/hotkeys",
         "PUT /api/settings/hotkeys",
         "GET /api/settings/internet",
+        "GET /api/settings/preferences",
+        "PUT /api/settings/preferences",
         "GET /api/hunts",
         "POST /api/hunts",
         "GET /api/hunts/{id}",

@@ -1671,3 +1671,42 @@ comuns também, um sprite por classe.
 sprite padrão do Showdown, às vezes do outro gênero. Algumas classes não têm sprite próprio e usam um parecido
 (nobres do Battle Château como Gentleman/Lady, Gym Trainer como Ace Trainer); ver `data-doubts.md`. O README do
 smogon/sprites pede contato antes de usar os sprites feitos pela comunidade; o autor decidiu embutir com crédito.
+
+## D45. Preferências da interface no banco, por conta
+
+**Problema (22/12/2026).** A janela abre em `http://127.0.0.1:<porta livre>`; cada porta é outra origem e o localStorage
+começa vazio. O jogo da Pokédex voltava ao FireRed/LeafGreen, e o tema, o idioma e a "Minha equipe" do VGC se perdiam. A
+lista da Pokédex, além disso, nunca lia o último jogo.
+
+**Decisão.** `GET/PUT /api/settings/preferences` (`PreferenceStore`), por conta. O localStorage vira cópia: serve a tela de
+entrada pela rede (tema e idioma) e o caso de o servidor não responder.
+
+- **Lista fechada de chaves**, com o valor conferido. Uma chave desconhecida ou um valor inválido recusa o pedido inteiro.
+
+  | Chave | Valor |
+  | --- | --- |
+  | `theme` | `system`, `light`, `dark` |
+  | `language` | `pt-BR`, `en` |
+  | `dex.game` | chave do último jogo escolhido na Pokédex |
+  | `dex.allGames` | `true` se a lista ficou em "Todos os jogos" |
+  | `dex.countVault` | `true`/`false` |
+  | `vgc.myTeam` | texto, até 20 KB |
+  | `pins.dock`, `pins.bubble` | `{right, bottom}` em px: barra do PC e bolinha do celular, separadas |
+  | `hunt.step.<id da hunt>` | 1 a 10 |
+  | `guides.starter.<jogo>` | inicial escolhido |
+  | `nuzlocke.expanded.<id da run>` | ids dos Pokémon abertos |
+
+- **Formato no banco**, sem migration: uma linha de `Settings` por preferência, chave `pref:<chave>` (com `@<id da conta>`
+  nas contas que não são a do dono, como em `UserSettings`) e JSON `{"value": ..., "updatedAt": "<UTC>"}`. Dois aparelhos
+  mudando coisas diferentes não se sobrescrevem.
+- **Para a sincronização:** `updatedAt` é a hora do servidor na última mudança de verdade (repetir o valor não mexe nela).
+  Apagar é gravar `value: null`, que continua na lista com a data. A exceção é apagar a hunt ou a run, que leva a linha
+  junto: ali quem manda é a exclusão da hunt ou da run. Até 2000 preferências por conta.
+- **Pokédex.** `?jogo=` e `?game=` no endereço vencem sem mudar o que está salvo (`?jogo=` vazio = todos). "Todos" não apaga
+  o último jogo, que segue valendo nas fichas. Escolher o jogo na ficha muda também a lista, menos quando ela está em
+  "Todos". A busca do Início procura em todos os jogos. A run nova do Nuzlocke e o "Meu treinador" começam no último jogo.
+- **O que já estava no localStorage** sobe uma vez, só no que o servidor ainda não tem, e nunca de uma conta para outra (o
+  navegador anota de quem é a cópia). Ao sair da conta ficam só o tema e o idioma.
+
+**Limites.** Com o tema escuro escolhido, a janela do PC pode piscar clara por um instante ao abrir, enquanto as
+preferências chegam. Visto no Chromium, não na janela do Photino.

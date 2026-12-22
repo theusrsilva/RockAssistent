@@ -1,8 +1,9 @@
-// Seção VGC dos guias: times sugeridos, regulamentação vigente, análise de um paste e "Minha equipe" (localStorage).
+// Seção VGC dos guias: times sugeridos, regulamentação vigente, análise de um paste e "Minha equipe".
 // Sem internet por padrão: o paste é colado à mão e analisado pelo servidor local. Com a "Internet opcional" (D32)
 // ligada nas Configurações, o servidor baixa as estatísticas do Smogon e abre links do pokepast.es (só GET).
 
 import { ApiError, api } from './api'
+import { getPreference, setPreference } from './preferences'
 import type { BuildResult, ShowdownImportItem } from './types'
 
 export interface PasteMember {
@@ -150,9 +151,7 @@ export async function importPasteToBoxes(paste: string, language: string): Promi
   return outcome
 }
 
-// ---- Minha equipe (só neste navegador) ----
-
-export const MY_TEAM_KEY = 'traderock.vgc.myteam'
+// ---- Minha equipe (preferência da conta) ----
 
 /** Data ISO sem hora ("2026-09-01") no formato do idioma. Lida como data local para não voltar um dia no fuso do Brasil. */
 export function formatIsoDate(iso: string, language: string): string {
@@ -162,21 +161,12 @@ export function formatIsoDate(iso: string, language: string): string {
 }
 
 export function loadMyTeam(): string {
-  try {
-    return localStorage.getItem(MY_TEAM_KEY) ?? ''
-  } catch {
-    return ''
-  }
+  return getPreference('vgc.myTeam') ?? ''
 }
 
-export function saveMyTeam(paste: string): boolean {
-  try {
-    if (paste.trim()) localStorage.setItem(MY_TEAM_KEY, paste)
-    else localStorage.removeItem(MY_TEAM_KEY)
-    return true
-  } catch {
-    return false
-  }
+/** Vazio apaga. Devolve false se o servidor não gravou. */
+export function saveMyTeam(paste: string): Promise<boolean> {
+  return setPreference('vgc.myTeam', paste.trim() ? paste : null)
 }
 
 // ---- Internet opcional (D32) ----

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { api, setCsrfToken, unauthorizedEvent } from './api'
 import type { Me } from './types'
 import { resetPins } from './pins'
+import { loadPreferences, resetPreferences } from './preferences'
 
 interface AuthState {
   me: Me | null
@@ -23,6 +24,8 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
     try {
       const result = await api.get<Me>('/api/auth/me')
       setCsrfToken(result.csrf)
+      // Antes de mostrar o app: as telas já abrem com o último jogo, o tema e o idioma da conta.
+      if (result.authenticated) await loadPreferences(result.id ?? 'local')
       setMe(result)
     } catch {
       setMe(null)
@@ -41,6 +44,7 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
     } finally {
       setCsrfToken(null)
       resetPins()
+      resetPreferences()
       await reload()
     }
   }, [reload, me])

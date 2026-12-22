@@ -36,6 +36,7 @@ public static class ServiceSetup
         services.AddMemoryCache();
         services.AddDbContextFactory<TradeRockDb>(o => o.UseSqlite($"Data Source={paths.DatabasePath}"));
         services.AddSingleton<SettingsStore>();
+        services.AddSingleton<PreferenceStore>();
         services.AddSingleton(new TradeRock.Core.Dex.DexDatabase(paths));
         services.AddSingleton<TradeRock.Core.Dex.DexService>();
         services.AddSingleton<TradeRock.Core.GameData.GameDataStore>();
