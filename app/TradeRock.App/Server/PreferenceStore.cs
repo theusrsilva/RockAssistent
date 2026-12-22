@@ -18,6 +18,7 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
 {
     public const string Prefix = "pref:";
     public const int MaxTeamBytes = 20 * 1024;
+    public const int MaxDraftBytes = 4 * 1024;
 
     /// <summary>Teto de linhas por conta (há chaves por hunt e por run).</summary>
     public const int MaxKeys = 2000;
@@ -129,6 +130,7 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
 
     public static bool IsKnown(string key) => key is "theme" or "language" or "dex.game" or "dex.allGames" or "dex.countVault"
             or "vgc.myTeam" or "pins.dock" or "pins.bubble"
+        || After(key, "dex.draft.") is { } species && SpeciesPattern().IsMatch(species)
         || (After(key, "hunt.step.") ?? After(key, "nuzlocke.expanded.")) is { } id && IsId(id)
         || After(key, "guides.starter.") is { } game && IsGame(game);
 
@@ -146,6 +148,9 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
             value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var step) && step is >= 1 and <= 10,
         _ when After(key, "nuzlocke.expanded.") is not null =>
             value.ValueKind == JsonValueKind.Array && value.GetArrayLength() <= 500 && value.EnumerateArray().All(v => IsId(Text(v))),
+        // O conteúdo é da tela, que confere ao ler; aqui só o tamanho.
+        _ when After(key, "dex.draft.") is not null =>
+            value.ValueKind == JsonValueKind.Object && System.Text.Encoding.UTF8.GetByteCount(value.GetRawText()) <= MaxDraftBytes,
         _ when After(key, "guides.starter.") is not null => Text(value) is { } slug && SlugPattern().IsMatch(slug),
         _ => false,
     };
@@ -161,6 +166,9 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
 
     private static bool IsDistance(JsonElement spot, string name) =>
         spot.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var px) && px is >= 0 and <= 20000;
+
+    [GeneratedRegex(@"\A[1-9][0-9]{0,3}\z")]
+    private static partial Regex SpeciesPattern();
 
     [GeneratedRegex(@"\A[a-z0-9-]{1,40}\z")]
     private static partial Regex SlugPattern();

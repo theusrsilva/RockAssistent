@@ -29,6 +29,7 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
     public DbSet<NuzlockeEvent> NuzlockeEvents => Set<NuzlockeEvent>();
     public DbSet<ActivityRecord> ActivityRecords => Set<ActivityRecord>();
     public DbSet<DexMark> DexMarks => Set<DexMark>();
+    public DbSet<CompetitiveBuild> CompetitiveBuilds => Set<CompetitiveBuild>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
@@ -134,6 +135,12 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
         {
             e.HasQueryFilter(m => m.OwnerId == Owner);
             e.HasIndex(m => new { m.OwnerId, m.Scope, m.SpeciesId, m.FormId, m.Shiny }).IsUnique();
+        });
+
+        model.Entity<CompetitiveBuild>(e =>
+        {
+            e.HasQueryFilter(b => b.OwnerId == Owner);
+            e.HasIndex(b => new { b.OwnerId, b.SpeciesId });
         });
 
         model.Entity<ShinyHunt>(e =>

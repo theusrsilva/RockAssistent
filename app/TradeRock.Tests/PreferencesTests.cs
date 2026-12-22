@@ -80,6 +80,8 @@ public sealed class PreferencesTests : IAsyncLifetime
     [InlineData("theme@x", "\"dark\"", "preference_unknown")]
     [InlineData("guides.starter.zz", "\"charmander\"", "preference_unknown")]
     [InlineData("hunt.step.1", "2", "preference_unknown")]
+    [InlineData("dex.draft.abc", "{}", "preference_unknown")]
+    [InlineData("dex.draft.460", "[]", "preference_invalid")]
     [InlineData("theme", "\"rosa\"", "preference_invalid")]
     [InlineData("language", "\"fr\"", "preference_invalid")]
     [InlineData("dex.game", "\"\"", "preference_invalid")]

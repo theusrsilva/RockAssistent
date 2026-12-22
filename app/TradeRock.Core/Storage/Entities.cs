@@ -180,6 +180,31 @@ public sealed class SaveAttachment : IOwned
     public DateTimeOffset AttachedAt { get; set; }
 }
 
+/// <summary>Montagem da aba Competitivo da Pokédex (D48): só simulação, sem Pokémon no cofre.</summary>
+public sealed class CompetitiveBuild : IOwned
+{
+    public Guid Id { get; set; }
+    public Guid OwnerId { get; set; }
+    public int SpeciesId { get; set; }
+
+    /// <summary>0 = a forma padrão; senão, o pokemon do PokeAPI (como na Pokédex).</summary>
+    public int FormId { get; set; }
+
+    /// <summary><c>champions</c> ou a chave do jogo (<c>GameVersions</c>).</summary>
+    public required string Format { get; set; }
+
+    public required string Name { get; set; }
+
+    /// <summary>As escolhas em JSON (<c>BuildSpec</c>).</summary>
+    public required string BuildJson { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+
+    /// <summary>Quando a pessoa apagou; null = existe.</summary>
+    public DateTimeOffset? DeletedAt { get; set; }
+}
+
 /// <summary>Hunt de shiny (Contador Hunt): espécie, jogo, método, modificadores, contador e cronômetro.</summary>
 public sealed class ShinyHunt : IOwned
 {
