@@ -340,3 +340,84 @@ jobs:
           # O .dmg sobe antes: o SHA256SUMS só cita o arquivo quando ele já está no Release.
           gh release upload "$GITHUB_REF_NAME" RockAssistent-*-macOS-arm64.dmg --repo "$GITHUB_REPOSITORY" --clobber
           gh release upload "$GITHUB_REF_NAME" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+
+  # RockAssistent online (D47): a mesma tag atualiza a VPS, depois do Release. Separado de propósito: se a VPS falhar,
+  # o Release já saiu e basta "Re-run failed jobs". Pré-lançamento e execução à mão não chegam à VPS. Sem os segredos
+  # VPS_HOST, VPS_USER e VPS_SSH_KEY, o job só avisa (docs/vps.md).
+  deploy-online:
+    if: github.ref_type == 'tag'
+    needs: release
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: deploy-online
+      cancel-in-progress: false
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Vale para a VPS?
+        id: check
+        env:
+          HAS_KEY: ${{ secrets.VPS_SSH_KEY != '' }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          go=true
+          if [[ $version == *-* ]] || { [[ $(git cat-file -t "$GITHUB_REF_NAME") == tag ]] \
+            && git tag -l --format='%(contents)' "$GITHUB_REF_NAME" | grep -qE '\[(pré-lançamento|pre-release)\]'; }; then
+            echo "::notice::Pré-lançamento: a versão online continua como está."
+            go=false
+          elif [[ -z $VPS_HOST || -z $VPS_USER || $HAS_KEY != true ]]; then
+            echo "::warning::Versão online não atualizada: faltam os segredos VPS_HOST, VPS_USER ou VPS_SSH_KEY (docs/vps.md)."
+            go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+      - name: Cache do PokeAPI
+        if: steps.check.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/traderock/pokeapi
+          key: pokeapi-${{ hashFiles('scripts/build-dex.py') }}
+
+      - name: Imagem
+        if: steps.check.outputs.go == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          docker build -t traderock-dev --build-arg USER_UID=$(id -u) --build-arg USER_GID=$(id -g) .devcontainer
+          mkdir -p ~/.cache/traderock/pokeapi
+          docker run --rm -v "$PWD:/workspace" -v "$HOME/.cache/traderock:/home/dev/.cache/traderock" -w /workspace \
+            traderock-dev scripts/package-online.sh app "$VERSION"
+          scripts/package-online.sh image "$VERSION"
+
+      # deploy.sh: cópia dos dados, troca, espera responder e volta à versão anterior se não responder.
+      - name: VPS
+        if: steps.check.outputs.go == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/vps)
+          trap 'rm -f ~/.ssh/vps' EXIT
+          port=${VPS_PORT:-22}
+          if [[ -n $VPS_KNOWN_HOSTS ]]; then
+            printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::notice::Sem VPS_KNOWN_HOSTS: a identidade da VPS é aceita na primeira conexão."
+            ssh-keyscan -p "$port" "$VPS_HOST" > ~/.ssh/known_hosts 2> /dev/null
+          fi
+          options=(-i ~/.ssh/vps -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15)
+          target="$VPS_USER@$VPS_HOST"
+          incoming="/opt/rockassistent/incoming-$VERSION"
+          ssh "${options[@]}" -p "$port" "$target" "test -f /opt/rockassistent/.env || { echo 'Instale antes: docs/vps.md'; exit 1; }; rm -rf '$incoming' && mkdir '$incoming'"
+          scp "${options[@]}" -P "$port" build/online/deploy/* "$target:$incoming/"
+          ssh "${options[@]}" -p "$port" "$target" "'$incoming/deploy.sh' '$VERSION' '$incoming'; code=\$?; rm -rf '$incoming'; exit \$code"

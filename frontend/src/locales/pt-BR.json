@@ -61,7 +61,10 @@
     "dexSearchPlaceholder": "Nome ou número",
     "search": "Buscar",
     "dexSub": "Dados de cada Pokémon, golpe e tipo.",
-    "guidesSub": "Jogos, mecânicas, VGC e mitologia."
+    "guidesSub": "Jogos, mecânicas, VGC e mitologia.",
+    "nuzlockeSub": "Encontros, lutas e a sua equipe",
+    "huntSub": "Conte encontros até o shiny",
+    "introOnline": "O seu RockAssistent em qualquer lugar."
   },
   "pokemon": {
     "title": "Meus Pokémon",
@@ -1175,7 +1178,15 @@
     "project": "Projeto",
     "use": "Uso no RockAssistent",
     "license": "Licença",
-    "link": "Sobre"
+    "link": "Sobre",
+    "online": {
+      "intro": "Esta é a versão online do RockAssistent: Pokédex, guias, Nuzlocke, Contador Hunt e VGC. As Boxes, o cofre e as trocas com o Switch ficam no app do PC.",
+      "accountTitle": "A conta é a do Amigues",
+      "accountSub": "Só entra quem tem a permissão do RockAssistent.",
+      "dataTitle": "Só os seus registros",
+      "dataSub": "Aqui ficam a coleção, os fixados, as preferências, as hunts e as runs. Saves, cofre e chaves nunca vêm para cá.",
+      "source": "Código-fonte da versão que está rodando aqui:"
+    }
   },
   "login": {
     "title": "Entrar no RockAssistent",
@@ -1308,7 +1319,9 @@
       "map": "Guias",
       "inventory_2": "Boxes",
       "more": "Mais",
-      "swap_horiz": "Trocas"
+      "swap_horiz": "Trocas",
+      "skull": "Nuzlocke",
+      "auto_awesome": "Hunt"
     },
     "logoutAs": "Sair da conta {{name}}",
     "login": {

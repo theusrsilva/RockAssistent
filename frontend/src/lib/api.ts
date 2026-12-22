@@ -58,6 +58,8 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
     }
     // Pela rede, o login expirou ou caiu (senha trocada, modo servidor desligado): volta à tela de entrada.
     if (response.status === 401 && code === 'login_required') window.dispatchEvent(new Event(unauthorizedEvent))
+    // Versão online: a sessão do Amigues acabou ou a permissão saiu. Recarregar mostra a página de entrada.
+    if (response.status === 401 && code === 'online_login_required') window.location.reload()
     throw new ApiError(response.status, code, errors, detail, reason)
   }
   if (response.status === 204) return undefined as T

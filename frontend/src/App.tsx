@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage'
 import GuidesPage, { GuideSectionRedirect } from './pages/guides/GuidesPage'
 import { useTheme } from './theme'
 import LoginPage from './pages/LoginPage'
-import { AuthProvider } from './lib/auth'
+import { AuthProvider, useOnline } from './lib/auth'
 import { ConnectionProvider } from './lib/connection'
 import { ToastProvider } from './components/ui'
 
@@ -42,6 +42,11 @@ const GuidePage = lazy(() => import('./pages/guides/GuidePage'))
 // Seção VGC: times sugeridos e "Minha equipe" (também em chunks separados).
 const VgcTeamsPage = lazy(() => import('./pages/guides/vgc/TeamsPage'))
 const VgcMyTeamPage = lazy(() => import('./pages/guides/vgc/MyTeamPage'))
+
+/** Telas que dependem do PC: na versão online o endereço leva ao Início. */
+function PcOnly({ children }: { children: ReactNode }) {
+  return useOnline() ? <Navigate to="/" replace /> : children
+}
 
 export default function App() {
   useTheme() // aplica o tema salvo em qualquer página
@@ -86,10 +91,10 @@ export default function App() {
                       </Suspense>
                     }
                   />
-                  <Route path="/boxes" element={<BoxesPage />} />
-                  <Route path="/trocas" element={<TradesHubPage />} />
-                  <Route path="/trocas/trocar" element={<TradePage />} />
-                  <Route path="/mystery-gift" element={<GiftsPage />} />
+                  <Route path="/boxes" element={<PcOnly><BoxesPage /></PcOnly>} />
+                  <Route path="/trocas" element={<PcOnly><TradesHubPage /></PcOnly>} />
+                  <Route path="/trocas/trocar" element={<PcOnly><TradePage /></PcOnly>} />
+                  <Route path="/mystery-gift" element={<PcOnly><GiftsPage /></PcOnly>} />
                   <Route path="/nuzlocke" element={<NuzlockePage />} />
                   <Route path="/nuzlocke/:id" element={<RunPage />} />
                   <Route path="/hunt" element={<HuntPage />} />
@@ -97,15 +102,15 @@ export default function App() {
                   <Route path="/hunt/:id" element={<HuntCounter />} />
                   <Route path="/historico" element={<HistoryPage />} />
                   {/* O Boxes abre o construtor em "Editar" e "+ Novo". */}
-                  <Route path="/criar" element={<BuilderPage />} />
-                  <Route path="/criar/:id" element={<BuilderPage />} />
+                  <Route path="/criar" element={<PcOnly><BuilderPage /></PcOnly>} />
+                  <Route path="/criar/:id" element={<PcOnly><BuilderPage /></PcOnly>} />
                   {/* Rotas antigas do TradeRock. */}
-                  <Route path="/trocar" element={<Navigate to="/trocas/trocar" replace />} />
-                  <Route path="/pokemon" element={<Navigate to="/boxes" replace />} />
-                  <Route path="/atividades" element={<Navigate to="/trocas" replace />} />
+                  <Route path="/trocar" element={<PcOnly><Navigate to="/trocas/trocar" replace /></PcOnly>} />
+                  <Route path="/pokemon" element={<PcOnly><Navigate to="/boxes" replace /></PcOnly>} />
+                  <Route path="/atividades" element={<PcOnly><Navigate to="/trocas" replace /></PcOnly>} />
                   <Route path="/configuracoes" element={<SettingsPage />} />
                   {/* O antigo assistente de 7 etapas virou a lista de Configurações → Conexão. */}
-                  <Route path="/configurar" element={<Navigate to="/configuracoes?aba=conexao" replace />} />
+                  <Route path="/configurar" element={<PcOnly><Navigate to="/configuracoes?aba=conexao" replace /></PcOnly>} />
                   <Route path="/sobre" element={<AboutPage />} />
                   <Route path="*" element={<HomePage />} />
                 </Routes>

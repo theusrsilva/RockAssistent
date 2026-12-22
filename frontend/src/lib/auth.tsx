@@ -32,6 +32,10 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
   }, [])
 
   const logout = useCallback(async () => {
+    if (me?.online) {
+      window.location.assign(me.online.logoutUrl)
+      return
+    }
     try {
       await api.post('/api/auth/logout')
     } finally {
@@ -39,7 +43,7 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
       resetPins()
       await reload()
     }
-  }, [reload])
+  }, [reload, me])
 
   useEffect(() => {
     void reload()
@@ -55,6 +59,11 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
 
 export function useAuth() {
   return useContext(AuthContext)
+}
+
+/** Versão online (D47): Boxes, trocas, Mystery Gift, conexão e atualização não existem aqui. */
+export function useOnline() {
+  return !!useAuth().me?.online
 }
 
 /** Pela rede (não é a janela local do PC). */

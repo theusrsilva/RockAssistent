@@ -61,7 +61,10 @@
     "dexSearchPlaceholder": "Name or number",
     "search": "Search",
     "dexSub": "Data on every Pokémon, move and type.",
-    "guidesSub": "Games, mechanics, VGC and mythology."
+    "guidesSub": "Games, mechanics, VGC and mythology.",
+    "nuzlockeSub": "Encounters, battles and your team",
+    "huntSub": "Count encounters until the shiny",
+    "introOnline": "Your RockAssistent anywhere."
   },
   "pokemon": {
     "title": "My Pokémon",
@@ -1175,7 +1178,15 @@
     "project": "Project",
     "use": "Use in RockAssistent",
     "license": "License",
-    "link": "About"
+    "link": "About",
+    "online": {
+      "intro": "This is the online version of RockAssistent: Pokédex, guides, Nuzlocke, Hunt Counter and VGC. Boxes, the vault and trades with the Switch stay in the PC app.",
+      "accountTitle": "The account is the Amigues one",
+      "accountSub": "Only people with the RockAssistent permission get in.",
+      "dataTitle": "Only your records",
+      "dataSub": "Your collection, pins, preferences, hunts and runs live here. Saves, the vault and keys never come here.",
+      "source": "Source code of the version running here:"
+    }
   },
   "login": {
     "title": "Sign in to RockAssistent",
@@ -1308,7 +1319,9 @@
       "map": "Guides",
       "inventory_2": "Boxes",
       "more": "More",
-      "swap_horiz": "Trades"
+      "swap_horiz": "Trades",
+      "skull": "Nuzlocke",
+      "auto_awesome": "Hunt"
     },
     "logoutAs": "Sign out of {{name}}",
     "login": {

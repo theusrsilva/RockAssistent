@@ -20,24 +20,39 @@ declare global {
   }
 }
 
+export interface MenuLink {
+  to: string
+  key: string
+  icon: string
+  end?: boolean
+  localOnly?: boolean
+  /** Depende do PC: some na versão online. */
+  offline?: boolean
+}
+
 /** Menu principal do RockAssistent, na ordem das áreas. Configurações e Sobre ficam no rodapé (no celular, em "Mais"). */
-export const mainLinks: { to: string; key: string; icon: string; end?: boolean; localOnly?: boolean }[] = [
+export const mainLinks: MenuLink[] = [
   { to: '/', key: 'nav.home', icon: 'home', end: true },
   { to: '/pokedex', key: 'nav.dex', icon: 'menu_book' },
   { to: '/guias', key: 'nav.guides', icon: 'map' },
-  { to: '/boxes', key: 'nav.boxes', icon: 'inventory_2' },
-  { to: '/trocas', key: 'nav.trades', icon: 'swap_horiz' },
+  { to: '/boxes', key: 'nav.boxes', icon: 'inventory_2', offline: true },
+  { to: '/trocas', key: 'nav.trades', icon: 'swap_horiz', offline: true },
   // Mystery Gift (D26): usa o rádio do PC; pela rede, só administradores.
-  { to: '/mystery-gift', key: 'nav.gifts', icon: 'redeem', localOnly: true },
+  { to: '/mystery-gift', key: 'nav.gifts', icon: 'redeem', localOnly: true, offline: true },
   { to: '/nuzlocke', key: 'nav.nuzlocke', icon: 'skull' },
   { to: '/hunt', key: 'nav.hunt', icon: 'auto_awesome' },
   { to: '/historico', key: 'nav.history', icon: 'history' },
 ]
 
-/** No celular: Início, Pokédex, Boxes e Trocas viram abas; o resto (Guias incluído) fica em "Mais". */
-const tabPaths = ['/', '/pokedex', '/boxes', '/trocas']
-export const tabLinks = tabPaths.map((to) => mainLinks.find((l) => l.to === to)!)
-export const moreLinks = mainLinks.filter((l) => !tabPaths.includes(l.to))
+/**
+ * O menu de quem está usando. No celular, quatro viram abas (Início, Pokédex, Boxes e Trocas; na versão online, Nuzlocke e
+ * Contador Hunt no lugar das duas últimas) e o resto fica em "Mais".
+ */
+export function menuFor({ pc, online }: { pc: boolean; online: boolean }) {
+  const all = mainLinks.filter((l) => (pc || !l.localOnly) && !(online && l.offline))
+  const tabs = online ? ['/', '/pokedex', '/nuzlocke', '/hunt'] : ['/', '/pokedex', '/boxes', '/trocas']
+  return { all, tabs: tabs.map((to) => all.find((l) => l.to === to)!), more: all.filter((l) => !tabs.includes(l.to)) }
+}
 
 /** Resumo da conexão para o menu e o Início. */
 export function useConnectionSummary() {
@@ -70,6 +85,8 @@ export function Layout({ children }: { children: ReactNode }) {
   const { me, logout } = useAuth()
   const remote = me?.local === false
   const pc = canUsePc(me)
+  const online = !!me?.online
+  const menu = menuFor({ pc, online })
   const mobile = useIsMobile()
   const [, setTheme, theme] = useTheme()
   const status = useConnectionSummary()
@@ -143,7 +160,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="font-logo text-xl font-bold tracking-[.2px]">{t('app.name')}</div>
           </div>
           <nav className="flex flex-col gap-0.5">
-            {mainLinks.filter((l) => pc || !l.localOnly).map((l) => (
+            {menu.all.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={sideLink}>
                 <Icon name={l.icon} className="text-[21px]" />
                 <span className="flex-1">{t(l.key)}</span>
@@ -172,7 +189,7 @@ export function Layout({ children }: { children: ReactNode }) {
               {t('server.onBadge')}
             </Link>
           )}
-          <Link
+          {!online && <Link
             to="/configuracoes"
             className="mb-3 flex items-center gap-2.5 rounded-lg border border-side-line bg-side-card px-3 py-2.5 text-left text-side-ink"
           >
@@ -181,7 +198,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <span className="text-[13px] font-bold">{status.title}</span>
               <span className="text-xs text-side-muted">{status.sub}</span>
             </span>
-          </Link>
+          </Link>}
           {remote && (
             <div className="mb-2 flex items-center gap-2 px-2 text-[13px] text-side-muted">
               <Icon name="person" className="text-[18px]" />
@@ -211,14 +228,14 @@ export function Layout({ children }: { children: ReactNode }) {
           <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2.5 bg-side px-3.5 text-side-ink">
             <Logo size={26} />
             <div className="flex-1 font-logo text-lg font-bold">{t('app.name')}</div>
-            <button
+            {!online && <button
               type="button"
               onClick={() => navigate('/configuracoes')}
               className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-side-line bg-side-card px-2.5 text-[12.5px] font-bold text-side-ink"
             >
               <span className={`h-2 w-2 rounded-full ${dot}`} />
               {status.short}
-            </button>
+            </button>}
             <button
               type="button"
               onClick={toggleTheme}
@@ -236,7 +253,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         {mobile && !bare && (
           <nav className="sticky bottom-0 z-30 mt-auto flex h-16 shrink-0 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
-            {tabLinks.map((l) => (
+            {menu.tabs.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className="flex-1">
                 {({ isActive }) => <MobileTab icon={l.icon} label={t(`ui.mobileNav.${l.icon}`)} active={isActive} />}
               </NavLink>
@@ -245,7 +262,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <MobileTab
                 icon="menu"
                 label={t('ui.mobileNav.more')}
-                active={moreOpen || [...moreLinks.map((l) => l.to), '/configuracoes', '/sobre'].some((to) => location.pathname.startsWith(to))}
+                active={moreOpen || [...menu.more.map((l) => l.to), '/configuracoes', '/sobre'].some((to) => location.pathname.startsWith(to))}
               />
               {status.missing > 0 && <span className="absolute top-1.5 right-[calc(50%-24px)] h-[9px] w-[9px] rounded-full bg-bad" />}
             </button>
@@ -260,7 +277,7 @@ export function Layout({ children }: { children: ReactNode }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mt-0.5 mb-2.5 h-1 w-10 rounded-sm bg-line" />
-            {moreLinks.filter((l) => pc || !l.localOnly).map((l) => (
+            {menu.more.map((l) => (
               <MoreItem key={l.to} to={l.to} icon={l.icon} label={t(l.key)} />
             ))}
             <MoreItem to="/configuracoes" icon="settings" label={t('nav.settings')} badge={status.missing || undefined} />
@@ -279,7 +296,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <GlobalDrop />
+      {!online && <GlobalDrop />}
       {!bare && <PinnedPokemon mobile={mobile} />}
 
       {closeRequested && (
