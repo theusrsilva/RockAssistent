@@ -73,6 +73,14 @@ class AreasTest(unittest.TestCase):
         self.assertEqual(index.of_map("FiveIsland_LostCave_Room1", "LOST_CAVE"), "lost-cave")
         self.assertEqual(index.of_map("CeladonCity_DepartmentStore_1F", "CELADON_CITY"), "celadon")
 
+    def test_machine_page_phrases_never_become_places(self):
+        index = areas.AreaIndex(AREAS)
+        read = lambda name: list(machines.one(serebii.Place(name, "", None, False, ""), index))  # noqa: E731
+        self.assertEqual([p[0] for p in read("Exchange from Game Arcade")], ["coins"])
+        self.assertEqual(read("Click Here for Full Details"), [])
+        self.assertEqual(read("Deserted Escape Path"), [])
+        self.assertEqual([p[2] for p in read("Amity Square")], ["Amity Square"])
+
     def test_spot_does_not_repeat_the_area(self):
         self.assertEqual(build_items.without_area("Mt Ember Exterior", "Mt. Ember"), "Exterior")
         self.assertEqual(build_items.without_area("Silph Co 5F", "Saffron City"), "Silph Co 5F")

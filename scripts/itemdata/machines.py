@@ -12,6 +12,14 @@ PAGES = {
 MACHINE = re.compile(r">\s*(TM|HM|TR)0*(\d+)\s*</td>")
 
 
+# Nome escrito errado na tabela -> o oficial.
+OFFICIAL = {"Water Route 213": "Route 213", "Iron Mountain": "Iron Island", "Slowpoke's Well": "Slowpoke Well",
+            "Seafoam Island Gym": "Seafoam Islands", "Moor of Iccirus": "Moor of Icirrus", "Dendimelle Town": "Dendemille Town",
+            "Camphier Town": "Camphrier Town"}
+# Lugares de verdade que não são uma área nossa: ficam pelo nome. O resto sem área é frase da página e sai.
+SPOTS = {"Team Galactic Warehouse", "Team Plasma Frigate", "Aqua Hideout", "Ruins Maniac's Cave", "Amity Square", "Wild Area"}
+
+
 def slug(kind, number):
     return f"{kind.lower()}{int(number):02}"
 
@@ -57,10 +65,17 @@ def one(place, index):
     cost = re.search(r"(\d[\d,]*)\s*(B\.?P|coins)", f"{place.note} {name}", re.I)
     cost, coin = (int(cost[1].replace(",", "")), "bp" if "p" in cost[2].lower() else "coins") if cost else (None, None)
     head = name.split(" - ")[0]
+    head = OFFICIAL.get(head, head)
+    if re.search(r"game arcade|slot game", head, re.I):
+        yield ("coins", None, None, condition, cost, ())
+        return
+    if place.link == "legendsz-a":
+        yield ("mission", None, head, condition, cost, ())
+        return
     for part in [head] if index.find(head) else re.split(r"\s*/\s*|\s+&\s+", head):
         clean = re.sub(r"\s*(pok[eé]?\s?mart|poke mart|gym leader|gym|shop|department store|dept\.? store|game corner|trainer|\(.*\))\s*$", "", part, flags=re.I)
         # "Shirona in Eterna Forest", "Professor Oak in Pallet Town after...": o lugar vem depois do "in".
-        inside = re.search(r"\b(?:in|at) ([A-Z][\w.'-]*(?: [A-Z][\w.'-]*)*)", part)
+        inside = re.search(r"\b(?:in|at|on) ([A-Z][\w.'-]*(?: [A-Z\d][\w.'-]*)*)", part)
         area = index.find(part) or index.find(clean) or index.find(part, True) or (index.find(inside[1]) if inside else None)
         spot = part if area and clean != part else None
         method = coin or ("shop" if place.shop or re.search(r"mart|shop|store", part, re.I) else noted)
@@ -70,8 +85,7 @@ def one(place, index):
             yield (method or "found", area, spot, condition, cost, ())
         elif phrase := methods.phrase(part):
             yield (phrase, None, None, condition, cost, ())
-        elif place.link or len(part.split()) <= 5:
-            # Lugar que não é uma área nossa ("Water Route 213"): fica o nome curto, sem ligação.
+        elif part in SPOTS:
             yield (method or "found", None, part, condition, cost, ())
 
 

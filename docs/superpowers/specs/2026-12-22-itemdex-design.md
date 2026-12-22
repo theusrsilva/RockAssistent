@@ -43,12 +43,12 @@ fechada), condição (lista fechada), preço, quantidade e nome curto do ponto. 
 | rs | 281 | 274 | 253 (92%) | 244 |
 | e | 284 | 278 | 255 (92%) | 249 |
 | frlg | 284 | 275 | 204 (74%) | 200 |
-| dp | 440 | 423 | 343 (81%) | 44 |
-| pt | 444 | 428 | 357 (83%) | 61 |
-| hgss | 451 | 438 | 399 (91%) | 52 |
-| bw | 490 | 464 | 392 (84%) | 78 |
-| b2w2 | 496 | 471 | 436 (93%) | 71 |
-| xy | 540 | 488 | 407 (83%) | 93 |
+| dp | 440 | 423 | 336 (79%) | 45 |
+| pt | 444 | 428 | 356 (83%) | 61 |
+| hgss | 451 | 438 | 398 (91%) | 56 |
+| bw | 490 | 464 | 390 (84%) | 78 |
+| b2w2 | 496 | 471 | 436 (93%) | 72 |
+| xy | 540 | 488 | 406 (83%) | 95 |
 | oras | 574 | 529 | 495 (94%) | 86 |
 | sm | 606 | 514 | 479 (93%) | 100 |
 | usum | 638 | 565 | 545 (96%) | 98 |
@@ -59,5 +59,5 @@ fechada), condição (lista fechada), preço, quantidade e nome curto do ponto. 
 | sv | 1096 | 1075 | 977 (91%) | 30 |
 | za | 524 | 520 | 513 (99%) | 7 |
 
-O resto são itens que o jogo guarda mas não entrega (vêm por troca ou transferência), mudos nas duas fontes, ou de aparência
+O resto são itens que o jogo guarda mas não entrega (vêm por troca ou transferência), sem lugar nas nossas fontes, ou de aparência
 no SV. Nada foi preenchido por suposição.

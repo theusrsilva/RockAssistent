@@ -449,7 +449,7 @@
     {"slug":"tm94","name":"TM94","item_id":660,"pkhex_ids":[619],"category":"machines","status":"normal","verified":true,"locations":[{"method":"found","area":"route-111"}]},
     {"slug":"tm95","name":"TM95","item_id":661,"pkhex_ids":[620],"category":"machines","status":"normal","verified":true,"locations":[{"method":"found","area":"mirage-cave"}]},
     {"slug":"tm96","name":"TM96","item_id":745,"pkhex_ids":[690],"category":"machines","status":"normal","verified":true,"locations":[{"method":"gift","area":"fiery-path"}]},
-    {"slug":"tm97","name":"TM97","item_id":746,"pkhex_ids":[691],"category":"machines","status":"normal","verified":false,"locations":[{"method":"found","place":"Aqua Hideout"},{"method":"found","place":"Team Magma"}]},
+    {"slug":"tm97","name":"TM97","item_id":746,"pkhex_ids":[691],"category":"machines","status":"normal","verified":false,"locations":[{"method":"found","place":"Aqua Hideout"}]},
     {"slug":"tm98","name":"TM98","item_id":747,"pkhex_ids":[692],"category":"machines","status":"normal","verified":true,"locations":[{"method":"shop","area":"mauville-city","place":"Mauville City PokéMart"}]},
     {"slug":"tm99","name":"TM99","item_id":748,"pkhex_ids":[693],"category":"machines","status":"normal","verified":true,"locations":[{"method":"found","area":"route-123"}]},
     {"slug":"tm100","name":"TM100","item_id":749,"pkhex_ids":[694],"category":"machines","status":"normal","verified":true,"locations":[{"method":"found","area":"slateport-city"}]},
