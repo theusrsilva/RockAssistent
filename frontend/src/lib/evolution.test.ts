@@ -27,6 +27,10 @@ describe('jeitos de evoluir em frase', () => {
     [{ method: 'level', level: 32, partyType: 'dark' }, 'Suba até o nível 32 com um Pokémon do tipo Sombrio na equipe.'],
     [{ method: 'level', move: 'Ancient Power' }, 'Suba 1 nível sabendo Ancient Power.'],
     [{ method: 'use_move', move: 'Rage Fist', count: 20 }, 'Use Rage Fist 20 vezes e suba 1 nível.'],
+    [{ method: 'level', friendship: 160, time: 'night', menu: true }, 'Evolua pelo menu da equipe com amizade alta, à noite.'],
+    [{ method: 'use_move', move: 'Rage Fist', count: 20, menu: true }, 'Use Rage Fist 20 vezes e evolua pelo menu da equipe.'],
+    [{ method: 'level', beauty: 170, place: 'daisy_oak', locations: ['Pallet Town'] }, 'Suba 1 nível com a Beleza alta, pelas massagens da Daisy Oak (Pallet Town).'],
+    [{ method: 'damage_taken', count: 49, place: 'bridge', locations: ['Coulant Waterway, Wild Zone 17'] }, 'Perca pelo menos 49 de HP em batalha sem desmaiar e passe por baixo da ponte (Coulant Waterway, Wild Zone 17).'],
     [{ method: 'level', level: 14, nationalDex: true }, 'Suba até o nível 14 (só com a National Dex).'],
   ])('%j', (way, text) => expect(say(way)).toBe(text))
 

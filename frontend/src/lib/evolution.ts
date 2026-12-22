@@ -35,6 +35,8 @@ export interface EvolutionWay {
   chance?: string | null
   needsBall?: boolean
   nationalDex?: boolean
+  /** Arceus e Z-A: evolui pelo menu, sem subir de nível. */
+  menu?: boolean
 }
 
 export interface WayText {
@@ -65,7 +67,7 @@ export function describeWay(way: EvolutionWay, t: TFunction, typeName: (type: st
     : way.method === 'item' ? (way.item?.endsWith(' Stone') ? 'stone' : 'item')
     : way.method === 'shed' && way.needsBall ? 'shedBall'
     : way.method
-  const head = t(`evolution.base.${base}`, { level: way.level, item: way.item, count: way.count ?? 0, move: way.move })
+  const head = t(`evolution.base.${way.menu ? `${base}Menu` : base}`, { level: way.level, item: way.item, count: way.count ?? 0, move: way.move })
 
   // `move` já está na frase dos métodos que contam golpes.
   const parts: string[] = []
@@ -101,7 +103,7 @@ export function describeWay(way: EvolutionWay, t: TFunction, typeName: (type: st
   const info = [
     way.friendship != null && t('evolution.info.friendship', { count: way.friendship }),
     way.affection != null && t('evolution.info.affection'),
-    way.beauty != null && t('evolution.info.beauty', { count: way.beauty }),
+    way.beauty != null && t(`evolution.info.${way.place === 'daisy_oak' ? 'daisyOak' : 'beauty'}`, { count: way.beauty }),
     way.nature && t(`evolution.info.${way.nature}`),
     way.chance && t(`evolution.info.${way.chance}`),
     way.nationalDex && t('evolution.info.nationalDex'),

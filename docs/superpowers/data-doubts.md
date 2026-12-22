@@ -76,16 +76,6 @@ Escolhas por aproximação, sem fonte que diga o sprite certo. Lista completa do
 | todos | 33 lutas e 14 treinadores sem sprite | Morimoto e a Game Freak, Honey, Tristan, personagens do Z-A, Winstrates, Harrington: sem sprite no site e no Showdown. |
 | swsh | Marnie e Bede da Champion Cup | O arquivo do site (`swsh-marnie-2`, `swsh-bede-2`) dá 404; ficaram os do Showdown. |
 
-## Evolução por jogo (D44, 22/12/2026)
-
-| jogo | item | dúvida |
-| --- | --- | --- |
-| bdsp | Glaceon | O Serebii lista a Ice Stone além da Ice Rock (Route 217); o PKHeX não aceita a Ice Stone no BDSP e outras páginas também não. Ficou só a Ice Rock. |
-| hgss | Milotic | O Serebii diz "Evolve Feebas" sem explicar; páginas de fãs dizem que a massagem da Daisy Oak sobe a Beleza. Ficou a evolução por Beleza. |
-| bdsp | amizade | O Serebii e o Bulbapedia dão 160 desde a Gen 8; alguns guias do BDSP repetem 220. Ficou 160. |
-| za | Runerigus, Overqwil, Annihilape e Gholdengo | Regras só do PKHeX; o que é preciso fazer depois (subir 1 nível, passar por um lugar) não foi conferido. |
-| pla | Leafeon e Glaceon | Lugares da Moss Rock (Obsidian Fieldlands) e da Ice Rock (Alabaster Icelands) por páginas da web, sem a página do Serebii. |
-
 ## Convenções (não são dúvidas de fato)
 
 Escolhas nossas de estrutura e método. Não se pesquisam; o autor pode querer mudar.
