@@ -1876,3 +1876,17 @@ com o GitHub.
 
 **Alternativas descartadas.** Copiar os instaladores para o servidor (centenas de MB por versão, e só faria falta com o
 repositório privado); o navegador perguntar ao GitHub (o limite por endereço pega quem divide a mesma rede).
+
+## D51. Linha da conta no menu
+
+**Pedido do autor (22/12/2026).** O usuário no lugar do botão do tema, o tema ao lado da logo e sem texto, sair como ícone e,
+à esquerda dele, um ícone para sincronizar sem ir às Configurações.
+
+**Decisão.** Uma linha só no rodapé do menu (no celular, no fim do "Mais"), com o que faz sentido para quem está usando:
+
+- **Janela do PC:** a conta conectada e sincronizar. Não há login ali, então não há sair; desconectar continua nas
+  Configurações, com confirmação. Sem conta, "Conectar conta".
+- **Versão online:** o nome, atualizar e sair. Quem envia e busca é sempre o PC (D47), e a página não alcança o PC: o ícone
+  relê o que ele já enviou e o texto diz isso.
+- **Modo servidor:** o nome e sair; sincronizar só para o dono do PC com a sincronização ligada.
+- Última sincronização com erro ou run para escolher: o ícone muda, e o toque tenta de novo ou abre a escolha.
