@@ -119,8 +119,8 @@ class BuildDexTest(unittest.TestCase):
     def test_gengar_evolves_by_trade(self):
         self.assertEqual(self.one("select evolution_trigger from evolution where evolved_species_id = 94"),
                          [("trade",)])
-        self.assertEqual(self.one("select evolution_trigger, minimum_level from evolution "
-                                  "where evolved_species_id = 93"), [("level-up", 25)])
+        self.assertEqual(self.one("select evolution_trigger, minimum_level, version_group_id from evolution "
+                                  "where evolved_species_id = 93"), [("level-up", 25, 1)])
 
     def test_encounter_with_method_and_conditions(self):
         rows = self.one("select version_id, location_area_id, pokemon_id, min_level, max_level, method, rarity, "

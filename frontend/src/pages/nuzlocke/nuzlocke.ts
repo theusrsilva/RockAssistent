@@ -4,6 +4,7 @@ import { useAppliedChanges } from '../../lib/synced'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { api, ApiError, spriteUrl } from '../../lib/api'
+import type { EvolutionWay } from '../../lib/evolution'
 
 export interface NuzlockeRules {
   firstEncounterOnly: boolean
@@ -266,7 +267,7 @@ export interface EvolutionLearnset {
   form?: number
   formId?: number | null
   name: string
-  conditions: string[]
+  ways: EvolutionWay[]
   onEvolve: LearnsetMove[]
   upcoming: LearnsetMove[]
 }
@@ -415,84 +416,32 @@ export function useRun(id: string) {
   return { view: state.id === id ? state.view : null, error: state.id === id ? state.error : null, mutate }
 }
 
-/** Como uma evolução acontece, para o botão "Evoluir": por nível, por item, por troca, por amizade ou outra condição. */
-export type EvolveHow =
-  | { kind: 'level'; level: number }
-  | { kind: 'item'; item: string }
-  | { kind: 'trade'; detail: string | null }
-  | { kind: 'friendship' }
-  | { kind: 'other'; text: string }
-
 export interface EvolveOption {
   species: number
   form: number
   formId: number | null
   name: string
-  how: EvolveHow
-  /** Por nível: o nível já chegou. As outras ficam sempre disponíveis (o app não sabe do item, da troca...). */
+  /** Jeitos que servem no nível atual (qualquer um); nos que não são só por nível o app não sabe se a condição foi cumprida. */
+  ways: EvolutionWay[]
+  /** Algum jeito já dá: chegou no nível dele, ou ele não pede nível. */
   ready: boolean
 }
 
-/** Lê uma condição do PokeAPI (frase curta em inglês, como "level 18", "use Thunder Stone", "trade holding Metal Coat"). */
-export function evolveHow(condition: string): EvolveHow {
-  const c = condition.trim()
-  const level = /^level (\d+)$/.exec(c)
-  if (level) return { kind: 'level', level: Number(level[1]) }
-  const item = /^use (.+)$/.exec(c)
-  if (item) return { kind: 'item', item: item[1] }
-  if (c === 'trade' || c.startsWith('trade ')) return { kind: 'trade', detail: c.slice(5).trim() || null }
-  if (/^level up friendship \d+$/.test(c)) return { kind: 'friendship' }
-  return { kind: 'other', text: c }
-}
+/** Só pede o nível, sem outra condição: o botão sai em destaque e sem explicação. */
+export const onlyLevel = (way: EvolutionWay): boolean =>
+  way.method === 'level' && way.level != null && Object.entries(way).every(([k, v]) => k === 'method' || k === 'level' || v == null || v === false)
 
-/**
- * Evoluções possíveis de quem está no nível dado: uma por espécie. Com várias condições (jeitos diferentes no mesmo
- * jogo), vale a primeira por nível (pronta se alguma já chegou); sem condição por nível, a primeira condição.
- */
+/** Evoluções possíveis de quem está no nível dado, uma por espécie e forma. */
 export function evolveOptions(evolutions: EvolutionLearnset[], level: number): EvolveOption[] {
   return evolutions.map((ev) => {
-    const hows = ev.conditions.map(evolveHow)
-    const levels = hows.filter((h): h is { kind: 'level'; level: number } => h.kind === 'level').sort((a, b) => a.level - b.level)
-    const target = { species: ev.species, form: ev.form ?? 0, formId: ev.formId ?? null, name: ev.name }
-    if (levels.length > 0) return { ...target, how: levels[0], ready: level >= levels[0].level }
-    return { ...target, how: hows[0] ?? { kind: 'other', text: '' }, ready: true }
+    const now = ev.ways.filter((w) => w.level == null || w.level <= level)
+    return {
+      species: ev.species,
+      form: ev.form ?? 0,
+      formId: ev.formId ?? null,
+      name: ev.name,
+      ways: now.length > 0 ? now : ev.ways,
+      ready: now.length > 0,
+    }
   })
-}
-
-/** Pedaço de uma condição de evolução já entendida: chave em nuzlocke.evolve.parts.* e os valores. */
-export interface ConditionPart {
-  key: string
-  values?: Record<string, string | number>
-}
-
-/**
- * Partes conhecidas de uma condição "outra" do PokeAPI (frase em inglês: "level up at night friendship 160",
- * "level up knowing Ancient Power", "level up beauty 171"). O que não reconhece fica de fora; vazio = texto genérico.
- */
-export function conditionParts(condition: string): ConditionPart[] {
-  let rest = ` ${condition.trim()} `
-  const parts: ConditionPart[] = []
-  const take = (re: RegExp, make: (m: RegExpExecArray) => ConditionPart) => {
-    const m = re.exec(rest)
-    if (!m) return
-    parts.push(make(m))
-    rest = rest.slice(0, m.index) + ' ' + rest.slice(m.index + m[0].length)
-  }
-  take(/ friendship \d+ /, () => ({ key: 'friendship' }))
-  take(/ affection \d+ /, () => ({ key: 'affection' }))
-  take(/ beauty \d+ /, () => ({ key: 'beauty' }))
-  take(/ at (day|night|dusk) /, (m) => ({ key: m[1] }))
-  take(/ knowing an? (\w+) move /, (m) => ({ key: 'knowingType', values: { type: m[1] } }))
-  take(/ knowing (.+?)(?= at | with | holding | in rain | upside down | (?:fe)?male |\s*$)/, (m) => ({ key: 'knowing', values: { move: m[1].trim() } }))
-  take(/ holding (.+?)(?= at | with | knowing | in rain | upside down | (?:fe)?male |\s*$)/, (m) => ({ key: 'holding', values: { item: m[1].trim() } }))
-  take(/ with an? (\w+) type in party /, (m) => ({ key: 'typeInParty', values: { type: m[1] } }))
-  take(/ with (.+?) in party /, (m) => ({ key: 'inParty', values: { name: m[1].trim() } }))
-  take(/ level (\d+) /, (m) => ({ key: 'level', values: { level: Number(m[1]) } }))
-  take(/ (female|male) /, (m) => ({ key: m[1] }))
-  take(/ in rain /, () => ({ key: 'rain' }))
-  take(/ upside down /, () => ({ key: 'upsideDown' }))
-  take(/ Attack ([<>=]) Defense /, (m) => ({ key: m[1] === '>' ? 'attackHigher' : m[1] === '<' ? 'defenseHigher' : 'attackEqual' }))
-  take(/ for (.+?)\s*$/, (m) => ({ key: 'tradeFor', values: { name: m[1].trim() } }))
-  take(/ at (.+?)\s*$/, (m) => ({ key: 'place', values: { place: m[1].trim() } }))
-  return parts
 }

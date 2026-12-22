@@ -80,7 +80,7 @@ public sealed record LearnsetMove(string Move, string Name, string Type, int Lev
 /// Próxima evolução: como evolui, o que aprende ao evoluir e os golpes por nível acima do nível atual. <see cref="Form"/>:
 /// forma do destino (posição no PokeAPI, 0 = a padrão; o Rattata de Alola vira o Raticate de Alola).
 /// </summary>
-public sealed record EvolutionLearnset(int Species, string Name, IReadOnlyList<string> Conditions, IReadOnlyList<LearnsetMove> OnEvolve,
+public sealed record EvolutionLearnset(int Species, string Name, IReadOnlyList<EvolutionWay> Ways, IReadOnlyList<LearnsetMove> OnEvolve,
     IReadOnlyList<LearnsetMove> Upcoming, int Form = 0, int? FormId = null);
 
 /// <summary>
@@ -599,11 +599,13 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
     {
         MonInfo mon;
         string gameKey;
+        string? version;
         await using (var db = await dbFactory.CreateDbContextAsync(ct))
         {
             var run = await Find(db, id, ct);
             mon = RunProgress.Info(await FindMon(db, run, monId, ct));
             gameKey = run.GameKey;
+            version = run.Version;
         }
         if (mon.Species < 1 || !DexDatabase.ResourceExists)
             return new MonLearnset(mon.Species, mon.Level, [], [], []);
@@ -612,23 +614,19 @@ public sealed class NuzlockeStore(IDbContextFactory<TradeRockDb> dbFactory, Game
         if (detail is null)
             return new MonLearnset(mon.Species, mon.Level, [], [], []);
 
-        // A cadeia do PokeAPI dá as condições; a tabela do PKHeX do jogo diz quais valem para a forma (e a forma do destino).
-        var valid = NuzlockeEvolutions.Next(dex, gameKey, mon.Species, mon.Form);
+        // As etapas da ficha já são as do jogo e da forma (D44); as que o jogo não deixa fazer ficam de fora.
         var evolutions = new List<EvolutionLearnset>();
-        foreach (var step in detail.EvolutionChain.Where(s => s.FromSpeciesId == mon.Species))
+        foreach (var step in detail.EvolutionChain.Where(s => s.FromSpeciesId == mon.Species && s.Status == EvolutionStatus.Here && s.Ways.Count > 0))
         {
-            var form = 0;
-            if (valid is not null)
-            {
-                if (!valid.Any(v => v.Species == step.SpeciesId))
-                    continue;
-                form = valid.First(v => v.Species == step.SpeciesId).Form;
-            }
-            var next = await dex.GetAsync(step.SpeciesId, gameKey, "en", dex.FormPokemonId(step.SpeciesId, form), ct);
+            // Cosmoem e Rockruff (Sun/Moon): a evolução da outra versão do par não vale na run.
+            var ways = step.Ways.Where(w => w.Version is null || version is null || w.Version == version).ToList();
+            if (ways.Count == 0)
+                continue;
+            var next = await dex.GetAsync(step.SpeciesId, gameKey, "en", step.FormId, ct);
             if (next is null || !next.ExistsInGame)
                 continue;
-            evolutions.Add(new EvolutionLearnset(step.SpeciesId, next.Name, step.Conditions,
-                LevelMoves(next, l => l == 0), LevelMoves(next, l => l > mon.Level), form, dex.FormPokemonId(step.SpeciesId, form)));
+            evolutions.Add(new EvolutionLearnset(step.SpeciesId, next.Name, ways, LevelMoves(next, l => l == 0),
+                LevelMoves(next, l => l > mon.Level), dex.FormPosition(step.SpeciesId, step.FormId), step.FormId));
         }
         return new MonLearnset(mon.Species, mon.Level, LevelMoves(detail, l => l <= mon.Level), LevelMoves(detail, l => l > mon.Level),
             evolutions);
