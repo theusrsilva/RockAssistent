@@ -6,6 +6,7 @@ using Microsoft.Extensions.FileProviders;
 using TradeRock.App.Api;
 using TradeRock.App.Online;
 using TradeRock.App.Server;
+using TradeRock.App.Sync;
 using TradeRock.Core;
 using TradeRock.Core.Logging;
 
@@ -91,6 +92,7 @@ public static class TradeRockServer
         {
             app.UseRateLimiter();
             app.UseMiddleware<SessionAuthMiddleware>();
+            app.UseCloudSyncSignal();
         }
 
         app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = frontend });
@@ -148,6 +150,7 @@ public static class TradeRockServer
         api.MapHunts();
         api.MapNuzlocke();
         api.MapHistory();
+        api.MapCloud();
     }
 
     /// <summary>Endereço real após o start (a porta 0 vira uma porta livre).</summary>

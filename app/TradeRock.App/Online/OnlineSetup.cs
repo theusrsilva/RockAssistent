@@ -1,6 +1,7 @@
 using System.Threading.RateLimiting;
 using TradeRock.App.Api;
 using TradeRock.App.Server;
+using TradeRock.App.Sync;
 
 namespace TradeRock.App.Online;
 
@@ -20,7 +21,7 @@ public static class OnlineSetup
             throw new InvalidOperationException("Server__AmiguesUrl precisa ser um endereço https.");
     }
 
-    public static void AddOnlineMode(this IServiceCollection services) => services.AddRateLimiter(o =>
+    public static void AddOnlineMode(this IServiceCollection services) => services.AddSingleton<SyncServer>().AddRateLimiter(o =>
     {
         o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
@@ -54,6 +55,7 @@ public static class OnlineSetup
         api.MapHunts();
         api.MapNuzlocke();
         api.MapHistory();
+        api.MapSync();
         routes.Publish();
     }
 }

@@ -127,6 +127,14 @@ public static class ServiceSetup
         services.AddSingleton(sp => ActivatorUtilities.CreateInstance<UpdateService>(sp,
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(UpdateService))));
         services.AddHostedService<UpdateAutoCheck>();
+
+        // Sincronização com a versão online (D47): desligada até a pessoa conectar.
+        services.AddSingleton(new Sync.CloudOptions(config["Sync:Url"]));
+        services.AddHttpClient(Sync.CloudClient.HttpName, Sync.CloudClient.Configure).ConfigurePrimaryHttpMessageHandler(Sync.CloudClient.CreateHandler);
+        services.AddSingleton<Sync.CloudClient>();
+        services.AddSingleton<Sync.CloudSync>();
+        services.AddSingleton<Sync.CloudSyncWorker>();
+        services.AddHostedService(sp => sp.GetRequiredService<Sync.CloudSyncWorker>());
     }
 
     /// <summary>

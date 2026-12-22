@@ -23,7 +23,7 @@ public sealed record Caller(Guid UserId, string? Username, UserRole Role, bool I
 /// pela rede a tela usa upload e download).</item>
 /// <item>Só administradores: o que mexe no PC, no rádio ou nas configurações (conexão, motor, atividades, Boxes com os
 /// saves do PC, logs, atualização, internet opcional, contas, desligar o modo servidor, fechar o app).</item>
-/// <item>Só a conta do dono do PC: as teclas do atalho global do Contador Hunt (somam na hunt do dono).</item>
+/// <item>Só a conta do dono do PC: as teclas do atalho global do Contador Hunt (somam na hunt do dono) e a sincronização.</item>
 /// </list>
 /// </summary>
 public static class AccessPolicy
@@ -44,6 +44,10 @@ public static class AccessPolicy
         // Pedem a senha de administrador na tela do PC (pkexec/polkit, UAC).
         if (path.StartsWithSegments("/api/worker/install") || path.StartsWithSegments("/api/worker/uninstall")
             || path.StartsWithSegments("/api/update/install"))
+            return true;
+        // Sincronização: ligar e desligar só no PC (o token fica nele). Pela rede, o dono vê, sincroniza e resolve conflitos.
+        if (path.StartsWithSegments("/api/cloud") && !IsSafeMethod(request.Method)
+            && !path.StartsWithSegments("/api/cloud/sync") && !path.StartsWithSegments("/api/cloud/conflicts"))
             return true;
         // Diálogos nativos: abririam no PC. "/api/saves/open" não cobre "/api/saves/open-folder" (segmento diferente).
         return path.StartsWithSegments("/api/saves/open") || path.StartsWithSegments("/api/saves/open-folder")
@@ -67,8 +71,9 @@ public static class AccessPolicy
                 || path.StartsWithSegments("/api/settings/internet"));
     }
 
-    /// <summary>Pela rede, só a conta do dono do PC: as teclas do atalho global somam na hunt aberta do dono.</summary>
-    public static bool IsOwnerOnly(HttpRequest request) => request.Path.StartsWithSegments("/api/hunts/events");
+    /// <summary>Pela rede, só a conta do dono do PC: as teclas do atalho global (somam na hunt dele) e a sincronização dele.</summary>
+    public static bool IsOwnerOnly(HttpRequest request) =>
+        request.Path.StartsWithSegments("/api/hunts/events") || request.Path.StartsWithSegments("/api/cloud");
 
     public static bool IsSafeMethod(string method) =>
         HttpMethods.IsGet(method) || HttpMethods.IsHead(method) || HttpMethods.IsOptions(method);

@@ -75,6 +75,9 @@ public static class OnlineRoutes
         "POST /api/nuzlocke/{id}/finish",
         "POST /api/nuzlocke/{id}/reopen",
         "GET /api/history",
+        // Sincronização: só com o token de um app do PC.
+        "GET /api/sync/summary",
+        "POST /api/sync/exchange",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     /// <summary>
@@ -88,6 +91,8 @@ public static class OnlineRoutes
         // Rádio, trocas e o que mexe no PC.
         "/api/trades", "/api/engines", "/api/activities", "/api/setup", "/api/worker", "/api/settings/trade",
         "/api/app", "/api/logs", "/api/update", "/api/hunts/events",
+        // O lado do PC da sincronização.
+        "/api/cloud",
         // Contas e modo servidor: online, quem entra é pelo Amigues.
         "/api/server", "/api/accounts", "/api/auth/login", "/api/auth/logout",
         // Internet opcional: o servidor não faz pedidos para fora.

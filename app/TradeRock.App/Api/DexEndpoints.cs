@@ -49,8 +49,7 @@ public static class DexEndpoints
             if (body is null || body.Count > MaxPins)
                 return Results.BadRequest(new { error = "too_many_pins" });
             var pins = body.Select(p => p with { Name = p.Name?.Trim() ?? "" }).ToList();
-            if (pins.Any(p => p.Species is < 1 or > MaxPinSpecies || p.FormId is <= 0 || p.Name is not { Length: > 0 and <= 60 } || !KnownGame(p.Game ?? ""))
-                || pins.DistinctBy(p => (p.Species, p.FormId)).Count() != pins.Count)
+            if (!ValidPins(pins))
                 return Results.BadRequest(new { error = "invalid_pin" });
             await settings.SetAsync(UserSettings.Key(PinsKey), pins, ct);
             return Results.Ok(pins);
@@ -132,7 +131,12 @@ public static class DexEndpoints
         });
     }
 
-    private const string PinsKey = "dex-pins";
+    public static bool ValidPins(IReadOnlyCollection<DexPin> pins) => pins.Count <= MaxPins
+        && pins.All(p => p is { Species: >= 1 and <= MaxPinSpecies, FormId: null or > 0, Name: { Length: > 0 and <= 60 } name } && name.Trim() == name
+            && KnownGame(p.Game ?? ""))
+        && pins.DistinctBy(p => (p.Species, p.FormId)).Count() == pins.Count;
+
+    public const string PinsKey = "dex-pins";
 
     /// <summary>Quantos Pokémon cabem nos fixados (decisão do autor).</summary>
     public const int MaxPins = 12;
