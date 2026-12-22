@@ -5,14 +5,14 @@ login do Amigues).
 
 ## Objetivo
 
-Usar o RockAssistent em `rockassistent.matheusrocha.tech` com o PC desligado, no celular ou em outro computador, e manter o
+Usar o RockAssistent pelo navegador com o PC desligado, no celular ou em outro computador, e manter o
 PC e a versão online iguais. O app do PC segue 100% offline.
 
 ## Peças
 
 ```
-navegador ─> nginx do CloudPanel ─ pergunta quem é ─> Amigues (Laravel, 127.0.0.1:8002)
-                    └─ UUID + segredo ─> RockAssistent online (container, 127.0.0.1:8338, volume rockassistent-data)
+navegador ─> proxy ─ pergunta quem é ─> Amigues
+               └─ UUID + segredo ─> RockAssistent online (container)
 
 app do PC ─ código de conexão ─> Amigues
           ─ token, HTTPS ─> /api/sync/* ─> RockAssistent online
@@ -25,11 +25,11 @@ app do PC ─ código de conexão ─> Amigues
 | Pokédex e coleção, Guias, VGC, Nuzlocke, Contador Hunt, Histórico, preferências, Sobre com a oferta do código (AGPL) | Trocas, Mystery Gift, raids, Boxes, cofre, saves, conexão, prod.keys, logs, atualização, modo servidor, atalho global, mini janela, Smogon e pokepast.es |
 
 - As rotas do PC respondem 404. Todas são classificadas em `OnlineRoutes` e um teste reprova rota nova sem classificação.
-- **Identidade:** `X-Rock-Gate` (segredo, comparado em tempo constante), `X-Rock-User` (UUID), `X-Rock-Name`. O nginx sempre
+- **Identidade:** `X-Rock-Gate` (segredo, comparado em tempo constante), `X-Rock-User` (UUID), `X-Rock-Name`. O proxy sempre
   reescreve esses cabeçalhos. Sem segredo com 32 caracteres, o processo não abre.
 - Os dados de cada conta ficam separados pelo UUID, com o mesmo filtro por dono do modo servidor.
 - Sem login: a página mostra "Entrar"; `/api` responde 401 em JSON.
-- Sprites não consultam o Laravel (são dezenas por tela): pedem um cookie assinado que só quem entrou recebe.
+- Sprites não consultam o Amigues (são dezenas por tela): pedem um cookie assinado que só quem entrou recebe.
 
 ## Sincronização
 
@@ -40,7 +40,7 @@ app do PC ─ código de conexão ─> Amigues
 internet, tenta cada vez mais devagar.
 
 **O que vai** (lista fechada em `SyncData`): coleção, fixados, preferências (menos a posição dos fixados, que é de cada
-aparelho), hunts e runs.
+aparelho), hunts, runs e montagens do Competitivo.
 
 **Como junta** (`SyncMerge`), partindo da última versão em que os dois concordaram:
 
@@ -63,14 +63,14 @@ também.
 
 ## Publicação
 
-A tag `v*` publica o Release e, depois, o job `deploy-online` monta a imagem e a manda para a VPS por SSH. O `deploy.sh`
+A tag `v*` publica o Release e, depois, o job `deploy-online` monta a imagem e a manda para o servidor. O `deploy.sh`
 copia os dados, troca a versão, espera o app responder e, se não responder, volta a versão e os dados. Pré-lançamento não
-atualiza. Falha na VPS não mexe no Release. Sem os segredos cadastrados, o job avisa e não faz nada.
+atualiza. Falha no servidor não mexe no Release. Sem os segredos cadastrados, o job avisa e não faz nada.
 
 ## Testes
 
 - .NET: rotas classificadas, identidade forjada, segredo ausente ou errado, contas separadas, cada regra de junção, conflito,
   resposta perdida, token cancelado, troca de conta.
 - Laravel: gate, permissão, revogação, código vencido, usado ou recusado, token só uma vez.
-- Ponta a ponta em localhost: app do PC, nginx com o vhost de exemplo, Laravel e o container, pelo Chromium, em 360, 390, 768
+- Ponta a ponta em localhost: app do PC, proxy, Amigues e o container, pelo Chromium, em 360, 390, 768
   e 1280 px.

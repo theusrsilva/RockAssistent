@@ -1,5 +1,5 @@
-# Vai para /opt/rockassistent na VPS (job deploy-online da tag; passo a passo em docs/vps.md). O .env ao lado tem:
-#   GATE_SECRET    segredo entre o nginx e este container (openssl rand -hex 32)
+# Vai para o servidor pelo job deploy-online da tag. O .env ao lado tem:
+#   GATE_SECRET    segredo entre o proxy e este container (openssl rand -hex 32)
 #   ROCK_VERSION   versão no ar; quem escreve é o deploy.sh
 # Opcionais: ROCK_PORT (8338), ROCK_HOST e AMIGUES_URL.
 name: rockassistent
@@ -8,7 +8,7 @@ services:
   app:
     image: rockassistent-online:${ROCK_VERSION:?rode o deploy.sh}
     restart: unless-stopped
-    # Só nesta máquina: quem atende a internet é o nginx do CloudPanel, depois do login do Amigues.
+    # Só nesta máquina: quem atende a internet é o proxy, depois do login do Amigues.
     ports:
       - "127.0.0.1:${ROCK_PORT:-8338}:8080"
     environment:
