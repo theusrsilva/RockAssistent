@@ -1725,6 +1725,7 @@ entrada pela rede (tema e idioma) e o caso de o servidor não responder.
   | `pins.dock`, `pins.bubble` | `{right, bottom}` em px: barra do PC e bolinha do celular, separadas |
   | `hunt.step.<id da hunt>` | 1 a 10 |
   | `dex.draft.<nº do Pokémon>` | rascunho da aba Competitivo (D48), até 4 KB |
+  | `dex.calc` | último adversário e condições da calculadora de dano (D49), até 4 KB |
   | `guides.starter.<jogo>` | inicial escolhido |
   | `nuzlocke.expanded.<id da run>` | ids dos Pokémon abertos |
 
@@ -1768,4 +1769,33 @@ detalhes), ver como fica e guardar na conta. Spec em
   sincronização futura. O rascunho é uma preferência da conta por Pokémon (`dex.draft.<nº>`, D45).
 
 **Limites.** Golpes só de evento ou do Dream World não aparecem na lista (entram pelo texto importado). Os efeitos
-curtos estão em inglês. A cobertura conta Pokémon de um tipo só. Sem calculadora de dano contra um adversário.
+curtos estão em inglês. A cobertura conta Pokémon de um tipo só. A calculadora de dano contra um
+adversário veio na D49.
+
+## D49. Calculadora de dano na aba Competitivo
+
+O autor pediu a calculadora assim que a aba ficasse pronta: "é pra testar o Pokémon pra competitivo mesmo". Spec em
+[superpowers/specs/2026-12-22-calculadora-dano-design.md](superpowers/specs/2026-12-22-calculadora-dano-design.md).
+
+- **Motor: `@smogon/calc` 0.12.0** (MIT, versão exata), a conta da calculadora do Showdown. São ~519 KB (~126 KB
+  comprimidos), num arquivo separado que só baixa ao abrir "Calcular dano". Funciona offline.
+- **Os números são os nossos.** Atributos do `battleStats` (conferidos com o PKHeX na D48), e força, tipo e categoria do
+  golpe do kit do formato. Assim o Let's Go (AVs) e o Champions usam a conta certa.
+- **Champions.** O pacote tem o Champions (geração 0), mas não todas as espécies, itens, habilidades e golpes. Quando falta
+  algo, a conta usa a Gen 9 com os números do Champions. Conferido contra a versão ainda não publicada do pacote, que é
+  mais completa: 101.661 de 101.669 golpes sorteados iguais. Os 8 que diferem são o Toxic Boost, que mostramos como "não
+  calculado", e um golpe de terra em quem tem Levitate com Iron Ball, em que a nossa conta segue o jogo.
+- **"Não calculado" em vez de número errado.** Formato inteiro: Legends: Arceus e Legends: Z-A (regras próprias que o pacote
+  não conhece). Golpes: nocaute direto, os que devolvem dano, força por sorte ou histórico (Present, Magnitude, Psywave,
+  Spit Up, Trump Card), Beat Up, metade do PS com Dynamax e golpes Z. O número sem um bônus condicional leva aviso.
+- **Nocaute próprio (`knockout.ts`).** Convolução exata dos valores possíveis, com o que muda entre um uso e outro: berry
+  consumida, Multiscale só no primeiro, Knock Off, queda do próprio atributo, Focus Sash, Sturdy e os efeitos do fim do
+  turno. A tela lista o que entrou.
+- **Adversário.** Busca, montagem salva de qualquer espécie do formato ou texto do Showdown, com quatro pontos de partida.
+  Sem golpes escolhidos, entram quatro sugestões, com aviso. Trocar de formato adapta só para a conta: o guardado não muda.
+- **Guardar.** Uma preferência da conta, `dex.calc` (D45), sem migration. As condições do meu lado valem só para o Pokémon
+  em que foram postas.
+- **Correção junto:** Arceus, Silvally e Castform mostravam o tipo errado em algumas formas na aba (D48).
+
+**Limites.** A conta considera que o golpe acertou: precisão, crítico por sorte e efeitos com chance não entram. Batalha
+em dupla só pela perda de força dos golpes em área, Helping Hand e telas; o aliado não é modelado.

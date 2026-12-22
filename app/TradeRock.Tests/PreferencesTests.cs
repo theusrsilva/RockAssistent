@@ -48,12 +48,13 @@ public sealed class PreferencesTests : IAsyncLifetime
     public async Task Continuam_depois_de_fechar_e_abrir_o_app()
     {
         Assert.Equal("{}", (await GetAsync()).ToString());
-        (await PutAsync("""{"dex.game":"sv","dex.allGames":false,"theme":"dark","vgc.myTeam":"Pikachu","pins.dock":{"right":12.5,"bottom":0}}""")).EnsureSuccessStatusCode();
+        (await PutAsync("""{"dex.game":"sv","dex.allGames":false,"theme":"dark","vgc.myTeam":"Pikachu","pins.dock":{"right":12.5,"bottom":0},"dex.calc":{"foe":null}}""")).EnsureSuccessStatusCode();
         await _app.DisposeAsync();
         await OpenAsync();
         var saved = await GetAsync();
         Assert.Equal("sv", saved.GetProperty("dex.game").GetProperty("value").GetString());
         Assert.Equal("Pikachu", saved.GetProperty("vgc.myTeam").GetProperty("value").GetString());
+        Assert.Equal("""{"foe":null}""", saved.GetProperty("dex.calc").GetProperty("value").GetRawText());
         Assert.Equal(12.5, saved.GetProperty("pins.dock").GetProperty("value").GetProperty("right").GetDouble());
         Assert.Equal(TimeSpan.Zero, saved.GetProperty("theme").GetProperty("updatedAt").GetDateTimeOffset().Offset);
     }
@@ -82,6 +83,7 @@ public sealed class PreferencesTests : IAsyncLifetime
     [InlineData("hunt.step.1", "2", "preference_unknown")]
     [InlineData("dex.draft.abc", "{}", "preference_unknown")]
     [InlineData("dex.draft.460", "[]", "preference_invalid")]
+    [InlineData("dex.calc", "1", "preference_invalid")]
     [InlineData("theme", "\"rosa\"", "preference_invalid")]
     [InlineData("language", "\"fr\"", "preference_invalid")]
     [InlineData("dex.game", "\"\"", "preference_invalid")]

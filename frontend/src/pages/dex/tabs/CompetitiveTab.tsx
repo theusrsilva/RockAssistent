@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge, Button, Callout, Field, Icon, IconButton, inputClass, Modal, selectClass, useToast } from '../../../components/ui'
+import { Badge, Button, Callout, Field, IconButton, inputClass, Modal, Segmented, selectClass, useToast } from '../../../components/ui'
 import { ApiError, spriteUrl } from '../../../lib/api'
 import { formById } from '../../../lib/competitive/analysis'
 import { createBuild, deleteBuild, listBuilds, loadCatalog, loadFormats, loadKit, updateBuild, useExtra, useKit } from '../../../lib/competitive/api'
@@ -10,7 +10,8 @@ import type { Format, Kit, SavedBuild, Setup } from '../../../lib/competitive/ty
 import { gameVersionByKey, gameVersionsByGeneration } from '../../../lib/gameVersions'
 import { setPreference, usePreference } from '../../../lib/preferences'
 import { Compare } from '../competitive/Compare'
-import { AbilityStep, DetailsStep, ItemStep, MovesStep, PointsStep } from '../competitive/steps'
+import { DamageCalc } from '../competitive/DamageCalc'
+import { StepEditor } from '../competitive/StepEditor'
 import { StickySummary, Summary, type View } from '../competitive/Summary'
 
 const CHAMPIONS = 'champions'
@@ -40,10 +41,12 @@ function Workbench({ species, formId, game }: { species: number; formId: number;
   const [picked, setPicked] = useState<{ format: string; game: string } | null>(null)
   const [view, setView] = useState<View>({ battleForm: null, tera: false })
   const [step, setStep] = useState<string | null>(null)
+  const [mode, setMode] = useState<'build' | 'damage'>('build')
   const [comparing, setComparing] = useState<string | null>(null)
   const [dialog, setDialog] = useState<Dialog | null>(null)
   const [busy, setBusy] = useState(false)
   const summaryRef = useRef<HTMLDivElement>(null)
+  const modeRef = useRef<HTMLDivElement>(null)
   const lastFormat = useRef('')
 
   useEffect(() => {
@@ -173,15 +176,8 @@ function Workbench({ species, formId, game }: { species: number; formId: number;
     )
   if (!formats || !kit || !setup) return <p className="text-sm text-muted">{t('common.loading')}</p>
 
-  const steps = [
-    ...(kit.rules.items ? ['item'] : []),
-    ...(kit.rules.abilities ? ['ability'] : []),
-    'moves',
-    'points',
-    'details',
-  ]
-  const current = step && steps.includes(step) ? step : steps[0]
-  const goNext = () => setStep(steps[Math.min(steps.length - 1, steps.indexOf(current) + 1)])
+  // No celular o topo da aba é alto: o que a pessoa pediu sobe para a vista.
+  const showMode = () => requestAnimationFrame(() => modeRef.current?.scrollIntoView({ block: 'start' }))
   const props = { kit, setup, extra, onChange: put }
   const deskName = openBuild ? openBuild.name + (dirty ? ' *' : '') : t('competitive.desk')
   const other = saved.find((b) => b.id === comparing) ?? null
@@ -312,44 +308,49 @@ function Workbench({ species, formId, game }: { species: number; formId: number;
         />
       )}
 
-      <StickySummary kit={kit} setup={setup} view={view} onOpen={() => summaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
-
-      <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)]">
-        <section className="flex min-w-0 flex-col gap-3.5 rounded-xl border border-line bg-surface p-3.5 sm:p-5">
-          <div className="flex gap-1.5 scroll-x pb-1" role="tablist" aria-label={t('competitive.stepsLabel')}>
-            {steps.map((s, i) => (
-              <button
-                key={s}
-                type="button"
-                role="tab"
-                aria-selected={current === s}
-                ref={current === s ? showInStrip : undefined}
-                onClick={() => setStep(s)}
-                className={`flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold ${current === s ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-ink hover:bg-surface2'}`}
-              >
-                {isDone(s, setup, kit) ? <Icon name="check" className="text-[17px]" /> : <span className="font-mono text-xs opacity-70">{i + 1}</span>}
-                {t(`competitive.steps.${s}`)}
-              </button>
-            ))}
-          </div>
-          {current === 'item' && <ItemStep {...props} onDone={goNext} />}
-          {current === 'ability' && <AbilityStep {...props} onDone={goNext} />}
-          {current === 'moves' && <MovesStep key={`${kit.format} ${openBuild?.id}`} {...props} onDone={goNext} />}
-          {current === 'points' && <PointsStep {...props} />}
-          {current === 'details' && <DetailsStep {...props} />}
-          {steps.indexOf(current) < steps.length - 1 && (
-            <div className="flex justify-end">
-              <Button variant="ghost" iconAfter="arrow_forward" onClick={goNext}>
-                {t('competitive.nextStep')}
-              </Button>
-            </div>
-          )}
-        </section>
-        <div ref={summaryRef} className="min-w-0 scroll-mt-32 rounded-xl border border-line bg-surface p-3.5 sm:p-5 lg:sticky lg:top-2 lg:max-h-[calc(100dvh-1rem)] lg:overflow-y-auto">
-          <Summary kit={kit} setup={setup} extra={extra} view={view} onView={setView} />
-        </div>
+      <div ref={modeRef} className="scroll-mt-16 min-[760px]:scroll-mt-2">
+        <Segmented
+          value={mode}
+          onChange={(m) => {
+            setMode(m)
+            showMode()
+          }}
+          className="[&>button]:min-h-10"
+          options={[
+            { value: 'build', label: t('competitive.mode.build') },
+            { value: 'damage', label: t('competitive.mode.damage') },
+          ]}
+        />
       </div>
-      <p className="text-[12.5px] text-muted">{t('competitive.about')}</p>
+
+      {mode === 'damage' && (
+        // Altura mínima: sem ela, o topo não teria para onde subir enquanto a conta carrega.
+        <div className="min-h-[calc(100dvh-9rem)]">
+          <DamageCalc
+            {...props}
+            formatName={formatName}
+            onPicked={showMode}
+            onChampions={format !== CHAMPIONS && has(CHAMPIONS) ? () => void changeFormat(CHAMPIONS) : null}
+            onMoves={() => {
+              setMode('build')
+              setStep('moves')
+            }}
+          />
+        </div>
+      )}
+      {mode === 'build' && (
+        <>
+        <StickySummary kit={kit} setup={setup} view={view} onOpen={() => summaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+
+        <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)]">
+          <StepEditor {...props} step={step} onStep={setStep} movesKey={`${kit.format} ${openBuild?.id}`} label={t('competitive.stepsLabel')} />
+          <div ref={summaryRef} className="min-w-0 scroll-mt-32 rounded-xl border border-line bg-surface p-3.5 sm:p-5 lg:sticky lg:top-2 lg:max-h-[calc(100dvh-1rem)] lg:overflow-y-auto">
+            <Summary kit={kit} setup={setup} extra={extra} view={view} onView={setView} />
+          </div>
+        </div>
+        </>
+      )}
+      <p className="text-[12.5px] text-muted">{t(mode === 'damage' ? 'competitive.damage.about' : 'competitive.about')}</p>
 
       {dialog?.kind === 'name' && (
         <NameDialog
@@ -422,32 +423,6 @@ function Workbench({ species, formId, game }: { species: number; formId: number;
       )}
     </div>
   )
-}
-
-/** Celular: rola só a faixa das etapas, para a etapa aberta ficar inteira à vista. */
-function showInStrip(pill: HTMLElement | null) {
-  const strip = pill?.parentElement
-  if (!pill || !strip) return
-  const a = pill.getBoundingClientRect()
-  const b = strip.getBoundingClientRect()
-  if (a.left < b.left) strip.scrollLeft += a.left - b.left
-  else if (a.right > b.right) strip.scrollLeft += a.right - b.right
-}
-
-/** Etapa com alguma escolha feita. */
-function isDone(step: string, { build }: Setup, kit: Kit): boolean {
-  switch (step) {
-    case 'item':
-      return build.item !== null
-    case 'ability':
-      return build.ability !== null
-    case 'moves':
-      return build.moves.every((m) => m > 0)
-    case 'points':
-      return kit.rules.stats !== 'classic' && build.points.some((p) => p > 0)
-    default:
-      return false
-  }
 }
 
 function copyName(name: string, saved: SavedBuild[], suffix: string): string {

@@ -129,7 +129,7 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
         a is { } x && b is { } y ? JsonElement.DeepEquals(x, y) : a is null && b is null;
 
     public static bool IsKnown(string key) => key is "theme" or "language" or "dex.game" or "dex.allGames" or "dex.countVault"
-            or "vgc.myTeam" or "pins.dock" or "pins.bubble"
+            or "dex.calc" or "vgc.myTeam" or "pins.dock" or "pins.bubble"
         || After(key, "dex.draft.") is { } species && SpeciesPattern().IsMatch(species)
         || (After(key, "hunt.step.") ?? After(key, "nuzlocke.expanded.")) is { } id && IsId(id)
         || After(key, "guides.starter.") is { } game && IsGame(game);
@@ -149,7 +149,7 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
         _ when After(key, "nuzlocke.expanded.") is not null =>
             value.ValueKind == JsonValueKind.Array && value.GetArrayLength() <= 500 && value.EnumerateArray().All(v => IsId(Text(v))),
         // O conteúdo é da tela, que confere ao ler; aqui só o tamanho.
-        _ when After(key, "dex.draft.") is not null =>
+        _ when key == "dex.calc" || After(key, "dex.draft.") is not null =>
             value.ValueKind == JsonValueKind.Object && System.Text.Encoding.UTF8.GetByteCount(value.GetRawText()) <= MaxDraftBytes,
         _ when After(key, "guides.starter.") is not null => Text(value) is { } slug && SlugPattern().IsMatch(slug),
         _ => false,

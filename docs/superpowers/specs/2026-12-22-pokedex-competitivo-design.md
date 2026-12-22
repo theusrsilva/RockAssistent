@@ -37,5 +37,5 @@ conta por Pokémon (`dex.draft.<nº>`, D45).
 
 ## Fora desta entrega
 
-Calculadora de dano contra um adversário. O `Kit` já traz força, categoria e tabela de tipos, e `battleStats` devolve os
+Calculadora de dano contra um adversário (veio depois, na D49). O `Kit` já traz força, categoria e tabela de tipos, e `battleStats` devolve os
 atributos finais, que é o que ela vai precisar.

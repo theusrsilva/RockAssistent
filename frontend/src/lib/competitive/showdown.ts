@@ -3,7 +3,7 @@
 import { chosenMoves, formById } from './analysis'
 import { newSetup } from './build'
 import { NATURES, classicDvs, isShinyByDvs } from './stats'
-import type { Build, Catalog, Kit, Setup } from './types'
+import type { Build, Catalog, Kit, Setup, SpeciesRow } from './types'
 
 const statNames = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
 const title = (id: string) => id.charAt(0).toUpperCase() + id.slice(1)
@@ -48,12 +48,12 @@ export interface Skipped {
 
 export type ImportResult = { ok: true; setup: Setup; skipped: Skipped[] } | { ok: false; error: 'empty' | 'otherSpecies'; name?: string }
 
-/** Lê o primeiro Pokémon do texto para o formato da tela. Golpe ou habilidade que a espécie não teria entra (a tela avisa). */
-export function fromShowdown(text: string, kit: Kit, catalog: Catalog): ImportResult {
-  const block = text.replace(/\r/g, '').split('\n').map((l) => l.trim()).filter((l) => !/^===.*===$/.test(l)).join('\n').trim().split(/\n\s*\n/)[0]
-  const [first, ...rest] = block.split('\n')
-  if (!first) return { ok: false, error: 'empty' }
+/** O primeiro Pokémon do texto, linha por linha. */
+const firstBlock = (text: string) =>
+  text.replace(/\r/g, '').split('\n').map((l) => l.trim()).filter((l) => !/^===.*===$/.test(l)).join('\n').trim().split(/\n\s*\n/)[0]
 
+/** "Apelido (Espécie) (M) @ Item" em partes. */
+function readHead(first: string) {
   const at = first.lastIndexOf(' @ ')
   let head = (at >= 0 ? first.slice(0, at) : first).trim()
   const itemName = at >= 0 ? first.slice(at + 3).trim() : null
@@ -64,7 +64,27 @@ export function fromShowdown(text: string, kit: Kit, catalog: Catalog): ImportRe
     head = head.slice(0, g.index)
   }
   const nick = /^(.*)\(([^()]+)\)$/.exec(head)
-  const speciesName = (nick ? nick[2] : head).trim()
+  return { speciesName: (nick ? nick[2] : head).trim(), nickname: nick?.[1].trim(), itemName, gender }
+}
+
+/** De quem é o texto, entre os Pokémon do formato: "Charizard-Mega-X" e "Gastrodon-East" caem na forma de base. */
+export function speciesOf(text: string, list: SpeciesRow[]): { row: SpeciesRow | null; name: string } {
+  const first = firstBlock(text).split('\n')[0]
+  const name = first ? readHead(first).speciesName : ''
+  for (let part = name; part; part = part.includes('-') ? part.slice(0, part.lastIndexOf('-')) : '') {
+    const wanted = slug(part)
+    const row = list.find((s) => s.key === wanted || slug(s.name) === wanted)
+    if (row) return { row, name }
+  }
+  return { row: null, name }
+}
+
+/** Lê o primeiro Pokémon do texto para o formato da tela. Golpe ou habilidade que a espécie não teria entra (a tela avisa). */
+export function fromShowdown(text: string, kit: Kit, catalog: Catalog): ImportResult {
+  const [first, ...rest] = firstBlock(text).split('\n')
+  if (!first) return { ok: false, error: 'empty' }
+
+  const { speciesName, nickname, itemName, gender } = readHead(first)
   const wanted = slug(speciesName)
   let form = kit.forms.find((f) => f.key === wanted || slug(f.name) === wanted)
   // Gigantamax e Mega no nome: é o mesmo Pokémon, que muda na batalha.
@@ -80,7 +100,6 @@ export function fromShowdown(text: string, kit: Kit, catalog: Catalog): ImportRe
   const { build } = setup
   const { rules } = kit
   const skipped: Skipped[] = []
-  const nickname = nick?.[1].trim()
   build.nickname = nickname ? nickname.slice(0, 24) : null
   build.level = rules.fixedLevel ?? 100
   build.gender = rules.genders ? gender : null

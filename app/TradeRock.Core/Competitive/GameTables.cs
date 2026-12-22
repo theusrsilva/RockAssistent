@@ -40,6 +40,23 @@ internal sealed class GameTables
 
     public List<CompetitiveForm> Forms(int species)
     {
+        var found = Found(species);
+        var present = found.Select(f => f.Forme.Id).ToHashSet();
+        return [.. found.Select(f => Build((ushort)species, f.Form, f.Forme, present))];
+    }
+
+    /// <summary>As formas que dá para montar direto, sem as que só existem na batalha. Barato: não lê os golpes.</summary>
+    public IEnumerable<ShowdownData.Forme> Own(int species)
+    {
+        var found = Found(species);
+        var present = found.Select(f => f.Forme.Id).ToHashSet();
+        return found.Select(f => f.Forme).Where(f => CompetitiveService.From(f, present, species).Count == 0);
+    }
+
+    public int MaxSpecies => _personal.MaxSpeciesID;
+
+    private List<(byte Form, ShowdownData.Forme Forme)> Found(int species)
+    {
         if (!Exists(species) || ShowdownData.Instance.Default(species) is not { } first)
             return [];
         var id = (ushort)species;
@@ -52,8 +69,7 @@ internal sealed class GameTables
             if (Resolve(id, form, first) is { } forme && found.All(f => f.Forme != forme))
                 found.Add((form, forme));
         }
-        var present = found.Select(f => f.Forme.Id).ToHashSet();
-        return [.. found.Select(f => Build(id, f.Form, f.Forme, present))];
+        return found;
     }
 
     private ShowdownData.Forme? Resolve(ushort species, byte form, ShowdownData.Forme first)
@@ -70,7 +86,7 @@ internal sealed class GameTables
     {
         var pi = _personal.GetFormEntry(species, form);
         var generation = _context.Generation;
-        string[] types = [TypeName(pi.Type1), TypeName(pi.Type2)];
+        string[] types = TypeByForm(species, forme.Id) is { } own ? [own] : [TypeName(pi.Type1), TypeName(pi.Type2)];
         var from = CompetitiveService.From(forme, present, species);
         var moves = new bool[1024];
         var older = new bool[1024];
@@ -96,6 +112,18 @@ internal sealed class GameTables
         static List<int> Ids(bool[] set, bool[]? except = null) =>
             [.. Enumerable.Range(1, set.Length - 1).Where(i => set[i] && except?[i] != true && (except is null || !HiddenMachines.Contains(i)))];
     }
+
+    /// <summary>
+    /// O Arceus, o Silvally e o Castform mudam de tipo pela habilidade: nas tabelas do jogo (e do PKHeX) todas as formas
+    /// ficam como Normal até a Gen 7. O tipo está no nome da forma.
+    /// </summary>
+    private static string? TypeByForm(ushort species, string forme) => (Species)species switch
+    {
+        Species.Arceus when forme.Length > 6 => forme[6..],
+        Species.Silvally when forme.Length > 8 => forme[8..],
+        Species.Castform => forme switch { "castformsunny" => "fire", "castformrainy" => "water", "castformsnowy" => "ice", _ => null },
+        _ => null,
+    };
 
     /// <summary>Tudo o que a forma aprende nos jogos da geração: nível, máquinas, tutores, ovo e as pré-evoluções dela.</summary>
     private static void Learn(bool[] result, EntityContext context, ushort species, byte form)

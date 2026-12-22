@@ -24,6 +24,12 @@ public static class CompetitiveEndpoints
         group.MapGet("/catalog", (string? format, CompetitiveService service) =>
             CompetitiveService.KnownFormat(format) ? Results.Ok(service.Catalog(format!)) : Results.BadRequest(new { error = "unknown_format" }));
 
+        // A calculadora de dano: quem existe no formato e as montagens salvas dele, de qualquer espécie.
+        group.MapGet("/species", (string? format, CompetitiveService service) =>
+            CompetitiveService.KnownFormat(format) ? Results.Ok(service.Species(format!)) : Results.BadRequest(new { error = "unknown_format" }));
+        group.MapGet("/builds", async (string? format, CompetitiveBuildStore store, CancellationToken ct) =>
+            CompetitiveService.KnownFormat(format) ? Results.Ok(await store.ListByFormatAsync(format!, ct)) : Results.BadRequest(new { error = "unknown_format" }));
+
         group.MapGet("/{species:int}/builds", (int species, CompetitiveBuildStore store, CancellationToken ct) =>
             Run(async () => Results.Ok(await store.ListAsync(species, ct))));
         group.MapPost("/{species:int}/builds", (int species, BuildInput body, CompetitiveBuildStore store, CancellationToken ct) =>

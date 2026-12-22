@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using PKHeX.Core;
 using TradeRock.Core.Builder;
 using TradeRock.Core.Dex;
@@ -38,6 +39,23 @@ public sealed class CompetitiveService(DexService dex)
         .. GameVersions.All.Select(g => new CompetitiveFormat(g.Key, g.Generation, GameTables.For(g.Key).Exists(species))),
     ];
 
+    private static readonly ConcurrentDictionary<string, IReadOnlyList<CompetitiveSpecies>> SpeciesLists = new();
+
+    /// <summary>Todo Pokémon do formato, com as formas que se montam direto: a busca do adversário na calculadora de dano.</summary>
+    public IReadOnlyList<CompetitiveSpecies> Species(string format) => SpeciesLists.GetOrAdd(format, key =>
+    {
+        if (key == Champions)
+            return [.. ShowdownData.Instance.Champions.OrderBy(g => g.Key).SelectMany(rows =>
+            {
+                var present = rows.Select(r => r.Id).ToHashSet();
+                return rows.Select(r => ShowdownData.Instance.Form(r.Id)!).Where(f => From(f, present, rows.Key).Count == 0).Select(f => Row(rows.Key, f));
+            })];
+        var tables = GameTables.For(key);
+        return [.. Enumerable.Range(1, tables.MaxSpecies).SelectMany(s => tables.Own(s).Select(f => Row(s, f)))];
+
+        static CompetitiveSpecies Row(int species, ShowdownData.Forme f) => new(species, FormId(f.Pokemon, species), f.Id, f.Name);
+    });
+
     /// <summary>Nulo quando a espécie não existe no formato.</summary>
     public async Task<CompetitiveKit?> GetAsync(int species, string format, CancellationToken ct)
     {
@@ -59,7 +77,7 @@ public sealed class CompetitiveService(DexService dex)
         {
             var text = ShowdownData.Instance.Move(m.Key, ChampionsGeneration, champions: true)!.Value;
             int? At(int i) => m.Value[i].ValueKind == System.Text.Json.JsonValueKind.Null ? null : m.Value[i].GetInt32();
-            return new CompetitiveMove(m.Key, text.Name, m.Value[0].GetString()!, m.Value[1].GetString()!, At(2), At(3), At(4), At(5) ?? 0, text.Effect);
+            return new CompetitiveMove(m.Key, text.Name, m.Value[0].GetString()!, m.Value[1].GetString()!, Known(At(2)), At(3), At(4), At(5) ?? 0, text.Effect);
         }).OrderBy(m => m.Name, StringComparer.Ordinal)];
 
     private List<CompetitiveMove> GameMoves(IReadOnlySet<int>? ids, string format)
@@ -68,10 +86,13 @@ public sealed class CompetitiveService(DexService dex)
         return [.. dex.MoveNumbers(ids, format).Select(m =>
         {
             var (power, pp) = BeforeGen9(m, generation);
-            return new CompetitiveMove(m.Id, m.Name, m.Type, ClassAt(m, generation), power, m.Accuracy is 0 ? null : m.Accuracy, pp,
+            return new CompetitiveMove(m.Id, m.Name, m.Type, ClassAt(m, generation), Known(power), m.Accuracy is 0 ? null : m.Accuracy, pp,
                 m.Priority, ShowdownData.Instance.Move(m.Id, generation)?.Effect ?? "");
         }).OrderBy(m => m.Name, StringComparer.Ordinal)];
     }
+
+    /// <summary>Força 0 ou 1 quer dizer "varia" (Hidden Power, Ruination): a tela mostra um traço.</summary>
+    private static int? Known(int? power) => power is > 1 ? power : null;
 
     private async Task<CompetitiveKit?> ChampionsKitAsync(int species, string name, CancellationToken ct)
     {
