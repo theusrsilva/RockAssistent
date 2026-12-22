@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router'
 import { api, ApiError } from './api'
 import { GAME_VERSIONS } from './gameVersions'
 import type { EvolutionWay } from './evolution'
+import { getPreference, setPreference, usePreference } from './preferences'
 
 export type DexLang = 'pt-BR' | 'en'
 
@@ -234,22 +235,29 @@ export const dexLang = (language: string | undefined): DexLang => (language?.sta
 
 // ---- Jogo escolhido ----
 
-const gameStorageKey = 'traderock.dex.game'
-
+/** O último jogo escolhido na Pokédex (na lista ou numa ficha). */
 export function loadDexGame(): string {
-  try {
-    return localStorage.getItem(gameStorageKey) || 'frlg'
-  } catch {
-    return 'frlg'
-  }
+  const key = getPreference('dex.game')
+  return isDexGame(key) ? key : 'frlg'
 }
 
 export function saveDexGame(key: string) {
-  try {
-    localStorage.setItem(gameStorageKey, key)
-  } catch {
-    // sem armazenamento: vale só nesta visita
-  }
+  void setPreference('dex.game', key)
+}
+
+/**
+ * Jogo da lista da Pokédex: o "?jogo=" do endereço ("" = todos) vem antes; sem ele, o último escolhido, ou todos se a
+ * lista ficou em "Todos os jogos" ou se nada foi escolhido ainda.
+ */
+export function listGame(fromUrl: string | null, saved: string | null, allGames: boolean | null): string {
+  if (fromUrl === '' || isDexGame(fromUrl)) return fromUrl
+  return !allGames && isDexGame(saved) ? saved : ''
+}
+
+/** Escolha na lista: "" é "Todos os jogos" e não esquece o último jogo, que continua valendo nas fichas. */
+export function saveListGame(key: string) {
+  void setPreference('dex.allGames', key === '')
+  if (key) saveDexGame(key)
 }
 
 /** Chave de um jogo que a Pokédex conhece. */
@@ -291,12 +299,9 @@ export function dexHref(href: string, game?: string | null): string {
 export function useDexGame(): [string, (key: string) => void] {
   const [params, setParams] = useSearchParams()
   const fromUrl = params.get('game')
-  const [saved, setSaved] = useState(() => {
-    const key = loadDexGame()
-    return isDexGame(key) ? key : 'frlg'
-  })
+  const preference = usePreference('dex.game')
+  const saved = isDexGame(preference) ? preference : 'frlg'
   const choose = (key: string) => {
-    setSaved(key)
     saveDexGame(key)
     if (params.has('game'))
       setParams(

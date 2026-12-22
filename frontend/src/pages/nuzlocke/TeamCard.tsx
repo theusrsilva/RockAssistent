@@ -6,6 +6,7 @@ import { Badge, Button, Callout, Card, Field, IconButton, Modal, inputClass, use
 import { api, spriteUrl } from '../../lib/api'
 import { speciesHref, titleCase, useApiGet } from '../../lib/dex'
 import { useWays } from '../../lib/evolution'
+import { setPreference, usePreference } from '../../lib/preferences'
 import type { Option } from '../../lib/types'
 import { TypeBadge } from '../dex/TypeBadge'
 import { WaySentence } from '../dex/WaySentence'
@@ -20,31 +21,14 @@ import { UndoEncounterDialog } from './UndoEncounter'
 const useLearnset = (runId: string, mon: MonInfo, enabled: boolean) =>
   useApiGet<MonLearnset>(enabled ? `/api/nuzlocke/${runId}/mon/${mon.id}/learnset?v=${mon.species}-${mon.level}` : null)
 
-/** Cartões da equipe abertos, por run (começam fechados; o navegador lembra). */
-const expandedKey = (runId: string) => `traderock.nuzlocke.expanded.${runId}`
-
-function loadExpanded(runId: string): Set<string> {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(expandedKey(runId)) ?? '[]')
-    return new Set(Array.isArray(saved) ? saved.filter((x): x is string => typeof x === 'string') : [])
-  } catch {
-    return new Set()
-  }
-}
-
+/** Cartões da equipe abertos, por run (começam fechados; a conta lembra). */
 function useExpanded(runId: string) {
-  const [state, setState] = useState(() => ({ runId, ids: loadExpanded(runId) }))
-  const ids = state.runId === runId ? state.ids : loadExpanded(runId)
-  if (state.runId !== runId) setState({ runId, ids })
+  const saved = usePreference(`nuzlocke.expanded.${runId}`)
+  const ids = useMemo(() => new Set(saved ?? []), [saved])
   const toggle = (monId: string) => {
     const next = new Set(ids)
     if (!next.delete(monId)) next.add(monId)
-    setState({ runId, ids: next })
-    try {
-      localStorage.setItem(expandedKey(runId), JSON.stringify([...next]))
-    } catch {
-      // sem armazenamento: vale só nesta visita
-    }
+    void setPreference(`nuzlocke.expanded.${runId}`, [...next])
   }
   return [ids, toggle] as const
 }

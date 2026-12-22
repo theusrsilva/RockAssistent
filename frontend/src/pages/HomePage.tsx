@@ -256,7 +256,7 @@ function ActiveHunts({ hunts }: { hunts: Hunt[] }) {
   return hunts.map((h) => <HuntCard key={h.id} hunt={h} name={names.get(h.species)} />)
 }
 
-/** Busca rápida: Enter abre a Pokédex já filtrada. */
+/** Busca rápida: Enter abre a Pokédex já filtrada, em todos os jogos (o Pokémon pode não existir no último). */
 function DexSearch() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -264,7 +264,7 @@ function DexSearch() {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const q = text.trim()
-    navigate(q ? `/pokedex?${new URLSearchParams({ q })}` : '/pokedex')
+    navigate(q ? `/pokedex?${new URLSearchParams({ q, jogo: '' })}` : '/pokedex')
   }
   return (
     <form onSubmit={submit} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
