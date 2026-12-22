@@ -9,7 +9,8 @@ from collections import namedtuple
 # section: cabeçalho em negrito que vale para o lugar (Kanto, Shop, Isle of Armor...); note: a nota da página, só para
 # descobrir o jeito de pegar. shop: veio da tabela de compras. link: a pasta do link (pokearth, pokedex-sv...) ou "".
 Place = namedtuple("Place", "name note section shop link")
-Page = namedtuple("Page", "name buy sell places events attainable")
+# pickup: jogos em que a habilidade Pickup acha o item.
+Page = namedtuple("Page", "name buy sell places events attainable pickup")
 
 NAME = re.compile(r"<title>\s*Serebii\.net ItemDex\s*-\s*(.*?)</title>", re.S)
 
@@ -39,12 +40,18 @@ def squash(text):
 
 def table(page, title):
     """As linhas <tr> da tabela com esse título."""
-    m = re.search(rf'class="fooevo"[^>]*>\s*{re.escape(title)}\s*</td>(.*?)</table>', page, re.S | re.I)
-    return re.split(r"<tr[^>]*>", m[1])[1:] if m else []
+    # O título pode ter um link no meio ("<a><b>PickUp</b></a> Details").
+    for m in re.finditer(r'class="fooevo"[^>]*>(.*?)</td>', page, re.S):
+        if plain(m[1]).lower() == title.lower():
+            return re.split(r"<tr[^>]*>", page[m.end():].split("</table>", 1)[0])[1:]
+    return []
 
 
 def cells(row):
     return re.findall(r"<td([^>]*)>(.*?)</td>", row, re.S)
+
+
+MISSION = re.compile(r"(side|main) mission \d+", re.I)
 
 
 def places(cell, shop):
@@ -58,6 +65,8 @@ def places(cell, shop):
         elif link is not None:
             if plain(link):
                 folder = re.search(r'href="/?([\w-]+)', target)
+                if found and MISSION.fullmatch(found[-1][0]):
+                    link = f"{found.pop()[0]}: {link}"  # "Side Mission 68: <a>nome</a>" é uma missão só
                 found.append([plain(link), "", section, folder[1] if folder else ""])
         elif italic is not None or brackets is not None:
             note = plain(italic if italic is not None else brackets).strip(" ()")
@@ -103,7 +112,8 @@ def parse(page):
         buy = money(m[1])
     if m := re.search(r"Sell Price(?:[:\s]|<[^>]+>)*([^<]*)", page):
         sell = money(m[1])
-    for heading, shop in (("Locations", False), ("Shopping Details", True)):
+    pickup = set()
+    for heading, shop in (("Locations", False), ("Shopping Details", True), ("PickUp Details", None)):
         for row in table(page, heading):
             games, cell = [], None
             for attributes, body in cells(row):
@@ -115,7 +125,10 @@ def parse(page):
                     games.append(("?", plain(body)))
             if cell is None:
                 continue
+            if shop is None:
+                pickup |= {g for g, _ in games} if "%" in cell else set()
+                continue
             for place in places(cell, shop):
                 out.setdefault(place, [])
                 out[place] += [g for g in games if g not in out[place]]
-    return Page(name, buy, sell, out, "Event Distributions For" in page, attainable(page))
+    return Page(name, buy, sell, out, "Event Distributions For" in page, attainable(page), pickup)

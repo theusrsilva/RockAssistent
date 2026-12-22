@@ -178,6 +178,9 @@ def build(game, pkhex, pokeapi, serebii_pages, species):
         if page:
             others, holders = from_serebii(game, page, index, species, missed)
             found = found or others
+            # Nas Gens 1 a 3 vale a tabela da decompilação.
+            if game not in PRET and game in page.pickup and entry("pickup") not in found:
+                found = [*found, entry("pickup")]
         # Material do SV: o nome é "<Pokémon> <parte>", e é esse Pokémon que o deixa.
         if game == "sv" and item["category"] == "materials" and not found and not holders:
             owner = next((species[k] for n in (2, 1) if (k := names.squash(" ".join(item["name"].split()[:n]))) in species), None)

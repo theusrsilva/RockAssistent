@@ -45,6 +45,17 @@ class SerebiiTest(unittest.TestCase):
     def test_raid_section_has_no_place(self):
         self.assertEqual(self.read("swsh"), [("raid", None, None, None, None, ("sword",))])
 
+    def test_pickup_table_with_a_link_in_the_title(self):
+        page = serebii.parse(PAGE + """<table><tr><td class="fooevo"><a href="/abilitydex/pickup.shtml"><b>PickUp</b></a> Details</td></tr>
+<tr><td class="heartgold">HeartGold</td><td class="soulsilver">SoulSilver</td><td class="fooinfo">Level 81-90 - 1%</td></tr></table>""")
+        self.assertEqual(page.pickup, {"hgss"})
+        self.assertEqual(page.places, self.page.places)
+
+    def test_mission_number_and_name_are_one_place(self):
+        found = serebii.places('Side Mission 68: <a href="/legendsz-a/sidemissions/x.shtml"><u>The Best Use</u></a>', False)
+        self.assertEqual([p.name for p in found], ["Side Mission 68: The Best Use"])
+        self.assertEqual(methods.phrase(found[0].name), "mission")
+
     def test_other_games_get_nothing(self):
         self.assertEqual(self.read("sv"), [])
 
