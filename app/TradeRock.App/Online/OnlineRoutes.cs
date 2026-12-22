@@ -16,6 +16,7 @@ public static class OnlineRoutes
     {
         "GET /api/health",
         "GET /api/auth/me",
+        "GET /api/downloads",
         "GET /api/sprites/{species}",
         "GET /api/sprites/trainers/{source}/{name}",
         "GET /api/sprites/items/{name}",
