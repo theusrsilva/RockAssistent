@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import vectors from './stat-vectors.json'
 import { battleForms, battleStats, coverage, defenseChart, dynamaxHp, formById, reviewNotes } from './analysis'
-import { convertSetup, loadDraft, newSetup, sameSetup, saveDraft, withForm, withItem } from './build'
+import { convertSetup, newSetup, readDraft, sameSetup, withForm, withItem } from './build'
 import { calcStats, classicDvs, hiddenPowerType, isShinyByDvs, natureEffect, NATURES, setIv, setPoint, shinyDvs } from './stats'
 import { fromShowdown, toShowdown } from './showdown'
 import type { Catalog, Form, Kit, Move, Rules, Setup, StatSystem } from './types'
@@ -180,18 +180,10 @@ describe('montagem', () => {
     expect(formById(k, 999).formId).toBe(0)
   })
 
-  it('rascunho: por conta e por Pokémon; estragado não quebra', () => {
-    const data = new Map<string, string>()
-    const store = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) }
+  it('rascunho: volta igual; estragado é ignorado', () => {
     const draft = { ...newSetup(kit()), savedId: null }
-    saveDraft('ana', 460, draft, store)
-    expect(loadDraft('ana', 460, store)).toEqual(draft)
-    expect(loadDraft('beto', 460, store)).toBeNull()
-    expect(loadDraft('ana', 6, store)).toBeNull()
-    data.set('traderock.competitive.ana.6', '{"format":"sv","build":{}}')
-    expect(loadDraft('ana', 6, store)).toBeNull()
-    saveDraft('ana', 460, null, store)
-    expect(loadDraft('ana', 460, store)).toBeNull()
+    expect(readDraft(JSON.parse(JSON.stringify(draft)))).toEqual(draft)
+    for (const bad of [null, 'x', {}, { format: 'sv', build: {} }, { ...draft, build: { ...draft.build, moves: [1] } }]) expect(readDraft(bad)).toBeNull()
   })
 })
 

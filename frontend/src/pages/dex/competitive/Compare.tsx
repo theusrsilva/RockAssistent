@@ -98,15 +98,15 @@ export function Compare({
               return (
                 <div key={key} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
                   <div className="flex min-w-0 items-center justify-end gap-2">
-                    {diff > 0 && <span className="font-mono text-xs font-bold text-ok">+{diff}</span>}
-                    <span className={`font-mono ${diff >= 0 ? 'font-bold' : 'text-muted'}`}>{a.stats[i]}</span>
+                    <span className="w-9 shrink-0 text-right font-mono text-xs font-bold text-ok">{diff > 0 && `+${diff}`}</span>
+                    <span className={`w-8 shrink-0 text-right font-mono ${diff >= 0 ? 'font-bold' : 'text-muted'}`}>{a.stats[i]}</span>
                     <Bar ratio={a.stats[i] / max} on={diff >= 0} reverse />
                   </div>
                   <span className="w-24 text-center text-[12.5px] font-semibold">{t(`dex.stats.${key}`)}</span>
                   <div className="flex min-w-0 items-center gap-2">
                     <Bar ratio={b.stats[i] / max} on={diff <= 0} />
-                    <span className={`font-mono ${diff <= 0 ? 'font-bold' : 'text-muted'}`}>{b.stats[i]}</span>
-                    {diff < 0 && <span className="font-mono text-xs font-bold text-ok">+{-diff}</span>}
+                    <span className={`w-8 shrink-0 font-mono ${diff <= 0 ? 'font-bold' : 'text-muted'}`}>{b.stats[i]}</span>
+                    <span className="w-9 shrink-0 font-mono text-xs font-bold text-ok">{diff < 0 && `+${-diff}`}</span>
                   </div>
                 </div>
               )

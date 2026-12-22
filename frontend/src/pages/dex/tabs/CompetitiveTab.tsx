@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge, Button, Callout, Field, Icon, IconButton, inputClass, Modal, selectClass, useToast } from '../../../components/ui'
 import { ApiError, spriteUrl } from '../../../lib/api'
-import { useAuth } from '../../../lib/auth'
 import { formById } from '../../../lib/competitive/analysis'
 import { createBuild, deleteBuild, listBuilds, loadCatalog, loadFormats, loadKit, updateBuild, useExtra, useKit } from '../../../lib/competitive/api'
-import { convertSetup, loadDraft, newSetup, sameSetup, saveDraft, type Draft } from '../../../lib/competitive/build'
+import { convertSetup, draftKey, newSetup, readDraft, sameSetup } from '../../../lib/competitive/build'
 import { fromShowdown, toShowdown } from '../../../lib/competitive/showdown'
 import type { Format, Kit, SavedBuild, Setup } from '../../../lib/competitive/types'
 import { gameVersionByKey, gameVersionsByGeneration } from '../../../lib/gameVersions'
+import { setPreference, usePreference } from '../../../lib/preferences'
 import { Compare } from '../competitive/Compare'
 import { AbilityStep, DetailsStep, ItemStep, MovesStep, PointsStep } from '../competitive/steps'
 import { StickySummary, Summary, type View } from '../competitive/Summary'
@@ -18,11 +18,8 @@ const MAX_NAME = 40
 const formatName = (key: string) => (key === CHAMPIONS ? 'Pokémon Champions' : (gameVersionByKey(key)?.name ?? key))
 
 /** Montar uma versão competitiva deste Pokémon, por etapas, e ver se ela funciona. Só simulação. */
-export function CompetitiveTab({ species, formId, game }: { species: number; formId: number; game: string }) {
-  const { me } = useAuth()
-  const account = me?.id ?? null
-  // Outra conta ou outro Pokémon começa do zero: o rascunho é de cada um.
-  return <Workbench key={`${account} ${species}`} account={account} species={species} formId={formId} game={game} />
+export function CompetitiveTab(props: { species: number; formId: number; game: string }) {
+  return <Workbench key={props.species} {...props} />
 }
 
 type Dialog =
@@ -32,14 +29,14 @@ type Dialog =
   | { kind: 'text'; text: string }
   | { kind: 'discard'; next: () => void }
 
-function Workbench({ account, species, formId, game }: { account: string | null; species: number; formId: number; game: string }) {
+function Workbench({ species, formId, game }: { species: number; formId: number; game: string }) {
   const { t } = useTranslation()
   const toast = useToast()
   const [formats, setFormats] = useState<Format[] | null>(null)
   const [saved, setSaved] = useState<SavedBuild[]>([])
   const [failed, setFailed] = useState(false)
   // null = mesa limpa, que segue o jogo e a forma da ficha.
-  const [stored, setStored] = useState<Draft | null>(() => loadDraft(account, species))
+  const stored = readDraft(usePreference(draftKey(species)))
   const [picked, setPicked] = useState<{ format: string; game: string } | null>(null)
   const [view, setView] = useState<View>({ battleForm: null, tera: false })
   const [step, setStep] = useState<string | null>(null)
@@ -77,13 +74,10 @@ function Workbench({ account, species, formId, game }: { account: string | null;
   const dirty = !!draft && !!fresh && !(openBuild ? sameSetup(openBuild, draft) : sameSetup(fresh, draft))
 
   const put = (next: Setup, savedId = openBuild?.id ?? null) => {
-    const value: Draft = { format: next.format, formId: next.formId, build: next.build, savedId }
-    setStored(value)
-    saveDraft(account, species, value)
+    void setPreference(draftKey(species), { format: next.format, formId: next.formId, build: next.build, savedId })
   }
   const clear = () => {
-    setStored(null)
-    saveDraft(account, species, null)
+    void setPreference(draftKey(species), null)
     setView({ battleForm: null, tera: false })
     setStep(null)
   }
@@ -329,6 +323,7 @@ function Workbench({ account, species, formId, game }: { account: string | null;
                 type="button"
                 role="tab"
                 aria-selected={current === s}
+                ref={current === s ? showInStrip : undefined}
                 onClick={() => setStep(s)}
                 className={`flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold ${current === s ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-bg text-ink hover:bg-surface2'}`}
               >
@@ -427,6 +422,16 @@ function Workbench({ account, species, formId, game }: { account: string | null;
       )}
     </div>
   )
+}
+
+/** Celular: rola só a faixa das etapas, para a etapa aberta ficar inteira à vista. */
+function showInStrip(pill: HTMLElement | null) {
+  const strip = pill?.parentElement
+  if (!pill || !strip) return
+  const a = pill.getBoundingClientRect()
+  const b = strip.getBoundingClientRect()
+  if (a.left < b.left) strip.scrollLeft += a.left - b.left
+  else if (a.right > b.right) strip.scrollLeft += a.right - b.right
 }
 
 /** Etapa com alguma escolha feita. */

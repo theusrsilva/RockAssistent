@@ -92,7 +92,8 @@ CREATE TABLE evolution(evolved_species_id INTEGER, evolution_trigger TEXT, trigg
   minimum_level INTEGER, gender_id INTEGER, location_id INTEGER, held_item_id INTEGER, time_of_day TEXT,
   known_move_id INTEGER, known_move_type_id INTEGER, minimum_happiness INTEGER, minimum_beauty INTEGER,
   minimum_affection INTEGER, relative_physical_stats INTEGER, party_species_id INTEGER, party_type_id INTEGER,
-  trade_species_id INTEGER, needs_overworld_rain INTEGER, turn_upside_down INTEGER);
+  trade_species_id INTEGER, needs_overworld_rain INTEGER, turn_upside_down INTEGER,
+  version_group_id INTEGER, minimum_move_count INTEGER, minimum_damage_taken INTEGER);
 CREATE TABLE flavor_text(species_id INTEGER, version_id INTEGER, language TEXT, text TEXT);
 CREATE TABLE egg_groups(id INTEGER PRIMARY KEY, identifier TEXT, name_en TEXT);
 CREATE TABLE pokemon_egg_groups(species_id INTEGER, egg_group_id INTEGER);
@@ -302,7 +303,7 @@ def build(csv_dir, out, commit):
                       n(r["cost"]), clean_prose(item_effects.get(n(r["id"]))), n(r["fling_power"]))
                      for r in rows("items")))
 
-    # Evolução
+    # Evolução (o version_group_id é o jogo em que a regra começou; o app decide o que vale em cada jogo, D44)
     triggers = lookup("evolution_triggers")
     insert("evolution", ((n(r["evolved_species_id"]), triggers.get(n(r["evolution_trigger_id"])),
                           n(r["trigger_item_id"]), n(r["minimum_level"]), n(r["gender_id"]), n(r["location_id"]),
@@ -310,7 +311,8 @@ def build(csv_dir, out, commit):
                           n(r["known_move_type_id"]), n(r["minimum_happiness"]), n(r["minimum_beauty"]),
                           n(r["minimum_affection"]), n(r["relative_physical_stats"]), n(r["party_species_id"]),
                           n(r["party_type_id"]), n(r["trade_species_id"]), n(r["needs_overworld_rain"]),
-                          n(r["turn_upside_down"])) for r in rows("pokemon_evolution")))
+                          n(r["turn_upside_down"]), n(r["version_group_id"]), n(r["minimum_move_count"]),
+                          n(r["minimum_damage_taken"])) for r in rows("pokemon_evolution")))
 
     # Grupos de ovo e Pokédex regionais
     egg_names = english("egg_group_prose", "egg_group_id")

@@ -1,3 +1,4 @@
+using TradeRock.App.Server;
 using TradeRock.Core.Nuzlocke;
 
 namespace TradeRock.App.Api;
@@ -50,11 +51,12 @@ public static class NuzlockeEndpoints
             Run(() => store.FinishAsync(id, body.Status, ct)));
         runs.MapPost("/{id:guid}/reopen", (Guid id, NuzlockeStore store, CancellationToken ct) =>
             Run(() => store.ReopenAsync(id, ct)));
-        runs.MapDelete("/{id:guid}", async (Guid id, NuzlockeStore store, CancellationToken ct) =>
+        runs.MapDelete("/{id:guid}", async (Guid id, NuzlockeStore store, PreferenceStore preferences, CancellationToken ct) =>
         {
             try
             {
                 await store.DeleteAsync(id, ct);
+                await preferences.RemoveAsync(PreferenceStore.NuzlockeExpanded(id), ct);
                 return Results.NoContent();
             }
             catch (NuzlockeException ex)

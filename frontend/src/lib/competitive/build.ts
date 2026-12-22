@@ -132,38 +132,21 @@ const buildKey = (b: Build) =>
 
 // ---- Rascunho ----
 
-/** O que estava na mesa num Pokémon: sobrevive a trocar de aba, sair da ficha e recarregar. */
+/** O que estava na mesa num Pokémon: sobrevive a trocar de aba, sair da ficha e reabrir o app (preferência da conta). */
 export interface Draft extends Setup {
   savedId: string | null
 }
 
-const draftKey = (account: string | null, species: number) => `traderock.competitive.${account ?? 'local'}.${species}`
+export const draftKey = (species: number) => `dex.draft.${species}` as const
 
-type DraftStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+const numbers = (v: unknown, length: number) => Array.isArray(v) && v.length === length && v.every(Number.isFinite)
 
-const browserStore = (): DraftStore | null => {
-  try {
-    return window.localStorage
-  } catch {
-    return null
-  }
-}
-
-export function loadDraft(account: string | null, species: number, store = browserStore()): Draft | null {
-  try {
-    const draft = JSON.parse(store?.getItem(draftKey(account, species)) ?? 'null') as Draft | null
-    const b = draft?.build
-    return b && typeof draft.format === 'string' && [b.points, b.ivs].every((v) => v?.length === 6) && b.moves?.length === 4 ? draft : null
-  } catch {
-    return null
-  }
-}
-
-export function saveDraft(account: string | null, species: number, draft: Draft | null, store = browserStore()) {
-  try {
-    if (draft) store?.setItem(draftKey(account, species), JSON.stringify(draft))
-    else store?.removeItem(draftKey(account, species))
-  } catch {
-    // sem armazenamento: vale enquanto a página estiver aberta
-  }
+/** O rascunho guardado, se estiver inteiro. */
+export function readDraft(value: unknown): Draft | null {
+  const draft = value as Draft | null
+  const b = draft?.build
+  const ok =
+    !!draft && !!b && typeof draft.format === 'string' && Number.isFinite(draft.formId) && Number.isFinite(b.level) &&
+    numbers(b.points, 6) && numbers(b.ivs, 6) && numbers(b.moves, 4)
+  return ok ? draft : null
 }

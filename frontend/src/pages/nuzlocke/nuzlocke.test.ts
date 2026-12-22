@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { activeRules, areaUsed, bossTeam, chosenVariant, defaultMoves, conditionParts, evolveHow, evolveOptions, formatRule, formatRules, overCap, runStats, sortAreas, type BossBattle, type MonInfo, type NuzlockeRules, type RunView } from './nuzlocke'
+import { activeRules, areaUsed, bossTeam, chosenVariant, defaultMoves, evolveOptions, formatRule, formatRules, onlyLevel, overCap, runStats, sortAreas, type BossBattle, type MonInfo, type NuzlockeRules, type RunView } from './nuzlocke'
+import type { EvolutionWay } from '../../lib/evolution'
 
 const mon = (over: Partial<MonInfo>): MonInfo => ({
   id: over.id ?? 'm',
@@ -165,42 +166,34 @@ describe('variantes por inicial', () => {
 })
 
 describe('evolveOptions', () => {
-  const ev = (species: number, name: string, conditions: string[]) => ({ species, name, conditions, onEvolve: [], upcoming: [] })
+  const ev = (species: number, name: string, ways: EvolutionWay[]) => ({ species, name, ways, onEvolve: [], upcoming: [] })
 
   it('por nível: pronta só a partir do nível', () => {
-    const pidgey = [ev(17, 'Pidgeotto', ['level 18'])]
-    expect(evolveOptions(pidgey, 18)).toEqual([{ species: 17, form: 0, formId: null, name: 'Pidgeotto', how: { kind: 'level', level: 18 }, ready: true }])
+    const ways = [{ method: 'level', level: 18 }]
+    const pidgey = [ev(17, 'Pidgeotto', ways)]
+    expect(evolveOptions(pidgey, 18)).toEqual([{ species: 17, form: 0, formId: null, name: 'Pidgeotto', ways, ready: true }])
     // Forma regional do destino (Raticate de Alola).
-    expect(evolveOptions([{ ...ev(20, 'Raticate', ['level 20']), form: 1, formId: 10092 }], 20)[0]).toMatchObject({ form: 1, formId: 10092 })
+    expect(evolveOptions([{ ...ev(20, 'Raticate', [{ method: 'level', level: 20 }]), form: 1, formId: 10092 }], 20)[0]).toMatchObject({ form: 1, formId: 10092 })
     expect(evolveOptions(pidgey, 17)[0].ready).toBe(false)
+    // Nível com outra condição também espera o nível (Burmy fêmea).
+    expect(evolveOptions([ev(413, 'Wormadam', [{ method: 'level', level: 20, gender: 'female' }])], 19)[0].ready).toBe(false)
   })
 
-  it('por pedra: uma opção por evolução, sempre disponível', () => {
-    const eevee = [ev(134, 'Vaporeon', ['use Water Stone']), ev(135, 'Jolteon', ['use Thunder Stone']), ev(136, 'Flareon', ['use Fire Stone'])]
-    const options = evolveOptions(eevee, 5)
-    expect(options).toHaveLength(3)
-    expect(options.every((o) => o.ready && o.how.kind === 'item')).toBe(true)
-    expect(options[1].how).toEqual({ kind: 'item', item: 'Thunder Stone' })
+  it('por pedra e por troca: sempre disponível', () => {
+    const eevee = [ev(134, 'Vaporeon', [{ method: 'item', item: 'Water Stone' }]), ev(135, 'Jolteon', [{ method: 'item', item: 'Thunder Stone' }])]
+    expect(evolveOptions(eevee, 5).map((o) => o.ready)).toEqual([true, true])
+    expect(evolveOptions([ev(94, 'Gengar', [{ method: 'trade' }])], 30)[0].ready).toBe(true)
   })
 
-  it('por troca e por amizade', () => {
-    expect(evolveOptions([ev(94, 'Gengar', ['trade'])], 30)[0]).toMatchObject({ how: { kind: 'trade', detail: null }, ready: true })
-    expect(evolveHow('trade holding Metal Coat')).toEqual({ kind: 'trade', detail: 'holding Metal Coat' })
-    expect(evolveHow('level up friendship 220')).toEqual({ kind: 'friendship' })
-    expect(evolveHow('level up at night friendship 160')).toEqual({ kind: 'other', text: 'level up at night friendship 160' })
-  })
-})
-
-describe('conditionParts', () => {
-  it('entende os casos comuns', () => {
-    expect(conditionParts('level up at night friendship 160')).toEqual([{ key: 'friendship' }, { key: 'night' }])
-    expect(conditionParts('level up knowing Ancient Power')).toEqual([{ key: 'knowing', values: { move: 'Ancient Power' } }])
-    expect(conditionParts('level up beauty 171')).toEqual([{ key: 'beauty' }])
-    expect(conditionParts('level up at day holding Oval Stone')).toEqual([{ key: 'day' }, { key: 'holding', values: { item: 'Oval Stone' } }])
-    expect(conditionParts('level up at Mt. Coronet')).toEqual([{ key: 'place', values: { place: 'Mt. Coronet' } }])
+  it('com dois jeitos, mostra os que servem no nível atual', () => {
+    const slowpoke = [ev(80, 'X', [{ method: 'level', level: 37 }, { method: 'item', item: 'Y' }])]
+    expect(evolveOptions(slowpoke, 10)[0]).toMatchObject({ ready: true, ways: [{ method: 'item' }] })
+    expect(evolveOptions(slowpoke, 37)[0].ways).toHaveLength(2)
   })
 
-  it('sem nada conhecido, vazio (texto genérico)', () => {
-    expect(conditionParts('spin')).toEqual([])
+  it('só o nível puro dispensa a explicação', () => {
+    expect(onlyLevel({ method: 'level', level: 18, item: null, rain: false })).toBe(true)
+    expect(onlyLevel({ method: 'level', level: 20, gender: 'female' })).toBe(false)
+    expect(onlyLevel({ method: 'level', friendship: 220 })).toBe(false)
   })
 })

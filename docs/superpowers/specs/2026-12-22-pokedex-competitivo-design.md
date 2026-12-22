@@ -32,8 +32,8 @@ resposta) e uma lista do que vale conferir. Copia e importa o texto do Showdown;
 ## Guardar
 
 Tabela `CompetitiveBuilds` por conta (`OwnerId`), com GUID, `CreatedAt`/`UpdatedAt` em UTC e exclusão lógica
-(`DeletedAt`), pronta para sincronizar depois. Rotas em `/api/dex/competitive/...`. O rascunho fica no navegador, por
-conta e por Pokémon.
+(`DeletedAt`), pronta para sincronizar depois. Rotas em `/api/dex/competitive/...`. O rascunho é uma preferência da
+conta por Pokémon (`dex.draft.<nº>`, D45).
 
 ## Fora desta entrega
 

@@ -71,12 +71,27 @@ public sealed record RelatedSource(int SpeciesId, string Name, AvailabilityKind 
 
 public sealed record SpeciesAbility(int Id, string Name, bool IsHidden, string? Effect);
 
+/// <summary>Se dá para fazer a evolução no jogo da ficha.</summary>
+public enum EvolutionStatus
+{
+    /// <summary>Existe e acontece no jogo (ou é o começo da linha).</summary>
+    Here,
+    /// <summary>O Pokémon existe no jogo, mas não dá para evoluir nele (<see cref="EvolutionStep.Reason"/>).</summary>
+    Blocked,
+    /// <summary>O Pokémon (ou a forma) não existe no jogo.</summary>
+    Elsewhere,
+}
+
 /// <summary>
-/// Uma etapa da cadeia de evolução. <see cref="Conditions"/> tem uma frase curta (em inglês, como os nomes de golpes
-/// e itens) por jeito de evoluir, como "level 25" ou "trade holding Metal Coat". <see cref="FormId"/>: o pokemon do
-/// PokeAPI da forma da etapa na linha da forma vista (Muk de Alola na linha do Grimer de Alola); nulo na padrão.
+/// Uma etapa da cadeia de evolução no jogo da ficha. <see cref="Ways"/>: os jeitos de evoluir nele (qualquer um serve).
+/// <see cref="FormId"/>: o pokemon do PokeAPI da forma da etapa na linha da forma vista (Muk de Alola na linha do Grimer
+/// de Alola); nulo na padrão. A mesma espécie pode vir em mais de uma forma (Lycanroc).
 /// </summary>
-public sealed record EvolutionStep(int SpeciesId, string Name, int? FromSpeciesId, IReadOnlyList<string> Conditions, int? FormId = null);
+/// <param name="Reason">Por que está travada: <c>no_clock</c>, <c>no_beauty</c>, <c>no_moss_rock</c>, <c>no_ice_rock</c>,
+/// <c>no_magnetic_field</c>, <c>other_form</c>, <c>go_only</c> ou <c>no_method</c> (só em outro jogo).</param>
+/// <param name="Others">Sem jeito neste jogo: como é nos outros (na travada, só nos que trocam com ele).</param>
+public sealed record EvolutionStep(int SpeciesId, string Name, int? FromSpeciesId, EvolutionStatus Status,
+    IReadOnlyList<EvolutionWay> Ways, string? Reason, IReadOnlyList<EvolutionElsewhere> Others, int? FormId = null);
 
 public sealed record FlavorText(string Version, string Language, string Text);
 

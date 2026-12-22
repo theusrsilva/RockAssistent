@@ -224,12 +224,19 @@ export function useIsMobile() {
 
 /**
  * Ajuda (?): no computador abre ao passar o mouse (ou ao focar com o teclado); no celular, abre e fecha
- * com toque e aparece como uma faixa acima do menu de baixo.
+ * com toque e aparece como uma faixa acima do menu de baixo. `mark` troca o sinal ("i" para informação).
  */
-export function HelpTip({ children, label = '?' }: { children: ReactNode; label?: string }) {
+export function HelpTip({ children, label = '?', mark = '?' }: { children: ReactNode; label?: string; mark?: string }) {
   const mobile = useIsMobile()
   const [open, setOpen] = useState(false)
+  const [toLeft, setToLeft] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
+
+  // Perto da borda direita, o balão abre para a esquerda (280 px de largura).
+  const show = () => {
+    setToLeft((ref.current?.getBoundingClientRect().left ?? 0) + 290 > window.innerWidth)
+    setOpen(true)
+  }
 
   useEffect(() => {
     if (!open || !mobile) return
@@ -241,7 +248,7 @@ export function HelpTip({ children, label = '?' }: { children: ReactNode; label?
   }, [open, mobile])
 
   return (
-    <span ref={ref} className="relative inline-flex align-middle" onMouseEnter={() => !mobile && setOpen(true)} onMouseLeave={() => !mobile && setOpen(false)}>
+    <span ref={ref} className="relative inline-flex align-middle" onMouseEnter={() => !mobile && show()} onMouseLeave={() => !mobile && setOpen(false)}>
       <button
         type="button"
         aria-label={label === '?' ? 'Ajuda' : label}
@@ -251,17 +258,17 @@ export function HelpTip({ children, label = '?' }: { children: ReactNode; label?
           e.stopPropagation()
           if (mobile) setOpen((o) => !o)
         }}
-        onFocus={() => !mobile && setOpen(true)}
+        onFocus={() => !mobile && show()}
         onBlur={() => !mobile && setOpen(false)}
         className="touch-hit flex h-[22px] w-[22px] cursor-pointer items-center justify-center rounded-full border border-line bg-surface p-0 text-xs font-extrabold text-muted"
       >
-        ?
+        {mark}
       </button>
       {open && (
         <span
           role="tooltip"
           className={`z-[35] rounded-lg bg-ink px-3 py-2.5 text-left text-[13px] leading-[1.45] font-medium tracking-normal normal-case text-bg shadow-[0_8px_24px_rgba(0,0,0,.2)] ${
-            mobile ? 'fixed right-4 bottom-[84px] left-4' : 'absolute top-7 -left-2.5 w-[min(280px,72vw)]'
+            mobile ? 'fixed right-4 bottom-[84px] left-4' : `absolute top-7 w-[min(280px,72vw)] ${toLeft ? '-right-2.5' : '-left-2.5'}`
           }`}
         >
           {children}
