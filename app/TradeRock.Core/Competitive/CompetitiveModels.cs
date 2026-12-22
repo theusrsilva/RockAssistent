@@ -48,6 +48,9 @@ public sealed record CompetitiveItem(string Id, string Name, string Effect);
 
 public sealed record CompetitiveAbilityText(int Id, string Name, string Effect);
 
+/// <summary>Uma forma que se monta direto num formato, para a busca. <paramref name="Key"/> = id do Showdown.</summary>
+public sealed record CompetitiveSpecies(int SpeciesId, int FormId, string Key, string Name);
+
 /// <summary>Todo golpe e habilidade que existe no formato, para o que é importado de fora da lista da espécie.</summary>
 public sealed record CompetitiveCatalog(IReadOnlyList<CompetitiveMove> Moves, IReadOnlyList<CompetitiveAbilityText> Abilities);
 

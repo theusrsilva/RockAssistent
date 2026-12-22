@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { api } from './api'
+import type { Battle } from './competitive/battle'
 import type { Draft } from './competitive/build'
 
 // Preferências da interface (D45). Quem guarda é o servidor, por conta (GET/PUT /api/settings/preferences): a janela do PC
@@ -14,6 +15,8 @@ export interface PreferenceValues {
   /** A lista da Pokédex estava em "Todos os jogos". */
   'dex.allGames': boolean
   'dex.countVault': boolean
+  /** O último adversário e as condições da calculadora de dano (readBattle confere). */
+  'dex.calc': Battle
   'vgc.myTeam': string
   /** Fixados: a barra do PC e a bolinha do celular têm cada uma a sua posição. */
   'pins.dock': { right: number; bottom: number }
@@ -36,7 +39,7 @@ const OWNER_KEY = 'traderock.prefs.owner'
 
 // Nomes que o localStorage já usava antes de as preferências irem para o servidor.
 const cacheNames: Record<string, string> = { 'dex.allGames': 'dex.allGames', 'dex.countVault': 'dex.countVault', 'vgc.myTeam': 'vgc.myteam' }
-const plain = new Set(['theme', 'language', 'dex.game', 'dex.allGames', 'dex.countVault', 'vgc.myTeam', 'pins.dock', 'pins.bubble'])
+const plain = new Set(['theme', 'language', 'dex.game', 'dex.allGames', 'dex.countVault', 'dex.calc', 'vgc.myTeam', 'pins.dock', 'pins.bubble'])
 const perItem = ['dex.draft.', 'hunt.step.', 'guides.starter.', 'nuzlocke.expanded.']
 
 const cacheName = (key: string) => CACHE + (cacheNames[key] ?? key)

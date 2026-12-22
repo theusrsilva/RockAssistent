@@ -122,6 +122,45 @@ public sealed class CompetitiveServiceTests(DexFixture fx) : IClassFixture<DexFi
         Assert.Equal(2, (await Kit(681, "usum")).Forms.Count); // Aegislash e a forma de ataque
     }
 
+    /// <summary>O tipo destas formas sai da habilidade: nas tabelas do jogo todas ficam como Normal até a Gen 7.</summary>
+    [Fact]
+    public async Task Arceus_Silvally_e_Castform_tem_o_tipo_da_forma()
+    {
+        async Task<string> Type(int species, string format, string form) => string.Join('/', (await Kit(species, format)).Forms.Single(f => f.Name == form).Types);
+        Assert.Equal("fire", await Type(493, "hgss", "Arceus-Fire"));
+        Assert.Equal("fairy", await Type(493, "usum", "Arceus-Fairy"));
+        Assert.Equal("normal", await Type(493, "dp", "Arceus"));
+        Assert.Equal("steel", await Type(773, "sm", "Silvally-Steel"));
+        Assert.Equal("water", await Type(351, "pt", "Castform-Rainy"));
+        Assert.Equal("normal", await Type(351, "hgss", "Castform"));
+        Assert.Equal("fire", await Type(493, "bdsp", "Arceus-Fire"));
+    }
+
+    [Fact]
+    public async Task Golpe_de_forca_variavel_nao_mostra_1()
+    {
+        Assert.Null((await Kit(6, "e")).Moves.Single(m => m.Name == "Hidden Power").Power);
+        Assert.Equal(60, (await Kit(6, "oras")).Moves.Single(m => m.Name == "Hidden Power").Power);
+        Assert.Null((await Kit(1003, "sv")).Moves.Single(m => m.Name == "Ruination").Power);
+    }
+
+    [Fact]
+    public async Task Lista_de_adversarios_bate_com_os_kits()
+    {
+        foreach (var format in (string[])["champions", "rb", "hgss", "sv"])
+        {
+            var list = _service.Species(format);
+            Assert.True(list.Count >= 80);
+            Assert.Equal(list.Count, list.Select(s => (s.SpeciesId, s.FormId)).Distinct().Count());
+            foreach (var species in list.Select(s => s.SpeciesId).Distinct().Where(s => s % 40 == 0))
+                Assert.Equal((await Kit(species, format)).Forms.Where(f => f.From.Count == 0).Select(f => (f.FormId, f.Name)),
+                    list.Where(s => s.SpeciesId == species).Select(s => (s.FormId, s.Name)));
+        }
+        Assert.Contains(_service.Species("sv"), s => s is { SpeciesId: 479, FormId: 10009, Key: "rotomwash" });
+        Assert.DoesNotContain(_service.Species("xy"), s => s.Name == "Charizard-Mega-X");
+        Assert.DoesNotContain(_service.Species("rb"), s => s.SpeciesId > 151);
+    }
+
     /// <summary>Todo Pokémon de todo formato abre: forma, tipo, status e golpes; todo item e golpe tem nome.</summary>
     [Fact]
     public async Task Todo_pokemon_de_todo_formato_tem_o_que_montar()
@@ -243,6 +282,20 @@ public sealed class CompetitiveBuildApiTests : IAsyncLifetime
         for (var i = 1; i < CompetitiveBuildStore.MaxPerSpecies; i++)
             Assert.True((await _client.PostAsJsonAsync("/api/dex/competitive/460/builds", Body($"n{i}"), Ct)).IsSuccessStatusCode);
         Assert.Contains("too_many_builds", await (await _client.PostAsJsonAsync("/api/dex/competitive/460/builds", Body(), Ct)).Content.ReadAsStringAsync(Ct));
+    }
+
+    [Fact]
+    public async Task Adversarios_salvos_do_formato_e_lista_de_especies()
+    {
+        (await _client.PostAsJsonAsync("/api/dex/competitive/460/builds", Body("Da neve"), Ct)).EnsureSuccessStatusCode();
+        (await _client.PostAsJsonAsync("/api/dex/competitive/445/builds", Body("Chomp"), Ct)).EnsureSuccessStatusCode();
+        (await _client.PostAsJsonAsync("/api/dex/competitive/6/builds", Body("Antigo", "dp"), Ct)).EnsureSuccessStatusCode();
+        var saved = await _client.GetFromJsonAsync<JsonElement>("/api/dex/competitive/builds?format=champions", Ct);
+        Assert.Equal([(445, "Chomp"), (460, "Da neve")], saved.EnumerateArray().Select(b => (b.GetProperty("speciesId").GetInt32(), b.GetProperty("name").GetString()!)));
+        Assert.Equal(HttpStatusCode.BadRequest, (await _client.GetAsync("/api/dex/competitive/builds?format=nada", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await _client.GetAsync("/api/dex/competitive/species", Ct)).StatusCode);
+        var species = await _client.GetFromJsonAsync<JsonElement>("/api/dex/competitive/species?format=e", Ct);
+        Assert.Contains(species.EnumerateArray(), s => s.GetProperty("name").GetString() == "Salamence" && s.GetProperty("formId").GetInt32() == 0);
     }
 
     [Fact]

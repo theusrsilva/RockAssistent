@@ -363,6 +363,7 @@ public sealed class ServerModeTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await otto.PutAsync($"/api/dex/competitive/builds/{id}", CompetitiveBuildApiTests.Body("Roubada"))).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await otto.DeleteAsync($"/api/dex/competitive/builds/{id}")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await otto.GetAsync("/api/dex/competitive/460?format=champions")).StatusCode);
+        Assert.Equal("[]", await (await otto.GetAsync("/api/dex/competitive/builds?format=champions")).Content.ReadAsStringAsync(Ct));
         Assert.Contains("Da Nina", await (await nina.GetAsync(builds)).Content.ReadAsStringAsync(Ct));
 
         // Conta apagada leva as montagens junto.

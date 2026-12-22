@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { api } from '../api'
-import type { Catalog, Format, Kit, SavedBuild, Setup } from './types'
+import type { Catalog, Format, Kit, SavedBuild, Setup, SpeciesRow } from './types'
 
 const root = '/api/dex/competitive'
 const cache = new Map<string, Promise<unknown>>()
@@ -30,6 +30,8 @@ export const loadKit = (species: number, format: string) =>
   })
 export const loadFormats = (species: number) => cached<Format[]>(`${root}/${species}/formats`)
 export const loadCatalog = (format: string) => cached<Catalog>(`${root}/catalog?format=${format}`)
+/** Todo Pokémon do formato. */
+export const loadSpecies = (format: string) => cached<SpeciesRow[]>(`${root}/species?format=${format}`)
 
 /** O kit de um formato (null enquanto carrega ou sem formato). */
 export function useKit(species: number, format: string | null): Kit | null {
@@ -67,6 +69,8 @@ export function useExtra(kit: Kit | null, setup: Setup | null): Catalog | null {
 const body = (name: string, { format, formId, build }: Setup) => ({ name, format, formId, build: { ...build, nickname: build.nickname?.trim() || null } })
 
 export const listBuilds = (species: number) => api.get<SavedBuild[]>(`${root}/${species}/builds`)
+/** As montagens salvas de qualquer espécie num formato. */
+export const listFormatBuilds = (format: string) => api.get<SavedBuild[]>(`${root}/builds?format=${format}`)
 export const createBuild = (species: number, name: string, setup: Setup) => api.post<SavedBuild>(`${root}/${species}/builds`, body(name, setup))
 export const updateBuild = (id: string, name: string, setup: Setup) => api.put<SavedBuild>(`${root}/builds/${id}`, body(name, setup))
 export const deleteBuild = (id: string) => api.delete<void>(`${root}/builds/${id}`)

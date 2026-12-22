@@ -8,6 +8,6 @@ describe('créditos da tela Sobre', () => {
     expect(rows.length).toBeGreaterThan(10)
     expect(rows.every((r) => r.length === 3)).toBe(true)
     const names = rows.map((r) => r[0]).join(' ')
-    for (const project of ['frlg-ldn-trade', 'PKHeX.Core', 'Photino.NET', 'iproute2']) expect(names).toContain(project)
+    for (const project of ['frlg-ldn-trade', 'PKHeX.Core', 'Photino.NET', 'iproute2', '@smogon/calc']) expect(names).toContain(project)
   })
 })

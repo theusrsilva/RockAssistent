@@ -44,6 +44,15 @@ public sealed class CompetitiveBuildStore(IDbContextFactory<TradeRockDb> dbFacto
         return [.. rows.Select(View)];
     }
 
+    /// <summary>As de todas as espécies num formato: os adversários salvos da calculadora de dano.</summary>
+    public async Task<IReadOnlyList<BuildView>> ListByFormatAsync(string format, CancellationToken ct)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var rows = await db.CompetitiveBuilds.AsNoTracking().Where(b => b.Format == format && b.DeletedAt == null)
+            .OrderBy(b => b.SpeciesId).ThenBy(b => b.CreatedAt).ThenBy(b => b.Id).ToListAsync(ct);
+        return [.. rows.Select(View)];
+    }
+
     public async Task<BuildView> CreateAsync(int species, BuildInput input, CancellationToken ct)
     {
         if (species is < 1 or > 5000)

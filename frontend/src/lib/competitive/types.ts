@@ -112,6 +112,15 @@ export interface Setup {
   build: Build
 }
 
+/** Uma forma que se monta direto num formato (a busca do adversário). */
+export interface SpeciesRow {
+  speciesId: number
+  formId: number
+  /** Id do Showdown. */
+  key: string
+  name: string
+}
+
 export interface SavedBuild extends Setup {
   id: string
   speciesId: number

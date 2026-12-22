@@ -41,6 +41,8 @@ public static class OnlineRoutes
         "GET /api/dex/competitive/{species}/formats",
         "GET /api/dex/competitive/{species}",
         "GET /api/dex/competitive/catalog",
+        "GET /api/dex/competitive/species",
+        "GET /api/dex/competitive/builds",
         "GET /api/dex/competitive/{species}/builds",
         "POST /api/dex/competitive/{species}/builds",
         "PUT /api/dex/competitive/builds/{id}",
