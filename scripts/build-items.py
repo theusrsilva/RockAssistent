@@ -41,6 +41,7 @@ MISSION_FOLDERS = {"legendsarceus", "legendsz-a"}  # links de missão da Serebii
 COUNTED = ("ground", "hidden", "found", "tree", "berry_tree")
 # Jeitos da decompilação que viram os mesmos códigos da Serebii: método -> (método, condição).
 SAME = {"shards": ("exchange", None), "craft": ("crafting", None), "gift_random": ("gift", "random")}
+OPEN_TABLES = ("sv", "za")  # a tabela destes ainda tem buraco (diz que o SV não tem o Leader's Crest): "não" não conta
 PAGE_NAMES = {"paralyze-heal": "Parlyze Heal"}  # como a Serebii escreve
 HOLDER_GAMES = ("pla", "sv", "za")  # onde o PKHeX não diz o que os selvagens seguram
 
@@ -183,7 +184,16 @@ def build(game, pkhex, pokeapi, serebii_pages, species):
             if owner:
                 found, holders = [entry("drop")], [owner]
         price = next((prices[i] for i in item["ids"] if prices.get(i)), None)
-        status = "unreleased" if not item["released"] else "event" if not found and not holders and page and page.events else "normal"
+        # Sem lugar: a tabela de jogos da Serebii diz se dá para ter o item neste. Quem segura (PKHeX) entra na hora, no app.
+        nowhere = not found and not holders and item["category"] != "machines"
+        there = page.attainable.get(game) if page else None
+        status = "normal"
+        if not item["released"]:
+            status = "unreleased"
+        elif nowhere and page and page.events and (item["category"] == "key" or not there):
+            status = "event"
+        elif nowhere and there is False and item["category"] != "key" and game not in OPEN_TABLES:
+            status = "unreleased"
         ordered = sorted((location(k, n, order) for k, n in collections.Counter(found).items()), key=lambda p: p[0])
         # O PKHeX escreve "TM035" em todos os jogos; fica "TM35", como no resto do app.
         name = slug.upper() if item["category"] == "machines" else item["name"]

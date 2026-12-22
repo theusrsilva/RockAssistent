@@ -9,7 +9,7 @@ from collections import namedtuple
 # section: cabeçalho em negrito que vale para o lugar (Kanto, Shop, Isle of Armor...); note: a nota da página, só para
 # descobrir o jeito de pegar. shop: veio da tabela de compras. link: a pasta do link (pokearth, pokedex-sv...) ou "".
 Place = namedtuple("Place", "name note section shop link")
-Page = namedtuple("Page", "name buy sell places events")
+Page = namedtuple("Page", "name buy sell places events attainable")
 
 NAME = re.compile(r"<title>\s*Serebii\.net ItemDex\s*-\s*(.*?)</title>", re.S)
 
@@ -73,6 +73,23 @@ def places(cell, shop):
     return [Place(n, note, s, shop, link) for n, note, s, link in found]
 
 
+# A tabela "Attainable In", na ordem em que a página escreve os jogos ("S" é Sun ou Silver conforme o lugar).
+ATTAINABLE = ("rb y", "gs", "c", "rs", "e", "frlg", "dp", "pt", "hgss", "hgss", "bw", "bw", "b2w2", "b2w2", "xy", "xy", "oras", "oras",
+              "sm", "sm", "usum", "usum", "lgpe", "lgpe", "swsh", "swsh", "bdsp", "pla", "sv", "za")
+
+
+def attainable(page):
+    """jogo -> a Serebii diz que dá para ter o item nele; jogo que a tabela não traz fica de fora."""
+    found = {}
+    if (at := page.find(">Attainable In<")) >= 0:
+        body = page[at:].split("</table>", 1)[0]
+        marks = [plain(text) for attributes, text in re.findall(r"<td([^>]*)>(.*?)</td>", body, re.S) if "fooevo" not in attributes]
+        for games, mark in zip(ATTAINABLE, marks):
+            for game in games.split():
+                found[game] = found.get(game, False) or "Yes" in mark
+    return found
+
+
 def money(text):
     m = re.search(r"([\d,]+)", text)
     return int(m[1].replace(",", "")) if m else None
@@ -101,4 +118,4 @@ def parse(page):
             for place in places(cell, shop):
                 out.setdefault(place, [])
                 out[place] += [g for g in games if g not in out[place]]
-    return Page(name, buy, sell, out, "Event Distributions For" in page)
+    return Page(name, buy, sell, out, "Event Distributions For" in page, attainable(page))

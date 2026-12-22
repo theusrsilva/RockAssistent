@@ -2285,7 +2285,7 @@
     "game": "Game",
     "categoryLabel": "Category",
     "allCategories": "All categories",
-    "special": "Show event-only and never released ({{count}})",
+    "special": "Show event-only and unobtainable ({{count}})",
     "error": "Could not load the items.",
     "empty": "No items match these filters.",
     "count_one": "{{count}} item",
@@ -2318,7 +2318,7 @@
     "otherGames": "See in another game",
     "status": {
       "event": "Event only",
-      "unreleased": "Never released"
+      "unreleased": "Not obtainable"
     },
     "statusHelp": {
       "event": "This item was only given out at events (Mystery Gift).",

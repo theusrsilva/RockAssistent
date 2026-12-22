@@ -144,6 +144,17 @@ public sealed class ItemdexTests : IAsyncLifetime
         Assert.Empty((await Page("nugget", "rb")).Holders);
     }
 
+    [Theory]
+    [InlineData("ice-stone", "bdsp", "unreleased")] // o PKHeX não a libera e a Serebii não a dá no BDSP
+    [InlineData("ice-stone", "sm", "normal")]
+    [InlineData("greet-mail", "dp", "unreleased")] // carta da Gen 5, só nos arquivos do DP
+    [InlineData("light-ball", "pt", "normal")] // sem lugar, mas o Pikachu selvagem segura
+    public async Task Item_que_o_jogo_nao_entrega_fica_a_parte(string slug, string game, string status)
+    {
+        Assert.Equal(status, (await Page(slug, game)).Status);
+        Assert.Equal(status, (await Items.ListAsync(game, Ct)).Single(i => i.Slug == slug).Status);
+    }
+
     [Fact]
     public void Itens_que_a_especie_segura_no_jogo()
     {

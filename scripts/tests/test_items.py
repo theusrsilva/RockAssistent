@@ -73,6 +73,14 @@ class AreasTest(unittest.TestCase):
         self.assertEqual(index.of_map("FiveIsland_LostCave_Room1", "LOST_CAVE"), "lost-cave")
         self.assertEqual(index.of_map("CeladonCity_DepartmentStore_1F", "CELADON_CITY"), "celadon")
 
+    def test_attainable_table_says_which_games_have_the_item(self):
+        label, mark = '<td class="fooevo">{}</td>', '<td class="cen">{}</td>'
+        page = "".join(["<table>", label.format("Attainable In"), "<tr>", *(label.format(i) for i in range(28)), "</tr>",
+                        *(mark.format("<br />Yes" if i in (18, 27) else "&nbsp;") for i in range(28)), "</table>"])
+        found = serebii.attainable(page)
+        self.assertEqual((found["sm"], found["pla"], found["bdsp"], found.get("sv")), (True, True, False, None))
+        self.assertEqual(serebii.attainable("<p>nada</p>"), {})
+
     def test_machine_page_phrases_never_become_places(self):
         index = areas.AreaIndex(AREAS)
         read = lambda name: list(machines.one(serebii.Place(name, "", None, False, ""), index))  # noqa: E731

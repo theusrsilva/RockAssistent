@@ -1752,7 +1752,8 @@ fonte e a ligação com a Pokédex, voltando para onde estava.
 
 - **Itens pelo PKHeX, não pelo PokeAPI.** O PokeAPI não diz em que jogo cada item existe. A lista por jogo sai do
   `ItemStorage` do PKHeX, executado (`scripts/dump-items.cs`); os que ele marca como não lançados e os só de evento ficam
-  à parte, atrás de uma caixa.
+  à parte, atrás de uma caixa. Item sem lugar nenhum que a tabela "Attainable In" da Serebii diz não existir no jogo também
+  vai para lá, menos item-chave e menos no SV e no Z-A, onde a tabela tem buracos. Se um selvagem segura, dá para conseguir.
 - **Lugares por script.** Gens 1 a 3 pelas decompilações da pret; o resto pela Serebii (`scripts/fetch-item-pages.py`: uma
   requisição por vez, com pausa, robots.txt, cache em `~/.cache/traderock/serebii`, para se o site recusar).
   `scripts/build-items.py` monta os 22 arquivos de `assets/data/items` sem rede. Jeitos de pegar e condições são listas

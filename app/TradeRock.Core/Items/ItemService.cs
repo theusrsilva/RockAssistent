@@ -53,7 +53,7 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
             list = [.. data.Items(game).Select(i =>
             {
                 var machine = machines.GetValueOrDefault(i.Slug);
-                return new ItemSummary(i.Slug, i.Name, i.Category, i.Status,
+                return new ItemSummary(i.Slug, i.Name, i.Category, StatusOf(i, game),
                     i.Locations.Count > 0 || i.Holders is { Count: > 0 } || i.PkhexIds.Any(holders.Contains),
                     Sprite(i, machine), machine?.MoveName, machine?.Type);
             })];
@@ -80,7 +80,7 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
         var machine = item is null ? null : (await MachinesAsync(game, ct)).GetValueOrDefault(slug);
         var areas = data.Areas(game).ToDictionary(a => a.Id, a => a.Name);
         IReadOnlyList<ItemHolderInfo> holders = item is null ? [] : [.. HoldersOf(item, game)];
-        return new ItemPage(slug, known?.ItemId ?? row?.Id, known?.Name ?? row!.Name, known?.Category, item?.Status ?? "normal", item is not null,
+        return new ItemPage(slug, known?.ItemId ?? row?.Id, known?.Name ?? row!.Name, known?.Category, item is null ? "normal" : StatusOf(item, game), item is not null,
             item?.Verified ?? false, known is null ? null : Sprite(known, machine),
             row is null ? null : Flavor(c, row.Id, game), row?.Effect, item?.Price, item is { Price: null, Category: not ("key" or "machines") } ? row?.Cost : null,
             GameVersions.ByKey(game).Generation >= 4 ? row?.Fling : null,
@@ -101,6 +101,9 @@ public sealed class ItemService(DexDatabase db, DexService dex, GameDataStore da
         return [.. (own.Count > 0 ? own : found.Where(f => f.Holder.FormId is null)).OrderByDescending(f => f.Holder.Chance)
             .Select(f => new HeldItem(f.Item.Slug, f.Item.Name, f.Item.Slug, f.Holder.Chance))];
     }
+
+    /// <summary>Um selvagem do jogo segura o item: dá para conseguir, mesmo que as páginas de lugares não digam nada.</summary>
+    private string StatusOf(GameItem item, string game) => HoldersOf(item, game).Any() ? "normal" : item.Status;
 
     private IEnumerable<ItemHolderInfo> HoldersOf(GameItem item, string game) => item.Holders is { } own
         ? own.Select(h => new ItemHolderInfo(h.Species, dex.FormPokemonId(h.Species, h.Form), Name(h.Species), h.Chance))
