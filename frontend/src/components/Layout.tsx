@@ -29,6 +29,8 @@ export interface MenuLink {
   localOnly?: boolean
   /** Depende do PC: some na versão online. */
   offline?: boolean
+  /** Só na versão online. */
+  onlineOnly?: boolean
 }
 
 /** Menu principal do RockAssistent, na ordem das áreas. Configurações e Sobre ficam no rodapé (no celular, em "Mais"). */
@@ -44,6 +46,7 @@ export const mainLinks: MenuLink[] = [
   { to: '/nuzlocke', key: 'nav.nuzlocke', icon: 'skull' },
   { to: '/hunt', key: 'nav.hunt', icon: 'auto_awesome' },
   { to: '/historico', key: 'nav.history', icon: 'history' },
+  { to: '/baixar', key: 'nav.download', icon: 'download', onlineOnly: true },
 ]
 
 /**
@@ -51,7 +54,7 @@ export const mainLinks: MenuLink[] = [
  * Contador Hunt no lugar das duas últimas) e o resto fica em "Mais".
  */
 export function menuFor({ pc, online }: { pc: boolean; online: boolean }) {
-  const all = mainLinks.filter((l) => (pc || !l.localOnly) && !(online && l.offline))
+  const all = mainLinks.filter((l) => (pc || !l.localOnly) && !(online ? l.offline : l.onlineOnly))
   const tabs = online ? ['/', '/pokedex', '/nuzlocke', '/hunt'] : ['/', '/pokedex', '/boxes', '/trocas']
   return { all, tabs: tabs.map((to) => all.find((l) => l.to === to)!), more: all.filter((l) => !tabs.includes(l.to)) }
 }

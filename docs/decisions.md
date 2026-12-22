@@ -1829,3 +1829,19 @@ detalhes), ver como fica e guardar na conta. Spec em
 
 **Limites.** Golpes só de evento ou do Dream World não aparecem na lista (entram pelo texto importado). Os efeitos
 curtos estão em inglês. A cobertura conta Pokémon de um tipo só. Sem calculadora de dano contra um adversário.
+
+## D50. Página "Baixar" na versão online
+
+**Pedido do autor (22/12/2026).** Baixar o app para PC e Mac por dentro da versão online, direto do último Release.
+
+**Decisão.** Uma página no menu, só na versão online. O servidor pergunta ao GitHub qual é o último Release (o mesmo pedido da
+atualização, D29, que já deixa os pré-lançamentos de fora) e devolve o endereço de cada instalador. Quem baixa fala direto
+com o GitHub.
+
+- A resposta vale 10 minutos: o GitHub limita as consultas por endereço, e aqui elas são de todo mundo. Se ele cair, vale a
+  última; sem nenhuma, a página leva aos Releases.
+- Só entram arquivos do próprio repositório, com os nomes que a atualização já conhece.
+- O sistema de quem abriu vem primeiro. No celular, um aviso diz para abrir no computador.
+
+**Alternativas descartadas.** Copiar os instaladores para o servidor (centenas de MB por versão, e só faria falta com o
+repositório privado); o navegador perguntar ao GitHub (o limite por endereço pega quem divide a mesma rede).
