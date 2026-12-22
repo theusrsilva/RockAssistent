@@ -82,3 +82,10 @@ export function resetPins() {
   loaded = false
   set([])
 }
+
+/** Os fixados mudaram fora daqui (sincronização). */
+export async function reloadPins() {
+  if (!loaded) return
+  loaded = false
+  await load()
+}

@@ -2,6 +2,7 @@ using TradeRock.App.Server;
 using TradeRock.Core.Dex;
 using TradeRock.Core.GameData;
 using TradeRock.Core.Games;
+using TradeRock.Core.Items;
 using TradeRock.Core.Storage;
 
 namespace TradeRock.App.Api;
@@ -49,8 +50,7 @@ public static class DexEndpoints
             if (body is null || body.Count > MaxPins)
                 return Results.BadRequest(new { error = "too_many_pins" });
             var pins = body.Select(p => p with { Name = p.Name?.Trim() ?? "" }).ToList();
-            if (pins.Any(p => p.Species is < 1 or > MaxPinSpecies || p.FormId is <= 0 || p.Name is not { Length: > 0 and <= 60 } || !KnownGame(p.Game ?? ""))
-                || pins.DistinctBy(p => (p.Species, p.FormId)).Count() != pins.Count)
+            if (!ValidPins(pins))
                 return Results.BadRequest(new { error = "invalid_pin" });
             await settings.SetAsync(UserSettings.Key(PinsKey), pins, ct);
             return Results.Ok(pins);
@@ -123,6 +123,25 @@ public static class DexEndpoints
         group.MapGet("/items/{id:int}", async (int id, DexService dex, CancellationToken ct) =>
             await dex.GetItemAsync(id, ct) is { } item ? Results.Ok(item) : Results.NotFound());
 
+        // Itemdex (D46): a lista do jogo (ou de todos) e a ficha, pelo identificador ("fire-stone") ou pelo id do PokeAPI.
+        group.MapGet("/itemdex", async (string? game, ItemService items, CancellationToken ct) =>
+            game is not null && !KnownGame(game) ? UnknownGame()
+                : Results.Ok((await items.ListAsync(game, ct)).Select(i => i with { Sprite = AppEndpoints.KnownItemSprite(i.Sprite) })));
+
+        group.MapGet("/itemdex/{key}", async (string key, string? game, ItemService items, CancellationToken ct) =>
+        {
+            if (game is null || !KnownGame(game))
+                return UnknownGame();
+            return await items.GetAsync(key, game, ct) is { } page
+                ? Results.Ok(page with { Sprite = AppEndpoints.KnownItemSprite(page.Sprite) })
+                : Results.NotFound();
+        });
+
+        // O caminho inverso: o que os selvagens da espécie (na forma) seguram no jogo.
+        group.MapGet("/species/{id:int}/held-items", (int id, string? game, int? form, ItemService items) =>
+            game is null || !KnownGame(game) ? UnknownGame()
+                : Results.Ok(items.HeldBy(id, form, game).Select(i => i with { Sprite = AppEndpoints.KnownItemSprite(i.Sprite) })));
+
         group.MapGet("/types", async (int? generation, DexService dex, CancellationToken ct) =>
         {
             var gen = generation ?? 9;
@@ -132,7 +151,12 @@ public static class DexEndpoints
         });
     }
 
-    private const string PinsKey = "dex-pins";
+    public static bool ValidPins(IReadOnlyCollection<DexPin> pins) => pins.Count <= MaxPins
+        && pins.All(p => p is { Species: >= 1 and <= MaxPinSpecies, FormId: null or > 0, Name: { Length: > 0 and <= 60 } name } && name.Trim() == name
+            && KnownGame(p.Game ?? ""))
+        && pins.DistinctBy(p => (p.Species, p.FormId)).Count() == pins.Count;
+
+    public const string PinsKey = "dex-pins";
 
     /// <summary>Quantos Pokémon cabem nos fixados (decisão do autor).</summary>
     public const int MaxPins = 12;

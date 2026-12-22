@@ -11,6 +11,38 @@ import { Chip } from './DamageCalc'
 
 type Tab = 'field' | 'mine' | 'foe'
 
+/** O que está ligado, junto do resultado: as condições ficam guardadas, e sem isto um Reflect esquecido passaria despercebido. */
+export function ActiveConditions({ me, foe, names, field }: { me: Fighter; foe: Fighter; names: { mine: string; theirs: string }; field: Conditions }) {
+  const { t } = useTranslation()
+  const { special } = battleOptions(me.kit.format)
+  const ofSide = ({ kit, setup, side }: Fighter) => {
+    const ability = kit.rules.abilities ? abilityOf(setup.build, formInBattle(kit, setup, side)) : null
+    return [
+      side.hp < 1 && t('competitive.damage.hp', { n: Math.round(side.hp * 100) }),
+      side.status && t(`competitive.damage.statuses.${side.status}`),
+      ...[ATK, DEF, SPA, SPD, SPE].filter((i) => side.boosts[i] !== 0 && !(special && i === SPD)).map((i) =>
+        `${special && i === SPA ? t('competitive.special') : t(`competitive.short.${STATS[i]}`)} ${side.boosts[i] > 0 ? '+' : '−'}${Math.abs(side.boosts[i])}`),
+      ...(['reflect', 'lightScreen', 'auroraVeil', 'tailwind', 'helpingHand'] as const).filter((f) => side[f]).map((f) => t(`competitive.damage.flags.${f}`)),
+      side.abilityOn && hasSwitch(ability, kit.format) && t('competitive.damage.abilityOn', { name: kit.abilities.find((a) => a.id === ability)?.name ?? '' }),
+      ability === SUPREME_OVERLORD && side.fainted > 0 && `${t('competitive.damage.fainted')}: ${side.fainted}`,
+    ].filter(Boolean).join(', ')
+  }
+  const inField = [
+    field.weather && t(`competitive.damage.weathers.${field.weather.replace(' ', '')}`),
+    field.terrain && `${t('competitive.damage.terrain')}: ${t(`competitive.damage.terrains.${field.terrain}`)}`,
+    field.doubles && t('competitive.damage.doubles'),
+    field.crit && t('competitive.damage.crit'),
+  ].filter(Boolean)
+  const [mine, theirs] = [ofSide(me), ofSide(foe)]
+  const parts = [...inField, mine && `${names.mine}: ${mine}`, theirs && `${names.theirs}: ${theirs}`].filter(Boolean)
+  if (parts.length === 0) return null
+  return (
+    <p className="text-[13px] text-warn">
+      <b>{t('competitive.damage.active')}</b> {parts.join(' · ')}
+    </p>
+  )
+}
+
 /** Clima, terreno, estágios, status... No celular uma parte por vez; no PC, as três lado a lado. */
 export function ConditionsPanel({ me, foe, names, field, onField, onMine, onFoe, onReset }: {
   me: Fighter

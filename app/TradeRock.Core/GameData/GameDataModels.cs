@@ -170,6 +170,47 @@ public sealed record OwnEncounter(
     bool Supplement = false);
 
 /// <summary>
+/// Um item da Itemdex (D46), no jogo do arquivo. <see cref="Slug"/>: o identificador do PokeAPI, ou o nome em minúsculas
+/// quando o PokeAPI não tem o item; <see cref="ItemId"/>: o id no PokeAPI (<c>dex.sqlite</c>); <see cref="PkhexIds"/>: os números do item
+/// no jogo (o PKHeX separa versões do mesmo item, como as três metades de um objeto).
+/// </summary>
+/// <remarks>
+/// <para><see cref="Status"/>: <c>normal</c>, <c>event</c> (só por distribuição) ou <c>unreleased</c> (está no jogo, mas não dá
+/// para conseguir). <see cref="Price"/>: preço de compra no próprio jogo; nulo = não sabemos.</para>
+/// <para><see cref="Verified"/>: os lugares vêm da decompilação do jogo ou de duas fontes. Sem lugar = <see cref="Locations"/>
+/// vazio, e a tela avisa. <see cref="Holders"/>: selvagens que seguram o item, só onde o PKHeX não tem a tabela (Arceus, SV e Z-A).</para>
+/// </remarks>
+public sealed record GameItem(
+    string Slug,
+    string Name,
+    int? ItemId,
+    IReadOnlyList<int> PkhexIds,
+    string Category,
+    string Status,
+    bool Verified,
+    IReadOnlyList<ItemLocation> Locations,
+    int? Price = null,
+    IReadOnlyList<ItemHolder>? Holders = null);
+
+/// <summary>
+/// Um jeito de conseguir o item. <see cref="Area"/>: id da nossa área; <see cref="Place"/>: o ponto dentro dela (ou o lugar,
+/// quando não temos a área), com o nome em inglês do jogo. <see cref="Method"/> e <see cref="Condition"/> são códigos com texto na
+/// interface. <see cref="Cost"/>: preço na moeda do método (dinheiro, fichas, BP...). <see cref="Count"/>: quantos há ali.
+/// <see cref="Versions"/>: versões do PokeAPI em que vale; nulo = todas as do jogo.
+/// </summary>
+public sealed record ItemLocation(
+    string Method,
+    string? Area = null,
+    string? Place = null,
+    string? Condition = null,
+    int? Cost = null,
+    int Count = 1,
+    IReadOnlyList<string>? Versions = null);
+
+/// <summary>Selvagem que segura o item. <see cref="Chance"/>: porcentagem; nula = não sabemos.</summary>
+public sealed record ItemHolder(int Species, int Form, int? Chance = null);
+
+/// <summary>
 /// Mapa da região em estilo metrô (<c>assets/data/maps/&lt;região&gt;.json</c>; manual em
 /// <c>.superpowers/sdd/2026-11-05-rockassistent/mapas-manual.md</c>). Coordenadas inteiras numa grade de
 /// <see cref="MapGrid.Cols"/> × <see cref="MapGrid.Rows"/> (y para baixo). Lugares são pontos; rotas são linhas só

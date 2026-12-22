@@ -312,14 +312,14 @@ export function formatElapsed(seconds: number): string {
 /**
  * Grava o cronômetro ao fechar a janela (pagehide): com keepalive o pedido sai mesmo com a página indo embora.
  */
-export function saveElapsedOnExit(id: string, elapsedSeconds: number) {
+export function saveElapsedOnExit(id: string, addElapsedSeconds: number) {
   try {
     void fetch(`/api/hunts/${id}`, {
       method: 'PUT',
       credentials: 'same-origin',
       keepalive: true,
       headers: { 'Content-Type': 'application/json', ...csrfHeaders() },
-      body: JSON.stringify({ elapsedSeconds: Math.floor(elapsedSeconds) }),
+      body: JSON.stringify({ addElapsedSeconds }),
     }).catch(() => undefined)
   } catch {
     // sem rede: fica o último valor gravado

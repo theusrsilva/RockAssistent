@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { api, setCsrfToken, unauthorizedEvent } from './api'
+import { disableMiniWindow } from './miniWindow'
 import type { Me } from './types'
 import { resetPins } from './pins'
 import { loadPreferences, resetPreferences } from './preferences'
@@ -24,6 +25,7 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
     try {
       const result = await api.get<Me>('/api/auth/me')
       setCsrfToken(result.csrf)
+      if (result.online) disableMiniWindow()
       // Antes de mostrar o app: as telas já abrem com o último jogo, o tema e o idioma da conta.
       if (result.authenticated) await loadPreferences(result.id ?? 'local')
       setMe(result)
@@ -35,6 +37,10 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
   }, [])
 
   const logout = useCallback(async () => {
+    if (me?.online) {
+      window.location.assign(me.online.logoutUrl)
+      return
+    }
     try {
       await api.post('/api/auth/logout')
     } finally {
@@ -43,7 +49,7 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
       resetPreferences()
       await reload()
     }
-  }, [reload])
+  }, [reload, me])
 
   useEffect(() => {
     void reload()
@@ -59,6 +65,11 @@ export function AuthProvider({ children, fallback }: { children: ReactNode; fall
 
 export function useAuth() {
   return useContext(AuthContext)
+}
+
+/** Versão online (D47): Boxes, trocas, Mystery Gift, conexão e atualização não existem aqui. */
+export function useOnline() {
+  return !!useAuth().me?.online
 }
 
 /** Pela rede (não é a janela local do PC). */

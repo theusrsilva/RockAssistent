@@ -104,6 +104,21 @@ public static class SettingsEndpoints
             return normalized;
         });
 
+        api.MapAccountSettings();
+
+        api.MapPut("/settings/internet", async (InternetSettings body, SettingsStore settings, CancellationToken ct) =>
+        {
+            var saved = new InternetSettings(body.Smogon, body.Pokepaste);
+            await settings.SetAsync(InternetSettings.Key, saved, ct);
+            return saved;
+        });
+
+        MapLocalSettings(api);
+    }
+
+    /// <summary>O que é de cada conta (vale também na versão online).</summary>
+    public static void MapAccountSettings(this IEndpointRouteBuilder api)
+    {
         // Preferências da interface (tema, idioma, último jogo...), por conta: o PUT muda só as chaves enviadas (D45).
         api.MapGet("/settings/preferences", async (PreferenceStore store, CancellationToken ct) =>
             Results.Ok(await store.GetAllAsync(ct)));
@@ -163,14 +178,10 @@ public static class SettingsEndpoints
         // Internet opcional (D32): as duas começam desligadas. Ler vale pela rede (a tela mostra o estado); mudar, só administradores.
         api.MapGet("/settings/internet", async (SettingsStore settings, CancellationToken ct) =>
             await settings.GetAsync(InternetSettings.Key, InternetSettings.Default, ct));
+    }
 
-        api.MapPut("/settings/internet", async (InternetSettings body, SettingsStore settings, CancellationToken ct) =>
-        {
-            var saved = new InternetSettings(body.Smogon, body.Pokepaste);
-            await settings.SetAsync(InternetSettings.Key, saved, ct);
-            return saved;
-        });
-
+    private static void MapLocalSettings(IEndpointRouteBuilder api)
+    {
         // Pastas de saves da tela Boxes (caminhos do PC; pela rede, só administradores, que escolhem pelo /api/fs/folders).
         api.MapGet("/settings/save-folders", async (SaveFolders folders, CancellationToken ct) =>
             (await folders.GetAsync(ct)).Select(f => new { f.Path, f.Pattern, exists = Directory.Exists(f.Path) }));

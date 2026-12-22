@@ -23,7 +23,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-COMMIT = "6ea97b5641faa12e090866e8144ae8f57764fc64"  # PokeAPI/pokeapi, 2026-11-05
+COMMIT = "acf7a9d3a061c6865648e8dc6ce970ae664962fc"  # PokeAPI/pokeapi, 2026-12
 BASE_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/{commit}/data/v2/csv/{name}.csv"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "data" / "dex.sqlite"
@@ -41,7 +41,7 @@ CSV_FILES = (
     "abilities", "ability_names", "ability_prose", "pokemon_abilities", "pokemon_abilities_past",
     "moves", "move_names", "move_effect_prose", "move_damage_classes", "move_changelog",
     "pokemon_moves", "pokemon_move_methods", "machines",
-    "items", "item_names", "item_prose", "item_categories",
+    "items", "item_names", "item_prose", "item_categories", "item_flavor_text",
     "pokemon_evolution", "evolution_triggers",
     "egg_groups", "egg_group_prose", "pokemon_egg_groups",
     "pokedexes", "pokedex_prose", "pokemon_dex_numbers",
@@ -88,6 +88,7 @@ CREATE TABLE pokemon_moves(pokemon_id INTEGER NOT NULL, version_group_id INTEGER
 CREATE TABLE machines(version_group_id INTEGER, item_id INTEGER, move_id INTEGER, machine_number INTEGER);
 CREATE TABLE items(id INTEGER PRIMARY KEY, identifier TEXT, name_en TEXT, category TEXT, cost INTEGER,
   effect_en TEXT, fling_power INTEGER);
+CREATE TABLE item_flavor(item_id INTEGER, version_group_id INTEGER, text TEXT);
 CREATE TABLE evolution(evolved_species_id INTEGER, evolution_trigger TEXT, trigger_item_id INTEGER,
   minimum_level INTEGER, gender_id INTEGER, location_id INTEGER, held_item_id INTEGER, time_of_day TEXT,
   known_move_id INTEGER, known_move_type_id INTEGER, minimum_happiness INTEGER, minimum_beauty INTEGER,
@@ -124,6 +125,7 @@ CREATE INDEX ix_pokemon_abilities ON pokemon_abilities(pokemon_id);
 CREATE INDEX ix_pokemon_abilities_past ON pokemon_abilities_past(pokemon_id);
 CREATE INDEX ix_move_changelog ON move_changelog(move_id);
 CREATE INDEX ix_machines ON machines(version_group_id, move_id);
+CREATE INDEX ix_item_flavor ON item_flavor(item_id);
 CREATE INDEX ix_evolution ON evolution(evolved_species_id);
 CREATE INDEX ix_flavor_text ON flavor_text(species_id);
 CREATE INDEX ix_pokemon_types_past ON pokemon_types_past(pokemon_id);
@@ -302,6 +304,9 @@ def build(csv_dir, out, commit):
     insert("items", ((n(r["id"]), r["identifier"], item_names.get(n(r["id"])), categories.get(n(r["category_id"])),
                       n(r["cost"]), clean_prose(item_effects.get(n(r["id"]))), n(r["fling_power"]))
                      for r in rows("items")))
+    insert("item_flavor", ((n(r["item_id"]), n(r["version_group_id"]), clean_flavor(r["flavor_text"]))
+                           for r in rows("item_flavor_text")
+                           if n(r["language_id"]) == en and r["flavor_text"].strip()))
 
     # Evolução (o version_group_id é o jogo em que a regra começou; o app decide o que vale em cada jogo, D44)
     triggers = lookup("evolution_triggers")

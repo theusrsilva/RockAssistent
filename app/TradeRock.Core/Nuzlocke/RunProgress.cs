@@ -99,7 +99,7 @@ public sealed record RunSummary(
 /// <summary>Calcula a tela da run a partir da run, dos Pokémon, dos eventos e dos dados dos jogos.</summary>
 public static class RunProgress
 {
-    internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     public static async Task<RunView> ComputeAsync(NuzlockeRun run, IReadOnlyList<NuzlockeMon> mons, IReadOnlyList<NuzlockeEvent> events,
         GameDataStore data, DexService dex, CancellationToken ct)

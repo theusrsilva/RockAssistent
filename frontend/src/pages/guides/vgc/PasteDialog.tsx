@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button, Callout, Modal, inputClass } from '../../../components/ui'
 import { ApiError, spriteUrl } from '../../../lib/api'
-import { usePcAccess } from '../../../lib/auth'
+import { useOnline, usePcAccess } from '../../../lib/auth'
 import { useApiGet } from '../../../lib/dex'
 import {
   analyzePaste,
@@ -156,6 +156,8 @@ export function PasteLinkField({ onPaste }: { onPaste: (paste: string) => void }
   const [error, setError] = useState<string | null>(null)
   const enabled = !remote && !!settings.data?.pokepaste
   const valid = isPokepasteUrl(url)
+  const online = useOnline()
+  if (online) return null // o servidor não baixa nada de fora
 
   async function open() {
     setBusy(true)

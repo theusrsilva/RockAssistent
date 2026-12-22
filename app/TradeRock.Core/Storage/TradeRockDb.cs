@@ -29,6 +29,10 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
     public DbSet<NuzlockeEvent> NuzlockeEvents => Set<NuzlockeEvent>();
     public DbSet<ActivityRecord> ActivityRecords => Set<ActivityRecord>();
     public DbSet<DexMark> DexMarks => Set<DexMark>();
+    public DbSet<SyncItem> SyncItems => Set<SyncItem>();
+    public DbSet<SyncState> SyncStates => Set<SyncState>();
+    public DbSet<SyncPush> SyncPushes => Set<SyncPush>();
+    public DbSet<SyncConflict> SyncConflicts => Set<SyncConflict>();
     public DbSet<CompetitiveBuild> CompetitiveBuilds => Set<CompetitiveBuild>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
@@ -176,6 +180,31 @@ public sealed class TradeRockDb(DbContextOptions<TradeRockDb> options) : DbConte
         });
 
         model.Entity<SettingEntry>(e => e.HasKey(s => s.Key));
+
+        model.Entity<SyncItem>(e =>
+        {
+            e.HasQueryFilter(i => i.OwnerId == Owner);
+            e.HasKey(i => new { i.OwnerId, i.Kind, i.Key });
+            e.HasIndex(i => new { i.OwnerId, i.Version });
+        });
+
+        model.Entity<SyncState>(e =>
+        {
+            e.HasQueryFilter(s => s.OwnerId == Owner);
+            e.HasKey(s => s.OwnerId);
+        });
+
+        model.Entity<SyncPush>(e =>
+        {
+            e.HasQueryFilter(p => p.OwnerId == Owner);
+            e.HasKey(p => new { p.OwnerId, p.DeviceId });
+        });
+
+        model.Entity<SyncConflict>(e =>
+        {
+            e.HasQueryFilter(c => c.OwnerId == Owner);
+            e.HasKey(c => new { c.OwnerId, c.Kind, c.Key });
+        });
     }
 }
 

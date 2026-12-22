@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "dex": "Pokédex",
+    "items": "Itemdex",
     "guides": "Guides",
     "boxes": "Boxes",
     "trades": "Trades",
@@ -61,7 +62,10 @@
     "dexSearchPlaceholder": "Name or number",
     "search": "Search",
     "dexSub": "Data on every Pokémon, move and type.",
-    "guidesSub": "Games, mechanics, VGC and mythology."
+    "guidesSub": "Games, mechanics, VGC and mythology.",
+    "nuzlockeSub": "Encounters, battles and your team",
+    "huntSub": "Count encounters until the shiny",
+    "introOnline": "Your RockAssistent anywhere."
   },
   "pokemon": {
     "title": "My Pokémon",
@@ -330,6 +334,7 @@
     },
     "feed": {
       "empty": "Nothing here yet. Trades, finished hunts and finished Nuzlocke runs show up here.",
+      "emptyOnline": "Nothing here yet. Finished hunts and Nuzlocke runs show up here.",
       "huntFound": "{{name}}: shiny found",
       "huntGaveUp": "{{name}}: gave up",
       "runChampion": "{{name}}: champion",
@@ -1175,7 +1180,15 @@
     "project": "Project",
     "use": "Use in RockAssistent",
     "license": "License",
-    "link": "About"
+    "link": "About",
+    "online": {
+      "intro": "This is the online version of RockAssistent: Pokédex, guides, Nuzlocke, Hunt Counter and VGC. Boxes, the vault and trades with the Switch stay in the PC app.",
+      "accountTitle": "The account is the Amigues one",
+      "accountSub": "Only people with the RockAssistent permission get in.",
+      "dataTitle": "Only your records",
+      "dataSub": "Your collection, pins, preferences, hunts, runs and builds live here. Saves, the vault and keys never come here.",
+      "source": "Source code of the version running here:"
+    }
   },
   "login": {
     "title": "Sign in to RockAssistent",
@@ -1308,7 +1321,9 @@
       "map": "Guides",
       "inventory_2": "Boxes",
       "more": "More",
-      "swap_horiz": "Trades"
+      "swap_horiz": "Trades",
+      "skull": "Nuzlocke",
+      "auto_awesome": "Hunt"
     },
     "logoutAs": "Sign out of {{name}}",
     "login": {
@@ -1975,7 +1990,8 @@
       "damageHelp": "How much each move type deals to this Pokémon: ×2 and ×4 are weaknesses, ×½ and ×¼ resistances and ×0 immunity.",
       "dexNumbers": "Pokédex numbers",
       "forms": "Forms",
-      "mega": "Mega"
+      "mega": "Mega",
+      "heldItems": "Wild held items"
     },
     "growth": {
       "slow": "Slow",
@@ -2254,15 +2270,6 @@
       "hidden": "hidden",
       "noHolders": "No Pokémon has this ability."
     },
-    "item": {
-      "notFound": "This item is not in the Pokédex.",
-      "error": "Couldn't load the item.",
-      "category": "Category",
-      "cost": "Price",
-      "fling": "Fling power",
-      "effect": "What it does",
-      "effectInEnglish": "The effect text is in English for now."
-    },
     "typeChart": {
       "title": "Type chart",
       "sub": "How much damage each move type deals to each Pokémon type.",
@@ -2283,6 +2290,139 @@
       "move": "Drag to move",
       "open": "Open pinned ({{count}})",
       "error": "Could not save the pinned list. Try again."
+    }
+  },
+  "items": {
+    "title": "Itemdex",
+    "sub": "The items of each game: what they do and where to find them.",
+    "search": "Search",
+    "searchPlaceholder": "Item name or TM move",
+    "game": "Game",
+    "categoryLabel": "Category",
+    "allCategories": "All categories",
+    "special": "Show event-only and unobtainable ({{count}})",
+    "error": "Could not load the items.",
+    "empty": "No items match these filters.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "inGames_one": "{{count}} game",
+    "inGames_other": "{{count}} games",
+    "noPlaceShort": "no location",
+    "notFound": "This item is not in the Itemdex.",
+    "gameWithout": "{{game}} (not there)",
+    "notInGame": "{{game}} does not have this item.",
+    "use": "What it does",
+    "details": "Detailed effect",
+    "inEnglish": "Game texts are in English.",
+    "flavorFrom": "Text from {{game}}: we don't have this game's own.",
+    "price": "Price",
+    "referencePrice": "Reference price (newer games)",
+    "fling": "Fling power",
+    "teaches": "Teaches",
+    "evolves": "Evolves with this item",
+    "where": "Where to find it",
+    "otherWays": "Other ways",
+    "noPlace": "We don't know yet where this item appears in this game.",
+    "onlyHeld": "We know no other place: it comes from the wild Pokémon below.",
+    "noPlaceSpecial": "It does not appear in normal play.",
+    "unverified": "This item's locations come from a single source and were not double-checked.",
+    "holders": "Wild holders",
+    "droppers": "Pokémon that drop this item",
+    "droppersHelp": "Defeat or catch the Pokémon for a chance to get the item.",
+    "holdersHelp": "Catch the Pokémon or use Thief: the percentage is the chance it holds the item.",
+    "otherGames": "See in another game",
+    "status": {
+      "event": "Event only",
+      "unreleased": "Not obtainable"
+    },
+    "statusHelp": {
+      "event": "This item was only given out at events (Mystery Gift).",
+      "unreleased": "This item is in the game files, but cannot normally be obtained."
+    },
+    "cost": {
+      "money": "₽ {{cost}}",
+      "coins": "{{cost}} coins",
+      "bp": "{{cost}} BP",
+      "points": "{{cost}} points",
+      "ash": "{{cost}} ash",
+      "watts": "{{cost}} W",
+      "berry_powder": "{{cost}} powder"
+    },
+    "category": {
+      "balls": "Poké Balls",
+      "medicine": "Medicine",
+      "berries": "Berries",
+      "held": "Held items",
+      "evolution": "Evolution",
+      "machines": "TMs, HMs and TRs",
+      "battle": "Battle",
+      "mega_stones": "Mega Stones",
+      "z_crystals": "Z-Crystals",
+      "treasure": "Treasure",
+      "materials": "Materials",
+      "ingredients": "Ingredients",
+      "mail": "Mail",
+      "exploration": "Exploration",
+      "key": "Key items",
+      "other": "Other"
+    },
+    "method": {
+      "ground": "On the ground",
+      "hidden": "Hidden on the ground",
+      "gift": "Gift from someone",
+      "shop": "For sale",
+      "vending": "Vending machine",
+      "coins": "Traded for coins",
+      "crafting": "Crafting",
+      "points": "Traded for points",
+      "tree": "In a tree",
+      "berry_tree": "Berry plant",
+      "bp": "Traded for BP",
+      "berry_powder": "Traded for Berry Powder",
+      "exchange": "Traded for another item",
+      "ash": "Traded for ash",
+      "lottery": "Lottery",
+      "pokewalker": "Pokéwalker",
+      "found": "Found there",
+      "pickup": "Pickup ability",
+      "item_printer": "Item Printer",
+      "cram_o_matic": "Cram-o-matic",
+      "digging_duo": "Digging Duo",
+      "mission": "Mission or request",
+      "hyperspace": "Hyperspace",
+      "ogre_oustin": "Ogre Oustin'",
+      "distortion": "Space-time distortion",
+      "poke_ball_plus": "Poké Ball Plus",
+      "catch": "Catching or sending Pokémon",
+      "smash": "Smashing objects",
+      "farm": "Farm harvest",
+      "drop": "Dropped by wild Pokémon",
+      "dex_reward": "Pokédex reward",
+      "camp": "Pokémon Camp",
+      "raid": "Raid reward",
+      "battle_reward": "Battle reward",
+      "contest": "Contest prize",
+      "poke_job": "Poké Job",
+      "watts": "Traded for Watts",
+      "dig": "Digging",
+      "gather": "Gathering",
+      "fishing": "Fishing",
+      "partner": "Found by your partner Pokémon",
+      "players": "From other players",
+      "super_training": "Super Training",
+      "outbreak": "Mass outbreak",
+      "dust_cloud": "Dust cloud",
+      "attached": "Comes with another item or Pokémon",
+      "tm_machine": "TM Machine"
+    },
+    "condition": {
+      "weekday": "certain weekday",
+      "daily": "daily",
+      "season": "season",
+      "high_tide": "high tide",
+      "low_tide": "low tide",
+      "post_game": "after the story",
+      "random": "random"
     }
   },
   "evolution": {
@@ -3106,7 +3246,7 @@
       "save": "Save",
       "saved": "Team saved.",
       "saveFailed": "Could not save. The text stays here while the page is open.",
-      "offline": "Nothing leaves your computer: the analysis runs inside RockAssistent."
+      "offline": "The analysis runs inside RockAssistent, without contacting other sites."
     },
     "regulation": {
       "period": "Period",
@@ -3187,6 +3327,71 @@
       "folder_denied": "No permission to open that folder.",
       "folder_invalid": "Invalid path."
     }
+  },
+  "sync": {
+    "title": "Sync",
+    "offTitle": "Take your progress to the online version",
+    "offText": "With sync on, your collection, pins, preferences, hunts, Nuzlocke runs and competitive builds stay the same here and at {{url}}. You can use it on your phone with the PC off.",
+    "offOptional": "It is optional: while off, nothing leaves this PC. While on, the app still works without internet and sends the changes when it is back.",
+    "never": "These never leave: prod.keys, saves, the vault and Boxes, error logs, PC folders and the Switch connection.",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "localOnly": "Connecting and disconnecting only works in the PC window.",
+    "pairTitle": "Confirm on Amigues",
+    "pairText": "Open the page, sign in to your account and check that the code is this one:",
+    "pairOpen": "Open the page",
+    "pairWaiting": "Waiting for confirmation…",
+    "cancel": "Cancel",
+    "pairExpired": "The code expired. Get another one.",
+    "pairDenied": "The connection was refused on the page.",
+    "previewTitle": "Merge both sides",
+    "previewText": "Connected as {{name}}. See what is on each side before merging. Nothing is deleted: what only exists on one side will exist on both.",
+    "previewBackup": "Before merging, the app keeps a copy of your data on this PC.",
+    "item": "Item",
+    "pc": "This PC",
+    "online": "Online",
+    "confirm": "Merge and turn on",
+    "confirming": "Merging…",
+    "marks": "Collection marks",
+    "pins": "Pins",
+    "prefs": "Preferences",
+    "hunts": "Hunts",
+    "runs": "Nuzlocke runs",
+    "builds": "Competitive builds",
+    "onTitle": "On, as {{name}}",
+    "onText": "Syncs by itself after each change, and when the app opens and closes.",
+    "last": "Last time: {{when}}",
+    "never2": "Not synced yet.",
+    "now": "Sync now",
+    "syncing": "Syncing…",
+    "done": "Everything is in sync.",
+    "skipped_one": "{{count}} item was not accepted by the other side and stayed only here. Updating the app usually fixes it.",
+    "skipped_other": "{{count}} items were not accepted by the other side and stayed only here. Updating the app usually fixes it.",
+    "openOnline": "Open the online version",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect?",
+    "disconnectText": "The data stays here and in the online version, each as it is. They just stop updating each other.",
+    "conflictsTitle": "Choose which version continues",
+    "conflictText": "“{{name}}” changed here and online before syncing. The chosen one continues; the other becomes a copy, and nothing is lost.",
+    "side": "{{caught}} alive, {{dead}} in the graveyard",
+    "lastEvent": "Last change: {{when}}",
+    "keepPc": "Continue with this PC’s",
+    "keepOnline": "Continue with the online one",
+    "copySuffix": " (copy)",
+    "resolved": "Done. The other version became a copy.",
+    "conflictNotice_one": "A Nuzlocke run changed here and online.",
+    "conflictNotice_other": "{{count}} Nuzlocke runs changed here and online.",
+    "conflictOpen": "Choose which one continues",
+    "errors": {
+      "offline": "No internet right now. The app works as usual and syncs when it is back.",
+      "denied": "Amigues did not accept this PC’s connection. Disconnect and connect again; if it keeps happening, your account may not have the RockAssistent permission.",
+      "unavailable": "The online version did not answer. The app tries again by itself.",
+      "busy": "Too many attempts in a row. Wait a minute and try again.",
+      "app_outdated": "Update RockAssistent on this PC to sync again.",
+      "online_outdated": "The online version is older than this PC’s. It syncs again once it is updated.",
+      "failed": "Could not sync. The reason is in Settings → Logs."
+    },
+    "retry": "Try again"
   },
   "competitive": {
     "format": "Format",
@@ -3523,7 +3728,8 @@
         "physicalWall": "Max HP and Defense",
         "specialWall": "Max HP and Sp. Def",
         "attacker": "Max attack and Speed"
-      }
+      },
+      "active": "Included:"
     }
   }
 }

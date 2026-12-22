@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Icon, Segmented } from '../components/ui'
 import { api, spriteUrl } from '../lib/api'
+import { useOnline } from '../lib/auth'
 import { GAME_VERSIONS } from '../lib/gameVersions'
 import { versionName } from '../lib/games'
 import { activityTitle, applyFilter, detailPath, visibleFilters, type HistoryEntry, type HistoryFilter } from '../lib/history'
@@ -20,6 +21,7 @@ const statusLook = {
 /** Histórico unificado: trocas (com o cartão de sempre), hunts e runs de Nuzlocke terminadas. */
 export default function HistoryPage() {
   const { t, i18n } = useTranslation()
+  const online = useOnline()
   const [feed, setFeed] = useState<HistoryEntry[] | null>(null)
   const [filter, setFilter] = useState<HistoryFilter>('all')
   const [items, setItems] = useState<TradeHistoryItem[] | null>(null)
@@ -35,6 +37,8 @@ export default function HistoryPage() {
       .get<HistoryEntry[]>('/api/history?limit=500')
       .then(setFeed)
       .catch(() => setFeed([]))
+    // Online não há trocas nem cofre.
+    if (online) return setItems([])
     api
       .get<TradeHistoryItem[]>('/api/trades?limit=500')
       .then(setItems)
@@ -43,7 +47,7 @@ export default function HistoryPage() {
       .get<Pokemon[]>('/api/pokemon')
       .then((list) => setPokemon(Object.fromEntries(list.map((p) => [p.id, p]))))
       .catch(() => undefined)
-  }, [])
+  }, [online])
 
   // Os da lixeira não vêm em /api/pokemon: busca um por um.
   useEffect(() => {
@@ -223,7 +227,7 @@ export default function HistoryPage() {
       {feed?.length === 0 && (
         <div className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-surface p-10 text-center text-muted">
           <Icon name="history" className="text-4xl" />
-          {t('history.feed.empty')}
+          {t(online ? 'history.feed.emptyOnline' : 'history.feed.empty')}
         </div>
       )}
       {items !== null &&

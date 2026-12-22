@@ -6,6 +6,7 @@
   "nav": {
     "home": "Início",
     "dex": "Pokédex",
+    "items": "Itemdex",
     "guides": "Guias",
     "boxes": "Boxes",
     "trades": "Trocas",
@@ -61,7 +62,10 @@
     "dexSearchPlaceholder": "Nome ou número",
     "search": "Buscar",
     "dexSub": "Dados de cada Pokémon, golpe e tipo.",
-    "guidesSub": "Jogos, mecânicas, VGC e mitologia."
+    "guidesSub": "Jogos, mecânicas, VGC e mitologia.",
+    "nuzlockeSub": "Encontros, lutas e a sua equipe",
+    "huntSub": "Conte encontros até o shiny",
+    "introOnline": "O seu RockAssistent em qualquer lugar."
   },
   "pokemon": {
     "title": "Meus Pokémon",
@@ -330,6 +334,7 @@
     },
     "feed": {
       "empty": "Nada por aqui ainda. Trocas, hunts terminadas e runs de Nuzlocke terminadas aparecem aqui.",
+      "emptyOnline": "Nada por aqui ainda. Hunts e runs de Nuzlocke terminadas aparecem aqui.",
       "huntFound": "{{name}}: shiny encontrado",
       "huntGaveUp": "{{name}}: desistiu",
       "runChampion": "{{name}}: campeão",
@@ -1175,7 +1180,15 @@
     "project": "Projeto",
     "use": "Uso no RockAssistent",
     "license": "Licença",
-    "link": "Sobre"
+    "link": "Sobre",
+    "online": {
+      "intro": "Esta é a versão online do RockAssistent: Pokédex, guias, Nuzlocke, Contador Hunt e VGC. As Boxes, o cofre e as trocas com o Switch ficam no app do PC.",
+      "accountTitle": "A conta é a do Amigues",
+      "accountSub": "Só entra quem tem a permissão do RockAssistent.",
+      "dataTitle": "Só os seus registros",
+      "dataSub": "Aqui ficam a coleção, os fixados, as preferências, as hunts, as runs e as montagens. Saves, cofre e chaves nunca vêm para cá.",
+      "source": "Código-fonte da versão que está rodando aqui:"
+    }
   },
   "login": {
     "title": "Entrar no RockAssistent",
@@ -1308,7 +1321,9 @@
       "map": "Guias",
       "inventory_2": "Boxes",
       "more": "Mais",
-      "swap_horiz": "Trocas"
+      "swap_horiz": "Trocas",
+      "skull": "Nuzlocke",
+      "auto_awesome": "Hunt"
     },
     "logoutAs": "Sair da conta {{name}}",
     "login": {
@@ -1975,7 +1990,8 @@
       "damageHelp": "Quanto cada tipo de golpe tira deste Pokémon: ×2 e ×4 são fraquezas, ×½ e ×¼ resistências e ×0 imunidade.",
       "dexNumbers": "Números nas Pokédex",
       "forms": "Formas",
-      "mega": "Mega"
+      "mega": "Mega",
+      "heldItems": "Itens que o selvagem segura"
     },
     "growth": {
       "slow": "Lento",
@@ -2254,15 +2270,6 @@
       "hidden": "oculta",
       "noHolders": "Nenhum Pokémon tem esta habilidade."
     },
-    "item": {
-      "notFound": "Esse item não está na Pokédex.",
-      "error": "Não deu para carregar o item.",
-      "category": "Categoria",
-      "cost": "Preço",
-      "fling": "Força do Fling",
-      "effect": "O que faz",
-      "effectInEnglish": "O texto do efeito ainda está em inglês."
-    },
     "typeChart": {
       "title": "Tabela de tipos",
       "sub": "Quanto dano cada tipo de golpe causa em cada tipo de Pokémon.",
@@ -2283,6 +2290,139 @@
       "move": "Arraste para mudar de lugar",
       "open": "Abrir os fixados ({{count}})",
       "error": "Não deu para salvar os fixados. Tente de novo."
+    }
+  },
+  "items": {
+    "title": "Itemdex",
+    "sub": "Os itens de cada jogo: para que servem e onde encontrar.",
+    "search": "Buscar",
+    "searchPlaceholder": "Nome do item ou golpe do TM",
+    "game": "Jogo",
+    "categoryLabel": "Categoria",
+    "allCategories": "Todas as categorias",
+    "special": "Mostrar os de evento e os que não dá para conseguir ({{count}})",
+    "error": "Não deu para carregar os itens.",
+    "empty": "Nenhum item com esses filtros.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} itens",
+    "inGames_one": "{{count}} jogo",
+    "inGames_other": "{{count}} jogos",
+    "noPlaceShort": "sem local",
+    "notFound": "Esse item não está na Itemdex.",
+    "gameWithout": "{{game}} (não tem)",
+    "notInGame": "O {{game}} não tem este item.",
+    "use": "Para que serve",
+    "details": "Efeito em detalhes",
+    "inEnglish": "Os textos do jogo ainda estão em inglês.",
+    "flavorFrom": "Texto do {{game}}: não temos o deste jogo.",
+    "price": "Preço",
+    "referencePrice": "Preço de referência (jogos mais novos)",
+    "fling": "Força do Fling",
+    "teaches": "Ensina",
+    "evolves": "Evolui com este item",
+    "where": "Onde encontrar",
+    "otherWays": "Outros jeitos",
+    "noPlace": "Ainda não sabemos onde este item aparece neste jogo.",
+    "onlyHeld": "Não conhecemos outro lugar: ele vem dos Pokémon selvagens abaixo.",
+    "noPlaceSpecial": "Não aparece no jogo normal.",
+    "unverified": "Os lugares deste item vêm de uma fonte só e ainda não foram conferidos.",
+    "holders": "Selvagens que seguram",
+    "droppers": "Pokémon que deixam este item",
+    "droppersHelp": "Vença ou capture o Pokémon para ter a chance de ganhar o item.",
+    "holdersHelp": "Capture o Pokémon ou use Thief: a porcentagem é a chance de ele vir com o item.",
+    "otherGames": "Ver em outro jogo",
+    "status": {
+      "event": "Só em evento",
+      "unreleased": "Não dá para conseguir"
+    },
+    "statusHelp": {
+      "event": "Este item só foi distribuído em eventos (Mystery Gift).",
+      "unreleased": "Este item está nos arquivos do jogo, mas não dá para conseguir normalmente."
+    },
+    "cost": {
+      "money": "₽ {{cost}}",
+      "coins": "{{cost}} fichas",
+      "bp": "{{cost}} BP",
+      "points": "{{cost}} pontos",
+      "ash": "{{cost}} de cinza",
+      "watts": "{{cost}} W",
+      "berry_powder": "{{cost}} de pó"
+    },
+    "category": {
+      "balls": "Poké Balls",
+      "medicine": "Remédios",
+      "berries": "Berries",
+      "held": "Para segurar",
+      "evolution": "Evolução",
+      "machines": "TMs, HMs e TRs",
+      "battle": "Batalha",
+      "mega_stones": "Mega Stones",
+      "z_crystals": "Cristais Z",
+      "treasure": "Para vender",
+      "materials": "Materiais",
+      "ingredients": "Ingredientes",
+      "mail": "Cartas",
+      "exploration": "Exploração",
+      "key": "Itens-chave",
+      "other": "Outros"
+    },
+    "method": {
+      "ground": "Caído no chão",
+      "hidden": "Escondido no chão",
+      "gift": "Presente de alguém",
+      "shop": "À venda",
+      "vending": "Máquina de bebidas",
+      "coins": "Troca por fichas",
+      "crafting": "Fabricação",
+      "points": "Troca por pontos",
+      "tree": "Em árvore",
+      "berry_tree": "Pé de berry",
+      "bp": "Troca por BP",
+      "berry_powder": "Troca por Berry Powder",
+      "exchange": "Troca por outro item",
+      "ash": "Troca por cinzas",
+      "lottery": "Loteria",
+      "pokewalker": "Pokéwalker",
+      "found": "Encontrado no lugar",
+      "pickup": "Habilidade Pickup",
+      "item_printer": "Item Printer",
+      "cram_o_matic": "Cram-o-matic",
+      "digging_duo": "Digging Duo",
+      "mission": "Missão ou pedido",
+      "hyperspace": "Hyperspace",
+      "ogre_oustin": "Ogre Oustin'",
+      "distortion": "Distorção de espaço-tempo",
+      "poke_ball_plus": "Poké Ball Plus",
+      "catch": "Ao capturar ou enviar Pokémon",
+      "smash": "Quebrando objetos",
+      "farm": "Colheita na fazenda",
+      "drop": "Deixado por Pokémon selvagem",
+      "dex_reward": "Prêmio da Pokédex",
+      "camp": "Pokémon Camp",
+      "raid": "Prêmio de raid",
+      "battle_reward": "Prêmio de batalha",
+      "contest": "Prêmio de concurso",
+      "poke_job": "Poké Job",
+      "watts": "Troca por Watts",
+      "dig": "Cavando",
+      "gather": "Coleta no campo",
+      "fishing": "Pescando",
+      "partner": "Achado pelo Pokémon parceiro",
+      "players": "Com outros jogadores",
+      "super_training": "Super Training",
+      "outbreak": "Mass outbreak",
+      "dust_cloud": "Nuvem de poeira",
+      "attached": "Vem junto com outro item ou Pokémon",
+      "tm_machine": "Máquina de TMs"
+    },
+    "condition": {
+      "weekday": "dia certo da semana",
+      "daily": "todo dia",
+      "season": "estação do ano",
+      "high_tide": "maré alta",
+      "low_tide": "maré baixa",
+      "post_game": "depois da história",
+      "random": "ao acaso"
     }
   },
   "evolution": {
@@ -3106,7 +3246,7 @@
       "save": "Salvar",
       "saved": "Equipe salva.",
       "saveFailed": "Não deu para salvar. O texto continua aqui enquanto a página estiver aberta.",
-      "offline": "Nada sai do seu computador: a análise roda no próprio RockAssistent."
+      "offline": "A análise roda no próprio RockAssistent, sem consultar outros sites."
     },
     "regulation": {
       "period": "Período",
@@ -3187,6 +3327,71 @@
       "folder_denied": "Sem permissão para abrir essa pasta.",
       "folder_invalid": "Caminho inválido."
     }
+  },
+  "sync": {
+    "title": "Sincronização",
+    "offTitle": "Leve o seu progresso para a versão online",
+    "offText": "Com a sincronização ligada, a coleção, os fixados, as preferências, as hunts, as runs de Nuzlocke e as montagens do Competitivo ficam iguais aqui e em {{url}}. Dá para usar no celular com o PC desligado.",
+    "offOptional": "É opcional: desligada, nada sai deste PC. Ligada, o app continua funcionando sem internet e envia as mudanças quando ela voltar.",
+    "never": "Nunca saem daqui: prod.keys, saves, o cofre e as Boxes, registros de erro, pastas do PC e a conexão com o Switch.",
+    "connect": "Conectar",
+    "connecting": "Conectando…",
+    "localOnly": "Conectar e desconectar é só na janela do PC.",
+    "pairTitle": "Confirme no Amigues",
+    "pairText": "Abra a página, entre na sua conta e confira se o código é este:",
+    "pairOpen": "Abrir a página",
+    "pairWaiting": "Esperando a confirmação…",
+    "cancel": "Cancelar",
+    "pairExpired": "O código venceu. Gere outro.",
+    "pairDenied": "A conexão foi recusada na página.",
+    "previewTitle": "Juntar os dois lados",
+    "previewText": "Conectado como {{name}}. Veja o que há de cada lado antes de juntar. Nada é apagado: o que só existe em um lado passa a existir nos dois.",
+    "previewBackup": "Antes de juntar, o app guarda uma cópia dos seus dados neste PC.",
+    "item": "Item",
+    "pc": "Este PC",
+    "online": "Online",
+    "confirm": "Juntar e ligar",
+    "confirming": "Juntando…",
+    "marks": "Marcações da coleção",
+    "pins": "Fixados",
+    "prefs": "Preferências",
+    "hunts": "Hunts",
+    "runs": "Runs de Nuzlocke",
+    "builds": "Montagens do Competitivo",
+    "onTitle": "Ligada como {{name}}",
+    "onText": "Sincroniza sozinha depois de cada mudança, ao abrir e ao fechar o app.",
+    "last": "Última vez: {{when}}",
+    "never2": "Ainda não sincronizou.",
+    "now": "Sincronizar agora",
+    "syncing": "Sincronizando…",
+    "done": "Tudo sincronizado.",
+    "skipped_one": "{{count}} item não foi aceito pelo outro lado e ficou só aqui. Atualizar o app costuma resolver.",
+    "skipped_other": "{{count}} itens não foram aceitos pelo outro lado e ficaram só aqui. Atualizar o app costuma resolver.",
+    "openOnline": "Abrir a versão online",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar?",
+    "disconnectText": "Os dados continuam aqui e na versão online, cada um do jeito que está. Eles só param de se atualizar.",
+    "conflictsTitle": "Escolha qual versão continua",
+    "conflictText": "“{{name}}” mudou aqui e online antes de sincronizar. A escolhida continua; a outra vira uma cópia, e nada se perde.",
+    "side": "{{caught}} vivos, {{dead}} no cemitério",
+    "lastEvent": "Última mudança: {{when}}",
+    "keepPc": "Continuar com a deste PC",
+    "keepOnline": "Continuar com a online",
+    "copySuffix": " (cópia)",
+    "resolved": "Pronto. A outra versão virou uma cópia.",
+    "conflictNotice_one": "Uma run de Nuzlocke mudou aqui e online.",
+    "conflictNotice_other": "{{count}} runs de Nuzlocke mudaram aqui e online.",
+    "conflictOpen": "Escolher qual continua",
+    "errors": {
+      "offline": "Sem internet agora. O app segue normal e sincroniza quando ela voltar.",
+      "denied": "O Amigues não aceitou a conexão deste PC. Desconecte e conecte de novo; se continuar, a sua conta pode estar sem a permissão do RockAssistent.",
+      "unavailable": "A versão online não respondeu. O app tenta de novo sozinho.",
+      "busy": "Muitas tentativas seguidas. Espere um minuto e tente de novo.",
+      "app_outdated": "Atualize o RockAssistent deste PC para voltar a sincronizar.",
+      "online_outdated": "A versão online está mais antiga que a deste PC. Ela volta a sincronizar quando for atualizada.",
+      "failed": "Não deu para sincronizar. O motivo está em Configurações → Logs."
+    },
+    "retry": "Tentar de novo"
   },
   "competitive": {
     "format": "Formato",
@@ -3523,7 +3728,8 @@
         "physicalWall": "Máx. PS e Defesa",
         "specialWall": "Máx. PS e Def. Esp.",
         "attacker": "Máx. ataque e velocidade"
-      }
+      },
+      "active": "Na conta:"
     }
   }
 }

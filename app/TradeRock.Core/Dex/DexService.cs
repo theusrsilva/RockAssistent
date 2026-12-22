@@ -214,6 +214,11 @@ public sealed class DexService(DexDatabase db)
         return cmd.ExecuteScalar() is long id ? (int)id : null;
     }
 
+    /// <summary>As evoluções que a forma pode fazer no jogo (<see cref="EvolutionRules"/>), com o id da forma do destino.</summary>
+    internal IEnumerable<(int Species, int? FormId, IReadOnlyList<EvolutionWay> Ways)> EvolutionsFrom(string game, int speciesId, int? formId) =>
+        _evolution.From(game, speciesId, FormPosition(speciesId, formId)).Where(t => t.Ways.Count > 0)
+            .Select(t => (t.Species, FormPokemonId(t.Species, t.Form), t.Ways));
+
     /// <summary>O contrário de <see cref="FormPokemonId"/>: a posição da forma; 0 na padrão.</summary>
     public int FormPosition(int speciesId, int? pokemonId)
     {
@@ -259,7 +264,7 @@ public sealed class DexService(DexDatabase db)
     /// <summary>
     /// TMs, HMs e TRs do jogo em ordem de número, com os das DLCs (<see cref="ExtraGroups"/>): número que só existe no grupo
     /// da DLC sai com <c>Dlc = true</c> (Z-A: TM108–TM160 do Mega Dimension); o mesmo número no jogo base vale mais.
-    /// Jogo sem máquinas no PokeAPI (Arceus) = lista vazia; o BDSP está incompleto no PokeAPI (17 linhas).
+    /// Jogo sem máquinas no PokeAPI (Arceus) = lista vazia.
     /// </summary>
     public Task<IReadOnlyList<MachineInfo>> MachinesAsync(string gameKey, CancellationToken ct)
     {
@@ -268,6 +273,13 @@ public sealed class DexService(DexDatabase db)
         var game = data.Game(gameKey);
         using var c = db.Open();
         var result = new SortedDictionary<int, MachineInfo>();
+        // O grupo principal do Z-A já traz os TMs do Mega Dimension; os da DLC são os que também estão no grupo dela.
+        var dlc = new HashSet<int>();
+        if (gameKey == "za")
+            using (var cmd = Command(c, $"SELECT machine_number FROM machines WHERE version_group_id IN ({string.Join(",", game.GroupIds.Where(g => g != game.MainGroupId))})"))
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                    dlc.Add(Int(r, 0) ?? 0);
         foreach (var group in game.GroupIds)
         {
             using var cmd = Command(c, """
@@ -282,7 +294,7 @@ public sealed class DexService(DexDatabase db)
                 var moveId = r.GetInt32(2);
                 var stats = data.MoveAt(moveId, game.Order, Int(r, 5) ?? 0, Int(r, 6), Int(r, 7), Int(r, 8));
                 result.TryAdd(Int(r, 0) ?? 0, new MachineInfo(Int(r, 0) ?? 0, r.GetString(1), moveId, r.GetString(3), r.GetString(4),
-                    data.TypeName(stats.Type), Str(r, 9), stats.Power, stats.Accuracy, stats.Pp, group != game.MainGroupId));
+                    data.TypeName(stats.Type), Str(r, 9), stats.Power, stats.Accuracy, stats.Pp, group != game.MainGroupId || dlc.Contains(Int(r, 0) ?? 0)));
             }
         }
         return Task.FromResult<IReadOnlyList<MachineInfo>>([.. result.Values]);

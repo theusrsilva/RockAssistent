@@ -12,7 +12,7 @@ import type { Fighter } from '../../../lib/competitive/damage'
 import type { Kit, Move, Setup, SpeciesRow } from '../../../lib/competitive/types'
 import { setPreference, usePreference } from '../../../lib/preferences'
 import { useTypeName } from '../TypeBadge'
-import { ConditionsPanel } from './Conditions'
+import { ActiveConditions, ConditionsPanel } from './Conditions'
 import { FoePicker } from './FoePicker'
 import { MoveList } from './MoveDamage'
 import { StepEditor } from './StepEditor'
@@ -212,6 +212,7 @@ function Calculation({ kit, setup, extra, formatName, onMoves, onPicked }: Omit<
           <Corner fighter={other} hp={result.mine.hp} label={t('competitive.damage.foe')} onChange={setTheirs} onSwap={swap} />
         </div>
         <SpeedLine speeds={result.speeds} names={names} />
+        <ActiveConditions me={me} foe={other} names={names} field={field} />
         {foe.converted && <p className="text-[12.5px] text-muted">{t('competitive.damage.converted', { format: formatName(battle.foe!.format) })}</p>}
         {mobile ? (
           <>

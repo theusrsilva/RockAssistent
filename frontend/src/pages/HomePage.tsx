@@ -1,10 +1,11 @@
+import { useCloudStatus } from '../lib/cloud'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useConnectionSummary } from '../components/Layout'
 import { Badge, Button, Callout, Icon, inputClass } from '../components/ui'
 import { api, spriteUrl } from '../lib/api'
-import { canUsePc, useAuth } from '../lib/auth'
+import { canUsePc, useAuth, useOnline } from '../lib/auth'
 import { connectionKeys, requiredKeys, useConnection } from '../lib/connection'
 import { useApiGet } from '../lib/dex'
 import { guideIndex } from '../lib/guides'
@@ -18,10 +19,94 @@ import { stateLook } from './settings/ConnectionChecklist'
 import { UpdateNotice } from './UpdateCard'
 
 export default function HomePage() {
+  const { t } = useTranslation()
+  const { me } = useAuth()
+  const remote = me?.local === false
+  const pc = canUsePc(me)
+  const online = useOnline()
+
+  const tiles = [
+    { icon: 'menu_book', to: '/pokedex', title: t('nav.dex'), sub: t('home.dexSub') },
+    ...(online
+      ? [
+          { icon: 'skull', to: '/nuzlocke', title: t('nav.nuzlocke'), sub: t('home.nuzlockeSub') },
+          { icon: 'auto_awesome', to: '/hunt', title: t('nav.hunt'), sub: t('home.huntSub') },
+        ]
+      : [
+          { icon: 'inventory_2', to: '/boxes', title: t('nav.boxes'), sub: t('ui.home.vaultSub') },
+          { icon: 'swap_horiz', to: '/trocas', title: t('nav.trades'), sub: t('ui.home.tradeSub') },
+        ]),
+    { icon: 'school', to: '/guias', title: t('nav.guides'), sub: t('home.guidesSub') },
+  ]
+
+  return (
+    <div className="flex flex-col gap-[22px]">
+      <div>
+        <h1 className="font-display text-[23px] leading-tight font-bold md:text-[28px]">
+          {remote && me?.username ? t('ui.home.helloUser', { name: me.username }) : t('ui.home.hello')}
+        </h1>
+        <p className="mt-1 text-muted">{t(online ? 'home.introOnline' : 'ui.home.intro')}</p>
+      </div>
+
+      {!online && <PcStatus />}
+
+      <InProgress />
+
+      <div className="grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+        <DexSearch />
+        <GuideOfTheDay />
+        {pc && (
+          <Link to="/mystery-gift" className="flex items-start gap-3.5 rounded-xl border border-line bg-surface p-5 hover:border-accent">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <Icon name="redeem" className="text-[26px]" />
+            </span>
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="font-bold">{t('nav.gifts')}</span>
+              <span className="text-sm text-muted">{t('home.giftSub')}</span>
+            </span>
+          </Link>
+        )}
+      </div>
+
+      <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+        {tiles.map((tile) => (
+          <Link
+            key={tile.to}
+            to={tile.to}
+            className="flex flex-col items-start gap-2.5 rounded-xl border border-line bg-surface p-5 text-left hover:border-accent"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <Icon name={tile.icon} className="text-[26px]" />
+            </span>
+            <span className="font-display text-lg font-bold">{tile.title}</span>
+            <span className="text-sm text-muted">{tile.sub}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Uma run mudou no PC e online: a pessoa escolhe em Configurações → Sincronização. */
+function SyncNotice() {
+  const { t } = useTranslation()
+  const conflicts = useCloudStatus()?.conflicts.length ?? 0
+  if (conflicts === 0) return null
+  return (
+    <Callout tone="amber" icon="sync_problem">
+      {t('sync.conflictNotice', { count: conflicts })}{' '}
+      <Link to="/configuracoes?aba=sincronizacao" className="font-semibold text-accent underline">
+        {t('sync.conflictOpen')}
+      </Link>
+    </Callout>
+  )
+}
+
+/** Atualização, troca em andamento, estado da conexão e última troca: só no app do PC. */
+function PcStatus() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { me } = useAuth()
-  const remote = me?.local === false
   // Conexão, atualização e Mystery Gift: janela do PC ou administradores pelo celular.
   const pc = canUsePc(me)
   const { items, readyCount } = useConnection()
@@ -64,22 +149,9 @@ export default function HomePage() {
   const received = entry?.receivedPokemonId ? pokemon[entry.receivedPokemonId] : undefined
   const name = (p?: Pokemon) => (p ? (p.nickname || p.speciesName).toUpperCase() : '?')
 
-  const tiles = [
-    { icon: 'menu_book', to: '/pokedex', title: t('nav.dex'), sub: t('home.dexSub') },
-    { icon: 'inventory_2', to: '/boxes', title: t('nav.boxes'), sub: t('ui.home.vaultSub') },
-    { icon: 'swap_horiz', to: '/trocas', title: t('nav.trades'), sub: t('ui.home.tradeSub') },
-    { icon: 'school', to: '/guias', title: t('nav.guides'), sub: t('home.guidesSub') },
-  ]
-
   return (
-    <div className="flex flex-col gap-[22px]">
-      <div>
-        <h1 className="font-display text-[23px] leading-tight font-bold md:text-[28px]">
-          {remote && me?.username ? t('ui.home.helloUser', { name: me.username }) : t('ui.home.hello')}
-        </h1>
-        <p className="mt-1 text-muted">{t('ui.home.intro')}</p>
-      </div>
-
+    <>
+      <SyncNotice />
       {pc && <UpdateNotice />}
 
       {session?.status === 'running' && (
@@ -167,41 +239,7 @@ export default function HomePage() {
           {vaultCount !== null && <div className="text-[13px] text-muted">{t('ui.home.inVault', { count: vaultCount })}</div>}
         </div>
       </div>
-
-      <InProgress />
-
-      <div className="grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
-        <DexSearch />
-        <GuideOfTheDay />
-        {pc && (
-          <Link to="/mystery-gift" className="flex items-start gap-3.5 rounded-xl border border-line bg-surface p-5 hover:border-accent">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-              <Icon name="redeem" className="text-[26px]" />
-            </span>
-            <span className="flex min-w-0 flex-col gap-1">
-              <span className="font-bold">{t('nav.gifts')}</span>
-              <span className="text-sm text-muted">{t('home.giftSub')}</span>
-            </span>
-          </Link>
-        )}
-      </div>
-
-      <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
-        {tiles.map((tile) => (
-          <Link
-            key={tile.to}
-            to={tile.to}
-            className="flex flex-col items-start gap-2.5 rounded-xl border border-line bg-surface p-5 text-left hover:border-accent"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent-soft text-accent">
-              <Icon name={tile.icon} className="text-[26px]" />
-            </span>
-            <span className="font-display text-lg font-bold">{tile.title}</span>
-            <span className="text-sm text-muted">{tile.sub}</span>
-          </Link>
-        ))}
-      </div>
-    </div>
+    </>
   )
 }
 
@@ -238,7 +276,7 @@ function InProgress() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 xl:grid-cols-3">
           {activeHunts.length > 0 && <ActiveHunts hunts={activeHunts} />}
           {activeRuns.map((r) => (
             <RunCard key={r.id} run={r} />

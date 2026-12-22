@@ -23,6 +23,30 @@ public static class GameDataValidator
         "dust_cloud", "rippling_water", "flying_shadow", "hidden_grotto", "flowers", "ambush", "island_scan", "tall_grass", "dive", "sky_flock", "poke_pelago",
     };
 
+    public static readonly IReadOnlySet<string> ItemCategories = new HashSet<string>
+    {
+        "balls", "medicine", "berries", "held", "evolution", "battle", "machines", "mega_stones", "z_crystals", "treasure", "materials",
+        "mail", "exploration", "ingredients", "key", "other",
+    };
+
+    public static readonly IReadOnlySet<string> ItemStatuses = new HashSet<string> { "normal", "event", "unreleased" };
+
+    /// <summary>Jeitos de conseguir um item; o texto de cada um está em <c>items.method</c> na interface.</summary>
+    public static readonly IReadOnlySet<string> ItemMethods = new HashSet<string>
+    {
+        "ground", "hidden", "gift", "shop", "vending", "coins", "crafting", "points", "tree", "berry_tree", "bp",
+        "berry_powder", "exchange", "ash", "lottery", "pokewalker", "found", "pickup", "item_printer", "cram_o_matic",
+        "digging_duo", "mission", "hyperspace", "ogre_oustin", "distortion", "poke_ball_plus", "catch", "smash", "farm",
+        "drop", "dex_reward", "camp", "raid", "battle_reward", "contest", "poke_job", "watts", "dig", "gather",
+        "fishing", "partner", "players", "super_training", "outbreak", "dust_cloud", "attached", "tm_machine",
+    };
+
+    /// <summary>Condições de um lugar de item; o texto está em <c>items.condition</c> na interface.</summary>
+    public static readonly IReadOnlySet<string> ItemConditions = new HashSet<string>
+    {
+        "weekday", "daily", "season", "high_tide", "low_tide", "post_game", "random",
+    };
+
     public static IReadOnlyList<string> Validate(GameDataStore store, Func<string, bool>? moveExists)
     {
         var errors = new List<string>();
@@ -353,6 +377,49 @@ public static class GameDataValidator
                 errors.Add($"{at}: chance {c}");
             foreach (var v in e.Versions.Where(v => !game.PokeApiVersions.Contains(v)))
                 errors.Add($"{at}: versão {v} não é do {key}");
+        }
+
+        Items(key, game, store.Items(key), areaIds, errors);
+    }
+
+    private static void Items(string key, GameVersionGroup game, IReadOnlyList<GameItem> items, IReadOnlySet<string> areas, List<string> errors)
+    {
+        foreach (var dup in Duplicates(items.Select(i => i.Slug)))
+            errors.Add($"items/{key}: slug repetido {dup}");
+        foreach (var item in items)
+        {
+            var at = $"items/{key}/{item.Slug}";
+            if (!IsSpriteName(item.Slug))
+                errors.Add($"{at}: slug fora do formato (a-z, 0-9 e -)");
+            if (item.Name.Length == 0 || item.PkhexIds.Count == 0)
+                errors.Add($"{at}: sem nome ou sem número no PKHeX");
+            if (!ItemCategories.Contains(item.Category))
+                errors.Add($"{at}: categoria {item.Category}");
+            if (!ItemStatuses.Contains(item.Status))
+                errors.Add($"{at}: status {item.Status}");
+            if (item.Price is <= 0)
+                errors.Add($"{at}: preço {item.Price}");
+            foreach (var l in item.Locations)
+            {
+                if (!ItemMethods.Contains(l.Method))
+                    errors.Add($"{at}: método {l.Method} fora da lista");
+                if (l.Condition is not null && !ItemConditions.Contains(l.Condition))
+                    errors.Add($"{at}: condição {l.Condition} fora da lista");
+                if (l.Area is not null && !areas.Contains(l.Area))
+                    errors.Add($"{at}: área {l.Area} não existe em areas/{key}");
+                if (l.Place is { Length: 0 or > 80 })
+                    errors.Add($"{at}: lugar vazio ou comprido demais");
+                if (l.Count < 1 || l.Cost is <= 0)
+                    errors.Add($"{at}: quantidade {l.Count} ou custo {l.Cost}");
+                foreach (var v in (l.Versions ?? []).Where(v => !game.PokeApiVersions.Contains(v)))
+                    errors.Add($"{at}: versão {v} não é do {key}");
+            }
+            foreach (var h in item.Holders ?? [])
+            {
+                Species(at, h.Species, h.Form, errors);
+                if (h.Chance is < 1 or > 100)
+                    errors.Add($"{at}: chance {h.Chance}");
+            }
         }
     }
 

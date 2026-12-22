@@ -37,7 +37,9 @@ public sealed record HuntView(
 public sealed record NewHunt(int Species, int Form, string GameKey, string MethodId, IReadOnlyDictionary<string, string>? Modifiers);
 
 /// <summary>Campos nulos ficam como estão.</summary>
-public sealed record HuntChanges(int? Count, IReadOnlyDictionary<string, string>? Modifiers, string? Notes, long? ElapsedSeconds);
+/// <param name="AddElapsedSeconds">Soma ao cronômetro (a tela manda só o que passou desde a última gravação).</param>
+public sealed record HuntChanges(int? Count, IReadOnlyDictionary<string, string>? Modifiers, string? Notes, long? ElapsedSeconds,
+    long? AddElapsedSeconds = null);
 
 /// <summary>Método de shiny que vale para a espécie num jogo (modificadores só os do jogo).</summary>
 public sealed record HuntMethodOption(string Id, string Name, string NameEn, double BaseOdds, IReadOnlyList<ShinyModifier> Modifiers);
@@ -128,6 +130,7 @@ public sealed class HuntStore(IDbContextFactory<TradeRockDb> dbFactory, GameData
             hunt.Count = count >= 0 ? count : throw new HuntException("invalid_count");
         if (changes.ElapsedSeconds is { } elapsed)
             hunt.ElapsedSeconds = elapsed >= 0 ? elapsed : throw new HuntException("invalid_elapsed");
+        hunt.ElapsedSeconds += changes.AddElapsedSeconds is null or >= 0 ? changes.AddElapsedSeconds ?? 0 : throw new HuntException("invalid_elapsed");
         if (changes.Notes is { } notes)
         {
             notes = notes.Trim();
@@ -159,9 +162,9 @@ public sealed class HuntStore(IDbContextFactory<TradeRockDb> dbFactory, GameData
     }
 
     /// <summary>Termina a hunt; <paramref name="elapsedSeconds"/>, se vier, grava o cronômetro na mesma chamada.</summary>
-    public async Task<HuntView> FinishAsync(Guid id, bool found, long? elapsedSeconds, CancellationToken ct)
+    public async Task<HuntView> FinishAsync(Guid id, bool found, long? elapsedSeconds, CancellationToken ct, long? addElapsedSeconds = null)
     {
-        if (elapsedSeconds is < 0)
+        if (elapsedSeconds is < 0 || addElapsedSeconds is < 0)
             throw new HuntException("invalid_elapsed");
         await using var db = await dbFactory.CreateDbContextAsync(ct);
         var hunt = await Find(db, id, ct);
@@ -171,6 +174,7 @@ public sealed class HuntStore(IDbContextFactory<TradeRockDb> dbFactory, GameData
         hunt.Found = found;
         if (elapsedSeconds is { } elapsed)
             hunt.ElapsedSeconds = elapsed;
+        hunt.ElapsedSeconds += addElapsedSeconds ?? 0;
         await db.SaveChangesAsync(ct);
         return View(hunt);
     }

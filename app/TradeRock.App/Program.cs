@@ -18,6 +18,10 @@ internal static class Program
             return 0;
         }
 
+        // Usado pelo Docker (a imagem não tem curl): 0 se o servidor desta máquina responde.
+        if (args is ["--healthcheck", var port])
+            return HealthCheck(port);
+
         var app = TradeRockServer.Create(args);
         var options = app.Services.GetRequiredService<ServerOptions>();
         var logger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("TradeRock");
@@ -26,6 +30,14 @@ internal static class Program
         // A disponibilidade da Pokédex pelo PKHeX leva uns segundos para calcular: começa já, em segundo plano.
         TradeRock.Core.Dex.PkhexAvailability.Logger = logger;
         TradeRock.Core.Dex.PkhexAvailability.Warm();
+
+        if (options.Online)
+        {
+            Console.WriteLine($"RockAssistent {AppVersion.Current} (online) em {TradeRockServer.GetListeningUri(app)}");
+            app.WaitForShutdownAsync().GetAwaiter().GetResult();
+            app.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            return 0;
+        }
 
         if (options.NoWindow)
         {
@@ -63,6 +75,20 @@ internal static class Program
         // Descarta os serviços: o coordenador cancela com segurança qualquer troca que tenha sobrado.
         app.DisposeAsync().AsTask().GetAwaiter().GetResult();
         return 0;
+    }
+
+    private static int HealthCheck(string port)
+    {
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            using var response = http.Send(new HttpRequestMessage(HttpMethod.Get, $"http://127.0.0.1:{port}/api/health"));
+            return response.IsSuccessStatusCode ? 0 : 1;
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or UriFormatException)
+        {
+            return 1;
+        }
     }
 
     private static void RunWindow(Uri launchUri, bool devTools, WindowBridge bridge)

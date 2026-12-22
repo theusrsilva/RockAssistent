@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge, Button, Callout, Field, IconButton, inputClass, Modal, Segmented, selectClass, useToast } from '../../../components/ui'
 import { ApiError, spriteUrl } from '../../../lib/api'
 import { formById } from '../../../lib/competitive/analysis'
+import { useAppliedChanges } from '../../../lib/synced'
 import { createBuild, deleteBuild, listBuilds, loadCatalog, loadFormats, loadKit, updateBuild, useExtra, useKit } from '../../../lib/competitive/api'
 import { convertSetup, draftKey, newSetup, readDraft, sameSetup } from '../../../lib/competitive/build'
 import { fromShowdown, toShowdown } from '../../../lib/competitive/showdown'
@@ -52,11 +53,20 @@ function Workbench({ species, formId, game }: { species: number; formId: number;
   useEffect(() => {
     let current = true
     loadFormats(species).then((f) => current && setFormats(f), () => current && setFailed(true))
-    listBuilds(species).then((b) => current && setSaved(b), () => current && setFailed(true))
     return () => {
       current = false
     }
   }, [species])
+
+  // De novo quando chega algo da sincronização (D47).
+  const applied = useAppliedChanges()
+  useEffect(() => {
+    let current = true
+    listBuilds(species).then((b) => current && setSaved(b), () => current && setFailed(true))
+    return () => {
+      current = false
+    }
+  }, [species, applied])
 
   const has = (key: string) => !!formats?.some((f) => f.key === key && f.available)
   const draft = stored && has(stored.format) ? stored : null

@@ -17,6 +17,8 @@ import { LogsTab } from './settings/LogsTab'
 import { SaveFoldersCard } from './settings/SaveFoldersCard'
 import { HotkeysCard } from './settings/HotkeysCard'
 import { InternetCard } from './settings/InternetCard'
+import { SyncCard } from './settings/SyncCard'
+import { canSync, useCloudStatus } from '../lib/cloud'
 import { canUsePc, useAuth, useIsRemote } from '../lib/auth'
 import { useConnection } from '../lib/connection'
 import { useConnectionSummary } from '../components/Layout'
@@ -31,7 +33,7 @@ const numberFields: { key: NumberSetting; min: number; max: number; unit: string
   { key: 'totalTimeoutMinutes', min: 1, max: 180, unit: 'ui.settings.unitMin' },
 ]
 
-type Tab = 'conexao' | 'treinador' | 'preferencias' | 'avancado' | 'logs'
+type Tab = 'conexao' | 'treinador' | 'preferencias' | 'sincronizacao' | 'avancado' | 'logs'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -40,7 +42,9 @@ export default function SettingsPage() {
   // Pela rede, contas comuns: status da conexão, "Meu treinador" e preferências. Administradores veem tudo, como na
   // janela do PC (o que não pode passar pela rede, como enviar o prod.keys, avisa dentro do cartão).
   const local = canUsePc(caller)
+  const online = !!caller?.online
   const status = useConnectionSummary()
+  const cloud = useCloudStatus()
   const mobile = useIsMobile()
   const [settings, setSettings] = useState<TradeSettings | null>(null)
 
@@ -49,14 +53,19 @@ export default function SettingsPage() {
   }, [local])
 
   const tabs: { key: Tab; label: string; icon: string; badge?: number }[] = [
-    { key: 'conexao', label: t('ui.settings.tabs.conexao'), icon: 'cable', badge: status.missing || undefined },
-    { key: 'treinador', label: t('settings.myTrainerTitle'), icon: 'badge' },
+    ...(online
+      ? []
+      : [
+          { key: 'conexao' as Tab, label: t('ui.settings.tabs.conexao'), icon: 'cable', badge: status.missing || undefined },
+          { key: 'treinador' as Tab, label: t('settings.myTrainerTitle'), icon: 'badge' },
+        ]),
     { key: 'preferencias', label: t('ui.settings.tabs.preferencias'), icon: 'palette' },
+    ...(canSync(caller) ? [{ key: 'sincronizacao' as Tab, label: t('sync.title'), icon: 'sync', badge: cloud?.conflicts.length || undefined }] : []),
     ...(local ? [{ key: 'avancado' as Tab, label: t('ui.settings.tabs.avancado'), icon: 'tune' }] : []),
     ...(local ? [{ key: 'logs' as Tab, label: t('logs.tab'), icon: 'receipt_long' }] : []),
   ]
   const asked = params.get('aba') as Tab | null
-  const tab: Tab = tabs.some((x) => x.key === asked) ? asked! : 'conexao'
+  const tab: Tab = tabs.some((x) => x.key === asked) ? asked! : tabs[0].key
 
   // Links antigos para o modo servidor (#servidor) caem na aba Avançado; o Boxes aponta para #pastas e a seção VGC para #internet.
   useEffect(() => {
@@ -74,7 +83,7 @@ export default function SettingsPage() {
     <div className="flex flex-col gap-[18px]">
       <h1 className="font-display text-[23px] font-bold md:text-[28px]">{t('settings.title')}</h1>
       {/* No celular as abas viram pílulas que quebram linha: rolando para o lado, as últimas ficavam escondidas. */}
-      <div className={mobile ? 'flex flex-wrap gap-2' : 'flex gap-1 scroll-x border-b border-line'} role="tablist">
+      {tabs.length > 1 && <div className={mobile ? 'flex flex-wrap gap-2' : 'flex gap-1 scroll-x border-b border-line'} role="tablist">
         {tabs.map((x) => (
           <button
             key={x.key}
@@ -93,7 +102,7 @@ export default function SettingsPage() {
             {x.badge && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-bad px-1.5 text-[11.5px] text-white">{x.badge}</span>}
           </button>
         ))}
-      </div>
+      </div>}
 
       {tab === 'conexao' && <ConnectionChecklist />}
       {tab === 'treinador' && <TrainerTab />}
@@ -105,9 +114,10 @@ export default function SettingsPage() {
           {/* Atalhos do Contador Hunt: no celular não há teclado, então o cartão some. */}
           {!mobile && <HotkeysCard />}
           {/* Internet opcional (D32): mostra o estado para todos; ligar e desligar, janela do PC ou administradores. */}
-          <InternetCard />
+          {!online && <InternetCard />}
         </div>
       )}
+      {tab === 'sincronizacao' && <SyncCard />}
       {tab === 'avancado' && local && <AdvancedTab settings={settings} onSave={saveSettings} />}
       {tab === 'logs' && local && <LogsTab />}
     </div>
@@ -275,7 +285,7 @@ function PreferencesTab({ settings, onSave }: { settings: TradeSettings | null; 
   return (
     <div className="flex max-w-[760px] flex-col rounded-xl border border-line bg-surface px-[22px] py-1.5">
       <div className={`${row} border-b border-line`}>
-        <div className="flex-1">
+        <div className="min-w-[160px] flex-1">
           <div className="font-bold">{t('settings.theme')}</div>
           <div className="text-[13px] text-muted">{t('ui.settings.themeSub')}</div>
         </div>

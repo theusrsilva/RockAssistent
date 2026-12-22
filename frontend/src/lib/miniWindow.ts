@@ -28,6 +28,11 @@ function set(next: MiniWindowState) {
   for (const l of listeners) l()
 }
 
+/** Versão online: não há janela para perguntar. */
+export function disableMiniWindow() {
+  loaded = true
+}
+
 function load() {
   if (loaded) return
   loaded = true

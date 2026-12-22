@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Badge } from '../../../components/ui'
 import { dexHref, useApiGet } from '../../../lib/dex'
+import { machineSlug } from '../../../lib/itemdex'
+import { ItemLink } from '../../items/ItemLink'
 import { TypeBadge } from '../../dex/TypeBadge'
 import { BlockState, BlockTable, cell, type BlockProps } from './common'
 
@@ -32,7 +34,9 @@ export default function TmTable({ args: [game] }: BlockProps) {
           {machines.map((m) => (
             <tr key={m.number}>
               <td className={`${cell} font-bold whitespace-nowrap tabular-nums`}>
-                {m.machine}
+                <ItemLink item={machineSlug(m.machine)} game={game}>
+                  {m.machine}
+                </ItemLink>
                 {m.dlc && (
                   <span className="ml-1.5">
                     <Badge tone="violet">{t('guides.block.dlc')}</Badge>

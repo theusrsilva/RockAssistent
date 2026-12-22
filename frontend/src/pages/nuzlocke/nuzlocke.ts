@@ -1,5 +1,6 @@
 // Nuzlocke: tipos espelho de /api/nuzlocke (TradeRock.Core/Nuzlocke) e contas puras da tela da run.
 
+import { useAppliedChanges } from '../../lib/synced'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { api, ApiError, spriteUrl } from '../../lib/api'
@@ -392,6 +393,7 @@ export function useRun(id: string) {
   const [state, setState] = useState<{ id: string; view: RunView | null; error: unknown }>({ id, view: null, error: null })
   if (state.id !== id) setState({ id, view: null, error: null })
   const last = useRef(0)
+  const applied = useAppliedChanges()
 
   useEffect(() => {
     const seq = ++last.current
@@ -399,7 +401,7 @@ export function useRun(id: string) {
       (view) => seq === last.current && setState({ id, view, error: null }),
       (error: unknown) => seq === last.current && setState({ id, view: null, error }),
     )
-  }, [id])
+  }, [id, applied])
 
   const mutate = useCallback(
     async (request: Promise<RunView>) => {

@@ -4,6 +4,7 @@ import { Badge } from '../../components/ui'
 import { spriteUrl } from '../../lib/api'
 import { speciesHref, itemName, titleCase } from '../../lib/dex'
 import type { BossPokemon, MonInfo, RunView } from './nuzlocke'
+import { ItemLink } from '../items/ItemLink'
 
 /** O que os cartões da run recebem para alterar a run: devolve o RunView novo (ou lança o ApiError). */
 export type Mutate = (request: Promise<RunView>) => Promise<RunView>
@@ -28,7 +29,11 @@ export function BattlePokemon({ p, names, game }: { p: BossPokemon; names: Map<n
         {(p.ability || p.item || p.teraType) && (
           <div className="mt-0.5 flex flex-wrap gap-1">
             {p.ability && <Badge>{`${t('nuzlocke.boss.ability')}: ${titleCase(p.ability)}`}</Badge>}
-            {p.item && <Badge>{`${t('nuzlocke.boss.item')}: ${itemName(p.item)}`}</Badge>}
+            {p.item && (
+              <ItemLink item={p.item} game={game} className="hover:opacity-75">
+                <Badge>{`${t('nuzlocke.boss.item')}: ${itemName(p.item)}`}</Badge>
+              </ItemLink>
+            )}
             {p.teraType && <Badge tone="violet">{`${t('nuzlocke.boss.tera')}: ${titleCase(p.teraType)}`}</Badge>}
           </div>
         )}
