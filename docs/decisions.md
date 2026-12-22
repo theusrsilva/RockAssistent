@@ -1743,6 +1743,40 @@ entrada pela rede (tema e idioma) e o caso de o servidor não responder.
 **Limites.** Com o tema escuro escolhido, a janela do PC pode piscar clara por um instante ao abrir, enquanto as
 preferências chegam. Visto no Chromium, não na janela do Photino.
 
+## D46. Itemdex: os itens de cada jogo e onde encontrar
+
+**Pedido do autor (22/12/2026).** "Quero um menu de itemdex que funcione como o da pokedex só que me ajude a ver os itens
+que tem no jogo, onde encontrar", com filtro por jogo, os lugares de todos os jogos de uma vez, a Itemdex da Serebii como
+fonte e a ligação com a Pokédex, voltando para onde estava.
+
+**Decisão.**
+
+- **Itens pelo PKHeX, não pelo PokeAPI.** O PokeAPI não diz em que jogo cada item existe. A lista por jogo sai do
+  `ItemStorage` do PKHeX, executado (`scripts/dump-items.cs`); os que ele marca como não lançados e os só de evento ficam
+  à parte, atrás de uma caixa. Item sem lugar nenhum que a tabela "Attainable In" da Serebii diz não existir no jogo também
+  vai para lá, menos item-chave e menos no SV e no Z-A, onde a tabela tem buracos. Se um selvagem segura, dá para conseguir.
+- **Lugares por script.** Gens 1 a 3 pelas decompilações da pret; o resto pela Serebii (`scripts/fetch-item-pages.py`: uma
+  requisição por vez, com pausa, robots.txt, cache em `~/.cache/traderock/serebii`, para se o site recusar).
+  `scripts/build-items.py` monta os 22 arquivos de `assets/data/items` sem rede. Jeitos de pegar e condições são listas
+  fechadas, conferidas pelo validador: frase da página nunca entra no app.
+- **`verified`.** Verdadeiro quando vem da decompilação ou quando a Serebii e o nosso guia de TMs dizem a mesma área. O
+  resto da Gen 4 em diante tem uma fonte só: `verified: false`, com aviso na ficha.
+- **Quem evolui com o item** sai do `EvolutionRules` (D44), o mesmo da ficha da Pokédex: as duas nunca se contradizem.
+- **Quem segura é calculado** com as tabelas do PKHeX, só para espécies com encontro selvagem no jogo. No
+  Arceus, no SV e no Z-A o PKHeX não traz isso: fica quem a Serebii lista (e, nos materiais do SV, o Pokémon do nome), como
+  "Pokémon que deixam este item", sem porcentagem.
+- **Uma ficha só.** `/pokedex/item/:id` virou redirecionamento (`replace`, com consulta e estado) para `/itemdex/:id`. O
+  "Voltar" olha a posição no histórico da janela; o grupo de golpes aberto na Pokédex passou para o endereço (`golpes=`),
+  para a volta cair no mesmo lugar.
+- **PokeAPI no commit `acf7a9d`.** Traz as descrições dos itens até o Z-A. Na Pokédex: +2.378 textos, golpes do Arceus,
+  BDSP e Z-A completados, BDSP com as 100 máquinas, encontros corrigidos em Crystal, HGSS e ORAS. Os TMs da
+  DLC do Z-A, que agora vêm também no grupo principal, continuam marcados como DLC.
+- **Sprites:** 1.445 PNG do PokeAPI/sprites (1,9 MB, os grandes reduzidos a 96 px); sem sprite, o ícone da categoria.
+
+**Limites.** Descrições em inglês. O preço de referência do PokeAPI é dos jogos mais novos e a ficha diz isso. Nome de área é
+texto, sem ligação: o app não tem página de área. Cobertura por jogo em
+[a spec](superpowers/specs/2026-12-22-itemdex-design.md).
+
 ## D47. Versão online e sincronização
 
 **Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, na VPS do autor, com o login do Amigues, e com

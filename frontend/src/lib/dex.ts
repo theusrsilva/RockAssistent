@@ -194,16 +194,6 @@ export interface AbilityDetail {
   pokemon: AbilityHolder[]
 }
 
-export interface ItemDetail {
-  id: number
-  identifier: string
-  name: string
-  category: string | null
-  cost: number | null
-  effect: string | null
-  flingPower: number | null
-}
-
 export interface TypeChart {
   generation: number
   types: string[]
@@ -364,8 +354,6 @@ export const useMove = (id: number, game: string) =>
   useApiGet<MoveDetail>(id > 0 ? `/api/dex/moves/${id}?game=${encodeURIComponent(game)}` : null)
 
 export const useAbility = (id: number) => useApiGet<AbilityDetail>(id > 0 ? `/api/dex/abilities/${id}` : null)
-
-export const useItem = (id: number) => useApiGet<ItemDetail>(id > 0 ? `/api/dex/items/${id}` : null)
 
 export const useTypeChart = (generation: number) => useApiGet<TypeChart>(`/api/dex/types?generation=${generation}`)
 

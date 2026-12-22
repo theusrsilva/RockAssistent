@@ -18,6 +18,13 @@ public static class AppEndpoints
     private static bool LocalWindow(HttpContext context, WindowBridge window) =>
         window.HasWindow && Caller.Find(context) is { IsLocal: true };
 
+    private const string ItemSpritePrefix = "sprites/items/";
+    private static readonly HashSet<string> ItemSprites = [.. typeof(AppEndpoints).Assembly.GetManifestResourceNames()
+        .Where(n => n.StartsWith(ItemSpritePrefix, StringComparison.Ordinal)).Select(n => n[ItemSpritePrefix.Length..^4])];
+
+    /// <summary>O próprio nome quando o sprite está embutido; nulo = a tela mostra o ícone da categoria.</summary>
+    internal static string? KnownItemSprite(string? name) => name is not null && ItemSprites.Contains(name) ? name : null;
+
     public static void MapAppEndpoints(this IEndpointRouteBuilder api)
     {
         var version = AppVersion.Current;
@@ -112,6 +119,15 @@ public static class AppEndpoints
                 return Results.NotFound();
             context.Response.Headers.CacheControl = "private, max-age=31536000, immutable";
             return Results.Stream(stream, "image/png");
+        });
+
+        // Sprites de item da Itemdex (D46): assets/sprites/items, pelo identificador; os TMs são tm-<tipo>.
+        api.MapGet("/sprites/items/{name}", (string name, HttpContext context) =>
+        {
+            if (KnownItemSprite(name) is null)
+                return Results.NotFound();
+            context.Response.Headers.CacheControl = "private, max-age=31536000, immutable";
+            return Results.Stream(assembly.GetManifestResourceStream(ItemSpritePrefix + name + ".png")!, "image/png");
         });
 
         // Sprites de treinador embutidos de assets/sprites/trainers (D43): "nt" do nuzlocketracker.org, "sd" do Pokémon

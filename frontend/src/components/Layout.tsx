@@ -35,6 +35,7 @@ export interface MenuLink {
 export const mainLinks: MenuLink[] = [
   { to: '/', key: 'nav.home', icon: 'home', end: true },
   { to: '/pokedex', key: 'nav.dex', icon: 'menu_book' },
+  { to: '/itemdex', key: 'nav.items', icon: 'backpack' },
   { to: '/guias', key: 'nav.guides', icon: 'map' },
   { to: '/boxes', key: 'nav.boxes', icon: 'inventory_2', offline: true },
   { to: '/trocas', key: 'nav.trades', icon: 'swap_horiz', offline: true },

@@ -8,7 +8,7 @@ namespace TradeRock.Core.GameData;
 
 /// <summary>
 /// Os dados dos jogos embutidos (<c>assets/data/**/*.json</c>, recurso <c>data/&lt;caminho&gt;</c>): métodos de shiny,
-/// chefes, treinadores (com os sprites, <c>trainer-sprites.json</c>), áreas, encontros, mapas e os dados do VGC (times sugeridos e regulamentação). Carrega e valida tudo no construtor; dado inválido é erro de build
+/// chefes, treinadores (com os sprites, <c>trainer-sprites.json</c>), áreas, encontros, itens, mapas e os dados do VGC (times sugeridos e regulamentação). Carrega e valida tudo no construtor; dado inválido é erro de build
 /// (os testes carregam o mesmo conteúdo). Jogo sem arquivo = lista vazia.
 /// </summary>
 public sealed class GameDataStore
@@ -28,6 +28,7 @@ public sealed class GameDataStore
     private readonly Dictionary<string, IReadOnlyList<TrainerBattle>> _trainers = [];
     private readonly Dictionary<string, IReadOnlyList<GameArea>> _areas = [];
     private readonly Dictionary<string, IReadOnlyList<OwnEncounter>> _encounters = [];
+    private readonly Dictionary<string, IReadOnlyList<GameItem>> _items = [];
     private readonly Dictionary<Region, MapGraph> _maps = [];
     private IReadOnlyList<VgcTeam> _vgcTeams = [];
     private IReadOnlyList<TrainerSprite> _trainerSprites = [];
@@ -65,6 +66,7 @@ public sealed class GameDataStore
                 case DataFile<TrainerBattle> f: _trainers[key!] = f.Items; break;
                 case DataFile<GameArea> f: _areas[key!] = f.Items; break;
                 case DataFile<OwnEncounter> f: _encounters[key!] = f.Items; break;
+                case DataFile<GameItem> f: _items[key!] = f.Items; break;
                 case MapGraph m: _maps[ParseRegion(key!)] = m; break;
                 case DataFile<VgcTeam> f: _vgcTeams = f.Items; break;
                 case VgcRegulation r: VgcRegulation = r; break;
@@ -96,6 +98,9 @@ public sealed class GameDataStore
     public IReadOnlyList<GameArea> Areas(string gameKey) => _areas.GetValueOrDefault(gameKey) ?? [];
 
     public IReadOnlyList<OwnEncounter> Encounters(string gameKey) => _encounters.GetValueOrDefault(gameKey) ?? [];
+
+    /// <summary>Os itens do jogo (Itemdex, D46).</summary>
+    public IReadOnlyList<GameItem> Items(string gameKey) => _items.GetValueOrDefault(gameKey) ?? [];
 
     /// <summary>
     /// Encontros nossos da espécie no formato da ficha da Pokédex (aba "Onde achar"), uma linha por versão. A área vira o
@@ -142,7 +147,7 @@ public sealed class GameDataStore
     public VgcRegulation? VgcRegulation { get; private set; }
 
     internal IEnumerable<string> GameKeys =>
-        _bosses.Keys.Concat(_trainers.Keys).Concat(_areas.Keys).Concat(_encounters.Keys).Distinct();
+        _bosses.Keys.Concat(_trainers.Keys).Concat(_areas.Keys).Concat(_encounters.Keys).Concat(_items.Keys).Distinct();
 
     internal IEnumerable<MapGraph> Maps => _maps.Values;
 
@@ -177,6 +182,7 @@ public sealed class GameDataStore
             "trainers" => Read<DataFile<TrainerBattle>>(json),
             "areas" => Read<DataFile<GameArea>>(json),
             "encounters" => Read<DataFile<OwnEncounter>>(json),
+            "items" => Read<DataFile<GameItem>>(json),
             "maps" => ReadMap(json),
             "vgc" when key == "teams" => Read<DataFile<VgcTeam>>(json),
             "vgc" when key == "regulation" => Read<VgcRegulation>(json),
@@ -184,7 +190,7 @@ public sealed class GameDataStore
         };
         if (result is null)
             throw new InvalidDataException("arquivo vazio");
-        if (folder is "bosses" or "trainers" or "areas" or "encounters" && GameVersions.All.All(g => g.Key != key))
+        if (folder is "bosses" or "trainers" or "areas" or "encounters" or "items" && GameVersions.All.All(g => g.Key != key))
             throw new InvalidDataException($"jogo desconhecido: {key}");
         if (folder == "maps")
         {
