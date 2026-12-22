@@ -8,9 +8,11 @@
     "usum": { "summit": ["Mount Lanakila"] },
     "pla": {
       "magnetic_field": ["Coronet Highlands"],
-      "moss_rock": ["Obsidian Fieldlands"],
-      "ice_rock": ["Alabaster Icelands"]
-    }
+      "moss_rock": ["Heartwood, Obsidian Fieldlands"],
+      "ice_rock": ["Avalugg's Legacy, Alabaster Icelands"]
+    },
+    "hgss": { "daisy_oak": ["Pallet Town"] },
+    "za": { "bridge": ["Coulant Waterway, Wild Zone 17"] }
   },
   "same_places": { "pt": "dp", "bdsp": "dp", "b2w2": "bw", "usum": "sm" },
   "beauty_games": ["rs", "e", "dp", "pt", "hgss", "oras", "bdsp"],

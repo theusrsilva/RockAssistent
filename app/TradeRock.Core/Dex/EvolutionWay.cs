@@ -13,12 +13,14 @@ namespace TradeRock.Core.Dex;
 /// <param name="Friendship">Amizade mínima (0 a 255) no jogo.</param>
 /// <param name="Affection">Corações de afeição (Gen 6 e 7).</param>
 /// <param name="Stats"><c>attack_higher</c>, <c>defense_higher</c> ou <c>equal</c>.</param>
-/// <param name="Place"><c>moss_rock</c>, <c>ice_rock</c>, <c>magnetic_field</c>, <c>summit</c> ou <c>stone_arch</c>.</param>
+/// <param name="Place"><c>moss_rock</c>, <c>ice_rock</c>, <c>magnetic_field</c>, <c>summit</c>,
+/// <c>stone_arch</c>, <c>bridge</c> ou <c>daisy_oak</c> (as massagens que sobem a Beleza no HGSS).</param>
 /// <param name="Locations">Onde fica o <paramref name="Place"/> no jogo.</param>
 /// <param name="Count">Vezes, passos, moedas ou HP do método especial.</param>
 /// <param name="Version">Só nesta versão do par (<c>sun</c>).</param>
 /// <param name="Chance"><c>half</c> (metade para cada lado) ou <c>rare</c> (1 em 100).</param>
 /// <param name="NationalDex">Só depois da National Dex.</param>
+/// <param name="Menu">Arceus e Z-A: não precisa subir de nível, evolui pelo menu da equipe quando a condição vale.</param>
 /// <param name="ItemId">Id de <paramref name="Item"/> na Pokédex (<c>/pokedex/item/{id}</c>); o mesmo para o segurado.</param>
 public sealed record EvolutionWay(
     string Method,
@@ -46,6 +48,7 @@ public sealed record EvolutionWay(
     string? Chance = null,
     bool NeedsBall = false,
     bool NationalDex = false,
+    bool Menu = false,
     int? ItemId = null,
     int? HeldItemId = null)
 {

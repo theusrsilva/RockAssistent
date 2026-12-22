@@ -100,6 +100,9 @@ internal sealed class EvolutionRules(DexDatabase db)
         var needs = new[] { way.Time is null ? null : "time", way.Beauty is null ? null : "beauty", way.Place };
         if (Rules.Blocked.FirstOrDefault(b => b.Game == gameKey && needs.Contains(b.Need)) is { } blocked)
             return ([], blocked.Reason);
+        // Nos Legends nada evolui sozinho ao subir de nível: sem nível mínimo, é só escolher Evoluir no menu.
+        if (gameKey is "pla" or "za" && way is { Level: null, Method: "level" or "use_move" or "coins" or "walk" or "defeat_bisharp" })
+            way = way with { Menu = true };
         if (Rules.NationalDex.TryGetValue(gameKey, out var last) && m.Species > last)
             way = way with { NationalDex = true };
         return ([way], null);
@@ -157,6 +160,8 @@ internal sealed class EvolutionRules(DexDatabase db)
             case EvolutionType.LevelUpECl5 or EvolutionType.LevelUpECgeq5: return Level() with { Chance = "half" };
             case EvolutionType.LevelUpNinjask: return Level();
             case EvolutionType.LevelUpShedinja: return new("shed", Level: m.Level, NeedsBall: generation >= 4);
+            case EvolutionType.LevelUpBeauty when gameKey == "hgss": // sem concursos: as massagens da Daisy Oak sobem a Beleza
+                return Level() with { Beauty = m.Argument, Place = "daisy_oak", Locations = PlacesOf(gameKey, "daisy_oak", rows) };
             case EvolutionType.LevelUpBeauty: return Rules.BeautyGames.Contains(gameKey) || gameKey == "frlg" ? Level() with { Beauty = m.Argument } : null;
             case EvolutionType.LevelUpHeldItemDay: return Level() with { HeldItem = Item(), Time = "day" };
             case EvolutionType.LevelUpHeldItemNight: return Level() with { HeldItem = Item(), Time = "night" };
@@ -183,9 +188,12 @@ internal sealed class EvolutionRules(DexDatabase db)
             case EvolutionType.LevelUpNatureLowKey: return Level() with { Nature = "low_key" };
             case EvolutionType.CriticalHitsInBattle: return new("critical_hits", Count: m.Argument);
             case EvolutionType.HitPointsLostInBattle:
-                return gameKey == "swsh"
-                    ? new("damage_taken", Count: m.Argument, Place: "stone_arch", Locations: ["Dusty Bowl"])
-                    : new("damage_taken", Count: m.Argument);
+                return gameKey switch
+                {
+                    "swsh" => new("damage_taken", Count: m.Argument, Place: "stone_arch", Locations: ["Dusty Bowl"]),
+                    "za" => new("damage_taken", Count: m.Argument, Place: "bridge", Locations: PlacesOf(gameKey, "bridge", rows)),
+                    _ => new("damage_taken", Count: m.Argument),
+                };
             case EvolutionType.Spin: return new("spin");
             // No Arceus os valores 48 e 49 são "usar o item de dia" e "de noite"; no SwSh, as torres do Kubfu.
             case EvolutionType.TowerOfDarkness when context == EntityContext.Gen8a: return new("item", Item: Item(), Time: "day");

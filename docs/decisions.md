@@ -1696,6 +1696,7 @@ começou: não há linhas do FRLG, Platinum, HGSS, B2W2 nem BDSP.
 - **Números no "i"** (amizade, Beleza, Natures): a frase diz só "amizade alta".
 - **O item é um link** para `/pokedex/item/{id}?game=<jogo da condição>`. Ao voltar, a ficha reabre na mesma forma, aba,
   jogo e rolagem; a lista dos outros jogos fica no endereço (`?outros=1`).
+- **Arceus e Z-A:** nada evolui sozinho; sem nível mínimo, a frase diz "Evolua pelo menu da equipe" (`EvolutionWay.Menu`).
 - **Nuzlocke:** só as evoluções que dá para fazer no jogo e na versão da run. Nível com outra condição também espera o
   nível.
 

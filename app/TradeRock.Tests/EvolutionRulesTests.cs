@@ -64,6 +64,8 @@ public sealed class EvolutionRulesTests(DexFixture fx) : IClassFixture<DexFixtur
         Same(await Step(133, "swsh", 470), new EvolutionWay("item", Item: "Leaf Stone"));
         Same(await Step(82, "b2w2", 462), Level with { Place = "magnetic_field", Locations = ["Chargestone Cave"] });
         Same(await Step(82, "sv", 462), new EvolutionWay("item", Item: "Thunder Stone"));
+        Same(await Step(133, "pla", 470), Level with { Place = "moss_rock", Locations = ["Heartwood, Obsidian Fieldlands"], Menu = true },
+            new("item", Item: "Leaf Stone"));
         Same(await Step(739, "usum", 740), Level with { Place = "summit", Locations = ["Mount Lanakila"] });
         Same(await Step(739, "sv", 740), new EvolutionWay("item", Item: "Ice Stone"));
     }
@@ -98,7 +100,7 @@ public sealed class EvolutionRulesTests(DexFixture fx) : IClassFixture<DexFixtur
     {
         var sylveon = await Step(133, "frlg", 700);
         Assert.Equal(EvolutionStatus.Elsewhere, sylveon.Status);
-        Assert.Equal([["xy", "oras", "sm", "usum"], ["swsh", "pla", "sv", "za"]], sylveon.Others.Select(o => o.Games));
+        Assert.Equal([["xy", "oras", "sm", "usum"], ["swsh", "sv"], ["pla", "za"]], sylveon.Others.Select(o => o.Games));
         Assert.Equal(2, sylveon.Others[0].Ways.Single().Affection);
         // Sem o bebê no jogo, o Pikachu começa a linha.
         var pikachu = await Step(25, "rb", 25);
@@ -148,6 +150,21 @@ public sealed class EvolutionRulesTests(DexFixture fx) : IClassFixture<DexFixtur
         Same(await Step(211, "sv", 904, "qwilfish-hisui"), Level with { Move = "Barb Barrage" });
         Same(await Step(215, "pla", 903, "sneasel-hisui"), new EvolutionWay("item", Item: "Razor Claw", Time: "day"));
     }
+
+    [Fact]
+    public async Task Nos_legends_evolui_pelo_menu()
+    {
+        Same(await Step(133, "pla", 196), Level with { Friendship = 160, Time = "day", Menu = true });
+        Same(await Step(133, "za", 197), Level with { Friendship = 160, Time = "night", Menu = true });
+        Same(await Step(57, "za", 979), new EvolutionWay("use_move", Move: "Rage Fist", Count: 20, Menu: true));
+        Same(await Step(57, "sv", 979), new EvolutionWay("use_move", Move: "Rage Fist", Count: 20));
+        Same(await Step(562, "za", 867, "yamask-galar"),
+            new EvolutionWay("damage_taken", Count: 49, Place: "bridge", Locations: ["Coulant Waterway, Wild Zone 17"]));
+    }
+
+    [Fact]
+    public async Task Milotic_no_hgss_pelas_massagens_da_daisy() =>
+        Same(await Step(349, "hgss", 350), Level with { Beauty = 170, Place = "daisy_oak", Locations = ["Pallet Town"] });
 
     /// <summary>
     /// Todas as espécies em todos os jogos: nenhum método do PKHeX sem tradução, nenhum lugar vazio e nenhuma travada
