@@ -52,6 +52,10 @@ FIXTURES = {
         "7,9,Has a $effect_chance% chance to [paralyze]{mechanic:paralysis} the target.,Long text."]),
     "versions": ("id,version_group_id,identifier", ["10,7,firered"]),
     "version_names": ("version_id,local_language_id,name", ["10,9,FireRed"]),
+    "items": ("id,identifier,category_id,cost,fling_power,fling_effect_id", ["82,fire-stone,1,3000,30,"]),
+    "item_names": ("item_id,local_language_id,name", ["82,9,Fire Stone"]),
+    "item_flavor_text": ("item_id,version_group_id,language_id,flavor_text", [
+        '82,7,9,"A peculiar stone\nthat makes some\nPOKéMON evolve."', "82,7,5,Une pierre étrange."]),
     "version_groups": ("id,identifier,generation_id,order", ["7,firered-leafgreen,3,8"]),
     "locations": ("id,region_id,identifier", ["240,1,lavender-town"]),
     "location_names": ("location_id,local_language_id,name,subtitle", ["240,9,Pokémon Tower,"]),
@@ -137,11 +141,15 @@ class BuildDexTest(unittest.TestCase):
         self.assertEqual(self.one("select language, text from flavor_text"),
                          [("en", "Hides in shadows. It is said...")])
 
+    def test_item_flavor_only_en_and_normalized(self):
+        self.assertEqual(self.one("SELECT item_id, version_group_id, text FROM item_flavor"),
+                         [(82, 7, "A peculiar stone that makes some POKéMON evolve.")])
+
     def test_meta(self):
         meta = dict(self.one("select key, value from meta"))
         self.assertEqual(meta["pokeapi_commit"], build_dex.COMMIT)
         self.assertIn("built_at", meta)
-        self.assertEqual(build_dex.COMMIT, "6ea97b5641faa12e090866e8144ae8f57764fc64")
+        self.assertEqual(build_dex.COMMIT, "acf7a9d3a061c6865648e8dc6ce970ae664962fc")
 
     def test_type_efficacy_past(self):
         self.assertEqual(self.one("select generation_id, damage_type_id, target_type_id, damage_factor "

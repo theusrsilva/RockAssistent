@@ -2,6 +2,7 @@ using TradeRock.App.Server;
 using TradeRock.Core.Dex;
 using TradeRock.Core.GameData;
 using TradeRock.Core.Games;
+using TradeRock.Core.Items;
 using TradeRock.Core.Storage;
 
 namespace TradeRock.App.Api;
@@ -122,6 +123,25 @@ public static class DexEndpoints
 
         group.MapGet("/items/{id:int}", async (int id, DexService dex, CancellationToken ct) =>
             await dex.GetItemAsync(id, ct) is { } item ? Results.Ok(item) : Results.NotFound());
+
+        // Itemdex (D46): a lista do jogo (ou de todos) e a ficha, pelo identificador ("fire-stone") ou pelo id do PokeAPI.
+        group.MapGet("/itemdex", async (string? game, ItemService items, CancellationToken ct) =>
+            game is not null && !KnownGame(game) ? UnknownGame()
+                : Results.Ok((await items.ListAsync(game, ct)).Select(i => i with { Sprite = AppEndpoints.KnownItemSprite(i.Sprite) })));
+
+        group.MapGet("/itemdex/{key}", async (string key, string? game, ItemService items, CancellationToken ct) =>
+        {
+            if (game is null || !KnownGame(game))
+                return UnknownGame();
+            return await items.GetAsync(key, game, ct) is { } page
+                ? Results.Ok(page with { Sprite = AppEndpoints.KnownItemSprite(page.Sprite) })
+                : Results.NotFound();
+        });
+
+        // O caminho inverso: o que os selvagens da espécie (na forma) seguram no jogo.
+        group.MapGet("/species/{id:int}/held-items", (int id, string? game, int? form, ItemService items) =>
+            game is null || !KnownGame(game) ? UnknownGame()
+                : Results.Ok(items.HeldBy(id, form, game).Select(i => i with { Sprite = AppEndpoints.KnownItemSprite(i.Sprite) })));
 
         group.MapGet("/types", async (int? generation, DexService dex, CancellationToken ct) =>
         {

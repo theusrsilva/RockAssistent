@@ -52,6 +52,7 @@ public static class ServiceSetup
         services.AddSingleton(new TradeRock.Core.Dex.DexDatabase(paths));
         services.AddSingleton<TradeRock.Core.Dex.DexService>();
         services.AddSingleton<TradeRock.Core.GameData.GameDataStore>();
+        services.AddSingleton<TradeRock.Core.Items.ItemService>();
         services.AddSingleton<TradeRock.Core.Hunts.HuntStore>();
         services.AddSingleton<TradeRock.Core.Dex.DexCollectionStore>();
         services.AddSingleton<TradeRock.Core.Nuzlocke.NuzlockeStore>();

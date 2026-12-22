@@ -249,7 +249,7 @@ public sealed class DexService(DexDatabase db)
     /// <summary>
     /// TMs, HMs e TRs do jogo em ordem de número, com os das DLCs (<see cref="ExtraGroups"/>): número que só existe no grupo
     /// da DLC sai com <c>Dlc = true</c> (Z-A: TM108–TM160 do Mega Dimension); o mesmo número no jogo base vale mais.
-    /// Jogo sem máquinas no PokeAPI (Arceus) = lista vazia; o BDSP está incompleto no PokeAPI (17 linhas).
+    /// Jogo sem máquinas no PokeAPI (Arceus) = lista vazia.
     /// </summary>
     public Task<IReadOnlyList<MachineInfo>> MachinesAsync(string gameKey, CancellationToken ct)
     {
@@ -258,6 +258,13 @@ public sealed class DexService(DexDatabase db)
         var game = data.Game(gameKey);
         using var c = db.Open();
         var result = new SortedDictionary<int, MachineInfo>();
+        // O grupo principal do Z-A já traz os TMs do Mega Dimension; os da DLC são os que também estão no grupo dela.
+        var dlc = new HashSet<int>();
+        if (gameKey == "za")
+            using (var cmd = Command(c, $"SELECT machine_number FROM machines WHERE version_group_id IN ({string.Join(",", game.GroupIds.Where(g => g != game.MainGroupId))})"))
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                    dlc.Add(Int(r, 0) ?? 0);
         foreach (var group in game.GroupIds)
         {
             using var cmd = Command(c, """
@@ -272,7 +279,7 @@ public sealed class DexService(DexDatabase db)
                 var moveId = r.GetInt32(2);
                 var stats = data.MoveAt(moveId, game.Order, Int(r, 5) ?? 0, Int(r, 6), Int(r, 7), Int(r, 8));
                 result.TryAdd(Int(r, 0) ?? 0, new MachineInfo(Int(r, 0) ?? 0, r.GetString(1), moveId, r.GetString(3), r.GetString(4),
-                    data.TypeName(stats.Type), Str(r, 9), stats.Power, stats.Accuracy, stats.Pp, group != game.MainGroupId));
+                    data.TypeName(stats.Type), Str(r, 9), stats.Power, stats.Accuracy, stats.Pp, group != game.MainGroupId || dlc.Contains(Int(r, 0) ?? 0)));
             }
         }
         return Task.FromResult<IReadOnlyList<MachineInfo>>([.. result.Values]);
@@ -967,7 +974,11 @@ public sealed class DexService(DexDatabase db)
             SELECT evolved_species_id, evolution_trigger, trigger_item_id, minimum_level, gender_id, location_id, held_item_id,
                    time_of_day, known_move_id, known_move_type_id, minimum_happiness, minimum_beauty, minimum_affection,
                    relative_physical_stats, party_species_id, party_type_id, trade_species_id, needs_overworld_rain, turn_upside_down
-            FROM evolution WHERE evolved_species_id IN ({idList})
+            FROM evolution e WHERE evolved_species_id IN ({idList})
+              -- O Arceus usa direto o item que os outros jogos pedem na troca (e a Linking Cord no lugar da troca): esta lista
+              -- não separa por jogo, então ficam de fora.
+              AND NOT (evolution_trigger = 'use-item' AND (trigger_item_id = (SELECT id FROM items WHERE identifier = 'linking-cord')
+                OR EXISTS (SELECT 1 FROM evolution h WHERE h.evolved_species_id = e.evolved_species_id AND h.held_item_id = e.trigger_item_id)))
             """))
         using (var r = cmd.ExecuteReader())
             while (r.Read())

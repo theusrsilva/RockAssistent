@@ -9,12 +9,13 @@ function lookup(obj: unknown, key: string): unknown {
 
 describe('menu principal', () => {
   it('segue a ordem das áreas do RockAssistent', () => {
-    expect(mainLinks.map((l) => l.to)).toEqual(['/', '/pokedex', '/guias', '/boxes', '/trocas', '/mystery-gift', '/nuzlocke', '/hunt', '/historico'])
+    expect(mainLinks.map((l) => l.to)).toEqual(['/', '/pokedex', '/itemdex', '/guias', '/boxes', '/trocas', '/mystery-gift', '/nuzlocke', '/hunt', '/historico'])
   })
 
-  it('no celular, as abas são Início, Pokédex, Boxes e Trocas; Guias vai para o Mais', () => {
+  it('no celular, as abas são Início, Pokédex, Boxes e Trocas; Itemdex e Guias vão para o Mais', () => {
     expect(tabLinks.map((l) => l.to)).toEqual(['/', '/pokedex', '/boxes', '/trocas'])
     expect(moreLinks.map((l) => l.to)).toContain('/guias')
+    expect(moreLinks.map((l) => l.to)).toContain('/itemdex')
     for (const l of tabLinks) {
       expect(typeof lookup(ptBR, `ui.mobileNav.${l.icon}`), l.icon).toBe('string')
       expect(typeof lookup(en, `ui.mobileNav.${l.icon}`), l.icon).toBe('string')

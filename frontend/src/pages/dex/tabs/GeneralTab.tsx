@@ -6,6 +6,7 @@ import { gameVersionByKey } from '../../../lib/gameVersions'
 import { DamageTakenGrid } from '../DamageTakenGrid'
 import { EvolutionChain } from '../EvolutionChain'
 import { TypeList } from '../TypeBadge'
+import { HeldItems } from './HeldItems'
 import { Fact, Section } from './parts'
 
 export function GeneralTab({ detail, game }: { detail: SpeciesDetail; game: string }) {
@@ -67,6 +68,8 @@ export function GeneralTab({ detail, game }: { detail: SpeciesDetail; game: stri
       <Section title={t('dex.general.evolution')}>
         <EvolutionChain chain={detail.evolutionChain} current={detail.id} game={game} />
       </Section>
+
+      <HeldItems species={detail.id} formId={detail.formId ?? null} game={game} />
 
       <Section title={t('dex.general.damageTaken')}>
         <p className="text-[12.5px] text-muted">{t('dex.general.damageHelp')}</p>

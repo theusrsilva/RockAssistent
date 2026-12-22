@@ -24,6 +24,7 @@ declare global {
 export const mainLinks: { to: string; key: string; icon: string; end?: boolean; localOnly?: boolean }[] = [
   { to: '/', key: 'nav.home', icon: 'home', end: true },
   { to: '/pokedex', key: 'nav.dex', icon: 'menu_book' },
+  { to: '/itemdex', key: 'nav.items', icon: 'backpack' },
   { to: '/guias', key: 'nav.guides', icon: 'map' },
   { to: '/boxes', key: 'nav.boxes', icon: 'inventory_2' },
   { to: '/trocas', key: 'nav.trades', icon: 'swap_horiz' },
@@ -34,7 +35,7 @@ export const mainLinks: { to: string; key: string; icon: string; end?: boolean; 
   { to: '/historico', key: 'nav.history', icon: 'history' },
 ]
 
-/** No celular: Início, Pokédex, Boxes e Trocas viram abas; o resto (Guias incluído) fica em "Mais". */
+/** No celular: Início, Pokédex, Boxes e Trocas viram abas; o resto (Itemdex e Guias incluídos) fica em "Mais". */
 const tabPaths = ['/', '/pokedex', '/boxes', '/trocas']
 export const tabLinks = tabPaths.map((to) => mainLinks.find((l) => l.to === to)!)
 export const moreLinks = mainLinks.filter((l) => !tabPaths.includes(l.to))

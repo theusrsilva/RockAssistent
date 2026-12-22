@@ -149,3 +149,17 @@ hop-final (swsh); Tulip 44/45, jacq-aat 65/66 e as formas 2/3 do Tauros do dendr
 (frlg), Bug Catcher Wayne na Ilex Forest (hgss), luta do Barry na Route 201 (bdsp), Machop/Machoke na Celestica Ruins
 e Thundurus na Tranquility Cove (pla), Lida com Vanillish, Rogue Mega Absol 34, Zygarde 33/57 na história e Talonflame
 na WZ17 (za).
+
+## Itemdex (D46)
+
+Gerado por `scripts/build-items.py`; corrigir no script, não no JSON.
+
+| jogos | arquivo | dúvida | fonte |
+| --- | --- | --- | --- |
+| dp a za | items/*.json | lugares com uma fonte só (`verified: false`), menos os TMs que batem com o nosso guia | Serebii |
+| dp a za | items/*.json | o jeito de pegar vem da nota ao lado do lugar; sem nota fica "encontrado no lugar", que pode ser chão, escondido ou presente | Serebii |
+| dp, pt | items/*.json | alguns TMs têm nome de lugar que não é o oficial ("Deserted Escape Path", "Water Route 213"): ficam como texto, sem área | Serebii |
+| swsh, pla, za | items/*.json | um terço dos lugares não casa com uma área nossa (pontos dentro da Wild Area, das regiões e de Lumiose): fica só o nome do ponto | Serebii |
+| gs a sv | items/*.json | habilidade Pickup sem nível nem chance | pret, Serebii |
+| pla, sv, za | items/*.json | quem deixa o item, sem chance; nos materiais do SV sem página o Pokémon sai do nome do item | Serebii, nome do item |
+| todos | items/*.json | itens sem lugar em nenhuma fonte: a ficha avisa (lista com `build-items.py --report`) | - |

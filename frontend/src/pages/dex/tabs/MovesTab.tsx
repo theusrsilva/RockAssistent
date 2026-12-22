@@ -1,33 +1,55 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { dexHref, sortMoves, type LearnedMove, type MoveSortKey, type SortDir, type SpeciesDetail, type SpeciesMoves } from '../../../lib/dex'
 import { Callout, Icon, Segmented, useIsMobile } from '../../../components/ui'
+import { machineSlug } from '../../../lib/itemdex'
+import { ItemLink } from '../../items/ItemLink'
 import { TypeBadge } from '../TypeBadge'
 
 type Group = keyof SpeciesMoves
 
+const groups: Group[] = ['levelUp', 'machine', 'tutor', 'egg']
 const firstColumn: Record<Group, MoveSortKey | null> = { levelUp: 'level', machine: 'machine', tutor: null, egg: null }
 
 /** Golpes do jogo por jeito de aprender, com tabela ordenável (no celular, lista compacta). */
 export function MovesTab({ detail, game }: { detail: SpeciesDetail; game: string }) {
   const { t } = useTranslation()
   const mobile = useIsMobile()
-  const [group, setGroup] = useState<Group>('levelUp')
+  // O grupo fica no endereço: ao voltar de um golpe ou de um TM, a pessoa cai na mesma tabela.
+  const [params, setParams] = useSearchParams()
+  const wanted = params.get('golpes') as Group | null
+  const group = wanted && groups.includes(wanted) ? wanted : 'levelUp'
   const [sort, setSort] = useState<{ key: MoveSortKey; dir: SortDir } | null>(null)
   const lead = firstColumn[group]
   const active = sort ?? { key: lead ?? 'name', dir: 'asc' as SortDir }
   const moves = sortMoves(detail.moves[group], active.key, active.dir)
 
   const chooseGroup = (g: Group) => {
-    setGroup(g)
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p)
+        if (g === 'levelUp') n.delete('golpes')
+        else n.set('golpes', g)
+        return n
+      },
+      { replace: true },
+    )
     setSort(null)
   }
   const toggle = (key: MoveSortKey) =>
     setSort(active.key === key ? { key, dir: active.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'power' ? 'desc' : 'asc' })
 
-  const groups: Group[] = ['levelUp', 'machine', 'tutor', 'egg']
-  const leadCell = (m: LearnedMove) => (group === 'levelUp' ? (m.level ?? '—') : (m.machine ?? '—'))
+  const leadCell = (m: LearnedMove): ReactNode =>
+    group === 'levelUp' ? (
+      (m.level ?? '—')
+    ) : m.machine ? (
+      <ItemLink item={machineSlug(m.machine)} game={game} className="font-semibold text-accent hover:underline">
+        {m.machine}
+      </ItemLink>
+    ) : (
+      '—'
+    )
   const className = (m: LearnedMove) => (m.class ? t(`dex.class.${m.class}`, { defaultValue: m.class }) : '—')
 
   const header = (key: MoveSortKey, label: string, align = 'text-left') => (

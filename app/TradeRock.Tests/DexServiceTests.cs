@@ -62,6 +62,7 @@ public sealed class DexServiceTests(DexFixture fx) : IClassFixture<DexFixture>
         Assert.Empty(await Dex.MachinesAsync("pla", Ct));
 
         // Z-A: 107 do jogo base + 53 do Mega Dimension (DLC), sem números repetidos.
+        Assert.Equal(100, (await Dex.MachinesAsync("bdsp", Ct)).Count);
         var za = await Dex.MachinesAsync("za", Ct);
         Assert.Equal(160, za.Count);
         Assert.Contains(za, m => m.Machine == "TM01" && m.MoveIdentifier == "headbutt" && !m.Dlc);
@@ -166,7 +167,7 @@ public sealed class DexServiceTests(DexFixture fx) : IClassFixture<DexFixture>
     [Fact]
     public async Task Sem_texto_no_jogo_vem_o_mais_recente_de_outro()
     {
-        var g = await Dex.GetAsync(94, "sv", "pt-BR", Ct); // o dex.sqlite não tem texto do Gengar no SV
+        var g = await Dex.GetAsync(144, "sv", "pt-BR", Ct); // o Articuno está no SV, mas sem texto de lá
         var flavor = Assert.Single(g!.FlavorTexts);
         Assert.NotEmpty(flavor.Text);
         Assert.DoesNotContain(flavor.Version, new[] { "scarlet", "violet" });

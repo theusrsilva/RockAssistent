@@ -65,9 +65,10 @@ step() {
 dex() {
   python3 -m unittest discover -s scripts/tests -t scripts
   python3 -I scripts/build-dex.py
+  python3 -I scripts/fetch-item-sprites.py --check
 }
 step dex "Pokédex offline (scripts/build-dex.py)" \
-  "$(fingerprint scripts/build-dex.py scripts/tests exists:assets/data/dex.sqlite)" dex
+  "$(fingerprint scripts/build-dex.py scripts/build-items.py scripts/fetch-item-sprites.py scripts/itemdata scripts/tests assets/sprites/items exists:assets/data/dex.sqlite)" dex
 
 step guides "Guias (scripts/check-guides.py --strict)" \
   "$(fingerprint scripts/check-guides.py content assets/data)" python3 -I scripts/check-guides.py --strict
@@ -87,7 +88,7 @@ mark npm "$(fingerprint frontend/package-lock.json file:frontend/node_modules/.p
 frontend() { (cd frontend && npm run typecheck && npm test && npm run build); }
 WWW=app/TradeRock.App/wwwroot
 step frontend "Frontend: typecheck, testes e build" \
-  "$(fingerprint frontend ':!frontend/node_modules' content "exists:$WWW/index.html")" frontend
+  "$(fingerprint frontend ':!frontend/node_modules' content assets/data/items "exists:$WWW/index.html")" frontend
 
 # Daqui em diante, partes independentes em paralelo; a saída de cada uma aparece inteira quando ela termina.
 LOGS=$(mktemp -d)

@@ -5,6 +5,7 @@ import { spriteUrl } from '../../lib/api'
 import { speciesHref, itemName, titleCase, useApiGet } from '../../lib/dex'
 import { TypeBadge } from '../dex/TypeBadge'
 import type { BattleInfo, BattleMon, BossPokemon, MoveBattleInfo } from './nuzlocke'
+import { ItemLink } from '../items/ItemLink'
 
 /**
  * Tipos e status dos Pokémon e tipo/poder dos golpes dos times dados, no jogo. Uma consulta só por tela (os times da
@@ -60,7 +61,11 @@ function BattleMonCard({ p, names, game, mon, moves, compact }: { p: BossPokemon
           </div>
           {(p.item || p.teraType) && (
             <div className="mt-1 flex flex-wrap gap-1">
-              {p.item && <Badge icon="backpack">{itemName(p.item)}</Badge>}
+              {p.item && (
+                <ItemLink item={p.item} game={game} className="hover:opacity-75">
+                  <Badge icon="backpack">{itemName(p.item)}</Badge>
+                </ItemLink>
+              )}
               {p.teraType && <Badge tone="violet">{`${t('nuzlocke.boss.tera')}: ${titleCase(p.teraType)}`}</Badge>}
             </div>
           )}

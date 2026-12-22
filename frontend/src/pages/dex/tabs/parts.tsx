@@ -35,9 +35,10 @@ export function Fact({ label, children }: { label: ReactNode; children: ReactNod
 export function BackLink({ to = '/pokedex', history = false, children }: { to?: string; history?: boolean; children: ReactNode }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  // A primeira entrada do app tem a chave "default": antes dela não há tela do app para voltar.
-  const location = useLocation()
-  const canGoBack = history && location.key !== 'default'
+  // O roteador numera as entradas do histórico (idx): na primeira não há tela do app para voltar. A chave da entrada não
+  // serve: ela muda quando a página troca o próprio endereço (outro jogo, um redirecionamento) sem sair do lugar.
+  useLocation()
+  const canGoBack = history && ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0
   return (
     <Link
       to={to}

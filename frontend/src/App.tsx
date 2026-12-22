@@ -19,7 +19,9 @@ const DexPage = lazy(() => import('./pages/dex/DexPage'))
 const SpeciesPage = lazy(() => import('./pages/dex/SpeciesPage'))
 const MovePage = lazy(() => import('./pages/dex/MovePage'))
 const AbilityPage = lazy(() => import('./pages/dex/AbilityPage'))
-const ItemPage = lazy(() => import('./pages/dex/ItemPage'))
+const ItemPage = lazy(() => import('./pages/items/ItemPage'))
+const ItemRedirect = lazy(() => import('./pages/items/ItemRedirect'))
+const ItemsPage = lazy(() => import('./pages/items/ItemsPage'))
 const TypeChartPage = lazy(() => import('./pages/dex/TypeChartPage'))
 const GiftsPage = lazy(() => import('./pages/gifts/GiftsPage'))
 const HuntPage = lazy(() => import('./pages/hunt/HuntPage'))
@@ -58,7 +60,9 @@ export default function App() {
                   <Route path="/pokedex/:id" element={<SpeciesPage />} />
                   <Route path="/pokedex/golpe/:id" element={<MovePage />} />
                   <Route path="/pokedex/habilidade/:id" element={<AbilityPage />} />
-                  <Route path="/pokedex/item/:id" element={<ItemPage />} />
+                  <Route path="/pokedex/item/:id" element={<ItemRedirect />} />
+                  <Route path="/itemdex" element={<ItemsPage />} />
+                  <Route path="/itemdex/:id" element={<ItemPage />} />
                   <Route path="/pokedex/tipos" element={<TypeChartPage />} />
                   <Route path="/guias" element={<GuidesPage />} />
                   <Route path="/guias/:section" element={<GuideSectionRedirect />} />
