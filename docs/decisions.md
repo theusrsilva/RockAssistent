@@ -1710,3 +1710,29 @@ entrada pela rede (tema e idioma) e o caso de o servidor não responder.
 
 **Limites.** Com o tema escuro escolhido, a janela do PC pode piscar clara por um instante ao abrir, enquanto as
 preferências chegam. Visto no Chromium, não na janela do Photino.
+
+## D47. Versão online e sincronização
+
+**Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, na VPS do autor, com o login do Amigues, e com
+os mesmos dados do PC. O app do PC precisa continuar funcionando sem internet, do jeito que funciona.
+
+**Decisão.** O mesmo app, num container, em modo online (`--online`). Desenho completo em
+[a especificação](superpowers/specs/2026-12-22-rockassistent-online-design.md); instalação em [vps.md](vps.md).
+
+- **O que é do PC não existe online.** As rotas são classificadas em `OnlineRoutes`: as do PC nem respondem (404), e um teste
+  lista todas as rotas do app e reprova a que não estiver classificada. Ninguém tem acesso de "PC".
+- **Login do Amigues, sem senha aqui.** O nginx pergunta ao Laravel a cada requisição e manda o UUID da pessoa e um segredo.
+  Sem segredo configurado (32 caracteres ou mais), o app não abre; com o segredo errado, recusa tudo.
+- **Exceção à regra "nada sai do PC"**, aprovada pelo autor: a sincronização, desligada por padrão. Vão a coleção, os
+  fixados, as preferências, as hunts e as runs. Nunca vão: prod.keys, saves, cofre, logs, caminhos e rádio.
+- **Como junta:** compara com a última versão em que os dois lados concordaram. Coleção e fixados: entra o que um pôs, sai o
+  que um tirou. Preferência: a mais nova. Hunt: soma o que cada lado contou. Run mexida nos dois lados: a pessoa escolhe e
+  a outra vira cópia. Mexido de um lado e apagado do outro: fica o que foi mexido.
+- **Tag:** o job `deploy-online` roda depois do Release e separado dele. Pré-lançamento não atualiza a VPS.
+
+**Alternativas descartadas.** Copiar o arquivo do banco inteiro (levaria o cofre e perderia um dos lados); refazer as telas
+dentro do Amigues (dois apps para manter); contas próprias online (mais uma senha).
+
+**Limites.** O "Sair" encerra a sessão do Amigues inteira. A página online aberta só relê ao voltar para ela. As
+preferências de uma hunt ou run apagada somem junto. Se a VPS voltar a uma cópia antiga, o PC percebe e junta de novo do
+zero, sem apagar nada.

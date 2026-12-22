@@ -3054,7 +3054,7 @@
       "save": "Save",
       "saved": "Team saved.",
       "saveFailed": "Could not save. The text stays here while the page is open.",
-      "offline": "Nothing leaves your computer: the analysis runs inside RockAssistent."
+      "offline": "The analysis runs inside RockAssistent, without contacting other sites."
     },
     "regulation": {
       "period": "Period",

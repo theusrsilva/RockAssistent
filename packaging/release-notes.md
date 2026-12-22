@@ -12,6 +12,8 @@ local.
 - **VGC**: times do formato atual, análise do time e estatísticas do Smogon (só se você ligar a internet opcional).
 - **Histórico** de trocas, Mystery Gift, raids e Union Circle numa lista só.
 - **Internet opcional**, desligada por padrão: estatísticas do Smogon e links do pokepast.es.
+- **Sincronização**, desligada por padrão: leva a coleção, os fixados, as preferências, as hunts e as runs para a versão
+  online, para usar no celular com o PC desligado (precisa de uma conta liberada no Amigues).
 
 **Ainda não testado de verdade:** as telas novas num navegador, o atalho de teclado com uma tecla apertada de verdade
 (Windows e Linux com X11) e saves reais de emulador nas Boxes. Faça uma cópia dos seus saves antes de mexer neles.
