@@ -99,6 +99,35 @@ public sealed partial class PreferenceStore(IDbContextFactory<TradeRockDb> dbFac
         await db.Settings.Where(s => s.Key == row).ExecuteDeleteAsync(ct);
     }
 
+    /// <summary>
+    /// O que acompanha a pessoa entre o PC e a versão online (D47). A posição dos fixados é de cada tela, e os cartões abertos
+    /// da run são só o estado da página.
+    /// </summary>
+    public static bool IsSynced(string key) => IsKnown(key) && !key.StartsWith("pins.", StringComparison.Ordinal)
+        && After(key, "nuzlocke.expanded.") is null;
+
+    /// <summary>A hunt dona da preferência, quando ela é de uma hunt.</summary>
+    public static Guid? HuntOf(string key) => After(key, "hunt.step.") is { } id && IsId(id) ? Guid.Parse(id) : null;
+
+    /// <summary>
+    /// Para a sincronização: as linhas da conta como estão no banco. Quem grava um valor que veio do outro lado mantém a data
+    /// dele, para a mais nova continuar ganhando.
+    /// </summary>
+    public static async Task<Dictionary<string, (SettingEntry Row, Preference Value)>> LoadAsync(TradeRockDb db, CancellationToken ct)
+    {
+        var result = new Dictionary<string, (SettingEntry, Preference)>(StringComparer.Ordinal);
+        foreach (var row in await OfCaller(db).ToListAsync(ct))
+        {
+            var name = row.Key[Prefix.Length..].Split('@')[0];
+            if (Read(row.Json) is { } saved && IsKnown(name) && (saved.Value is not { } value || IsValid(name, value)))
+                result[name] = (row, saved);
+        }
+        return result;
+    }
+
+    public static SettingEntry Row(string key, Preference value) =>
+        new() { Key = UserSettings.Key(Prefix + key), Json = JsonSerializer.Serialize(value, Json) };
+
     public static string HuntStep(Guid hunt) => $"hunt.step.{hunt}";
 
     public static string NuzlockeExpanded(Guid run) => $"nuzlocke.expanded.{run}";

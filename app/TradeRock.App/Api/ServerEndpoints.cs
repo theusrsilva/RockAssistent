@@ -11,7 +11,11 @@ public static class ServerEndpoints
     public sealed record CreateAccountDto(string? Username, string? Password, UserRole Role = UserRole.User);
     public sealed record ServerModeDto(bool Enabled, string? Interface, int? Port);
 
-    public sealed record MeDto(bool Authenticated, bool Local, Guid? Id, string? Username, UserRole? Role, string? Csrf, bool ServerMode);
+    public sealed record MeDto(bool Authenticated, bool Local, Guid? Id, string? Username, UserRole? Role, string? Csrf, bool ServerMode,
+        OnlineDto? Online = null);
+
+    /// <summary>Versão online (D47): onde fica o "Sair" (a sessão é a do Amigues).</summary>
+    public sealed record OnlineDto(string LogoutUrl);
 
     public static void MapServer(this IEndpointRouteBuilder api)
     {

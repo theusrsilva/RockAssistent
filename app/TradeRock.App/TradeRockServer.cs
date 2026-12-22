@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.FileProviders;
 using TradeRock.App.Api;
+using TradeRock.App.Online;
 using TradeRock.App.Server;
+using TradeRock.App.Sync;
 using TradeRock.Core;
 using TradeRock.Core.Logging;
 
@@ -24,7 +26,11 @@ public static class TradeRockServer
         var options = builder.Configuration.GetSection("Server").Get<ServerOptions>() ?? new ServerOptions();
         var isDev = builder.Environment.IsDevelopment();
 
-        if (!isDev && !IsLoopback(options.Bind))
+        if (options.Online)
+        {
+            OnlineSetup.Validate(options);
+        }
+        else if (!isDev && !IsLoopback(options.Bind))
         {
             throw new InvalidOperationException(
                 "Fora do modo desenvolvimento, o RockAssistent só escuta em 127.0.0.1. " +
@@ -56,23 +62,46 @@ public static class TradeRockServer
         builder.Services.AddSingleton(options);
         builder.Services.AddSingleton(token);
         builder.Services.AddSingleton(paths);
-        builder.Services.AddTradeRock(paths, builder.Configuration);
-        builder.Services.AddSingleton(lanConfig);
-        builder.Services.AddServerMode();
+        builder.Services.AddTradeRockCore(paths);
+        if (options.Online)
+        {
+            builder.Services.AddOnlineMode();
+        }
+        else
+        {
+            builder.Services.AddTradeRock(paths, builder.Configuration);
+            builder.Services.AddSingleton(lanConfig);
+            builder.Services.AddServerMode();
+        }
 
         configure?.Invoke(builder);
 
         var app = builder.Build();
-        app.InitializeDataAsync().GetAwaiter().GetResult();
-
-        app.UseRateLimiter();
-        app.UseMiddleware<SessionAuthMiddleware>();
+        app.MigrateAsync().GetAwaiter().GetResult();
+        if (!options.Online)
+            app.InitializeDataAsync().GetAwaiter().GetResult();
 
         var frontend = FrontendFiles();
+        if (options.Online)
+        {
+            // O limite é por conta: só depois de saber quem é.
+            app.UseMiddleware<OnlineAuthMiddleware>(options, frontend);
+            app.UseRateLimiter();
+        }
+        else
+        {
+            app.UseRateLimiter();
+            app.UseMiddleware<SessionAuthMiddleware>();
+            app.UseCloudSyncSignal();
+        }
+
         app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = frontend });
         app.UseStaticFiles(new StaticFileOptions { FileProvider = frontend });
 
-        MapApi(app);
+        if (options.Online)
+            app.MapOnline(options);
+        else
+            MapApi(app);
 
         // Rotas do React Router caem no index.html; /api desconhecida continua 404.
         app.MapFallback(async context =>
@@ -122,6 +151,7 @@ public static class TradeRockServer
         api.MapHunts();
         api.MapNuzlocke();
         api.MapHistory();
+        api.MapCloud();
     }
 
     /// <summary>Endereço real após o start (a porta 0 vira uma porta livre).</summary>

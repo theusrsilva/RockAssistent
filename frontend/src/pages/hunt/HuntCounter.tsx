@@ -25,6 +25,7 @@ import {
   type HuntGame,
 } from '../../lib/hunts'
 import { changeMiniWindow, useMiniWindow } from '../../lib/miniWindow'
+import { useAppliedChanges } from '../../lib/synced'
 import { BackLink } from '../dex/tabs/parts'
 import { MiniHunt } from './MiniHunt'
 import { gameName } from '../../components/HuntCard'
@@ -67,23 +68,48 @@ export default function HuntCounter() {
         // Terminou em outro lugar (outra aba, atalho global): o cronômetro para com o tempo gravado.
         if (h.endedAt) {
           baseSeconds.current = h.elapsedSeconds
+          savedSeconds.current = h.elapsedSeconds
           runningSince.current = null
           setRunning(false)
+        } else {
+          // O total de fora mais o que esta tela ainda não gravou.
+          baseSeconds.current += h.elapsedSeconds - savedSeconds.current
+          savedSeconds.current = h.elapsedSeconds
         }
       })
       .catch((e: Error) => setLoadError(e))
   }, [id])
 
-  // ---- Cronômetro (no navegador; o servidor só guarda o total) ----
+  // Contada no celular e sincronizada com a tela aberta: relê (a primeira leitura é a de baixo).
+  const applied = useAppliedChanges()
+  const seenChanges = useRef(applied)
+  useEffect(() => {
+    if (seenChanges.current === applied) return
+    seenChanges.current = applied
+    reload()
+  }, [applied, reload])
+
+  // ---- Cronômetro (no navegador; o servidor guarda o total) ----
+  // O que vai para o servidor é só o que passou desde a última gravação: a mesma hunt aberta no celular soma o tempo dela.
   const baseSeconds = useRef(0)
+  const savedSeconds = useRef(0)
   const runningSince = useRef<number | null>(null)
   const [, setTick] = useState(0)
   const [running, setRunning] = useState(false)
   const elapsed = () => baseSeconds.current + (runningSince.current ? (Date.now() - runningSince.current) / 1000 : 0)
 
+  const takeUnsaved = () => {
+    const seconds = Math.max(0, Math.floor(elapsed()) - savedSeconds.current)
+    savedSeconds.current += seconds
+    return seconds
+  }
+
   const persistElapsed = useCallback(() => {
-    if (!id) return
-    void api.put(`/api/hunts/${id}`, { elapsedSeconds: Math.floor(elapsed()) }).catch(() => undefined)
+    const seconds = takeUnsaved()
+    if (!id || seconds === 0) return
+    void api.put(`/api/hunts/${id}`, { addElapsedSeconds: seconds }).catch(() => {
+      savedSeconds.current -= seconds // vai de novo na próxima
+    })
   }, [id])
 
   useEffect(() => {
@@ -95,6 +121,7 @@ export default function HuntCounter() {
         setHunt(h)
         setNotes(h.notes ?? '')
         baseSeconds.current = h.elapsedSeconds
+        savedSeconds.current = h.elapsedSeconds
         // Hunt em andamento: o cronômetro começa a correr ao abrir.
         if (!h.endedAt) {
           runningSince.current = Date.now()
@@ -108,18 +135,21 @@ export default function HuntCounter() {
       if (runningSince.current !== null) {
         baseSeconds.current = elapsed()
         runningSince.current = null
-        void api.put(`/api/hunts/${id}`, { elapsedSeconds: Math.floor(baseSeconds.current) }).catch(() => undefined)
+        persistElapsed()
       }
     }
     // elapsed lê só refs
-  }, [id])
+  }, [id, persistElapsed])
 
   useEffect(() => {
     if (!running) return
     const tick = setInterval(() => setTick((n) => n + 1), 1000)
     const save = setInterval(persistElapsed, SAVE_EVERY_MS)
     // Janela fechada ou recarregada: o pedido sai com keepalive.
-    const onHide = () => saveElapsedOnExit(id, elapsed())
+    const onHide = () => {
+      const seconds = takeUnsaved()
+      if (seconds > 0) saveElapsedOnExit(id, seconds)
+    }
     window.addEventListener('pagehide', onHide)
     return () => {
       clearInterval(tick)
@@ -183,11 +213,11 @@ export default function HuntCounter() {
     setBusy(true)
     try {
       await idle()
-      const seconds = Math.floor(elapsed())
-      baseSeconds.current = seconds
+      baseSeconds.current = elapsed()
+      const seconds = takeUnsaved()
       runningSince.current = null
       setRunning(false)
-      const done = await api.post<Hunt>(`/api/hunts/${hunt.id}/finish`, { found, elapsedSeconds: seconds })
+      const done = await api.post<Hunt>(`/api/hunts/${hunt.id}/finish`, { found, addElapsedSeconds: seconds })
       setHunt(done)
       setConfirm(null)
       toast(t(found ? 'hunt.counter.foundToast' : 'hunt.counter.gaveUpToast'))

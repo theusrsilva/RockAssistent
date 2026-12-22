@@ -12,7 +12,9 @@ the network tools bundled in the network component (`traderock-<version>-nettool
 from iproute2, GPL-2.0, and `iw` with libnl, LGPL-2.1).
 
 RockAssistent **never** distributes, downloads or points to where to get `prod.keys`, Switch keys or
-ROMs. Only use the keys dumped from your own console. It does not send data anywhere.
+ROMs. Only use the keys dumped from your own console. Without sync, it does not send
+data anywhere. If you turn sync on (Settings → Sync), your collection, pins, preferences, hunts, runs and competitive builds go
+to the online version, in your account. Keys, saves and the vault never leave the PC.
 
 Pokémon, FireRed and LeafGreen are trademarks of Nintendo, Game Freak and The Pokémon Company.
 RockAssistent is not affiliated with or endorsed by them.

@@ -4,6 +4,8 @@ import { ApiError } from '../../lib/api'
 import { dexLang, groupLearners, titleCase, useDexGame, useMove } from '../../lib/dex'
 import { gameVersionByKey } from '../../lib/gameVersions'
 import { Badge, Callout } from '../../components/ui'
+import { machineSlug } from '../../lib/itemdex'
+import { ItemLink } from '../items/ItemLink'
 import { GameSelector } from './GameSelector'
 import { TypeBadge } from './TypeBadge'
 import { BackLink, EffectText, Fact, Section, SpeciesChip } from './tabs/parts'
@@ -70,7 +72,13 @@ export default function MovePage() {
             <Fact label={t('dex.move.pp')}>{m.pp ?? '—'}</Fact>
             <Fact label={t('dex.move.priority')}>{m.priority > 0 ? `+${m.priority}` : m.priority}</Fact>
             {m.effectChance != null && <Fact label={t('dex.move.effectChance')}>{m.effectChance}%</Fact>}
-            {m.machine && <Fact label={t('dex.move.machine')}>{m.machine}</Fact>}
+            {m.machine && (
+              <Fact label={t('dex.move.machine')}>
+                <ItemLink item={machineSlug(m.machine)} game={game} className="text-accent hover:underline">
+                  {m.machine}
+                </ItemLink>
+              </Fact>
+            )}
             <Fact label={t('dex.move.generation')}>{t('dex.generation', { n: m.generation })}</Fact>
           </div>
 

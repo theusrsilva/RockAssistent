@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { api } from './api'
-import { usePcAccess } from './auth'
+import { useOnline, usePcAccess } from './auth'
 import type { CheckStatus, Engine, SetupCheck, SetupStatus } from './types'
 
 /** Os cinco itens da conexão mostrados no Início, no menu e na lista de Configurações → Conexão. */
@@ -78,6 +78,7 @@ const ConnectionContext = createContext<ConnectionState | null>(null)
 export function ConnectionProvider({ children }: { children: ReactNode }) {
   // Pela rede, só administradores veem a configuração da conexão do PC.
   const remote = !usePcAccess()
+  const online = useOnline()
   const [setup, setSetup] = useState<SetupStatus | null>(null)
   const [engines, setEngines] = useState<Engine[]>([])
 
@@ -102,9 +103,10 @@ export function ConnectionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
+    if (online) return
     void reload()
     void reloadEngines()
-  }, [reload, reloadEngines])
+  }, [reload, reloadEngines, online])
 
   const items = connectionItems(setup)
   const readyCount = requiredKeys.filter((k) => items[k] === 'ok').length

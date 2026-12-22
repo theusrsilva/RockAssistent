@@ -23,7 +23,10 @@ continuam com o nome antigo.
 | **Modo servidor** | Celulares e outros PCs da casa usam o app pelo navegador, com contas e uma fila de trocas; contas de administrador usam tudo pelo celular (conexão, Boxes, Mystery Gift, raids, logs) |
 
 Tudo funciona offline. A internet é opcional e vem desligada. Quando ligada, ela só busca as estatísticas do
-Smogon, os links do pokepast.es e as atualizações do app no GitHub. Nada sai do seu PC, e não há telemetria.
+Smogon, os links do pokepast.es e as atualizações do app no GitHub. Não há telemetria, e nada sai do seu PC. A única
+exceção é a sincronização com a versão online, também desligada por padrão: ela leva a coleção, os fixados, as
+preferências, as hunts e as runs, e nunca chaves, saves ou o cofre. Para pôr a versão online numa VPS, veja
+[docs/vps.md](docs/vps.md).
 
 ## Como instalar
 

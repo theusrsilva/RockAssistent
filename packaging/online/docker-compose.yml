@@ -1,0 +1,32 @@
+# Vai para /opt/rockassistent na VPS (job deploy-online da tag; passo a passo em docs/vps.md). O .env ao lado tem:
+#   GATE_SECRET    segredo entre o nginx e este container (openssl rand -hex 32)
+#   ROCK_VERSION   versão no ar; quem escreve é o deploy.sh
+# Opcionais: ROCK_PORT (8338), ROCK_HOST e AMIGUES_URL.
+name: rockassistent
+
+services:
+  app:
+    image: rockassistent-online:${ROCK_VERSION:?rode o deploy.sh}
+    restart: unless-stopped
+    # Só nesta máquina: quem atende a internet é o nginx do CloudPanel, depois do login do Amigues.
+    ports:
+      - "127.0.0.1:${ROCK_PORT:-8338}:8080"
+    environment:
+      Server__GateSecret: ${GATE_SECRET:?falta o GATE_SECRET no .env}
+      Server__AllowedHosts: ${ROCK_HOST:-rockassistent.matheusrocha.tech};127.0.0.1
+      Server__AmiguesUrl: ${AMIGUES_URL:-https://amigues.matheusrocha.tech}
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  data:
+    name: rockassistent-data

@@ -34,7 +34,7 @@ public sealed class CompetitiveBuildStore(IDbContextFactory<TradeRockDb> dbFacto
 {
     public const int MaxPerSpecies = 50;
     public const int MaxName = 40;
-    private const int MaxPerAccount = 5000;
+    public const int MaxPerAccount = 5000;
 
     public async Task<IReadOnlyList<BuildView>> ListAsync(int species, CancellationToken ct)
     {
@@ -88,6 +88,20 @@ public sealed class CompetitiveBuildStore(IDbContextFactory<TradeRockDb> dbFacto
 
     private static BuildView View(CompetitiveBuild b) => new(b.Id, b.SpeciesId, b.FormId, b.Format, b.Name,
         JsonSerializer.Deserialize<BuildSpec>(b.BuildJson, JsonSerializerOptions.Web)!, b.CreatedAt, b.UpdatedAt);
+
+    /// <summary>Para a sincronização: a montagem vale, e está escrita exatamente como este lado escreveria.</summary>
+    public static bool IsCanonical(int species, int formId, string? format, string? name, string? json)
+    {
+        try
+        {
+            return species is >= 1 and <= 5000 && json is not null
+                && Check(new(name, format, formId, JsonSerializer.Deserialize<BuildSpec>(json, JsonSerializerOptions.Web))) == (name, json);
+        }
+        catch (Exception ex) when (ex is BuildException or JsonException)
+        {
+            return false;
+        }
+    }
 
     private static (string Name, string Json) Check(BuildInput input)
     {

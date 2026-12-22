@@ -1,5 +1,6 @@
 // Pokédex offline: tipos espelho dos DTOs de GET /api/dex/* (TradeRock.Core/Dex/DexModels.cs) e funções puras.
 
+import { isSyncedPath, useAppliedChanges } from './synced'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { api, ApiError } from './api'
@@ -193,16 +194,6 @@ export interface AbilityDetail {
   pokemon: AbilityHolder[]
 }
 
-export interface ItemDetail {
-  id: number
-  identifier: string
-  name: string
-  category: string | null
-  cost: number | null
-  effect: string | null
-  flingPower: number | null
-}
-
 export interface TypeChart {
   generation: number
   types: string[]
@@ -328,6 +319,8 @@ export interface Loaded<T> {
 export function useApiGet<T>(path: string | null): Loaded<T> {
   const [state, setState] = useState<Loaded<T> & { path: string | null }>({ data: null, error: null, loading: !!path, path })
   if (state.path !== path) setState({ data: null, error: null, loading: !!path, path })
+  const applied = useAppliedChanges()
+  const version = isSyncedPath(path) ? applied : 0
   useEffect(() => {
     if (!path) return
     let current = true
@@ -338,7 +331,7 @@ export function useApiGet<T>(path: string | null): Loaded<T> {
     return () => {
       current = false
     }
-  }, [path])
+  }, [path, version])
   return state
 }
 
@@ -361,8 +354,6 @@ export const useMove = (id: number, game: string) =>
   useApiGet<MoveDetail>(id > 0 ? `/api/dex/moves/${id}?game=${encodeURIComponent(game)}` : null)
 
 export const useAbility = (id: number) => useApiGet<AbilityDetail>(id > 0 ? `/api/dex/abilities/${id}` : null)
-
-export const useItem = (id: number) => useApiGet<ItemDetail>(id > 0 ? `/api/dex/items/${id}` : null)
 
 export const useTypeChart = (generation: number) => useApiGet<TypeChart>(`/api/dex/types?generation=${generation}`)
 

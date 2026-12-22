@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { Badge, Button, Callout, Card, PageTitle, Segmented, useToast } from '../../../components/ui'
 import { spriteUrl } from '../../../lib/api'
+import { useOnline } from '../../../lib/auth'
 import { useApiGet } from '../../../lib/dex'
 import { formatIsoDate, importPasteToBoxes, localized, type VgcRegulation, type VgcTeam } from '../../../lib/vgc'
 import PasteDialog from './PasteDialog'
@@ -35,6 +36,8 @@ export function ImportButton({ paste, disabled = false }: { paste: string; disab
   const toast = useToast()
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState<string[]>([])
+  const online = useOnline()
+  if (online) return null // as Boxes ficam no PC
   async function run() {
     setBusy(true)
     setFailed([])
@@ -117,7 +120,9 @@ type TeamsTab = 'teams' | 'usage'
 export default function TeamsPage() {
   const { t, i18n } = useTranslation()
   const [params, setParams] = useSearchParams()
-  const tab: TeamsTab = params.get('aba') === 'usage' ? 'usage' : 'teams'
+  // Os "Mais usados" vêm de um download no PC (Internet opcional): online não há.
+  const online = useOnline()
+  const tab: TeamsTab = params.get('aba') === 'usage' && !online ? 'usage' : 'teams'
   const teams = useApiGet<VgcTeam[]>('/api/vgc/teams')
   const regulation = useApiGet<VgcRegulation>('/api/vgc/regulation')
   const [analyzing, setAnalyzing] = useState<VgcTeam | null>(null)
@@ -135,17 +140,19 @@ export default function TeamsPage() {
               })
             : t('vgc.teamsSubShort')}
         </p>
-        <p className="mt-1 text-[12.5px] text-muted">{t('vgc.importHint')}</p>
+        {!online && <p className="mt-1 text-[12.5px] text-muted">{t('vgc.importHint')}</p>}
       </div>
-      <Segmented
-        value={tab}
-        onChange={(v) => setParams(v === 'usage' ? { aba: 'usage' } : {}, { replace: true })}
-        options={[
-          { value: 'teams', label: t('vgc.usage.tabTeams') },
-          { value: 'usage', label: t('vgc.usage.tab') },
-        ]}
-        className="max-w-[420px]"
-      />
+      {!online && (
+        <Segmented
+          value={tab}
+          onChange={(v) => setParams(v === 'usage' ? { aba: 'usage' } : {}, { replace: true })}
+          options={[
+            { value: 'teams', label: t('vgc.usage.tabTeams') },
+            { value: 'usage', label: t('vgc.usage.tab') },
+          ]}
+          className="max-w-[420px]"
+        />
+      )}
       {tab === 'usage' ? (
         <UsageView />
       ) : teams.loading ? (

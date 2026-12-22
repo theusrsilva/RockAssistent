@@ -12,9 +12,9 @@ namespace TradeRock.App.Api;
 public static class HuntEndpoints
 {
     public sealed record CreateDto(int Species, int Form, string GameKey, string MethodId, IReadOnlyDictionary<string, string>? Modifiers);
-    public sealed record UpdateDto(int? Count, IReadOnlyDictionary<string, string>? Modifiers, string? Notes, long? ElapsedSeconds);
+    public sealed record UpdateDto(int? Count, IReadOnlyDictionary<string, string>? Modifiers, string? Notes, long? ElapsedSeconds, long? AddElapsedSeconds = null);
     public sealed record IncrementDto(int Delta);
-    public sealed record FinishDto(bool Found, long? ElapsedSeconds);
+    public sealed record FinishDto(bool Found, long? ElapsedSeconds, long? AddElapsedSeconds = null);
 
     public static void MapHunts(this IEndpointRouteBuilder api)
     {
@@ -27,11 +27,11 @@ public static class HuntEndpoints
         hunts.MapPost("/", (CreateDto body, HuntStore store, CancellationToken ct) =>
             Run(() => store.CreateAsync(new NewHunt(body.Species, body.Form, body.GameKey, body.MethodId, body.Modifiers), ct)));
         hunts.MapPut("/{id:guid}", (Guid id, UpdateDto body, HuntStore store, CancellationToken ct) =>
-            Run(() => store.UpdateAsync(id, new HuntChanges(body.Count, body.Modifiers, body.Notes, body.ElapsedSeconds), ct)));
+            Run(() => store.UpdateAsync(id, new HuntChanges(body.Count, body.Modifiers, body.Notes, body.ElapsedSeconds, body.AddElapsedSeconds), ct)));
         hunts.MapPost("/{id:guid}/increment", (Guid id, IncrementDto body, HuntStore store, CancellationToken ct) =>
             Run(() => store.IncrementAsync(id, body.Delta, ct)));
         hunts.MapPost("/{id:guid}/finish", (Guid id, FinishDto body, HuntStore store, CancellationToken ct) =>
-            Run(() => store.FinishAsync(id, body.Found, body.ElapsedSeconds, ct)));
+            Run(() => store.FinishAsync(id, body.Found, body.ElapsedSeconds, ct, body.AddElapsedSeconds)));
         hunts.MapDelete("/{id:guid}", async (Guid id, HuntStore store, PreferenceStore preferences, CancellationToken ct) =>
         {
             try

@@ -397,3 +397,69 @@ public sealed class DexMark : IOwned
     public bool Shiny { get; set; }
     public DateTimeOffset MarkedAt { get; set; }
 }
+
+/// <summary>
+/// Sincronização (D47): como o item estava na última vez que os dois lados concordaram (no PC) ou que o servidor olhou
+/// (online). Comparar com o que está nas tabelas agora mostra o que mudou, inclusive o que foi apagado, sem marcas extras nas
+/// tabelas de verdade.
+/// </summary>
+public sealed class SyncItem
+{
+    public Guid OwnerId { get; set; }
+
+    /// <summary><c>mark</c>, <c>pins</c>, <c>pref</c>, <c>hunt</c> ou <c>run</c>.</summary>
+    public required string Kind { get; set; }
+
+    public required string Key { get; set; }
+
+    /// <summary>Número da mudança no servidor (cresce por conta).</summary>
+    public long Version { get; set; }
+
+    /// <summary>O item em JSON; null = apagado.</summary>
+    public string? Json { get; set; }
+}
+
+/// <summary>Sincronização: o andamento de cada conta.</summary>
+public sealed class SyncState
+{
+    public Guid OwnerId { get; set; }
+
+    /// <summary>No servidor, a última mudança numerada; no PC, até onde ele já recebeu.</summary>
+    public long Cursor { get; set; }
+
+    /// <summary>PC: a conta do Amigues com que os dados foram juntados.</summary>
+    public Guid? AccountId { get; set; }
+
+    public string? AccountName { get; set; }
+
+    /// <summary>PC: a pessoa viu a prévia e confirmou.</summary>
+    public bool Confirmed { get; set; }
+
+    public DateTimeOffset? LastSyncAt { get; set; }
+    public string? LastError { get; set; }
+
+    /// <summary>PC: envio que saiu e ainda não teve resposta (vai igual de novo, para nada somar duas vezes).</summary>
+    public string? PendingJson { get; set; }
+}
+
+/// <summary>Sincronização, no servidor: a resposta do último envio de cada aparelho, para repetir se ela se perdeu no caminho.</summary>
+public sealed class SyncPush
+{
+    public Guid OwnerId { get; set; }
+    public required string DeviceId { get; set; }
+    public Guid PushId { get; set; }
+    public required string ResponseJson { get; set; }
+}
+
+/// <summary>Sincronização, no PC: run mexida nos dois lados, esperando a pessoa escolher.</summary>
+public sealed class SyncConflict
+{
+    public Guid OwnerId { get; set; }
+    public required string Kind { get; set; }
+    public required string Key { get; set; }
+
+    /// <summary>A versão que está online.</summary>
+    public required string ServerJson { get; set; }
+
+    public DateTimeOffset At { get; set; }
+}

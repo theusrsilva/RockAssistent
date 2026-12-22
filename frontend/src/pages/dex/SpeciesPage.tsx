@@ -17,6 +17,7 @@ import { EggTab } from './tabs/EggTab'
 import { CompetitiveTab } from './tabs/CompetitiveTab'
 import { SavesTab } from './tabs/SavesTab'
 import { BackLink } from './tabs/parts'
+import { useOnline } from '../../lib/auth'
 import { PinButton, pinName } from './PinButton'
 
 const tabs = ['general', 'locations', 'moves', 'stats', 'egg', 'competitive', 'saves'] as const
@@ -28,6 +29,7 @@ export default function SpeciesPage() {
   const id = Number(useParams().id)
   const [params, setParams] = useSearchParams()
   const tab: Tab = (tabs as readonly string[]).includes(params.get('aba') ?? '') ? (params.get('aba') as Tab) : 'general'
+  const online = useOnline()
   const [game, chooseGame] = useDexGame()
   const lang = dexLang(i18n.language)
   const valid = Number.isInteger(id) && id > 0
@@ -171,7 +173,7 @@ export default function SpeciesPage() {
       )}
 
       <div className="-mx-1 flex gap-1 scroll-x border-b border-line px-1" role="tablist">
-        {tabs.map((tb) => (
+        {tabs.filter((tb) => !(online && tb === 'saves')).map((tb) => (
           <button
             key={tb}
             type="button"
@@ -206,7 +208,7 @@ export default function SpeciesPage() {
       {detail && tab === 'stats' && <StatsTab detail={detail} form={form} onFormChange={setFormId} />}
       {detail && tab === 'egg' && <EggTab detail={detail} />}
       {detail && tab === 'competitive' && <CompetitiveTab species={id} formId={form && !form.isDefault ? form.id : 0} game={game} />}
-      {tab === 'saves' && <SavesTab species={id} />}
+      {tab === 'saves' && !online && <SavesTab species={id} />}
     </div>
   )
 }

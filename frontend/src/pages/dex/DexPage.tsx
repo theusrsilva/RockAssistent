@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { api, spriteUrl } from '../../lib/api'
+import { useOnline } from '../../lib/auth'
 import { TYPES, isDexGame, listGame, saveDexGame, saveListGame, type SpeciesSummary } from '../../lib/dex'
 import {
   collectionProgress,
@@ -53,6 +54,7 @@ export default function DexPage() {
   const [all, setAll] = useState<SpeciesSummary[] | null>(null)
   const [error, setError] = useState(false)
   const [shown, setShown] = useState(pageSize)
+  const online = useOnline()
   const [countVault, setCountVault] = useState(loadCountVault)
   const sentinel = useRef<HTMLDivElement>(null)
   const collection = useDexCollection(scope)
@@ -237,18 +239,21 @@ export default function DexPage() {
             <input type="checkbox" className="accent-accent" checked={manyForms} onChange={(e) => setParam('muitas', e.target.checked ? '1' : '')} />
             {t('dex.manyForms')}
           </label>
-          <label className={chip} title={t('dex.collection.countVaultHelp')}>
-            <input
-              type="checkbox"
-              className="accent-accent"
-              checked={countVault}
-              onChange={(e) => {
-                setCountVault(e.target.checked)
-                saveCountVault(e.target.checked)
-              }}
-            />
-            {t('dex.collection.countVault')}
-          </label>
+          {/* Versão online: o cofre fica no PC, não há o que contar. */}
+          {!online && (
+            <label className={chip} title={t('dex.collection.countVaultHelp')}>
+              <input
+                type="checkbox"
+                className="accent-accent"
+                checked={countVault}
+                onChange={(e) => {
+                  setCountVault(e.target.checked)
+                  saveCountVault(e.target.checked)
+                }}
+              />
+              {t('dex.collection.countVault')}
+            </label>
+          )}
           <Button variant="secondary" size="sm" icon="upload_file" onClick={() => setImportOpen(true)}>
             {t('dex.collection.import.button')}
           </Button>

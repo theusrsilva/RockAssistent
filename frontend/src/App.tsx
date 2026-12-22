@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +6,7 @@ import HomePage from './pages/HomePage'
 import GuidesPage, { GuideSectionRedirect } from './pages/guides/GuidesPage'
 import { useTheme } from './theme'
 import LoginPage from './pages/LoginPage'
-import { AuthProvider } from './lib/auth'
+import { AuthProvider, useOnline } from './lib/auth'
 import { ConnectionProvider } from './lib/connection'
 import { ToastProvider } from './components/ui'
 
@@ -19,7 +19,9 @@ const DexPage = lazy(() => import('./pages/dex/DexPage'))
 const SpeciesPage = lazy(() => import('./pages/dex/SpeciesPage'))
 const MovePage = lazy(() => import('./pages/dex/MovePage'))
 const AbilityPage = lazy(() => import('./pages/dex/AbilityPage'))
-const ItemPage = lazy(() => import('./pages/dex/ItemPage'))
+const ItemPage = lazy(() => import('./pages/items/ItemPage'))
+const ItemRedirect = lazy(() => import('./pages/items/ItemRedirect'))
+const ItemsPage = lazy(() => import('./pages/items/ItemsPage'))
 const TypeChartPage = lazy(() => import('./pages/dex/TypeChartPage'))
 const GiftsPage = lazy(() => import('./pages/gifts/GiftsPage'))
 const HuntPage = lazy(() => import('./pages/hunt/HuntPage'))
@@ -43,6 +45,11 @@ const GuidePage = lazy(() => import('./pages/guides/GuidePage'))
 const VgcTeamsPage = lazy(() => import('./pages/guides/vgc/TeamsPage'))
 const VgcMyTeamPage = lazy(() => import('./pages/guides/vgc/MyTeamPage'))
 
+/** Telas que dependem do PC: na versão online o endereço leva ao Início. */
+function PcOnly({ children }: { children: ReactNode }) {
+  return useOnline() ? <Navigate to="/" replace /> : children
+}
+
 export default function App() {
   useTheme() // aplica o tema salvo em qualquer página
   return (
@@ -58,7 +65,9 @@ export default function App() {
                   <Route path="/pokedex/:id" element={<SpeciesPage />} />
                   <Route path="/pokedex/golpe/:id" element={<MovePage />} />
                   <Route path="/pokedex/habilidade/:id" element={<AbilityPage />} />
-                  <Route path="/pokedex/item/:id" element={<ItemPage />} />
+                  <Route path="/pokedex/item/:id" element={<ItemRedirect />} />
+                  <Route path="/itemdex" element={<ItemsPage />} />
+                  <Route path="/itemdex/:id" element={<ItemPage />} />
                   <Route path="/pokedex/tipos" element={<TypeChartPage />} />
                   <Route path="/guias" element={<GuidesPage />} />
                   <Route path="/guias/:section" element={<GuideSectionRedirect />} />
@@ -86,10 +95,10 @@ export default function App() {
                       </Suspense>
                     }
                   />
-                  <Route path="/boxes" element={<BoxesPage />} />
-                  <Route path="/trocas" element={<TradesHubPage />} />
-                  <Route path="/trocas/trocar" element={<TradePage />} />
-                  <Route path="/mystery-gift" element={<GiftsPage />} />
+                  <Route path="/boxes" element={<PcOnly><BoxesPage /></PcOnly>} />
+                  <Route path="/trocas" element={<PcOnly><TradesHubPage /></PcOnly>} />
+                  <Route path="/trocas/trocar" element={<PcOnly><TradePage /></PcOnly>} />
+                  <Route path="/mystery-gift" element={<PcOnly><GiftsPage /></PcOnly>} />
                   <Route path="/nuzlocke" element={<NuzlockePage />} />
                   <Route path="/nuzlocke/:id" element={<RunPage />} />
                   <Route path="/hunt" element={<HuntPage />} />
@@ -97,15 +106,15 @@ export default function App() {
                   <Route path="/hunt/:id" element={<HuntCounter />} />
                   <Route path="/historico" element={<HistoryPage />} />
                   {/* O Boxes abre o construtor em "Editar" e "+ Novo". */}
-                  <Route path="/criar" element={<BuilderPage />} />
-                  <Route path="/criar/:id" element={<BuilderPage />} />
+                  <Route path="/criar" element={<PcOnly><BuilderPage /></PcOnly>} />
+                  <Route path="/criar/:id" element={<PcOnly><BuilderPage /></PcOnly>} />
                   {/* Rotas antigas do TradeRock. */}
-                  <Route path="/trocar" element={<Navigate to="/trocas/trocar" replace />} />
-                  <Route path="/pokemon" element={<Navigate to="/boxes" replace />} />
-                  <Route path="/atividades" element={<Navigate to="/trocas" replace />} />
+                  <Route path="/trocar" element={<PcOnly><Navigate to="/trocas/trocar" replace /></PcOnly>} />
+                  <Route path="/pokemon" element={<PcOnly><Navigate to="/boxes" replace /></PcOnly>} />
+                  <Route path="/atividades" element={<PcOnly><Navigate to="/trocas" replace /></PcOnly>} />
                   <Route path="/configuracoes" element={<SettingsPage />} />
                   {/* O antigo assistente de 7 etapas virou a lista de Configurações → Conexão. */}
-                  <Route path="/configurar" element={<Navigate to="/configuracoes?aba=conexao" replace />} />
+                  <Route path="/configurar" element={<PcOnly><Navigate to="/configuracoes?aba=conexao" replace /></PcOnly>} />
                   <Route path="/sobre" element={<AboutPage />} />
                   <Route path="*" element={<HomePage />} />
                 </Routes>
