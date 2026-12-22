@@ -6,7 +6,7 @@ do Switch via wireless local (LDN). O nome visível é **RockAssistent**; namesp
 `traderock`, worker e pasta de dados continuam **TradeRock** (D33). Especificação original da troca:
 [docs/spec.md](docs/spec.md) (o projeto se chamava "FRLG Trade Studio"); do RockAssistent:
 [docs/superpowers/specs/2026-11-05-rockassistent-design.md](docs/superpowers/specs/2026-11-05-rockassistent-design.md).
-Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D49).
+Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D50).
 
 ## Regras de trabalho (pedidas pelo autor, valem sempre)
 
@@ -38,6 +38,8 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D49).
 
 ## Segurança (inegociável)
 
+- Este repositório é **público**: nada de endereço, pastas, portas ou configuração do servidor do autor em docs, comentários,
+  commits ou PRs. Isso fica no repositório do Amigues.
 - **prod.keys:** nunca exibir valores, logar, enviar pela rede nem incluir em backups, exportações ou
   relatórios. O arquivo fica com permissão 600. O app nunca baixa chaves nem sugere fontes ("só use
   as extraídas do seu próprio console").
@@ -49,7 +51,7 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D49).
   fechada em `SyncData`. **Nunca saem:** prod.keys, saves, cofre, logs, caminhos de pastas e o que é do rádio. Só HTTPS, com
   token revogável (`sync.token`, 600). Nenhuma tela espera a rede.
 - Rota nova na API: classifique em `OnlineRoutes` (só do PC ou liberada online), senão o teste reprova.
-- Sem telemetria. Fora a sincronização, as consultas à internet são a procura de atualizações no GitHub (D29) e, só quando a pessoa liga
+- Sem telemetria. Fora a sincronização, as consultas à internet são a procura de atualizações no GitHub (D29; na versão online, a página "Baixar", D50) e, só quando a pessoa liga
   nas Configurações, as duas da internet opcional (D32: estatísticas do Smogon e pokepast.es); nenhuma envia nada do
   PC. Todo o resto funciona offline (dados embutidos). O pokeldn continua sem internet.
 
@@ -79,7 +81,8 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D49).
 | Windows | Só ESP32. Instalador Inno Setup com administrador (regra do firewall só em redes privadas). Sem assinatura digital por enquanto. Dados em `%LOCALAPPDATA%` com ACL só do usuário. Sem WebView2: abre no navegador |
 | Jogos do Switch | Todos os jogos com troca local (FRLG, Let's Go, SwSh, BDSP, Arceus, SV, Z-A) pelo pokeldn (submódulo, D21). Escopo todo (troca, raids, Mystery Gift, Union Circle). ESP32 passa a usar o firmware do pokeldn. Python embutido no Windows. Modo LAN só no SwSh. Legalidade avisa e não bloqueia nos jogos novos. Cofre único com filtro por jogo. "Meu treinador" por jogo. Mover entre jogos como o HOME (D22) |
 | Internet opcional | Estatísticas do Smogon (formato do Champions, só ao clicar em Atualizar) e links do pokepast.es. Desligadas por padrão, só GET, mudar só na janela do PC (D32) |
-| Versão online e sincronização | Mesmo app num container (`--online`) em `rockassistent.matheusrocha.tech`, com login e permissão do Amigues pelo `auth_request` do nginx; sem nada do PC (Boxes, trocas, cofre, conexão). Sincronização desligada por padrão, ligada por código; hunts somam; run mexida nos dois lados: a pessoa escolhe e a outra vira cópia; posição dos fixados não vai. A tag `v*` também atualiza a VPS; pré-lançamento não; falha na VPS não derruba o Release (D47) |
+| Versão online e sincronização | Mesmo app num container (`--online`), com login e permissão do Amigues; sem nada do PC (Boxes, trocas, cofre, conexão). Sincronização desligada por padrão, ligada por código; hunts somam; run mexida nos dois lados: a pessoa escolhe e a outra vira cópia; posição dos fixados não vai. A tag `v*` também atualiza a versão online; pré-lançamento não; falha nisso não derruba o Release (D47) |
+| Página "Baixar" | Só na versão online, com login: os instaladores do último Release do GitHub (nunca pré-lançamento), com o sistema de quem abriu em destaque; os botões apontam direto para o GitHub, nada é copiado para o servidor. O servidor consulta o GitHub no máximo a cada 10 minutos e fica com a última resposta se ele cair (D50) |
 | RockAssistent | Nome só visível. Menu: Início, Pokédex, Guias, Boxes, Trocas, Mystery Gift, Nuzlocke, Contador Hunt, Histórico, Configurações, Sobre (celular: Início, Pokédex, Boxes, Trocas + "Mais"). Pokédex do PokeAPI (`dex.sqlite` gerado no build). Dados nossos em `assets/data` (JSON estrito, validador). Boxes com saves de pastas (backup automático; Gen 1/2 compactam caixas; mover entre gerações com aviso; clone só em saves). Hunt com odds por rolagens e atalho global opcional (Windows, X11). Nuzlocke com versão obrigatória nos jogos duplos (o mapa SVG saiu na D42). Histórico unificado (`ActivityRecord`) (D33) |
 | macOS | Só Apple Silicon (M1+, macOS 14+), só ESP32 (e o LAN do SwSh), como no Windows. `.app` assinado ad-hoc (sem conta da Apple nem notarização) num `.dmg` `RockAssistent-<versão>-macOS-arm64.dmg`. Atualização troca o `.app` pelo do `.dmg`. Modo servidor vai junto. Atalho global desligado no Mac por enquanto. Um amigo do autor testa (D35) |
 | Pokédex: formas e coleção | Lista inteira numa busca, 60 cartões por vez ao descer. Formas regionais (Alola, Galar, Hisui, Paldea) sempre, cada uma no seu cartão depois da espécie; três caixas desligadas por padrão: "Outras formas" (Rotom, Deoxys, flores, estações...), "Fêmeas diferentes" e "Unown, Vivillon e Alcremie"; Mega, Gigantamax, Totem, só de batalha, fusões e as de item só na página da espécie, que mostra todas as formas, inclusive as cosméticas e a fêmea (sprites em `assets/sprites/cosmetic` e `female`, `scripts/fetch-sprites.sh --cosmetic`). O índice de forma dos nossos dados conta na ordem de `DexService.PokemonForms`, com as formas sem ordem no PokeAPI no fim. Coleção: "tenho" e "tenho shiny" por linha, tudo marcável; coleção geral e uma por jogo; "Contar o que está no cofre" lê o cofre na hora, sem virar marcação; guardada no banco, por conta (D38) |
@@ -132,9 +135,10 @@ Decisões técnicas: [docs/decisions.md](docs/decisions.md) (D1–D49).
 | 33 | Evolução no jogo escolhido: condições em partes (`EvolutionRules`, `EvolutionWay`, `assets/data/evolution-rules.json`), um tradutor só (`lib/evolution.ts`) para a ficha e o Nuzlocke, motivo quando o jogo não deixa evoluir, "Ver evoluções de outros jogos (N)" e o item como link para a ficha dele (D44) | feita, **tela vista só no Chromium** |
 | 34 | Preferências da interface no banco, por conta: último jogo da Pokédex (lista e ficha, com "Todos"), tema, idioma, "contar o cofre", somar por vez, inicial dos guias, cartões do Nuzlocke, "Minha equipe" do VGC e posição dos fixados (`PreferenceStore`, `GET/PUT /api/settings/preferences`, `lib/preferences.ts`); o localStorage é só cópia (D45) | feita, **vista só no Chromium** |
 | 35 | Itemdex: lista com busca, jogo e categoria; ficha com descrição, preço, TM, evoluções, onde encontrar e quem segura nos 22 jogos (`Core/Items`, `assets/data/items`, `GET /api/dex/itemdex`, `/api/dex/species/{id}/held-items`); ida e volta com a Pokédex; PokeAPI no commit `acf7a9d` (D46) | feita, **tela vista só no Chromium** |
-| 36 | Versão online e sincronização: modo `--online` sem as rotas do PC, imagem Docker e atualização da VPS pela tag (`deploy-online`, com cópia dos dados e volta à versão anterior), telas online de 360 a 1280 px, aba Sincronização no PC (código, prévia com cópia local, conflitos), migration `SyncTables`, `GET/POST/DELETE /api/cloud*` no PC e `/api/sync/*` online; o login fica no módulo RockAssistent do Amigues (D47) | feita, **conferida em localhost com nginx, Laravel e Chromium; sem VPS nem celular reais** |
+| 36 | Versão online e sincronização: modo `--online` sem as rotas do PC, imagem Docker e atualização pela tag (`deploy-online`, com cópia dos dados e volta à versão anterior), telas online de 360 a 1280 px, aba Sincronização no PC (código, prévia com cópia local, conflitos), migration `SyncTables`, `GET/POST/DELETE /api/cloud*` no PC e `/api/sync/*` online; o login fica no módulo RockAssistent do Amigues (D47) | feita, **conferida em localhost e no Chromium; sem servidor nem celular reais** |
 | 37 | Aba Competitivo na ficha da Pokédex: 22 jogos e Champions, etapas livres, resumo na hora, montagens salvas por conta, comparar, copiar e importar o texto do Showdown (`CompetitiveService`, `CompetitiveBuildStore`, migration `CompetitiveBuilds`, `/api/dex/competitive/...`, `scripts/build-competitive.py`) (D48) | feita, **tela vista só no Chromium** |
 | 38 | Calculadora de dano na aba Competitivo: a montagem contra um adversário (busca, montagem salva ou texto do Showdown), nos dois sentidos, com % do PS, chance de nocaute, velocidade e condições da luta; Gens 1 a 9, Let's Go, BDSP e Champions pelo `@smogon/calc` (MIT, baixado só ao abrir), Arceus e Z-A como "não calculado"; último adversário na preferência `dex.calc` (`lib/competitive/{battle,damage,knockout}.ts`, `DamageCalc`, `GET /api/dex/competitive/{species,builds}`) (D49) | feita, **tela vista só no Chromium** |
+| 39 | Página "Baixar" na versão online: instaladores do último Release (`LatestRelease`, `GET /api/downloads`, `DownloadPage`) (D50) | feita, **tela vista só no Chromium** |
 
 As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `scripts/ci.sh` ao mesmo tempo (em worktrees) brigam pelo cache do pokeldn em `~/.cache/traderock/pokeldn-test`: rode um por vez. O primeiro pré-lançamento foi a tag `v0.00.01`; a última tag é a
 `v02.00.02` (09/11/2026). As branches das entregas foram apagadas depois do merge.
@@ -159,7 +163,7 @@ As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `
     [docs/macos-teste.md](docs/macos-teste.md) no Mac do amigo do autor (janela, Gatekeeper, ESP32, servidor, atualização).
   - Entrega 23: o botão de copiar e a confirmação num navegador (o fluxo só foi exercitado pela API).
   - Entrega 29: celular de verdade (Android e Safari do iPhone) com conta de administrador; as ações com rádio real pelo celular.
-  - Entrega 36: a VPS, o CloudPanel e o job `deploy-online` de verdade; a sincronização pela internet e num celular de verdade.
+  - Entrega 36: o servidor e o job `deploy-online` de verdade; a sincronização pela internet e num celular de verdade.
   - Entrega 20: as telas novas num navegador (vistas no Chromium em largura de celular na Entrega 29; na largura do PC, não); o atalho global com tecla apertada de verdade no
     Windows e no X11 (só o grab no WSLg); saves reais de emulador nas Boxes; Smogon e pokepast.es com rede real (só o
     arquivo do Smogon de 2026-10 foi baixado e lido).
@@ -179,7 +183,7 @@ As entregas até a 24 estão na `main` (até o PR #26); a 25 espera o PR. Dois `
 | `app/TradeRock.Tests` | xUnit v3; worker falso em `FakeWorker.cs`, pokeldn falso em `FakePokeldn` (`Esp32Tests.cs`) |
 | `worker/` | Worker Python: `traderock_worker/` (server, radio, trade_child, card_child, beacon_child, esp32_flash, events, protocol) e `tests/` (dublês de trio/ldn em `fake_ldn`) |
 | `app/TradeRock.App/{Online,Sync}` | Versão online (`OnlineRoutes`, `OnlineAuthMiddleware`: segredo e identidade do nginx) e sincronização (`SyncData` o que vai, `SyncMerge` como junta, `SyncServer` o lado online, `CloudSync` e `CloudSyncWorker` o lado do PC) (D47) |
-| `packaging/online/` | `Dockerfile`, `docker-compose.yml` e `deploy.sh` da VPS; `scripts/package-online.sh`; guia em `docs/vps.md` |
+| `packaging/online/` | `Dockerfile`, `docker-compose.yml` e `deploy.sh` da versão online; `scripts/package-online.sh`. O guia do servidor fica fora deste repositório, que é público (no Amigues) |
 | `frontend/` | React + Vite + TS + Tailwind; o build vai para `app/TradeRock.App/wwwroot`. Cores do tema em `src/index.css` (tokens `bg-surface`, `text-muted`, `bg-accent`...); componentes base em `src/components/ui.tsx`; fontes e ícones embutidos (`src/assets/fonts`) |
 | `catalog/hardware-catalog.json` | Catálogo de placas |
 | `assets/` | Sprites 1–1025 do PokeAPI (`sprites/`, com `shiny/` e `forms/`; `scripts/fetch-sprites.sh`), sprites de treinador (`sprites/trainers/nt` e `sd`, D43), de itens (`sprites/items`, D46), Pokémon de demonstração (`demo/`), firmware do ESP32 (`firmware/pokeldn/`) e dados (`data/`: `dex.sqlite` gerado e git-ignorado; nossos `bosses/`, `trainers/`, `areas/`, `encounters/`, `items/`, `maps/`, `vgc/` e `shiny-methods.json`) |

@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using TradeRock.App.Api;
 using TradeRock.App.Server;
 using TradeRock.App.Sync;
+using TradeRock.Core.Updates;
 
 namespace TradeRock.App.Online;
 
@@ -21,7 +22,21 @@ public static class OnlineSetup
             throw new InvalidOperationException("Server__AmiguesUrl precisa ser um endereço https.");
     }
 
-    public static void AddOnlineMode(this IServiceCollection services) => services.AddSingleton<SyncServer>().AddRateLimiter(o =>
+    public static void AddOnlineMode(this IServiceCollection services)
+    {
+        // Página "Baixar" (D50): só o GitHub, e só quando alguém abre a página.
+        services.AddSingleton(new UpdateOptions { CurrentVersion = AppVersion.Current, DownloadDir = "" });
+        services.AddHttpClient(nameof(LatestRelease), http =>
+        {
+            UpdateService.Configure(http, AppVersion.Current);
+            http.Timeout = TimeSpan.FromSeconds(15);
+        });
+        services.AddSingleton(sp => ActivatorUtilities.CreateInstance<LatestRelease>(sp,
+            sp.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(LatestRelease))));
+        services.AddSingleton<SyncServer>().AddRateLimiter(Limits);
+    }
+
+    private static void Limits(Microsoft.AspNetCore.RateLimiting.RateLimiterOptions o)
     {
         o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
@@ -34,7 +49,7 @@ public static class OnlineSetup
                 Window = TimeSpan.FromMinutes(1),
             });
         });
-    });
+    }
 
     public static void MapOnline(this WebApplication app, ServerOptions options)
     {
@@ -56,6 +71,7 @@ public static class OnlineSetup
         api.MapNuzlocke();
         api.MapCompetitive();
         api.MapHistory();
+        api.MapDownloads();
         api.MapSync();
         routes.Publish();
     }

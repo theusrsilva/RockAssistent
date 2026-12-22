@@ -15,7 +15,8 @@
     "hunt": "Contador Hunt",
     "history": "Histórico",
     "settings": "Configurações",
-    "builder": "Criar Pokémon"
+    "builder": "Criar Pokémon",
+    "download": "Baixar"
   },
   "common": {
     "loading": "Carregando…",
@@ -3731,5 +3732,40 @@
       },
       "active": "Na conta:"
     }
+  },
+  "downloads": {
+    "title": "Baixar para o computador",
+    "intro": "O app do computador funciona sem internet e tem o que não existe aqui: trocas com o Switch, cofre e saves.",
+    "onPhone": "Você está no celular. Abra esta página no computador onde quer instalar.",
+    "failed": "Não deu para buscar a última versão agora.",
+    "openGithub": "Abrir a página de downloads no GitHub",
+    "retry": "Tentar de novo",
+    "version": "Versão {{version}}",
+    "windows": {
+      "name": "Windows",
+      "needs": "Windows 10 ou 11, 64 bits",
+      "how": "Se aparecer “O Windows protegeu o computador”, clique em Mais informações → Executar assim mesmo. O instalador ainda não tem assinatura digital."
+    },
+    "mac": {
+      "name": "Mac",
+      "needs": "Chip Apple (M1 ou mais novo), macOS 14 ou mais novo",
+      "how": "Abra e arraste o RockAssistent para Aplicativos. Na primeira vez, o macOS bloqueia: vá em Ajustes do Sistema → Privacidade e Segurança e clique em Abrir Mesmo Assim."
+    },
+    "linux": {
+      "name": "Linux",
+      "needs": "64 bits (x86_64)",
+      "how": "Ubuntu, Debian e parecidos: o pacote .deb. Nos outros, o AppImage: marque o arquivo como executável e abra."
+    },
+    "files": {
+      "windows_installer": "Instalador para Windows",
+      "mac_app": "App para Mac (.dmg)",
+      "deb": "Pacote .deb",
+      "app_image": "AppImage"
+    },
+    "macLater": "O arquivo do Mac entra alguns minutos depois dos outros. Volte daqui a pouco.",
+    "syncTitle": "Depois de instalar",
+    "syncText": "Para ter no computador o que você já tem aqui, abra Configurações → Sincronização e clique em Conectar.",
+    "news": "Novidades",
+    "release": "Ver esta versão no GitHub, com o código-fonte"
   }
 }

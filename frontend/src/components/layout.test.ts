@@ -9,7 +9,8 @@ function lookup(obj: unknown, key: string): unknown {
 
 describe('menu principal', () => {
   it('segue a ordem das áreas do RockAssistent', () => {
-    expect(mainLinks.map((l) => l.to)).toEqual(['/', '/pokedex', '/itemdex', '/guias', '/boxes', '/trocas', '/mystery-gift', '/nuzlocke', '/hunt', '/historico'])
+    expect(mainLinks.map((l) => l.to)).toEqual(['/', '/pokedex', '/itemdex', '/guias', '/boxes', '/trocas', '/mystery-gift', '/nuzlocke', '/hunt', '/historico', '/baixar'])
+    expect(menuFor({ pc: true, online: false }).all.map((l) => l.to)).not.toContain('/baixar')
   })
 
   it('no celular, as abas são Início, Pokédex, Boxes e Trocas; Itemdex e Guias vão para o Mais', () => {
@@ -21,9 +22,9 @@ describe('menu principal', () => {
 
   it('online, some o que depende do PC e as abas são Início, Pokédex, Nuzlocke e Hunt', () => {
     const menu = menuFor({ pc: false, online: true })
-    expect(menu.all.map((l) => l.to)).toEqual(['/', '/pokedex', '/itemdex', '/guias', '/nuzlocke', '/hunt', '/historico'])
+    expect(menu.all.map((l) => l.to)).toEqual(['/', '/pokedex', '/itemdex', '/guias', '/nuzlocke', '/hunt', '/historico', '/baixar'])
     expect(menu.tabs.map((l) => l.to)).toEqual(['/', '/pokedex', '/nuzlocke', '/hunt'])
-    expect(menu.more.map((l) => l.to)).toEqual(['/itemdex', '/guias', '/historico'])
+    expect(menu.more.map((l) => l.to)).toEqual(['/itemdex', '/guias', '/historico', '/baixar'])
   })
 
   it('toda aba do celular tem o nome curto nos dois idiomas', () => {

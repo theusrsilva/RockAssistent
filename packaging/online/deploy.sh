@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atualiza o RockAssistent online nesta VPS. Quem chama é o job deploy-online da tag; à mão, também dá:
+# Atualiza o RockAssistent online neste servidor. Quem chama é o job deploy-online da tag; à mão, também dá:
 #   ./deploy.sh <versão> <pasta com image.tar.gz e docker-compose.yml>
 #
 # Guarda uma cópia dos dados antes de trocar. Se a versão nova não responder, volta a anterior com os dados de antes.
@@ -16,7 +16,7 @@ IMAGE=rockassistent-online
 [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "versão inválida: $VERSION" >&2; exit 2; }
 cd "$ROOT"
 [[ -f .env ]] && grep -qE '^GATE_SECRET=.{32,}' .env || {
-  echo "Falta $ROOT/.env com GATE_SECRET (32 caracteres ou mais). Veja docs/vps.md." >&2; exit 2; }
+  echo "Falta $ROOT/.env com GATE_SECRET (32 caracteres ou mais)." >&2; exit 2; }
 
 exec 9> .deploy.lock
 flock -n 9 || { echo "já há uma atualização em andamento" >&2; exit 3; }
@@ -25,7 +25,7 @@ set_version() {
   if grep -q '^ROCK_VERSION=' .env; then sed -i "s/^ROCK_VERSION=.*/ROCK_VERSION=$1/" .env; else printf '\nROCK_VERSION=%s\n' "$1" >> .env; fi
 }
 up() { docker compose up -d --wait --wait-timeout "$WAIT"; }
-# Mexe no volume com a própria imagem: a VPS não precisa ter mais nada instalado.
+# Mexe no volume com a própria imagem: o servidor não precisa ter mais nada instalado.
 in_volume() { docker run --rm --user 0 --network none --entrypoint sh -v "$VOLUME:/data" -v "$ROOT/backups:/backups" "$IMAGE:$1" -c "$2"; }
 
 echo "==> imagem $VERSION"

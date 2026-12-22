@@ -25,8 +25,7 @@ continuam com o nome antigo.
 Tudo funciona offline. A internet é opcional e vem desligada. Quando ligada, ela só busca as estatísticas do
 Smogon, os links do pokepast.es e as atualizações do app no GitHub. Não há telemetria, e nada sai do seu PC. A única
 exceção é a sincronização com a versão online, também desligada por padrão: ela leva a coleção, os fixados, as
-preferências, as hunts e as runs, e nunca chaves, saves ou o cofre. Para pôr a versão online numa VPS, veja
-[docs/vps.md](docs/vps.md).
+preferências, as hunts, as runs e as montagens do Competitivo, e nunca chaves, saves ou o cofre.
 
 ## Como instalar
 

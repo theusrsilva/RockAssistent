@@ -1780,28 +1780,29 @@ texto, sem ligação: o app não tem página de área. Cobertura por jogo em
 
 ## D47. Versão online e sincronização
 
-**Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, na VPS do autor, com o login do Amigues, e com
-os mesmos dados do PC. O app do PC precisa continuar funcionando sem internet, do jeito que funciona.
+**Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, com o login do Amigues, e com os
+mesmos dados do PC. O app do PC precisa continuar funcionando sem internet, do jeito que funciona.
 
 **Decisão.** O mesmo app, num container, em modo online (`--online`). Desenho completo em
-[a especificação](superpowers/specs/2026-12-22-rockassistent-online-design.md); instalação em [vps.md](vps.md).
+[a especificação](superpowers/specs/2026-12-22-rockassistent-online-design.md). O guia do
+servidor fica fora deste repositório, que é público.
 
 - **O que é do PC não existe online.** As rotas são classificadas em `OnlineRoutes`: as do PC nem respondem (404), e um teste
   lista todas as rotas do app e reprova a que não estiver classificada. Ninguém tem acesso de "PC".
-- **Login do Amigues, sem senha aqui.** O nginx pergunta ao Laravel a cada requisição e manda o UUID da pessoa e um segredo.
+- **Login do Amigues, sem senha aqui.** O Amigues confere cada requisição, e o app recebe o UUID da pessoa e um segredo.
   Sem segredo configurado (32 caracteres ou mais), o app não abre; com o segredo errado, recusa tudo.
 - **Exceção à regra "nada sai do PC"**, aprovada pelo autor: a sincronização, desligada por padrão. Vão a coleção, os
-  fixados, as preferências, as hunts e as runs. Nunca vão: prod.keys, saves, cofre, logs, caminhos e rádio.
+  fixados, as preferências, as hunts, as runs e as montagens do Competitivo. Nunca vão: prod.keys, saves, cofre, logs, caminhos e rádio.
 - **Como junta:** compara com a última versão em que os dois lados concordaram. Coleção e fixados: entra o que um pôs, sai o
   que um tirou. Preferência: a mais nova. Hunt: soma o que cada lado contou. Run mexida nos dois lados: a pessoa escolhe e
   a outra vira cópia. Mexido de um lado e apagado do outro: fica o que foi mexido.
-- **Tag:** o job `deploy-online` roda depois do Release e separado dele. Pré-lançamento não atualiza a VPS.
+- **Tag:** o job `deploy-online` roda depois do Release e separado dele. Pré-lançamento não atualiza a versão online.
 
 **Alternativas descartadas.** Copiar o arquivo do banco inteiro (levaria o cofre e perderia um dos lados); refazer as telas
 dentro do Amigues (dois apps para manter); contas próprias online (mais uma senha).
 
 **Limites.** O "Sair" encerra a sessão do Amigues inteira. A página online aberta só relê ao voltar para ela. As
-preferências de uma hunt ou run apagada somem junto. Se a VPS voltar a uma cópia antiga, o PC percebe e junta de novo do
+preferências de uma hunt ou run apagada somem junto. Se o servidor voltar a uma cópia antiga, o PC percebe e junta de novo do
 zero, sem apagar nada.
 
 ## D48. Aba Competitivo na ficha da Pokédex
@@ -1859,3 +1860,19 @@ O autor pediu a calculadora assim que a aba ficasse pronta: "é pra testar o Pok
 
 **Limites.** A conta considera que o golpe acertou: precisão, crítico por sorte e efeitos com chance não entram. Batalha
 em dupla só pela perda de força dos golpes em área, Helping Hand e telas; o aliado não é modelado.
+
+## D50. Página "Baixar" na versão online
+
+**Pedido do autor (22/12/2026).** Baixar o app para PC e Mac por dentro da versão online, direto do último Release.
+
+**Decisão.** Uma página no menu, só na versão online. O servidor pergunta ao GitHub qual é o último Release (o mesmo pedido da
+atualização, D29, que já deixa os pré-lançamentos de fora) e devolve o endereço de cada instalador. Quem baixa fala direto
+com o GitHub.
+
+- A resposta vale 10 minutos: o GitHub limita as consultas por endereço, e aqui elas são de todo mundo. Se ele cair, vale a
+  última; sem nenhuma, a página leva aos Releases.
+- Só entram arquivos do próprio repositório, com os nomes que a atualização já conhece.
+- O sistema de quem abriu vem primeiro. No celular, um aviso diz para abrir no computador.
+
+**Alternativas descartadas.** Copiar os instaladores para o servidor (centenas de MB por versão, e só faria falta com o
+repositório privado); o navegador perguntar ao GitHub (o limite por endereço pega quem divide a mesma rede).

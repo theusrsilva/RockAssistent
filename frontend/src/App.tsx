@@ -33,6 +33,7 @@ const TradesHubPage = lazy(() => import('./pages/trades/TradesHubPage'))
 const TradePage = lazy(() => import('./pages/trade/TradePage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
+const DownloadPage = lazy(() => import('./pages/DownloadPage'))
 
 function PageLoading() {
   const { t } = useTranslation()
@@ -48,6 +49,11 @@ const VgcMyTeamPage = lazy(() => import('./pages/guides/vgc/MyTeamPage'))
 /** Telas que dependem do PC: na versão online o endereço leva ao Início. */
 function PcOnly({ children }: { children: ReactNode }) {
   return useOnline() ? <Navigate to="/" replace /> : children
+}
+
+/** Só na versão online: quem já está no app do PC se atualiza pela tela Sobre. */
+function OnlineOnly({ children }: { children: ReactNode }) {
+  return useOnline() ? children : <Navigate to="/sobre" replace />
 }
 
 export default function App() {
@@ -115,6 +121,7 @@ export default function App() {
                   <Route path="/configuracoes" element={<SettingsPage />} />
                   {/* O antigo assistente de 7 etapas virou a lista de Configurações → Conexão. */}
                   <Route path="/configurar" element={<PcOnly><Navigate to="/configuracoes?aba=conexao" replace /></PcOnly>} />
+                  <Route path="/baixar" element={<OnlineOnly><DownloadPage /></OnlineOnly>} />
                   <Route path="/sobre" element={<AboutPage />} />
                   <Route path="*" element={<HomePage />} />
                 </Routes>
