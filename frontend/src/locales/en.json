@@ -1184,8 +1184,8 @@
     "link": "About",
     "online": {
       "intro": "This is the online version of RockAssistent: Pokédex, guides, Nuzlocke, Hunt Counter and VGC. Boxes, the vault and trades with the Switch stay in the PC app.",
-      "accountTitle": "The account is the Amigues one",
-      "accountSub": "Only people with the RockAssistent permission get in.",
+      "accountTitle": "An account of your own",
+      "accountSub": "Create it right here, with e-mail and password or with Google. It is the same one the PC app uses to sync.",
       "dataTitle": "Only your records",
       "dataSub": "Your collection, pins, preferences, hunts, runs and builds live here. Saves, the vault and keys never come here.",
       "source": "Source code of the version running here:"
@@ -3344,8 +3344,8 @@
     "connect": "Connect",
     "connecting": "Connecting…",
     "localOnly": "Connecting and disconnecting only works in the PC window.",
-    "pairTitle": "Confirm on Amigues",
-    "pairText": "Open the page, sign in to your account and check that the code is this one:",
+    "pairTitle": "Confirm in your account",
+    "pairText": "Open the page, sign in to your account (or create one) and check that the code is this one:",
     "pairOpen": "Open the page",
     "pairWaiting": "Waiting for confirmation…",
     "cancel": "Cancel",
@@ -3391,7 +3391,7 @@
     "conflictOpen": "Choose which one continues",
     "errors": {
       "offline": "No internet right now. The app works as usual and syncs when it is back.",
-      "denied": "Amigues did not accept this PC’s connection. Disconnect and connect again; if it keeps happening, your account may not have the RockAssistent permission.",
+      "denied": "The online version did not accept this PC’s connection. Disconnect and connect again; if it keeps happening, your account may not have access to RockAssistent.",
       "unavailable": "The online version did not answer. The app tries again by itself.",
       "busy": "Too many attempts in a row. Wait a minute and try again.",
       "app_outdated": "Update RockAssistent on this PC to sync again.",

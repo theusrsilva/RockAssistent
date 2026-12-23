@@ -107,7 +107,7 @@ public static class OnlineRoutes
         "/api/app", "/api/logs", "/api/update", "/api/hunts/events",
         // O lado do PC da sincronização.
         "/api/cloud",
-        // Contas e modo servidor: online, quem entra é pelo Amigues.
+        // Contas e modo servidor: online, quem cuida disso são as páginas de /conta.
         "/api/server", "/api/accounts", "/api/auth/login", "/api/auth/logout",
         // Internet opcional: o servidor não faz pedidos para fora.
         "PUT /api/settings/internet", "/api/vgc/usage/refresh", "/api/vgc/paste",

@@ -682,7 +682,7 @@ export interface Me {
   role: UserRole | null
   csrf: string | null
   serverMode: boolean
-  /** Versão online (D47): sem nada do PC; a conta é a do Amigues. */
+  /** Versão online (D47): sem nada do PC. */
   online?: { logoutUrl: string } | null
 }
 

@@ -13,7 +13,7 @@ local.
 - **Histórico** de trocas, Mystery Gift, raids e Union Circle numa lista só.
 - **Internet opcional**, desligada por padrão: estatísticas do Smogon e links do pokepast.es.
 - **Sincronização**, desligada por padrão: leva a coleção, os fixados, as preferências, as hunts, as runs e as montagens do Competitivo para a versão
-  online, para usar no celular com o PC desligado (precisa de uma conta liberada no Amigues).
+  online, para usar no celular com o PC desligado (precisa de uma conta, criada na própria versão online).
 
 **Ainda não testado de verdade:** as telas novas num navegador, o atalho de teclado com uma tecla apertada de verdade
 (Windows e Linux com X11) e saves reais de emulador nas Boxes. Faça uma cópia dos seus saves antes de mexer neles.

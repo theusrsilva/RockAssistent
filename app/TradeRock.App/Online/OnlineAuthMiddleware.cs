@@ -7,11 +7,11 @@ using TradeRock.Core.Storage;
 namespace TradeRock.App.Online;
 
 /// <summary>
-/// Quem pode falar com a versão online (D47). O container só escuta atrás do nginx, que pergunta ao Amigues quem é a pessoa
+/// Quem pode falar com a versão online (D47). O container só escuta atrás do nginx, que pergunta ao serviço de contas quem é a pessoa
 /// (<c>auth_request</c>) e manda a resposta em cabeçalhos:
 /// <list type="bullet">
 /// <item><c>X-Rock-Gate</c>: segredo entre o nginx e este servidor. Sem ele, nada além do <c>/api/health</c> responde.</item>
-/// <item><c>X-Rock-User</c> e <c>X-Rock-Name</c>: a conta do Amigues (UUID e nome). Vazio = ninguém entrou.</item>
+/// <item><c>X-Rock-User</c> e <c>X-Rock-Name</c>: a conta (UUID e nome). Vazio = ninguém entrou.</item>
 /// <item><c>X-Rock-Device</c>: veio o token de um app do PC, que só serve para as rotas de sincronização.</item>
 /// </list>
 /// Aqui ninguém é "o PC": todo mundo é uma conta comum e só vê os próprios dados (<see cref="OwnerScope"/>).
@@ -23,7 +23,7 @@ public sealed class OnlineAuthMiddleware(RequestDelegate next, ServerOptions opt
     public const string NameHeader = "X-Rock-Name";
     public const string DeviceHeader = "X-Rock-Device";
 
-    /// <summary>Prova de login só para os sprites: a lista pede dezenas por tela e o nginx não consulta o Amigues em cada um.</summary>
+    /// <summary>Prova de login só para os sprites: a lista pede dezenas por tela e o nginx não consulta o serviço de contas em cada um.</summary>
     public const string SpriteCookie = "rock_sprites";
     private static readonly TimeSpan SpriteCookieLife = TimeSpan.FromDays(7);
 
@@ -67,7 +67,7 @@ public sealed class OnlineAuthMiddleware(RequestDelegate next, ServerOptions opt
             headers.CacheControl = "no-store";
             if (caller is null || device)
             {
-                await LoginPage.WriteAsync(context, options);
+                await LoginPage.WriteAsync(context);
                 return;
             }
             await RunAsync(context, caller);

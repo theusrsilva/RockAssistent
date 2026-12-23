@@ -36,7 +36,7 @@ public sealed class OnlineServer : IAsyncDisposable
         return server;
     }
 
-    /// <param name="user">Null = o Amigues disse que ninguém entrou.</param>
+    /// <param name="user">Null = ninguém entrou.</param>
     public HttpClient Client(string? user, string? device = null, string? secret = Secret, string? origin = "https://" + Host)
     {
         var client = App.GetTestClient();
@@ -144,7 +144,9 @@ public sealed class OnlineModeTests : IAsyncLifetime
 
         var page = await client.GetAsync("/pokedex", Ct);
         Assert.Equal(HttpStatusCode.Unauthorized, page.StatusCode);
-        Assert.Contains("https://amigues.matheusrocha.tech/rock-assistent/entrar", await page.Content.ReadAsStringAsync(Ct));
+        var html = await page.Content.ReadAsStringAsync(Ct);
+        Assert.Contains("href=\"/conta/entrar\"", html);
+        Assert.Contains("href=\"/conta/criar\"", html);
         Assert.Contains("no-store", page.Headers.CacheControl!.ToString());
     }
 
@@ -163,7 +165,7 @@ public sealed class OnlineModeTests : IAsyncLifetime
         Assert.False(me.GetProperty("local").GetBoolean());
         Assert.Equal("user", me.GetProperty("role").GetString());
         Assert.Equal("José", me.GetProperty("username").GetString());
-        Assert.Equal("https://amigues.matheusrocha.tech/rock-assistent/sair", me.GetProperty("online").GetProperty("logoutUrl").GetString());
+        Assert.Equal("/conta/sair", me.GetProperty("online").GetProperty("logoutUrl").GetString());
     }
 
     [Fact]

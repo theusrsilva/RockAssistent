@@ -427,7 +427,7 @@ public sealed class SyncState
     /// <summary>No servidor, a última mudança numerada; no PC, até onde ele já recebeu.</summary>
     public long Cursor { get; set; }
 
-    /// <summary>PC: a conta do Amigues com que os dados foram juntados.</summary>
+    /// <summary>PC: a conta com que os dados foram juntados.</summary>
     public Guid? AccountId { get; set; }
 
     public string? AccountName { get; set; }

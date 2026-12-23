@@ -6,7 +6,7 @@ using TradeRock.Core.Updates;
 
 namespace TradeRock.App.Online;
 
-/// <summary>Versão online (D47): o mesmo app sem o que depende do PC, atrás do login do Amigues.</summary>
+/// <summary>Versão online (D47): o mesmo app sem o que depende do PC, atrás do login.</summary>
 public static class OnlineSetup
 {
     public const int MinSecretLength = 32;
@@ -18,8 +18,6 @@ public static class OnlineSetup
         if (options.GateSecret is not { Length: >= MinSecretLength })
             throw new InvalidOperationException(
                 $"Versão online sem segredo: defina Server__GateSecret com pelo menos {MinSecretLength} caracteres (openssl rand -hex 32).");
-        if (!Uri.TryCreate(options.AmiguesUrl, UriKind.Absolute, out var amigues) || (amigues.Scheme != Uri.UriSchemeHttps && !amigues.IsLoopback))
-            throw new InvalidOperationException("Server__AmiguesUrl precisa ser um endereço https.");
     }
 
     public static void AddOnlineMode(this IServiceCollection services)
@@ -51,7 +49,7 @@ public static class OnlineSetup
         });
     }
 
-    public static void MapOnline(this WebApplication app, ServerOptions options)
+    public static void MapOnline(this WebApplication app)
     {
         var routes = new OnlineRouteBuilder(app);
         var api = routes.MapGroup("/api");
@@ -60,7 +58,7 @@ public static class OnlineSetup
         {
             var caller = Caller.Of(context);
             return Results.Ok(new ServerEndpoints.MeDto(true, false, caller.UserId, caller.Username, caller.Role, null, false,
-                new ServerEndpoints.OnlineDto(options.AmiguesUrl.TrimEnd('/') + "/rock-assistent/sair")));
+                new ServerEndpoints.OnlineDto(LoginPage.LeavePath)));
         });
         api.MapSprites();
         api.MapDex();
