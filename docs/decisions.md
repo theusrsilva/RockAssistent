@@ -1780,7 +1780,7 @@ texto, sem ligação: o app não tem página de área. Cobertura por jogo em
 
 ## D47. Versão online e sincronização
 
-**Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, com o login do Amigues, e com os
+**Problema (22/12/2026).** Usar o RockAssistent com o computador desligado, com login, e com os
 mesmos dados do PC. O app do PC precisa continuar funcionando sem internet, do jeito que funciona.
 
 **Decisão.** O mesmo app, num container, em modo online (`--online`). Desenho completo em
@@ -1789,7 +1789,7 @@ servidor fica fora deste repositório, que é público.
 
 - **O que é do PC não existe online.** As rotas são classificadas em `OnlineRoutes`: as do PC nem respondem (404), e um teste
   lista todas as rotas do app e reprova a que não estiver classificada. Ninguém tem acesso de "PC".
-- **Login do Amigues, sem senha aqui.** O Amigues confere cada requisição, e o app recebe o UUID da pessoa e um segredo.
+- **Login fora do app, sem senha aqui.** O serviço de contas do servidor confere cada requisição, e o app recebe o UUID da pessoa e um segredo.
   Sem segredo configurado (32 caracteres ou mais), o app não abre; com o segredo errado, recusa tudo.
 - **Exceção à regra "nada sai do PC"**, aprovada pelo autor: a sincronização, desligada por padrão. Vão a coleção, os
   fixados, as preferências, as hunts, as runs e as montagens do Competitivo. Nunca vão: prod.keys, saves, cofre, logs, caminhos e rádio.
@@ -1799,9 +1799,9 @@ servidor fica fora deste repositório, que é público.
 - **Tag:** o job `deploy-online` roda depois do Release e separado dele. Pré-lançamento não atualiza a versão online.
 
 **Alternativas descartadas.** Copiar o arquivo do banco inteiro (levaria o cofre e perderia um dos lados); refazer as telas
-dentro do Amigues (dois apps para manter); contas próprias online (mais uma senha).
+dentro de outro site (dois apps para manter); contas próprias online (mais uma senha).
 
-**Limites.** O "Sair" encerra a sessão do Amigues inteira. A página online aberta só relê ao voltar para ela. As
+**Limites.** A página online aberta só relê ao voltar para ela. As
 preferências de uma hunt ou run apagada somem junto. Se o servidor voltar a uma cópia antiga, o PC percebe e junta de novo do
 zero, sem apagar nada.
 
@@ -1890,3 +1890,19 @@ repositório privado); o navegador perguntar ao GitHub (o limite por endereço p
   relê o que ele já enviou e o texto diz isso.
 - **Modo servidor:** o nome e sair; sincronizar só para o dono do PC com a sincronização ligada.
 - Última sincronização com erro ou run para escolher: o ícone muda, e o toque tenta de novo ou abre a escolha.
+
+## D52. Conta criada na própria versão online
+
+**Pedido do autor (22/12/2026).** Quem não está logado poder se cadastrar pela própria versão online e já entrar, sem precisar
+conhecer outro site; e um jeito de recuperar a senha.
+
+**Decisão.** Entrar, criar conta, sair, trocar a senha e confirmar o código do PC ficam em `/conta/*`, no endereço do
+RockAssistent. O nginx manda esses caminhos ao serviço de contas do servidor; o resto continua vindo para este container.
+
+- O app só conhece três caminhos (`LoginPage`): `/conta/entrar`, `/conta/criar` e `/conta/sair`. O endereço
+  externo saiu da configuração.
+- Quem cria a conta entra na hora, com acesso só ao RockAssistent.
+- Senha esquecida: o pedido fica marcado, e quem cuida do servidor manda o link. O sistema não envia e-mail.
+- O link do código do PC vem do servidor, então os apps já instalados abrem a página nova sem atualizar.
+
+**Limites.** As páginas de conta só existem em português. O e-mail do cadastro não é confirmado.

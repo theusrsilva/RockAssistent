@@ -1184,8 +1184,8 @@
     "link": "Sobre",
     "online": {
       "intro": "Esta é a versão online do RockAssistent: Pokédex, guias, Nuzlocke, Contador Hunt e VGC. As Boxes, o cofre e as trocas com o Switch ficam no app do PC.",
-      "accountTitle": "A conta é a do Amigues",
-      "accountSub": "Só entra quem tem a permissão do RockAssistent.",
+      "accountTitle": "Uma conta só sua",
+      "accountSub": "Crie a conta aqui mesmo, com e-mail e senha ou com o Google. É a mesma que o app do PC usa para sincronizar.",
       "dataTitle": "Só os seus registros",
       "dataSub": "Aqui ficam a coleção, os fixados, as preferências, as hunts, as runs e as montagens. Saves, cofre e chaves nunca vêm para cá.",
       "source": "Código-fonte da versão que está rodando aqui:"
@@ -3344,8 +3344,8 @@
     "connect": "Conectar",
     "connecting": "Conectando…",
     "localOnly": "Conectar e desconectar é só na janela do PC.",
-    "pairTitle": "Confirme no Amigues",
-    "pairText": "Abra a página, entre na sua conta e confira se o código é este:",
+    "pairTitle": "Confirme na sua conta",
+    "pairText": "Abra a página, entre na sua conta (ou crie uma) e confira se o código é este:",
     "pairOpen": "Abrir a página",
     "pairWaiting": "Esperando a confirmação…",
     "cancel": "Cancelar",
@@ -3391,7 +3391,7 @@
     "conflictOpen": "Escolher qual continua",
     "errors": {
       "offline": "Sem internet agora. O app segue normal e sincroniza quando ela voltar.",
-      "denied": "O Amigues não aceitou a conexão deste PC. Desconecte e conecte de novo; se continuar, a sua conta pode estar sem a permissão do RockAssistent.",
+      "denied": "A versão online não aceitou a conexão deste PC. Desconecte e conecte de novo; se continuar, a sua conta pode estar sem acesso ao RockAssistent.",
       "unavailable": "A versão online não respondeu. O app tenta de novo sozinho.",
       "busy": "Muitas tentativas seguidas. Espere um minuto e tente de novo.",
       "app_outdated": "Atualize o RockAssistent deste PC para voltar a sincronizar.",

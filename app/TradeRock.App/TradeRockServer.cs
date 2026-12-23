@@ -99,7 +99,7 @@ public static class TradeRockServer
         app.UseStaticFiles(new StaticFileOptions { FileProvider = frontend });
 
         if (options.Online)
-            app.MapOnline(options);
+            app.MapOnline();
         else
             MapApi(app);
 

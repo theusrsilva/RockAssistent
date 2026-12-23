@@ -14,7 +14,7 @@ using TradeRock.Core.Storage;
 namespace TradeRock.Tests;
 
 /// <summary>
-/// O caminho entre o PC e a versão online: faz o papel do nginx e do Amigues (código de conexão e token → cabeçalhos).
+/// O caminho entre o PC e a versão online: faz o papel do nginx e do serviço de contas (código de conexão e token → cabeçalhos).
 /// </summary>
 public sealed class FakeGate(OnlineServer online) : HttpMessageHandler
 {
@@ -35,7 +35,7 @@ public sealed class FakeGate(OnlineServer online) : HttpMessageHandler
         var body = request.Content is null ? "" : await request.Content.ReadAsStringAsync(ct);
         Bodies.Add(body);
         if (path == "/api/pair")
-            return Json(HttpStatusCode.Created, """{"device_code":"dc","user_code":"ABCD-1234","url":"https://amigues.example/rock-assistent/conectar?codigo=ABCD-1234","expires_in":600,"interval":5}""");
+            return Json(HttpStatusCode.Created, """{"device_code":"dc","user_code":"ABCD-1234","url":"https://rock.example/conta/conectar?codigo=ABCD-1234","expires_in":600,"interval":5}""");
         if (path == "/api/pair/token")
         {
             var token = "token-" + Guid.NewGuid().ToString("N");
@@ -429,7 +429,7 @@ public sealed class SyncTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Trocar_de_conta_do_Amigues_nao_mistura_nem_perde()
+    public async Task Trocar_de_conta_nao_mistura_nem_perde()
     {
         var run = await NewRun(_pc.Http, "Emerald");
         var hunt = await NewHunt(_pc.Http);

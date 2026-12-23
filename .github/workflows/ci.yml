@@ -418,6 +418,6 @@ jobs:
           options=(-i ~/.ssh/vps -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15)
           target="$VPS_USER@$VPS_HOST"
           incoming="/opt/rockassistent/incoming-$VERSION"
-          ssh "${options[@]}" -p "$port" "$target" "test -f /opt/rockassistent/.env || { echo 'Falta instalar no servidor (guia no Amigues)'; exit 1; }; rm -rf '$incoming' && mkdir '$incoming'"
+          ssh "${options[@]}" -p "$port" "$target" "test -f /opt/rockassistent/.env || { echo 'Falta instalar no servidor (veja o guia do servidor)'; exit 1; }; rm -rf '$incoming' && mkdir '$incoming'"
           scp "${options[@]}" -P "$port" build/online/deploy/* "$target:$incoming/"
           ssh "${options[@]}" -p "$port" "$target" "'$incoming/deploy.sh' '$VERSION' '$incoming'; code=\$?; rm -rf '$incoming'; exit \$code"

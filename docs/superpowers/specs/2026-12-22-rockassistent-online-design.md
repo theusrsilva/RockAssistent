@@ -1,7 +1,7 @@
 # RockAssistent online e sincronização: desenho
 
 Data: 22/12/2026. Entrega 36, decisão D47. Aprovado pelo autor (arquitetura A: o mesmo app .NET num container, atrás do
-login do Amigues).
+login do serviço de contas; as páginas de conta mudaram na D52).
 
 ## Objetivo
 
@@ -11,10 +11,10 @@ PC e a versão online iguais. O app do PC segue 100% offline.
 ## Peças
 
 ```
-navegador ─> proxy ─ pergunta quem é ─> Amigues
+navegador ─> proxy ─ pergunta quem é ─> serviço de contas
                └─ UUID + segredo ─> RockAssistent online (container)
 
-app do PC ─ código de conexão ─> Amigues
+app do PC ─ código de conexão ─> serviço de contas
           ─ token, HTTPS ─> /api/sync/* ─> RockAssistent online
 ```
 
@@ -29,11 +29,11 @@ app do PC ─ código de conexão ─> Amigues
   reescreve esses cabeçalhos. Sem segredo com 32 caracteres, o processo não abre.
 - Os dados de cada conta ficam separados pelo UUID, com o mesmo filtro por dono do modo servidor.
 - Sem login: a página mostra "Entrar"; `/api` responde 401 em JSON.
-- Sprites não consultam o Amigues (são dezenas por tela): pedem um cookie assinado que só quem entrou recebe.
+- Sprites não consultam o serviço de contas (são dezenas por tela): pedem um cookie assinado que só quem entrou recebe.
 
 ## Sincronização
 
-**Ligar.** Configurações → Sincronização → Conectar mostra um código. A pessoa confirma no Amigues. O app mostra a prévia
+**Ligar.** Configurações → Sincronização → Conectar mostra um código. A pessoa confirma na conta. O app mostra a prévia
 (quanto há de cada lado), guarda uma cópia do banco em `sync-backups` e só então junta.
 
 **Quando.** Ao abrir, pouco depois de cada mudança, de tempos em tempos, ao fechar e no botão. Sempre em segundo plano. Sem
@@ -58,7 +58,7 @@ somar duas vezes. O servidor confere cada item com as mesmas regras das telas; o
 "não aceito". Versões diferentes do formato pedem para atualizar em vez de gravar errado.
 
 **Segurança.** Só HTTPS, sem seguir redirecionamento. O token só serve para `/api/sync/*`, fica no PC em `sync.token` (600),
-fora do banco e das cópias, e no Amigues só como hash. Desconectar de qualquer lado cancela na hora; perder a permissão
+fora do banco e das cópias, e no serviço de contas só como hash. Desconectar de qualquer lado cancela na hora; perder a permissão
 também.
 
 ## Publicação
@@ -72,5 +72,5 @@ atualiza. Falha no servidor não mexe no Release. Sem os segredos cadastrados, o
 - .NET: rotas classificadas, identidade forjada, segredo ausente ou errado, contas separadas, cada regra de junção, conflito,
   resposta perdida, token cancelado, troca de conta.
 - Laravel: gate, permissão, revogação, código vencido, usado ou recusado, token só uma vez.
-- Ponta a ponta em localhost: app do PC, proxy, Amigues e o container, pelo Chromium, em 360, 390, 768
+- Ponta a ponta em localhost: app do PC, proxy, serviço de contas e o container, pelo Chromium, em 360, 390, 768
   e 1280 px.

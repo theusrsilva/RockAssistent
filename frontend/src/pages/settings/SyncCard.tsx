@@ -15,7 +15,7 @@ import {
   type SyncCounts,
 } from '../../lib/cloud'
 
-/** Configurações → Sincronização (D47): ligar com o código do Amigues, conferir a prévia, acompanhar e resolver conflitos. */
+/** Configurações → Sincronização (D47): ligar com o código, conferir a prévia, acompanhar e resolver conflitos. */
 export function SyncCard() {
   const { t } = useTranslation()
   const toast = useToast()

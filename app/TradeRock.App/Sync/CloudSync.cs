@@ -19,7 +19,7 @@ public sealed record CloudRunSide(string Name, string Status, int Caught, int De
 public sealed record CloudPreview(string? Account, SyncCounts Pc, SyncCounts Online);
 
 /// <summary>
-/// O lado do PC da sincronização (D47): ligar com o código do Amigues, conferir a prévia, e trocar mudanças com a versão
+/// O lado do PC da sincronização (D47): ligar com o código, conferir a prévia, e trocar mudanças com a versão
 /// online. Só os dados do dono do PC, e só os de <see cref="SyncData"/>. Desligada, não faz pedido nenhum.
 /// </summary>
 public sealed class CloudSync(IDbContextFactory<TradeRockDb> dbFactory, CloudClient client, CloudOptions options, GameDataStore games, DexService dex,
@@ -76,7 +76,7 @@ public sealed class CloudSync(IDbContextFactory<TradeRockDb> dbFactory, CloudCli
     {
         if (client.HasToken)
             throw new CloudException("already_connected");
-        // Sem o nome do computador: só o sistema, para a pessoa reconhecer o aparelho na lista do Amigues.
+        // Sem o nome do computador: só o sistema, para a pessoa reconhecer o aparelho na lista da conta.
         var system = OperatingSystem.IsWindows() ? "Windows" : OperatingSystem.IsMacOS() ? "Mac" : "Linux";
         var start = await client.StartPairingAsync($"RockAssistent no {system}", ct);
         _pairing = (start, time.GetUtcNow().AddSeconds(start.ExpiresIn));
@@ -144,7 +144,7 @@ public sealed class CloudSync(IDbContextFactory<TradeRockDb> dbFactory, CloudCli
         await SyncAsync(ct);
     }
 
-    /// <summary>Desliga: cancela o token no Amigues (se der) e apaga o daqui. Os dados dos dois lados ficam como estão.</summary>
+    /// <summary>Desliga: cancela o token na conta (se der) e apaga o daqui. Os dados dos dois lados ficam como estão.</summary>
     public async Task DisconnectAsync(CancellationToken ct)
     {
         await _gate.WaitAsync(ct);
@@ -160,7 +160,7 @@ public sealed class CloudSync(IDbContextFactory<TradeRockDb> dbFactory, CloudCli
                 }
                 catch (CloudException ex)
                 {
-                    logger.LogInformation("O aparelho não foi cancelado no Amigues ({Code}); dá para cancelar pela página.", ex.Code);
+                    logger.LogInformation("O aparelho não foi cancelado na conta ({Code}); dá para cancelar pela página.", ex.Code);
                 }
                 client.DeleteToken();
             }
